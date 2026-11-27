@@ -1,4 +1,353 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>omxcore has its own site</title>
-<!-- omxcore lives on its own site now; omxlabs.tech is omxplorer's. This page only forwards old links. -->
-<meta http-equiv="refresh" content="0; url=https://abhisheksreesaila.github.io/omxcore/"><link rel="canonical" href="https://abhisheksreesaila.github.io/omxcore/"></head>
-<body style="background:#000;color:#ededef;font:16px system-ui;padding:40px">omxcore has its own site: <a style="color:#ededef" href="https://abhisheksreesaila.github.io/omxcore/">https://abhisheksreesaila.github.io/omxcore/</a></body></html>
+<!doctype html>
+<html lang="en" class="oq-root oq-night oq-family-dev oq-app-core" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon-core.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omxcore: the story, as slides</title>
+<meta name="description" content="omxcore in fourteen slides: the mission, why Mojo, a query as it runs, CPU or GPU, bigger than memory, the numbers, and why it's built for agents.">
+<link rel="stylesheet" href="omxqua/src/fonts.css">
+<link rel="stylesheet" href="omxqua/src/tokens.css">
+<link rel="stylesheet" href="omxqua/src/components.css">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+<script src="omxqua/src/omxqua.js" defer></script>
+<script src="site.js"></script>
+<style>
+  /* The slides on omxqua: family dev, light by default, night when chosen (site.js keeps the choice shared across the pages).
+     Every colour, radius and size is an --oq-* token; the 1600 x 900 stage scales the type up. Motion follows the budget:
+     new things settle (fade and a 12 px rise, no bounce); bars grow once and numbers count up once; reduced motion is still. */
+  html, body, .reveal-viewport { background: var(--oq-surface-0); }
+  body { margin: 0; }
+  .reveal { font-family: var(--oq-font); font-size: 30px; color: var(--oq-ink-2); }
+  .reveal .slides { text-align: left; }
+  .reveal h1, .reveal h2, .reveal h3 { font-family: var(--oq-font-display); color: var(--oq-ink); text-transform: none; letter-spacing: -.045em; line-height: 1; margin: 0 0 24px; }
+  .reveal h1 { font-size: 112px; font-weight: 800; letter-spacing: -.055em; text-wrap: balance; }
+  .reveal h2 { font-size: 64px; font-weight: 800; }
+  .reveal h3 { font-size: 32px; font-weight: 600; letter-spacing: -.01em; }
+  .reveal h1 span, .reveal h2 span { color: var(--oq-accent); }
+  .reveal h2 span.badge { color: var(--oq-info); }
+  .reveal p { margin: 0 0 18px; line-height: 1.5; }
+  .reveal a { color: var(--oq-ink); text-decoration-color: var(--oq-ink-2); text-underline-offset: 4px; }
+  .reveal a.btn { text-decoration: none; }
+  .eyebrow { font: 500 18px var(--oq-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--oq-accent); margin-bottom: 22px; }
+  .lede { font-size: 36px; color: var(--oq-ink-2); max-width: 1100px; line-height: 1.45; }
+  .mono { font-family: var(--oq-font-mono); font-variant-numeric: tabular-nums; }
+  .note { font: 18px/1.6 var(--oq-font-mono); color: var(--oq-ink-2); }
+  .reveal .badge { font-size: 16px; padding: 6px 10px; vertical-align: middle; }
+  .reveal .card { padding: 26px 30px; }
+  .reveal .card .src { font-size: 16px; margin: 18px -30px -26px; padding: 12px 30px; }
+  .cols { display: grid; gap: 24px; } .r2 { grid-template-columns: 1fr 1fr; } .r3 { grid-template-columns: 1fr 1fr 1fr; }
+  .big { font: 600 34px/1.3 var(--oq-font); color: var(--oq-ink); margin-bottom: 10px; letter-spacing: -.02em; }
+  .reveal .btn { --h: 64px; font-size: 24px; padding: 0 32px; margin-right: 12px; }
+
+  /* fragments settle in: fade and a 12 px rise, decelerating, no bounce */
+  .reveal .slides section .fragment { transition: opacity .28s var(--oq-ease-in), transform .28s var(--oq-ease-in); }
+  .reveal .slides section .fragment.rise { transform: translateY(12px); } .reveal .slides section .fragment.rise.visible { transform: none; }
+
+  /* code: an omxqua surface, token colours */
+  .reveal pre { box-sizing: border-box; width: 100%; margin: 0; box-shadow: var(--oq-shadow-2); border-radius: var(--oq-radius-card); font-size: 24px; background: var(--oq-surface-1); padding: 22px 28px; }
+  .reveal pre code, .reveal pre code.hljs { background: transparent; color: var(--oq-ink); padding: 0; font-family: var(--oq-font-mono); line-height: 1.6; max-height: none; overflow: visible; }
+  .reveal .hljs-ln-numbers { color: var(--oq-ink-2); padding-right: 18px !important; user-select: none; }
+  .reveal pre code td, .reveal pre code tr { background: transparent; border: 0; }
+  .hljs-keyword, .hljs-built_in { color: var(--oq-data-1); } .hljs-string { color: var(--oq-ok); } .hljs-number { color: var(--oq-warn); }
+  .hljs-comment { color: var(--oq-ink-2); } .hljs-attr, .hljs-literal { color: var(--oq-info); }
+  .reveal .hljs.has-highlights tr:not(.highlight-line) { opacity: .3; }
+  .term { box-sizing: border-box; background: var(--oq-surface-1); color: var(--oq-ink); border-radius: var(--oq-radius-card); padding: 26px 30px; font: 22px/1.6 var(--oq-font-mono); box-shadow: var(--oq-shadow-2); white-space: pre-wrap; min-height: 420px; }
+  .term .p { color: var(--oq-ink-2); } .term .c { color: var(--oq-ink-2); } .term .s { color: var(--oq-ok); } .term .k { color: var(--oq-data-1); }
+  .caret { display: inline-block; width: .6em; background: var(--oq-ink); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* the stack (why Mojo) */
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .layer { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-radius: var(--oq-radius-card); background: var(--oq-surface-1); box-shadow: var(--oq-shadow-1); font-size: 26px; color: var(--oq-ink); }
+  .layer .lang { font: 500 18px var(--oq-font-mono); padding: 5px 10px; border-radius: var(--oq-radius-xs); border: 1px solid var(--oq-line); color: var(--oq-ink-2); display: inline-flex; align-items: center; gap: 8px; }
+  .lang::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  .lang.mojo { --c: var(--oq-accent); } .lang.cpp { --c: var(--oq-data-4); } .lang.py { --c: var(--oq-data-1); }
+
+  /* bars that grow once when their slide arrives */
+  .bars { display: flex; flex-direction: column; gap: 22px; margin-top: 20px; }
+  .bar { display: grid; grid-template-columns: 200px 1fr 170px; align-items: center; gap: 20px; font-size: 26px; }
+  .bar .name { color: var(--oq-ink); font-weight: 600; }
+  .bar .track { height: 34px; background: var(--oq-surface-1); box-shadow: var(--oq-shadow-1); border-radius: 8px; overflow: hidden; }
+  .bar .fill { height: 100%; width: 0; border-radius: 8px; transition: width 1.4s var(--oq-ease-in); }
+  .present .bar .fill { width: var(--w); }
+  .bar .val { font: 600 28px var(--oq-font-mono); color: var(--oq-ink); text-align: right; }
+  .fill.mx { background: var(--oq-accent); } .fill.dk { background: var(--oq-data-4); } .fill.pl { background: var(--oq-data-1); }
+
+  /* bigger than memory */
+  .file { position: relative; height: 120px; border-radius: var(--oq-radius-card); background: var(--oq-surface-1); box-shadow: var(--oq-shadow-1); border: 1px dashed var(--oq-ink-2); }
+  .ram { position: absolute; left: 0; top: 0; bottom: 0; width: 4.5%; background: var(--oq-accent); border-radius: var(--oq-radius-card) 0 0 var(--oq-radius-card); }
+  .present .ram { animation: stream 3.2s var(--oq-ease-in) .4s infinite; }
+  @keyframes stream { from { left: 0; } to { left: 95.5%; } }
+
+  .num { font: 600 120px/1 var(--oq-font-mono); color: var(--oq-ink); letter-spacing: -.04em; }
+  .num small { font-size: 44px; color: var(--oq-ink-2); margin-left: 8px; }
+  .shot { border-radius: var(--oq-radius-card); overflow: hidden; box-shadow: var(--oq-shadow-2); }
+  .shot img { display: block; width: 100%; margin: 0; }
+
+  .reveal .progress { color: var(--oq-ink); height: 4px; }
+  .reveal .controls { color: var(--oq-ink); }
+  .reveal .slide-number { right: auto; left: 24px; bottom: 14px; background: transparent; color: var(--oq-ink-2); font: 16px var(--oq-font-mono); } .reveal .slide-number a { color: var(--oq-ink-2); text-decoration: none; }
+  /* the two islands: the brand and the theme choice, solid surface-2 with the one shadow */
+  .dk-brand { position: fixed; top: 14px; left: 16px; z-index: 30; height: 44px; padding: 0 16px 0 8px; border-radius: 999px; background: var(--oq-surface-2); box-shadow: var(--oq-shadow-2);
+    display: flex; align-items: center; gap: 10px; font: 650 15px var(--oq-font-display); letter-spacing: -.02em; color: var(--oq-ink); text-decoration: none; }
+  .dk-theme { position: fixed; top: 14px; right: 16px; z-index: 30; background: var(--oq-surface-2); box-shadow: var(--oq-shadow-2); }
+  @media (prefers-reduced-motion: reduce) { .bar .fill, .reveal .slides section .fragment { transition: none; } .present .ram { animation: none; } .caret { animation: none; } }
+</style>
+</head>
+<body>
+<a data-press class="dk-brand" href="index.html"><span class="pm"><svg class="lm lm-core" viewBox="0 0 24 24" aria-hidden="true"><rect class="s" x="5" y="5" width="14" height="14" rx="2.5"/><path class="s pin" d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><circle class="f d" style="--i:0" cx="9" cy="9" r="1.2"/><circle class="f d" style="--i:1" cx="12" cy="9" r="1.2"/><circle class="f d" style="--i:2" cx="15" cy="9" r="1.2"/><circle class="f d" style="--i:1" cx="9" cy="12" r="1.2"/><circle class="f d" style="--i:2" cx="12" cy="12" r="1.2"/><circle class="f d" style="--i:3" cx="15" cy="12" r="1.2"/><circle class="f d" style="--i:2" cx="9" cy="15" r="1.2"/><circle class="f d" style="--i:3" cx="12" cy="15" r="1.2"/><circle class="f d" style="--i:4" cx="15" cy="15" r="1.2"/></svg></span>omxcore</a>
+<button class="btn text dk-theme" id="theme-btn" type="button" aria-label="Switch light and night" aria-pressed="false"></button>
+
+<div class="reveal"><div class="slides">
+
+<!-- 1 -->
+<section>
+  <div class="eyebrow">omxcore · built in Mojo</div>
+  <h1>The data engine for <span>the agent era.</span></h1>
+  <p class="lede fragment rise">SQL on your CPU <em>and</em> your GPU, over the files you already have. Written in Mojo, with no Python inside.</p>
+  <p class="note fragment rise">→ arrow keys, space or swipe</p>
+  <aside class="notes">One line. Let it sit.</aside>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="eyebrow">The problem</div>
+  <h2>Data tools were built for a person at a keyboard.</h2>
+  <div class="cols r3" style="margin-top:40px">
+    <div class="card fragment rise"><div class="big">Your GPU sits idle.</div><p>Most laptops and workstations have one. Analytics engines run on the CPU and leave it unused.</p></div>
+    <div class="card fragment rise"><div class="big">Your data is in files.</div><p>CSV and Parquet. Most tools want you to import them first, into their own format.</p></div>
+    <div class="card fragment rise"><div class="big">Agents need trust.</div><p>An agent can't squint at a result. It needs exact answers, and errors it can fix in one round.</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section>
+  <div class="eyebrow">The mission</div>
+  <h2>One engine apps and agents <span>stand on.</span></h2>
+  <div class="cols r3" style="margin-top:40px">
+    <div class="fragment rise"><div class="big">Your files stay yours.</div><p>Point it at a CSV or a Parquet file and ask. No import, no new format.</p></div>
+    <div class="fragment rise"><div class="big">Your hardware, all of it.</div><p>CPU or GPU, chosen per query, with the reason.</p></div>
+    <div class="fragment rise"><div class="big">Answers you can trust.</div><p>Exact decimals, a note for every decision, errors with a hint.</p></div>
+  </div>
+  <p class="lede fragment rise" style="margin-top:40px;font-size:30px">Like SQLite: a library that links into any app. Not a server, not a database, not a Python package.</p>
+</section>
+
+<!-- 4 -->
+<section>
+  <div class="eyebrow">The differentiator</div>
+  <h2>Written in Mojo, <span>top to bottom.</span></h2>
+  <div class="cols r2" style="margin-top:30px;align-items:start">
+    <div>
+      <h3>A typical GPU data stack</h3>
+      <div class="stack">
+        <div class="layer fragment rise" data-fragment-index="1">Python API <span class="lang py">Python</span></div>
+        <div class="layer fragment rise" data-fragment-index="1">Planner, CPU kernels <span class="lang cpp">C++ / Rust</span></div>
+        <div class="layer fragment rise" data-fragment-index="1">GPU kernels <span class="lang cpp">CUDA, NVIDIA only</span></div>
+      </div>
+      <p class="note fragment" data-fragment-index="1" style="margin-top:16px">three languages, glue between them</p>
+    </div>
+    <div>
+      <h3>omxcore</h3>
+      <div class="stack">
+        <div class="layer fragment rise" data-fragment-index="2">SQL parser and binder <span class="lang mojo">Mojo</span></div>
+        <div class="layer fragment rise" data-fragment-index="3">Cost-based planner <span class="lang mojo">Mojo</span></div>
+        <div class="layer fragment rise" data-fragment-index="4">SIMD CPU kernels <span class="lang mojo">Mojo</span></div>
+        <div class="layer fragment rise" data-fragment-index="5">GPU kernels <span class="lang mojo">Mojo</span></div>
+      </div>
+      <p class="note fragment" data-fragment-index="6" style="margin-top:16px">one language · compiled ahead of time · no garbage collector · NVIDIA today, AMD and Apple next</p>
+    </div>
+  </div>
+  <aside class="notes">Be honest: some wins are the algorithms, not the language. The docs say which.</aside>
+</section>
+
+<!-- 5a, 5b, 5c: a query grows -->
+<section data-auto-animate>
+  <div class="eyebrow">A query, as it runs</div>
+  <h2>Ask a file a question.</h2>
+  <pre data-id="query"><code class="language-sql" data-trim data-line-numbers>
+SELECT region, sum(revenue) AS revenue
+FROM 'orders.csv'
+GROUP BY region
+  </code></pre>
+</section>
+<section data-auto-animate>
+  <div class="eyebrow">A query, as it runs</div>
+  <h2>Filter, sort, keep the top.</h2>
+  <pre data-id="query"><code class="language-sql" data-trim data-line-numbers="3,5-6">
+SELECT region, sum(revenue) AS revenue
+FROM 'orders.csv'
+WHERE qty > 2
+GROUP BY region
+ORDER BY revenue DESC
+LIMIT 3
+  </code></pre>
+</section>
+<section data-auto-animate>
+  <div class="eyebrow">A query, as it runs</div>
+  <h2>And it tells you <span>how.</span></h2>
+  <pre data-id="query"><code class="language-sql" data-trim data-line-numbers="1-6">
+SELECT region, sum(revenue) AS revenue
+FROM 'orders.csv'
+WHERE qty > 2
+GROUP BY region
+ORDER BY revenue DESC
+LIMIT 3
+  </code></pre>
+  <div class="card fragment rise mono" style="margin-top:26px;font-size:21px;line-height:1.7">
+    group: dense, 1 key region 4 = 4 slots<br>
+    columns read: region, qty, revenue (3 of 5)<br>
+    order: sorted 4 groups by 1 key (stable radix passes)
+    <div class="src note">every result carries notes · EXPLAIN shows each planner decision</div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section>
+  <div class="eyebrow">CPU or GPU</div>
+  <h2>AUTO picks the faster device, <span>and says why.</span></h2>
+  <div class="cols r2" style="margin-top:30px;align-items:center">
+    <div>
+      <p class="fragment rise">It prices the query on the CPU, and on the GPU with the cost of copying the data there.</p>
+      <p class="fragment rise">Whichever is faster wins, and the reason is part of the answer.</p>
+      <p class="fragment rise note">Tuned on your machine, not ours.</p>
+    </div>
+    <div class="card mono fragment rise" style="font-size:22px;line-height:1.75">
+      <div style="font-size:34px;color:var(--oq-ink)"><span style="color:var(--oq-ink)">●</span> auto → cpu</div>
+      reason: cpu faster (copies over the link cost more)<br>
+      estimated CPU plan &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;33.5 ms<br>
+      estimated GPU plan, copies in 638 ms
+      <div class="src note">a 60M-row group-by · auto-mode.html replays every rule</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section>
+  <div class="eyebrow">Bigger than memory</div>
+  <h2>A 1.6 GB file, <span>through 72 MB.</span></h2>
+  <p class="lede" style="font-size:30px">Parquet streams through a row group at a time. The file never has to fit.</p>
+  <div style="margin-top:50px">
+    <div class="note" style="margin-bottom:10px">the file · 1.6 GB</div>
+    <div class="file"><div class="ram"></div></div>
+    <div class="note" style="margin-top:10px"><span style="color:var(--oq-ink)">■</span> what's in memory at any moment · 72 MB</div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section>
+  <div class="eyebrow">The numbers</div>
+  <h2>100 random SQL queries, <span>scale factor 10.</span></h2>
+  <div class="bars">
+    <div class="bar"><span class="name">omxcore</span><div class="track"><div class="fill mx" style="--w:95.8%"></div></div><span class="val" data-count="11.52">11.52 s</span></div>
+    <div class="bar"><span class="name">DuckDB</span><div class="track"><div class="fill dk" style="--w:100%"></div></div><span class="val" data-count="12.03">12.03 s</span></div>
+  </div>
+  <p class="note" style="margin-top:30px">2026-11-12 quiet-night run · Linux, 24-core CPU · omxcore faster on 74 of 100, 1.44x (geometric mean) · M4 Mac 87 of 100, 1.87x · every answer equal to DuckDB's</p>
+  <div class="card fragment rise" style="margin-top:20px"><p style="margin:0"><b style="color:var(--oq-ink)">And honestly:</b> on the 22 TPC-H queries DuckDB is still ahead in total (Linux SF10: 2.89 s to 5.36 s), mostly on subquery-shaped queries (Q17, Q21, Q11) and multi-way joins (Q5, Q7). Every gap is <a href="engine.html">written down</a>.</p></div>
+</section>
+
+<!-- 9 -->
+<section>
+  <div class="eyebrow">Built for agents</div>
+  <h2>An engine that <span>speaks JSON.</span></h2>
+  <div class="term" id="term" aria-label="An agent querying a CSV file with mx"></div>
+  <p class="note" style="margin-top:16px">a real session · <span class="badge ok"><i></i>works today</span> one binary, starts in 12 ms, no Python</p>
+</section>
+
+<!-- 10 -->
+<section>
+  <div class="eyebrow">Coming soon</div>
+  <h2>The agent toolkit. <span class="badge info" style="font-size:22px"><i></i>next · after 0.7.0</span></h2>
+  <div class="cols r2" style="margin-top:30px">
+    <div class="card fragment rise"><div class="big">MCP server</div><p><code>sql</code>, <code>explain</code>, <code>schema</code>, <code>search</code> as tools for any agent.</p></div>
+    <div class="card fragment rise"><div class="big">Vector search on the GPU</div><p>Embeddings beside the data, nearest neighbours with SQL filters, in one query.</p></div>
+    <div class="card fragment rise"><div class="big">Agent search, classify</div><p>Keyword, vector and SQL in one ranked call. Label millions of rows, batched.</p></div>
+    <div class="card fragment rise"><div class="big">Agent memory</div><p>Facts with time and source, in plain Parquet, queried like any table.</p></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section>
+  <div class="eyebrow">Built on omxcore</div>
+  <h2>omxplorer: a million rows, <span>0.4 ms.</span></h2>
+  <div class="shot fragment rise"><img src="img/story/omxplorer-sheet.jpg" alt="omxplorer, an app built on omxcore: a million orders in a sheet, the sum of a million rows computed in 0.4 ms on the GPU"></div>
+  <p class="note" style="margin-top:14px">a native app that links the engine directly · no Python, no server</p>
+</section>
+
+<!-- 12 -->
+<section>
+  <div class="eyebrow">Read on</div>
+  <h1 style="font-size:80px">omxcore</h1>
+  <p class="lede">The data engine for the agent era.</p>
+  <p style="margin-top:40px"><a data-press class="btn fill lg" href="story.html">Read the story</a><a data-press class="btn tonal lg" href="index.html">The docs</a><a data-press class="btn tonal lg" href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></p>
+  <p class="note" style="margin-top:30px">Apache-2.0 · built in Mojo by one founder and a team of AI agents, 2026</p>
+</section>
+
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+<script>
+  // light / night: site.js applies the same choice as the story and the docs (localStorage "mx-theme") and owns the toggle
+  syncThemeButton(); document.getElementById("theme-btn").onclick = toggleTheme;
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Reveal.initialize({
+    hash: true, controls: true, progress: true, slideNumber: "c/t", center: true, width: 1600, height: 900, margin: 0.06,
+    transition: still ? "none" : "fade", backgroundTransition: "none", autoAnimateDuration: 0.8,
+    autoAnimateEasing: "cubic-bezier(.2,0,0,1)", plugins: [RevealHighlight, RevealNotes],
+  });
+
+  // numbers count up when their slide arrives
+  function countUp(slide) {
+    slide.querySelectorAll("[data-count]").forEach(el => {
+      const to = parseFloat(el.dataset.count), t0 = performance.now(), ms = still ? 0 : 1400;
+      const step = now => { const k = ms ? Math.min(1, (now - t0) / ms) : 1, e = 1 - Math.pow(1 - k, 3);
+        el.textContent = (to * e).toFixed(2) + " s"; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+
+  // the mx session types itself (real output, notes shortened)
+  const SESSION = [
+    ["c", "# an agent asks a question of a file it has never seen\n"],
+    ["p", "$ "], ["t", "mx sql \"SELECT region, sum(revenue) AS revenue FROM 'orders.csv' GROUP BY region ORDER BY revenue DESC LIMIT 2\"\n"],
+    ["o", '{"rows":[["West",7447518.00],["East",7387482.00]], "row_count":2, "ms":0.83, "device":"cpu", "notes":[…]}\n\n'],
+    ["c", "# and when it gets something wrong, it learns exactly what\n"],
+    ["p", "$ "], ["t", "mx sql \"SELECT regoin FROM 'orders.csv'\"\n"],
+    ["o", '{"error":{"message":"column `regoin` not found in table `orders.csv`", "line":1, "column":8, "hint":"did you mean `region`?"}}'],
+  ];
+  let typing = 0;
+  function typeSession() {
+    const term = document.getElementById("term"), run = ++typing;
+    term.innerHTML = "";
+    const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const colour = s => esc(s).replace(/"([^"]*)"(?=\s*:)/g, '<span class="k">"$1"</span>').replace(/:"([^"]*)"/g, ':<span class="s">"$1"</span>');
+    let i = 0;
+    const next = () => {
+      if (run !== typing) return;
+      if (i >= SESSION.length) { term.insertAdjacentHTML("beforeend", '<span class="caret">&nbsp;</span>'); return; }
+      const [kind, text] = SESSION[i++];
+      if (kind === "t" && !still) {               // type a command, a character at a time
+        const span = document.createElement("span"); span.className = "s"; term.appendChild(span);
+        let j = 0; const tick = () => { if (run !== typing) return; span.textContent = text.slice(0, ++j); j < text.length ? setTimeout(tick, 18) : setTimeout(next, 350); };
+        tick();
+      } else {
+        const cls = { c: "c", p: "p", t: "s" }[kind];
+        term.insertAdjacentHTML("beforeend", cls ? `<span class="${cls}">${esc(text)}</span>` : colour(text));
+        setTimeout(next, kind === "o" ? 700 : 80);
+      }
+    };
+    next();
+  }
+
+  Reveal.on("slidechanged", e => {
+    countUp(e.currentSlide);
+    if (e.currentSlide.querySelector("#term")) typeSession(); else typing++;
+  });
+  Reveal.on("ready", e => { countUp(e.currentSlide); if (e.currentSlide.querySelector("#term")) typeSession(); });
+</script>
+</body>
+</html>

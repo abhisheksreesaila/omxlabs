@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="canonical" href="https://omxlabs.tech/omxqua/research.html">
+<script>if(location.hostname==="abhisheksreesaila.github.io")location.replace("https://omxlabs.tech"+location.pathname.replace(/^\/omxqua\/docs\//,"/omxqua/")+location.search+location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>omxqua · what the research says</title>
+<meta name="description" content="Why omxqua looks and moves the way it does: each rule in one line, what backs it, and where to read more.">
+<link rel="icon" href="favicon-qua.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/fonts.css">
+<link rel="stylesheet" href="src/tokens.css">
+<link rel="stylesheet" href="site.css">
+<script src="src/omxqua.js" defer></script>
+<style>
+/* one card per rule: a big number, one line of finding, one line of what we do, then the homework */
+.key { display: grid; gap: 12px; margin: 30px 0 0; max-width: 680px; }
+.key div { display: flex; gap: 14px; align-items: baseline; font: 500 19px/1.4 var(--sans); color: var(--ink2); }
+.key b { color: var(--ink); font-weight: 600; }
+.grp { padding-top: 110px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+.rule { background: var(--t1); border-radius: 28px; box-shadow: inset 0 0 0 1px var(--line); padding: 28px; display: flex; flex-direction: column; min-height: 330px; }
+.rule .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.rule .big { font: 800 clamp(44px, 4.6vw, 60px)/1 var(--sans); letter-spacing: -.05em; margin: 22px 0 0; }
+.rule .big small { font-size: .42em; letter-spacing: -.02em; color: var(--ink2); margin-left: 6px; font-weight: 700; }
+.rule h3 { font: 650 20px/1.3 var(--sans); letter-spacing: -.02em; margin: 14px 0 0; }
+.rule p { font-size: 15.5px; line-height: 1.5; color: var(--ink2); margin: 8px 0 0; }
+.rule .read { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 6px 14px; font: 13px var(--mono); }
+.rule .read a { color: var(--ink2); text-decoration: none; } .rule .read a::after { content: " ›"; } .rule .read a:hover { color: var(--qua); }
+.tag.w { color: #ff8a80; background: rgba(255,138,128,.12); }
+details { margin-top: 110px; background: var(--t1); border-radius: 28px; box-shadow: inset 0 0 0 1px var(--line); padding: 26px 30px; }
+summary { cursor: pointer; font: 650 20px var(--sans); letter-spacing: -.02em; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+summary::after { content: "+"; font: 400 26px var(--sans); color: var(--ink2); } details[open] summary::after { content: "–"; }
+details ol { margin: 18px 0 0; padding-left: 22px; font-size: 14.5px; line-height: 1.6; color: var(--ink2); columns: 2; column-gap: 40px; }
+details li { break-inside: avoid; margin-bottom: 6px; } details a { color: var(--qua); text-underline-offset: 3px; }
+.fix { text-align: center; margin-top: 34px; font: 13px var(--mono); color: var(--ink2); } .fix a { color: var(--qua); }
+@media (max-width: 980px) { .grid { grid-template-columns: 1fr 1fr; } details ol { columns: 1; } }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .rule { min-height: 0; } .grp { padding-top: 80px; } }
+</style>
+</head>
+<body>
+
+<div class="ox-bar" role="navigation" aria-label="omxlabs suite">
+  <a class="ox-bar-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>omxlabs</a>
+  <div class="ox-bar-links">
+    <a href="/" style="--ox:#3ccf6e"><i></i>omxplorer</a>
+    <span class="ox-bar-sep" aria-hidden="true"></span>
+    <a href="/omxcore/" style="--ox:#4aa8ff"><i></i>omxcore<em>Engine</em></a>
+    <a href="/omxcode/" style="--ox:#ff5d6c"><i></i>omxcode<em>Framework</em></a>
+    <a href="./" style="--ox:#c084fc" class="on" aria-current="page"><i></i>omxqua<em>Design</em></a>
+    <span class="ox-bar-sep" aria-hidden="true"></span>
+    <a href="/omxcode/gallery/" style="--ox:#ff9f40"><i></i>Gallery</a>
+  </div>
+  <a class="ox-bar-gh" href="https://github.com/abhisheksreesaila/omxqua">GitHub ↗</a>
+</div>
+<header class="top">
+  <a class="brand" href="./"><span class="mark"><svg class="lm lm-qua" viewBox="0 0 24 24" aria-hidden="true"><rect class="f shad" x="6.5" y="7.5" width="13" height="13" rx="3.5"/><rect class="f front" x="4.5" y="4.5" width="13" height="13" rx="3.5"/><circle class="gl" cx="8" cy="8" r="1.3"/></svg></span>omxqua</a>
+  <nav class="pill" id="pill"><i></i><a href="#touch">Touch</a><a href="#reading">Reading</a><a href="#motion">Motion</a><a href="#taste">Taste</a></nav>
+  <a class="cta sm get" href="./#get">Get omxqua</a>
+</header>
+
+<main class="wrap">
+  <section style="padding-top:96px">
+    <div class="eyebrow">The research</div>
+    <h1 class="rise" style="font-size:clamp(42px, 6.4vw, 88px);line-height:.98;letter-spacing:-.048em;margin-top:14px"><span>What the research says.</span> <span class="two" style="animation-delay:.12s;color:var(--qua)">In one line each.</span></h1>
+    <div class="key rise"><div style="animation-delay:.24s"><span class="tag r">research</span><span><b>A study or a standard backs it.</b> We followed it.</span></div>
+      <div style="animation-delay:.3s"><span class="tag t">taste</span><span><b>Our choice.</b> No study says it's better; we just think it feels right.</span></div></div>
+    <p class="sub rise"><span style="animation-delay:.36s">Each card links to the source. That's the homework, if you want it.</span></p>
+  </section>
+
+  <section class="grp" id="touch">
+    <div class="eyebrow rv">Touch</div>
+    <div class="grid">
+      <article class="rule rv"><div class="tags"><span class="tag r">research</span></div><div class="big">44<small>px</small></div>
+        <h3>Small targets are slow to hit and easy to miss.</h3><p>So buttons and tabs are at least 44 px on a phone, 48 for kids.</p>
+        <div class="read"><a href="https://doi.org/10.1037/h0055392">Fitts 1954</a><a href="https://doi.org/10.1145/1152215.1152260">Parhi 2006</a><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html">WCAG 2.5.5</a></div></article>
+      <article class="rule rv"><div class="tags"><span class="tag r">research</span></div><div class="big">49<small>%</small></div>
+        <h3>Half of people tapping a phone use one hand.</h3><p>The thumb reaches the bottom easily, the top corners badly. So navigation lives at the bottom.</p>
+        <div class="read"><a href="https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php">Hoober 2013</a></div></article>
+      <article class="rule rv"><div class="tags"><span class="tag r">research</span></div><div class="big">0.1<small>s</small></div>
+        <h3>Under a tenth of a second feels instant.</h3><p>So everything squashes the moment your finger lands, before any work happens.</p>
+        <div class="read"><a href="https://www.nngroup.com/articles/response-times-3-important-limits/">Nielsen; Miller 1968</a></div></article>
+      <article class="rule rv"><div class="tags"><span class="tag r">research</span></div><div class="big">Labels</div>
+        <h3>Icons on their own get misread.</h3><p>So tabs keep their words, and shrink to icons only while you scroll.</p>
+        <div class="read"><a href="https://www.nngroup.com/articles/icon-usability/">NN/g, Icon usability</a></div></article>
+      <article class="rule rv"><div class="tags"><span class="tag r">research</span></div><div class="big">3–5<small>tabs</small></div>
+        <h3>Both Apple and Google stop at about five.</h3><p>So the tab bar holds three to five; the rest go behind “+”.</p>
+        <div class="read"><a href="https://developer.apple.com/design/human-interface-guidelines/tab-bars">Apple</a><a href="https://m3.material.io/components/navigation-bar/guidelines">Material 3</a></div></article>
+      <article class="rule rv"><div class="tags"><span class="tag r">research</span></div><div class="big">Floats</div>
+        <h3>Placeholder-only labels vanish as you type.</h3><p>NN/g says keep a visible label. Ours stays; floating it into the border is our taste.</p>
+        <div class="read"><a href="https://www.nngroup.com/articles/form-design-placeholders/">NN/g, Placeholders</a></div></article>
+    </div>
+  </section>
+
+  <section class="grp" id="reading">
+    <div class="eyebrow rv">Reading</div>
+    <div class="grid">
+      <article class="rule rv"><div class="tags"><span class="tag r">research</span></div><div class="big">4.5<small>: 1</small></div>
+        <h3>The minimum contrast for readable text.</h3><p>Every theme is tested against it, in light and night, by an automated test.</p>
+        <div class="read"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG 1.4.3</a></div></article>
+      <article class="rule rv"><div class="tags"><span class="tag r">research</span></div><div class="big">1 in 12</div>
+        <h3>Men who have trouble telling some colours apart.</h3><p>So a status always carries its word, never colour alone.</p>
+        <div class="read"><a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness">NEI</a><a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">WCAG 1.4.1</a></div></article>
+      <article class="rule rv"><div class="tags"><span class="tag t">taste</span><span class="tag w">research warns</span></div><div class="big">Glass</div>
+        <h3>See-through controls over busy content are harder to read.</h3><p>We like it, so we allow it only on the navigation and on a frosted card over a plain sky, never behind paragraphs or on other glass, and it turns solid when you ask for less transparency.</p>
+        <div class="read"><a href="https://www.nngroup.com/articles/liquid-glass/">NN/g, Liquid Glass</a><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-transparency">MDN</a></div></article>
+    </div>
+  </section>
+
+  <section class="grp" id="motion">
+    <div class="eyebrow rv">Motion</div>
+    <div class="grid">
+      <article class="rule rv"><div class="tags"><span class="tag r">research</span></div><div class="big">Less</div>
+        <h3>Big or constant motion makes some people dizzy.</h3><p>So the more often something happens, the less it moves; “reduce motion” turns it all into a short fade.</p>
+        <div class="read"><a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">WCAG 2.3.3</a><a href="https://www.a11yproject.com/posts/understanding-vestibular-disorders/">A11Y Project</a></div></article>
+      <article class="rule rv"><div class="tags"><span class="tag t">taste</span></div><div class="big">Springs</div>
+        <h3>They feel good. No study shows they're faster.</h3><p>So they're kept to small things under your finger: press, thumbs, toggles.</p>
+        <div class="read"><a href="https://developer.apple.com/videos/play/wwdc2018/803/">Apple, Designing Fluid Interfaces</a></div></article>
+      <article class="rule rv"><div class="tags"><span class="tag t">taste</span></div><div class="big">Liquid</div>
+        <h3>The tab highlight that stretches as it moves.</h3><p>Ours. No source, just joy.</p>
+        <div class="read"><a href="./#feel">Try it on the cover</a></div></article>
+    </div>
+  </section>
+
+  <section class="grp" id="taste">
+    <div class="eyebrow rv">Taste</div>
+    <div class="grid">
+      <article class="rule rv" style="grid-column:span 2"><div class="tags"><span class="tag t">taste</span></div><div class="big">Themes</div>
+        <h3>Colours, fonts, corners and skins are choices, not findings.</h3><p>Research sets the limits (contrast, one accent so the main action stands out). Inside them, we pick what suits the app.</p>
+        <div class="read"><a href="showcase.html">See every theme in the showcase</a></div></article>
+      <article class="rule rv"><div class="tags"><span class="tag t">taste</span></div><div class="big">Beacon</div>
+        <h3>One black pill for what's live.</h3><p>Showing status is research; the pill and its morph are ours.</p>
+        <div class="read"><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Nielsen's heuristics</a></div></article>
+    </div>
+  </section>
+
+  <details class="rv"><summary>All the sources</summary><ol>
+    <li>Fitts, P. M. (1954). The information capacity of the human motor system. <a href="https://doi.org/10.1037/h0055392">doi:10.1037/h0055392</a></li>
+    <li>Parhi, Karlson, Bederson (2006). Target size study for one-handed thumb use. <a href="https://doi.org/10.1145/1152215.1152260">doi:10.1145/1152215.1152260</a></li>
+    <li>Apple. HIG: Accessibility, 44 pt targets. <a href="https://developer.apple.com/design/human-interface-guidelines/accessibility">developer.apple.com</a></li>
+    <li>Google. Android touch target size, 48 dp. <a href="https://support.google.com/accessibility/android/answer/7101858">support.google.com</a></li>
+    <li>W3C. WCAG 2.2, target size <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html">2.5.5</a> and <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">2.5.8</a></li>
+    <li>Hoober, S. (2013). How do users really hold mobile devices? <a href="https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php">UXmatters</a></li>
+    <li>Hick, W. E. (1952). On the rate of gain of information. <a href="https://doi.org/10.1080/17470215208416600">doi:10.1080/17470215208416600</a></li>
+    <li>Apple. HIG: Tab bars. <a href="https://developer.apple.com/design/human-interface-guidelines/tab-bars">developer.apple.com</a></li>
+    <li>Material Design 3. Navigation bar. <a href="https://m3.material.io/components/navigation-bar/guidelines">m3.material.io</a></li>
+    <li>Harley, A. (2014). Icon usability. <a href="https://www.nngroup.com/articles/icon-usability/">NN/g</a></li>
+    <li>Sherwin, K. (2014). Placeholders in form fields are harmful. <a href="https://www.nngroup.com/articles/form-design-placeholders/">NN/g</a></li>
+    <li>Nielsen, J. (1993). Response times: the 3 important limits. <a href="https://www.nngroup.com/articles/response-times-3-important-limits/">NN/g</a></li>
+    <li>Nielsen, J. (1994). 10 usability heuristics. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">NN/g</a></li>
+    <li>W3C. WCAG 2.2, <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">1.4.3 Contrast</a> and <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">1.4.1 Use of colour</a></li>
+    <li>National Eye Institute. Color blindness. <a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness">nei.nih.gov</a></li>
+    <li>NN/g (2025). Liquid Glass is cracked, and usability suffers in iOS 26. <a href="https://www.nngroup.com/articles/liquid-glass/">NN/g</a></li>
+    <li>MDN. prefers-reduced-transparency. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-transparency">developer.mozilla.org</a></li>
+    <li>W3C. WCAG 2.2, <a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">2.3.3 Animation from interactions</a></li>
+    <li>The A11Y Project. Understanding vestibular disorders. <a href="https://www.a11yproject.com/posts/understanding-vestibular-disorders/">a11yproject.com</a></li>
+    <li>Apple (2018). Designing Fluid Interfaces, WWDC session 803. <a href="https://developer.apple.com/videos/play/wwdc2018/803/">developer.apple.com</a></li>
+  </ol></details>
+  <p class="fix">A card says more than its source? <a href="https://github.com/abhisheksreesaila/omxqua/issues">Open an issue</a>. This page should only say what the evidence says.</p>
+</main>
+<footer>omxqua · MIT · <a href="./">home</a> · <a href="showcase.html">showcase</a> · <a href="showcase.html?opt=t">components</a></footer>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pillThumb = () => { const on = $("#pill a.on"), t = $("#pill i"); if (!on) { t.style.width = 0; return; } t.style.left = on.offsetLeft + "px"; t.style.width = on.offsetWidth + "px"; };
+  const secs = ["touch", "reading", "motion", "taste"].map(id => document.getElementById(id));
+  const spy = () => { const cur = secs.filter(s => s.getBoundingClientRect().top < innerHeight * .45).pop();
+    $$("#pill a").forEach(a => a.classList.toggle("on", !!cur && a.getAttribute("href") === "#" + cur.id)); pillThumb(); };
+  addEventListener("scroll", spy, { passive: true }); addEventListener("resize", pillThumb);
+  $$("#pill a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $(a.getAttribute("href")).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });
+  $$(".rv").forEach(el => io.observe(el));
+});
+</script>
+</body>
+</html>

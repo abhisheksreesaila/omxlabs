@@ -4,7 +4,7 @@
 :root { --bg: #000; --t1: #0e0e10; --t2: #161618; --line: #222225; --ink: #f5f5f7; --ink2: #a1a1a6; --ink3: #8a8a90; --dim: #6e6e73; /* ink3 is small text (5.4:1 on t1); dim is only for big headings (3:1 large) */
   --qua: #c084fc; --on-qua: #0b0b0d; /* purple 7.9:1 on black; near-black on purple 7.4:1 */
   --res: #8ab4ff; --taste: #ffad66; --ease: cubic-bezier(.2,0,0,1);
-  --sans: "Figtree", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace; color-scheme: dark; }
+  --sans: "Geist", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace; color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); }
 body { font: 400 19px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }

@@ -1,12 +1,12 @@
 /* omxqua tokens: Material texture, Liquid motion.
-   Root: <html class="oq-root oq-night|oq-light oq-family-<dev|travel|kids|money> [oq-skin-<name>] [oq-top|oq-dock]">
+   Root: <html class="oq-root oq-night|oq-light oq-family-<dev|travel|kids|money|counter> [oq-skin-<name>] [oq-top|oq-dock]">
    (or oq-app-<accent> [oq-compact] for an app without a family).
    Springs are Liquid's real spring curves (k/c in comments). Values follow docs/showcase.html;
    keep these variable names so projects don't break. Load before components.css. */
 
 .oq-root {
   /* ---- type: one sans + one mono, shipped with the app ---- */
-  --oq-font: "Figtree", system-ui, sans-serif; /* owner, 2026-11-18: Geist read as every other AI-built UI */
+  --oq-font: "Geist", system-ui, sans-serif; /* owner, 2026-11-18: kept after the font trial, knowing it is common (LANGUAGE.md, Type) */
   --oq-font-mono: "Geist Mono", ui-monospace, monospace;
   --oq-avatar-mix: 55%;    /* avatar initials: this much of the person's colour, the rest ink (tests/contrast.test.cjs) */
   --oq-font-display: var(--oq-font); /* a skin may swap in a display face (Azulejo: Fraunces) */
@@ -34,7 +34,19 @@
   --oq-gentle-out: 150ms;  /* they fade out, never vanish */
   --oq-ease-in: cubic-bezier(.2, 0, 0, 1);   /* decelerate: arriving */
   --oq-ease-out: cubic-bezier(.3, 0, 1, 1);  /* accelerate: leaving */
+  --oq-ease: cubic-bezier(.4, 0, .2, 1);     /* standard: the logo writing itself */
+  --oq-press-down: 110ms; --oq-press-ease: ease-out; /* press: the squash under the finger (the spring back is --oq-spring-fast) */
+  --oq-settle: 280ms;      /* a panel or view arrives: fade + 12px rise */
+  --oq-squish: 420ms; --oq-squish-ease: ease-out; /* a segmented thumb stretches as it travels, an even wobble */
+  --oq-write: 900ms; --oq-write-icon: 700ms; /* the logo writes itself (letters, then an icon's strokes) */
   --oq-press-scale: 0.96;
+  /* the one overshooting spring (owner, 2026-11-18: "they look so fluid … so smooth"): landing pages only, never in app UI.
+     One visible swing, about 10% past. Flip compare's hinge (src/landing.css, .lp-flip) and its switch thumb.
+     GitAway's own flip curve and timings, kept as they are (owner, 2026-11-28). */
+  --oq-spring-flip: cubic-bezier(.34, 1.4, .64, 1);
+  --oq-flip-dur: 800ms;     /* the hinge: each face swings over this long */
+  --oq-flip-fade: 450ms;    /* the fade runs faster, so the old face is gone before the new one lands */
+  --oq-flip-stagger: 90ms;  /* per cell (--i), so the flip travels as a wave */
   --oq-glass-mix: 58%;              /* nav islands: how much of surface-2 stays opaque (frosted glass, 2026-10-21) */
   --oq-glass-blur: blur(20px) saturate(170%);
   --oq-glass-card-blur: blur(22px) saturate(170%); /* restrained glass (.oq-glass, 2026-11-15): a frosted card, only over .oq-sky */
@@ -124,6 +136,28 @@
   --oq-data-1:#14967a; --oq-data-2:#e0662e; --oq-data-3:#3a86e8; --oq-data-4:#c2418f; --oq-data-5:#b58a00; --oq-data-6:#0e8fa8; }
 .oq-family-money { --oq-radius-card: 16px; --oq-target: 40px; --oq-text: 14px; --oq-beacon-accent: #4ade9b; }
 
+/* Counter · "Stage" (2026-11-18, goal 77 of omxcode): a kitchen counter or a tablet, touch first, read from across the room.
+   The owner's gitaway "Stage" look in omxqua's terms: white cards on an Apple-grey stage (--oq-counter-ground), #1c1c1e cards
+   on black at night, one soft shadow family (--oq-counter-sh1..3), ink as the accent. surface-0 is the room behind the stage;
+   the side columns recede under --oq-counter-shade. ink-2 is gitaway's #6e6e73 a step darker, to clear 4.5:1 on the room. */
+.oq-family-counter.oq-light { --oq-surface-0:#e3e5ea; --oq-surface-1:#ffffff; --oq-surface-2:#ffffff; --oq-surface-3:#ffffff; --oq-ink:#1d1d1f; --oq-ink-2:#5c5c61; --oq-ink-faint:#c7c7cc; --oq-line:#e0e0e3; --oq-line-2:#ebebed; --oq-state:29 29 31;
+  --oq-accent:#1d1d1f; --oq-on-accent:#ffffff; --oq-ok:#137036; --oq-warn:#8f5400; --oq-bad:#c01f25; --oq-info:#0960b5;
+  --oq-data-1:#6d5cf0; --oq-data-2:#0a7fe0; --oq-data-3:#0f9483; --oq-data-4:#e0661a; --oq-data-5:#d42a2f; --oq-data-6:#a88400;
+  --oq-counter-ground:#f5f5f7; --oq-counter-shade: rgba(10, 12, 22, .2);
+  --oq-counter-sh1: 0 1px 2px rgb(0 0 0 / .05);
+  --oq-counter-sh2: 0 2px 4px rgb(0 0 0 / .05), 0 14px 32px -16px rgb(0 0 0 / .25);
+  --oq-counter-sh3: 0 2px 4px rgb(0 0 0 / .04), 0 30px 60px -28px rgb(0 0 0 / .28); }
+.oq-family-counter.oq-night { --oq-surface-0:#121316; --oq-surface-1:#1c1c1e; --oq-surface-2:#242427; --oq-surface-3:#242427; --oq-ink:#f5f5f7; --oq-ink-2:#a1a1a6; --oq-ink-faint:#3a3a3c; --oq-line:#333336; --oq-line-2:#2a2a2d; --oq-state:245 245 247;
+  --oq-accent:#f5f5f7; --oq-on-accent:#1c1c1e; --oq-ok:#3ccf6e; --oq-warn:#f5a524; --oq-bad:#ff6b70; --oq-info:#52a9ff;
+  --oq-data-1:#8b7bff; --oq-data-2:#3aa0ff; --oq-data-3:#2bc3ad; --oq-data-4:#ff8a3d; --oq-data-5:#f2555a; --oq-data-6:#e0b400;
+  --oq-counter-ground:#000000; --oq-counter-shade: rgba(0, 0, 0, .42);
+  --oq-counter-sh1: inset 0 1px 0 rgb(255 255 255 / .05), 0 1px 2px rgb(0 0 0 / .5);
+  --oq-counter-sh2: inset 0 1px 0 rgb(255 255 255 / .05), 0 8px 24px rgb(0 0 0 / .55);
+  --oq-counter-sh3: inset 0 1px 0 rgb(255 255 255 / .05), 0 8px 24px rgb(0 0 0 / .55); }
+.oq-family-counter { --oq-radius-card: 22px; --oq-target: 48px; --oq-text: 15px; --oq-title: 34px; --oq-beacon-accent: #3ccf6e;
+  --oq-counter-clock: clamp(54px, 5.6vw, 88px); /* the big clock: weight 250, line-height .9, -.05em */
+  --oq-counter-stage-radius: 30px; --oq-counter-stage-pad: 14px; --oq-counter-side-radius: 18px; --oq-counter-bar-h: 64px; }
+
 /* =====================================================================
    SKINS: a family may offer alternative skins. Same components, different surfaces, colour, type and texture.
    Root adds oq-skin-<name>; the component restyles per skin live in components.css.
@@ -155,7 +189,7 @@
   --oq-accent:#ff8fb8; --oq-on-accent:#2a0a18; --oq-data-1:#8ab8ff; --oq-data-2:#7ee2a1; --oq-data-3:#ffe066; --oq-data-4:#ffb086; --oq-data-5:#c4aaff; --oq-data-6:#7fdff0; }
 .oq-skin-crayon { --oq-radius-card: 28px; --oq-beacon-accent: #ff8fb8; }
 
-/* ---- one accent per app: fills the one loud button per card and the focus ring, nothing else ---- */
+/* ---- one accent per app: fills the one loud button per screen and the focus ring, nothing else ---- */
 .oq-night.oq-app-ink   { --oq-accent: #ededef; --oq-on-accent: #0b0b0d; }
 .oq-light.oq-app-ink   { --oq-accent: #0b0b0d; --oq-on-accent: #ffffff; }
 .oq-light.oq-app-teal   { --oq-accent: #0b6e69; --oq-on-accent: #ffffff; } .oq-night.oq-app-teal   { --oq-accent: #4fd1c5; --oq-on-accent: #0b0b0d; }
@@ -184,6 +218,6 @@
 /* =====================================================================
    READING MODE (owner, 2026-11-13): long reading gets a serif display and a reading sans.
    Add oq-read to the root of a story page, report, grant write-up or landing copy, or to one long-reading section
-   inside an app. Apps stay on Figtree. Mono stays Geist Mono everywhere.
+   inside an app. Apps stay on Geist. Mono stays Geist Mono everywhere.
    ===================================================================== */
 .oq-read { --oq-font-display: "Newsreader", Georgia, "Times New Roman", serif; --oq-font: "Inter", system-ui, sans-serif; --oq-text: 16px; }

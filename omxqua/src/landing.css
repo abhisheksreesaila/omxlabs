@@ -1,5 +1,5 @@
 /* omxqua landing patterns (opt in): the parts of a product page, from omxlabs.tech (2026-11-11).
-   Load after components.css; the moving parts need omxqua.js (Omxqua.playOnView, Omxqua.lineWave).
+   Load after components.css; the moving parts need omxqua.js (Omxqua.playOnView, Omxqua.lineWave, Omxqua.flip).
    Every rule is scoped :where(.oq-root) and prefixed lp-. --lp-c is the product's colour (default: the accent);
    set it once on a section to colour everything inside. Rules and reasons: LANGUAGE.md, Pattern: Product page.
    Never add press-squash rules here; omxqua.js presses everything. */
@@ -108,14 +108,63 @@
 :where(.oq-root) .lp-also h3 { margin: 0; font: 750 26px var(--oq-font-display); letter-spacing: -.03em; } :where(.oq-root) .lp-also p { margin: 0; color: var(--oq-ink-2); font-size: 15px; } :where(.oq-root) .lp-also p:last-of-type { flex: 1; }
 :where(.oq-root) .lp-also .go { font: 600 14px var(--oq-font); color: var(--lp-c); } :where(.oq-root) .lp-also .go::after { content: " ↗"; }
 
+/* 8 · flip compare (owner, 2026-11-18): a "why us" moment, the familiar way against ours. Every cell holds two faces stacked
+   in one grid area; the outgoing face tips away on its bottom edge, the incoming swings down from its top edge, on
+   --oq-spring-flip (the one overshooting spring, landing pages only), staggered by --i so the flip travels as a wave.
+   Only transform and opacity move. The fade (--oq-flip-fade) is quicker than the hinge (--oq-flip-dur), so the old face is
+   gone before the new one lands. One per page. Markup in AGENTS §6; Omxqua.flip(section) wires the switch and the auto flip.
+   <section class="lp-flip" data-side="before"><div class="lp-flip-switch" role="group" aria-label="Compare"><span class="lp-flip-thumb" aria-hidden="true"></span>
+   <button type="button" data-to="before" aria-pressed="true">…</button><button type="button" data-to="after" aria-pressed="false">…</button></div>
+   <div class="lp-flip-grid"><div class="lp-flip-cell wide"><div class="lp-face before">…</div><div class="lp-face after">…</div></div>…</div></section> */
+:where(.oq-root) .lp-flip-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--oq-space-5); flex-wrap: wrap; }
+:where(.oq-root) .lp-flip-switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: var(--oq-space-1); border-radius: var(--oq-radius-full); background: color-mix(in srgb, var(--oq-ink) 6%, var(--oq-surface-0)); min-width: 300px; }
+:where(.oq-root) .lp-flip-switch button { position: relative; z-index: 1; min-height: max(var(--oq-target), 44px); padding: 0 var(--oq-space-5); border: 0; border-radius: var(--oq-radius-full); background: none; color: var(--oq-ink-2); font: 650 15px var(--oq-font); cursor: pointer; transition: color var(--oq-flip-fade) ease; }
+:where(.oq-root) .lp-flip-thumb { position: absolute; top: var(--oq-space-1); bottom: var(--oq-space-1); left: var(--oq-space-1); width: calc(50% - var(--oq-space-1)); border-radius: var(--oq-radius-full); background: var(--oq-surface-1); box-shadow: var(--oq-shadow-1); transition: transform var(--oq-spring-dur) var(--oq-spring-flip), background-color var(--oq-flip-fade) ease; }
+:where(.oq-root) .lp-flip[data-side="after"] .lp-flip-thumb { transform: translateX(100%); background: var(--oq-accent); }
+:where(.oq-root) .lp-flip[data-side="before"] .lp-flip-switch [data-to="before"] { color: var(--oq-ink); }
+:where(.oq-root) .lp-flip[data-side="after"] .lp-flip-switch [data-to="after"] { color: var(--oq-on-accent); }
+:where(.oq-root) .lp-flip-hint { display: block; margin-top: var(--oq-space-2); text-align: center; font: 12px var(--oq-font-mono); color: var(--oq-ink-2); }
+:where(.oq-root) .lp-flip-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-top: 40px; text-align: left; }
+:where(.oq-root) .lp-flip-cell { display: grid; grid-column: span 2; min-height: 300px; perspective: 1400px; }
+:where(.oq-root) .lp-flip-cell.wide { grid-column: span 3; min-height: 340px; }
+:where(.oq-root) .lp-face { grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--oq-space-3); min-width: 0; padding: var(--oq-space-5); border-radius: 24px; overflow: hidden;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  transition: transform var(--oq-flip-dur) var(--oq-spring-flip), opacity var(--oq-flip-fade) ease; transition-delay: calc(var(--i, 0) * var(--oq-flip-stagger)); }
+:where(.oq-root) .lp-face.before { background: color-mix(in srgb, var(--oq-ink) 6%, var(--oq-surface-0)); color: var(--oq-ink-2); transform: rotateX(0); opacity: 1; }
+:where(.oq-root) .lp-face.after { background: var(--oq-surface-1); box-shadow: 0 0 0 1px var(--oq-line), var(--oq-shadow-1); color: var(--oq-ink); transform: rotateX(-90deg) translateY(30px); opacity: 0; transform-origin: 50% 0; pointer-events: none; }
+:where(.oq-root) .lp-flip[data-side="after"] .lp-face.before { transform: rotateX(90deg) translateY(-30px); opacity: 0; transform-origin: 50% 100%; pointer-events: none; }
+:where(.oq-root) .lp-flip[data-side="after"] .lp-face.after { transform: rotateX(0) translateY(0); opacity: 1; pointer-events: auto; }
+:where(.oq-root) .lp-face .lab { display: flex; align-items: center; gap: var(--oq-space-2); font: 600 12px var(--oq-font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--oq-ink-2); }
+:where(.oq-root) .lp-face .lp-ic { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 9px; background: color-mix(in srgb, var(--lp-c) 18%, var(--oq-surface-2)); color: color-mix(in srgb, var(--lp-c) 70%, var(--oq-ink)); }
+:where(.oq-root) .lp-face .lp-ic svg { width: 16px; height: 16px; }
+:where(.oq-root) .lp-face h3 { margin: 0; font: 750 clamp(22px, 2.2vw, 28px)/1.08 var(--oq-font-display); letter-spacing: -.03em; text-wrap: balance; }
+:where(.oq-root) .lp-face.before h3 { color: var(--oq-ink-2); text-decoration: line-through; text-decoration-color: var(--oq-warn); text-decoration-thickness: 2px; }
+:where(.oq-root) .lp-face p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--oq-ink-2); text-wrap: pretty; }
+:where(.oq-root) .lp-face .vis { margin-top: auto; }
+/* the familiar way's waiting spinner (a still ring under reduced motion) */
+:where(.oq-root) .lp-spin { width: 18px; height: 18px; flex: none; border-radius: 50%; border: 2px solid var(--oq-line); border-top-color: var(--oq-ink-2); animation: lp-spin 1s linear infinite; }
+@keyframes lp-spin { to { transform: rotate(1turn); } }
+
 /* narrow: rows stack, the drawing goes under the words, the bento goes to two columns, the roadmap and stack to one */
 @container (max-width: 1100px) {
   :where(.oq-root) .lp-feat { grid-template-columns: minmax(0, 1fr); gap: 30px; } :where(.oq-root) .lp-feat.flip > :first-child { order: 0; }
   :where(.oq-root) .lp-road, :where(.oq-root) .lp-stack { grid-template-columns: minmax(0, 1fr); }
   :where(.oq-root) .lp-bento { grid-template-columns: 1fr 1fr; } :where(.oq-root) .lp-bento > .big { grid-column: span 2; grid-row: auto; min-height: 300px; }
+  :where(.oq-root) .lp-flip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } :where(.oq-root) .lp-flip-cell { grid-column: span 1; } :where(.oq-root) .lp-flip-cell.wide { grid-column: span 2; }
 }
 @container (max-width: 700px) {
   :where(.oq-root) .lp-quote { padding: 26px 22px; border-radius: 24px; } :where(.oq-root) .lp-road > div { padding: 22px 20px; }
   :where(.oq-root) .lp-layer { grid-template-columns: 36px minmax(0, 1fr); gap: 6px 14px; padding: 18px; } :where(.oq-root) .lp-layer p, :where(.oq-root) .lp-layer .go { grid-column: 2; }
   :where(.oq-root) .lp-bento { grid-template-columns: minmax(0, 1fr); } :where(.oq-root) .lp-bento > .big { grid-column: auto; }
+  /* flip compare on a phone: one column, the switch full width with 48 px targets */
+  :where(.oq-root) .lp-flip-head > * { width: 100%; } :where(.oq-root) .lp-flip-switch { min-width: 0; width: 100%; } :where(.oq-root) .lp-flip-switch button { min-height: 48px; padding: 0 var(--oq-space-3); }
+  :where(.oq-root) .lp-flip-grid { grid-template-columns: minmax(0, 1fr); gap: var(--oq-space-3); margin-top: 28px; }
+  :where(.oq-root) .lp-flip-cell, :where(.oq-root) .lp-flip-cell.wide { grid-column: auto; min-height: 260px; }
+}
+
+/* reduced motion: the flip is instant (no hinge, no fade, no wave) and the spinner holds still. .oq-root, not :where,
+   so it outranks tokens.css's 150 ms reduced-motion fade. */
+@media (prefers-reduced-motion: reduce) {
+  .oq-root .lp-face, .oq-root .lp-flip-thumb, .oq-root .lp-flip-switch button { transition: none !important; }
+  .oq-root .lp-spin { animation: none !important; }
 }

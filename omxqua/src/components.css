@@ -417,6 +417,8 @@
   :where(.oq-root) .toast { bottom: 96px; }
   /* fields → 16 px text, below that iOS Safari zooms the page on focus */
   :where(.oq-root) .mo input { font-size: 16px; }
+  /* touch floor (GitAway's Stage v2, 2026-11-28): every family's targets are 48 px on a phone; Developer's 34 px is for a mouse */
+  :where(.oq-root) > * { --oq-target: 48px; }
   /* buttons → at least 44 px tall (small ones excepted) */
   :where(.oq-root) .btn:not(.sm):not(.lg) { --h: max(var(--oq-target), 44px); }
   :where(.oq-root) .toast .btn.sm { --h: 44px; } /* Undo sits under the thumb */

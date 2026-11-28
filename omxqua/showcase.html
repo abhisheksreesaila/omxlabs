@@ -16,29 +16,29 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body.bare .sc-bar { display: none; } body.bare { overflow: hidden; }
-body { background: var(--background, var(--sc-bg)); color: var(--foreground, var(--sc-ink)); font: 14px/1.4 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { background: var(--background, var(--sc-bg)); color: var(--foreground, var(--sc-ink)); font: 14px/1.4 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 .sc-bar { position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 18px; background: var(--background, var(--sc-bg)); border-bottom: 1px solid var(--border, var(--sc-line)); }
-.sc-bar h1 { font: 650 15px "Figtree", sans-serif; margin: 0; letter-spacing: -.01em; }
+.sc-bar h1 { font: 650 15px "Geist", sans-serif; margin: 0; letter-spacing: -.01em; }
 .sc-bar h1 span { color: var(--muted-foreground, var(--sc-ink2)); font-weight: 500; }
 .sc-sp { flex: 1; }
 .sc-grp { display: flex; align-items: center; gap: 8px; }
 .sc-grp > b { font: 500 11px "Geist Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-foreground, var(--sc-ink2)); }
 .sc-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--card, var(--sc-card)); box-shadow: inset 0 0 0 1px var(--border, var(--sc-line)); }
-.sc-seg button { border: 0; background: none; font: 550 13px "Figtree", sans-serif; color: var(--muted-foreground, var(--sc-ink2)); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.sc-seg button { border: 0; background: none; font: 550 13px "Geist", sans-serif; color: var(--muted-foreground, var(--sc-ink2)); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
 .sc-seg button.on { background: var(--foreground, var(--sc-on)); color: var(--background, var(--sc-on-ink)); }
 .sc-sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: -1px; }
 /* option A: rail + stage */
 .sc-a { display: grid; grid-template-columns: 210px 1fr; min-height: calc(100vh - 60px); }
 .sc-rail { padding: 16px 10px; border-right: 1px solid var(--border, var(--sc-line)); position: sticky; top: 58px; align-self: start; max-height: calc(100vh - 60px); overflow: auto; }
 .sc-rail h4 { margin: 14px 10px 6px; font: 500 11px "Geist Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-foreground, var(--sc-ink2)); }
-.sc-rail button { display: block; width: 100%; text-align: left; border: 0; background: none; font: 500 14px "Figtree", sans-serif; color: inherit; padding: 8px 10px; border-radius: 10px; cursor: pointer; }
+.sc-rail button { display: block; width: 100%; text-align: left; border: 0; background: none; font: 500 14px "Geist", sans-serif; color: inherit; padding: 8px 10px; border-radius: 10px; cursor: pointer; }
 .sc-rail button.on { background: var(--card, var(--sc-card)); box-shadow: 0 0 0 1px var(--border, var(--sc-line)); font-weight: 650; }
 .sc-stage { padding: 18px 22px 50vh; display: flex; flex-direction: column; gap: 44px; }
 .sc-row { scroll-margin-top: 72px; }
 .sc-pair { display: flex; gap: 22px; align-items: flex-start; }
 .sc-note { color: var(--muted-foreground, var(--sc-ink2)); margin: 0 0 14px; max-width: 900px; }
 .sc-note b { color: var(--foreground, var(--sc-ink)); }
-.sc-row h2 { font: 650 17px "Figtree", sans-serif; margin: 0 0 4px; letter-spacing: -.01em; }
+.sc-row h2 { font: 650 17px "Geist", sans-serif; margin: 0 0 4px; letter-spacing: -.01em; }
 .sc-row > p { margin: 0 0 12px; color: var(--muted-foreground, var(--sc-ink2)); }
 /* frames */
 figure.fr { margin: 0; flex: none; }
@@ -56,7 +56,7 @@ figure.fr figcaption { font: 500 11.5px "Geist Mono", monospace; color: var(--mu
 .sc-t th { text-align: left; font: 500 11px "Geist Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-foreground, var(--sc-ink2)); padding: 0 12px; }
 .sc-t td { vertical-align: top; padding: 0 12px; }
 .sc-t td:first-child { width: 190px; }
-.sc-t td:first-child b { display: block; font: 650 15px "Figtree", sans-serif; }
+.sc-t td:first-child b { display: block; font: 650 15px "Geist", sans-serif; }
 .sc-t td:first-child span { display: block; color: var(--muted-foreground, var(--sc-ink2)); font-size: 13px; margin-top: 4px; line-height: 1.45; }
 .cx-cell { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 /* ---------- Contoso: app-level layout (the app's own CSS, built from tokens) ---------- */
@@ -381,7 +381,7 @@ const ROWS = [
   ["Navigation", "Top nav pill (4 + more) on web; tab bar on phone, labels at rest, icons only while scrolling.", 120, () => `${topnav(0)}${tabbar(0)}<div class="cx-cell" style="padding-top:80px"></div>`],
   ["Dock shell", "oq-dock: the nav pill floats at the bottom on web too; the phone is the same tab bar.", 220, () => `${brand}${topnav(0)}${tabbar(0)}`, "oq-dock"],
   ["Brand and Beacon", "Logo on the page and the live pill; on phone the Beacon moves to the top centre, the brand hides.", 90, () => `${brand}${beacon}`],
-  ["Buttons", "Filled (one per card), tonal, text, danger, icon. Phone: at least 44 px tall.", 130, () => `<div class="cx-cell"><div class="wrap-row"><button class="btn fill">${ic("check")}Save trip</button><button class="btn tonal">Preview</button><button class="btn text">Cancel</button><button class="btn danger">Delete</button><button class="btn tonal icon" aria-label="Search">${ic("search")}</button></div></div>`],
+  ["Buttons", "Filled (one per screen), tonal, text, danger, icon. Phone: 48 px tall.", 130, () => `<div class="cx-cell"><div class="wrap-row"><button class="btn fill">${ic("check")}Save trip</button><button class="btn tonal">Preview</button><button class="btn text">Cancel</button><button class="btn danger">Delete</button><button class="btn tonal icon" aria-label="Search">${ic("search")}</button></div></div>`],
   ["Fields", "Floating label in the border; error as a sentence below. Phone: 16 px text.", 165, () => `<div class="cx-cell"><label class="mo"><input placeholder=" " value="Lisbon"><span class="fl">Where to</span></label><div><label class="mo err"><input placeholder=" " value="maya@"><span class="fl">Email</span></label><div class="mf-help err">That email is missing its domain.</div></div></div>`],
   ["Select", "A field that opens a themed menu; on phone the list is an action sheet.", 230, () => `<div class="cx-cell"><button class="mo sel" style="font:inherit;color:inherit;text-align:left;border:0"><span class="fl">Kind</span><span class="val">Food</span><span class="chev">${ic("down")}</span></button></div><div class="menu" style="top:76px;left:16px"><div class="lab">Kind</div><button class="mi">${ic("plane")}Travel</button><button class="mi">${ic("bed")}Stay</button><button class="mi">${ic("check")}Food</button></div>`],
   ["Toggles", "Switch, checkbox, radio. Same on both.", 130, () => `<div class="cx-cell"><div class="row-ctl"><button class="switch on" aria-label="a"></button>Remind me</div><div class="row-ctl"><button class="check on" aria-label="b"></button>Split<button class="radio on" aria-label="c"></button>I pay<button class="radio" aria-label="d"></button>Split evenly</div></div>`],

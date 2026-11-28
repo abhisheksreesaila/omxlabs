@@ -4,11 +4,15 @@
       An element (or its skin) can set --oq-press: ledge to sink 4 px instead (the Kids Sticker skin).
    2. Logo: .mark writes itself on press (its letters or icon are drawn as a stroke, then filled).
    3. Helpers on window.Omxqua for the moving parts: segmented thumbs, gentle menus, toasts,
-      the Beacon morph, the Top nav pill, and the landing drawings and line wave (see AGENTS.md).
+      the Beacon morph, the Top nav pill, and the landing drawings, line wave and flip compare (see AGENTS.md).
    4. Menus from a button (the avatar's, data-oq-menu): open, close, keys, focus; grow from the button on a phone.
    Opt out with data-nopress. Respects prefers-reduced-motion. */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Every timing and easing is a token (GitAway's rule, 2026-11-28): read it off the element, so a family or skin can retune it. */
+  const css = (el, n) => getComputedStyle(el).getPropertyValue(n).trim();
+  const ms = (el, n, d) => parseFloat(css(el, n)) || d;
+  const ease = (el, n, d = "ease-out") => css(el, n) || d; /* never an empty easing: animate() throws on "" */
   const PRESS = "button, a.cta, a.more, .oq-sections a, [data-press], .tile, .blk, .day, .row, .row-demo, .chip, .nav, .mark, .brand-isl, .brand";
   const spring = el => getComputedStyle(el).getPropertyValue("--oq-spring-fast").trim() || "cubic-bezier(.2,.9,.3,1.15)";
   const springMs = el => parseFloat(getComputedStyle(el).getPropertyValue("--oq-spring-fast-dur")) || 320;
@@ -21,7 +25,7 @@
     const ledge = getComputedStyle(el).getPropertyValue("--oq-press").trim() === "ledge";
     const down = ledge ? { translate: "0 4px" } : { scale: String(amount(el)) }, rest = ledge ? { translate: "0 0" } : { scale: "1" };
     el.getAnimations().forEach(a => a.id === "oq-press" && a.cancel());
-    const a = el.animate([rest, down], { duration: 110, easing: "ease-out", fill: "forwards" }); a.id = "oq-press";
+    const a = el.animate([rest, down], { duration: ms(el, "--oq-press-down", 110), easing: ease(el, "--oq-press-ease"), fill: "forwards" }); a.id = "oq-press";
     const up = () => {
       removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
       const b = el.animate([down, rest], { duration: springMs(el), easing: spring(el) }); b.id = "oq-press"; a.cancel();
@@ -47,11 +51,11 @@
     mark.querySelectorAll("svg text").forEach(t => {
       t.getAnimations().forEach(a => a.cancel());
       t.animate([{ strokeDashoffset: 120, fillOpacity: 0 }, { strokeDashoffset: 0, fillOpacity: 0, offset: .75 }, { strokeDashoffset: 0, fillOpacity: 1 }],
-        { duration: 900, easing: "cubic-bezier(.4,0,.2,1)" });
+        { duration: ms(t, "--oq-write", 900), easing: ease(t, "--oq-ease") });
     });
     mark.querySelectorAll("svg path, svg circle").forEach(p => {
       p.getAnimations().forEach(a => a.cancel());
-      p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 700, easing: "cubic-bezier(.4,0,.2,1)" });
+      p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: ms(p, "--oq-write-icon", 700), easing: ease(p, "--oq-ease") });
     });
   }
   /* write each logo once when it first appears */
@@ -70,7 +74,7 @@
     t.style.left = to + "px"; t.style.width = on.offsetWidth + "px";
     if (reduce || !moved || isNaN(from) || Math.abs(to - from) < 2 || !t.offsetParent) return;
     const k = Math.min(0.35, Math.abs(to - from) / sg.offsetWidth * 0.6);
-    t.animate([{ scale: "1 1" }, { scale: `${1 + k} ${1 - k / 2}`, offset: 0.35 }, { scale: `${1 - k / 4} ${1 + k / 8}`, offset: 0.7 }, { scale: "1 1" }], { duration: 420, easing: "ease-out" });
+    t.animate([{ scale: "1 1" }, { scale: `${1 + k} ${1 - k / 2}`, offset: 0.35 }, { scale: `${1 - k / 4} ${1 + k / 8}`, offset: 0.7 }, { scale: "1 1" }], { duration: ms(t, "--oq-squish", 420), easing: ease(t, "--oq-squish-ease") });
   }
 
   /* Tab bar drag: hold the bar and slide; the thumb lifts, follows the finger, and drops on the tab you let go over.
@@ -96,7 +100,7 @@
       removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); bar._drag = false;
       if (!dragging) return;
       t.style.transition = ""; t.style.scale = "";
-      if (!reduce) t.animate([{ scale: "1.12 1.12" }, { scale: "1 1" }], { duration: 320, easing: spring(t) });
+      if (!reduce) t.animate([{ scale: "1.12 1.12" }, { scale: "1 1" }], { duration: springMs(t), easing: spring(t) });
       const b = ev.type === "pointerup" && under(ev.clientX);
       if (!b) { if (was) mark(was); placeThumb(bar); return; }
       /* swallow the browser's own click that may follow the drag, then click the tab ourselves */
@@ -136,15 +140,15 @@
     step();
   }
   /* Settle tier: a panel or view arrives (fade + 12px rise, 280 ms, decelerating). */
-  function settle(el) { if (!reduce) el.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "cubic-bezier(.2,0,0,1)" }); }
+  function settle(el) { if (!reduce) el.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: ms(el, "--oq-settle", 280), easing: ease(el, "--oq-ease-in") }); }
   /* Gentle tier: menus, popovers, tooltips ease in over 220 ms and fade out in 150 ms (then [hidden]).
      Pass the trigger and the pop-up grows from it (transform-origin on the trigger's side), not from its own centre. */
   function gentleIn(el, trigger) {
     el.hidden = false; el.style.transformOrigin = ""; let dy = -4; /* drops in from above, or rises if it opened above its trigger */
     if (trigger) { const t = trigger.getBoundingClientRect(), r = el.getBoundingClientRect(), below = t.top + t.height / 2 < r.top + r.height / 2;
       el.style.transformOrigin = `${Math.max(0, Math.min(r.width, t.left + t.width / 2 - r.left))}px ${below ? 0 : r.height}px`; if (!below) dy = 4; }
-    if (!reduce) el.animate([{ opacity: 0, transform: `translateY(${dy}px) scale(.97)` }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(.2,0,0,1)" }); }
-  function gentleOut(el) { if (el.hidden) return; if (reduce) { el.hidden = true; return; } el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: "cubic-bezier(.3,0,1,1)" }).onfinish = () => el.hidden = true; }
+    if (!reduce) el.animate([{ opacity: 0, transform: `translateY(${dy}px) scale(.97)` }, { opacity: 1, transform: "none" }], { duration: ms(el, "--oq-gentle-in", 220), easing: ease(el, "--oq-ease-in") }); }
+  function gentleOut(el) { if (el.hidden) return; if (reduce) { el.hidden = true; return; } el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms(el, "--oq-gentle-out", 150), easing: ease(el, "--oq-ease-out") }).onfinish = () => el.hidden = true; }
   /* Toast: shows msg in msgEl, rises in if it was hidden, fades out 2.6 s after the last call. */
   const toastTimers = new WeakMap();
   function toast(el, msg, msgEl = el.firstElementChild) {
@@ -154,7 +158,7 @@
     if (!el.hasAttribute("role")) { el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); msgEl.textContent = ""; requestAnimationFrame(() => msgEl.textContent = el._oqMsg); }
     else msgEl.textContent = msg;
     clearTimeout(toastTimers.get(el));
-    if (el.hidden) { el.hidden = false; if (!reduce) el.animate([{ opacity: 0, transform: "translate(-50%, 8px)" }, { opacity: 1, transform: "translate(-50%, 0)" }], { duration: 220, easing: "cubic-bezier(.2,0,0,1)" }); }
+    if (el.hidden) { el.hidden = false; if (!reduce) el.animate([{ opacity: 0, transform: "translate(-50%, 8px)" }, { opacity: 1, transform: "translate(-50%, 0)" }], { duration: ms(el, "--oq-gentle-in", 220), easing: ease(el, "--oq-ease-in") }); }
     toastTimers.set(el, setTimeout(() => gentleOut(el), 2600));
   }
   /* Beacon: size the pill to its compact or open content; the CSS transition does the morph. */
@@ -186,9 +190,9 @@
 
   /* Grow: on a phone (its .oq-root 640 px or narrower) the pop-up grows out of its trigger and folds back into it, clipped to the
      trigger's rectangle and let out on --oq-spring (no overshoot); on a laptop it is a calm fade. Reduced motion: it just appears. */
-  const css = (el, n) => getComputedStyle(el).getPropertyValue(n).trim();
-  const ms = (el, n, d) => parseFloat(css(el, n)) || d;
   const isPhone = el => { const r = el.closest(".oq-root"); return (r ? r.clientWidth : innerWidth) <= 640; };
+  /* .oq-liquid on the root (GitAway's data-liquid) opts a laptop into the phone's full motion: for canvases and matrices, not forms. */
+  const liquid = el => isPhone(el) || !!el.closest(".oq-liquid");
   function clipTo(el, src) { /* the trigger's rectangle as an inset() on el, in el's own px (frames may be scaled) */
     const r = el.getBoundingClientRect(), s = src.getBoundingClientRect(), k = el.offsetWidth ? r.width / el.offsetWidth : 1, c = (v, m) => Math.max(0, Math.min(v, m - 1)) / k;
     return `inset(${c(s.top - r.top, r.height)}px ${c(r.right - s.right, r.width)}px ${c(r.bottom - s.bottom, r.height)}px ${c(s.left - r.left, r.width)}px round ${s.height / 2 / k}px)`;
@@ -198,10 +202,10 @@
     if (!out) el.hidden = false;
     const done = () => { if (out && el._oqOut) el.hidden = true; }; el._oqOut = out;
     if (reduce || !el.animate) return done();
-    const phone = src && isPhone(el), r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, full = `inset(0px 0px 0px 0px round ${r}px)`;
+    const phone = src && liquid(el), r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, full = `inset(0px 0px 0px 0px round ${r}px)`;
     const kf = phone ? [{ clipPath: clipTo(el, src), opacity: .4 }, { clipPath: full, opacity: 1 }] : [{ opacity: 0 }, { opacity: 1 }];
-    const a = el.animate(out ? kf.reverse() : kf, out ? { duration: ms(el, "--oq-gentle-out", 150), easing: css(el, "--oq-ease-out"), fill: "forwards" }
-      : phone ? { duration: ms(el, "--oq-spring-dur", 450), easing: css(el, "--oq-spring") } : { duration: ms(el, "--oq-gentle-in", 220), easing: css(el, "--oq-ease-in") });
+    const a = el.animate(out ? kf.reverse() : kf, out ? { duration: ms(el, "--oq-gentle-out", 150), easing: ease(el, "--oq-ease-out"), fill: "forwards" }
+      : phone ? { duration: ms(el, "--oq-spring-dur", 450), easing: ease(el, "--oq-spring") } : { duration: ms(el, "--oq-gentle-in", 220), easing: ease(el, "--oq-ease-in") });
     a.onfinish = done;
   }
   /* Menus: <button data-oq-menu aria-haspopup="menu" aria-expanded="false" aria-controls="m"> opens <div class="menu" role="menu" id="m" hidden>
@@ -269,5 +273,30 @@
     new IntersectionObserver(es => { on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
   }
 
-  window.Omxqua = Object.assign(window.Omxqua || {}, { writeLogo, placeThumb, settle, gentleIn, gentleOut, toast, sizeBeacon, layoutTopnav, openTopnav, foldTopnavLater, holdTopnav, playOnView, lineWave, grow, openMenu, closeMenu });
+  /* Flip compare (src/landing.css, .lp-flip): the switch's two buttons (data-to="before|after") set the section's data-side
+     and aria-pressed, and hide the faces that are turned away from screen readers. Each cell gets its --i (unless it has one)
+     so the flip travels as a wave. With auto, the section flips to "after" once, delay ms after its grid is 35% in view (or,
+     for a grid taller than the screen, as on a phone, once it fills 35% of the screen), unless the person already touched
+     the switch; it always lets them flip back. The motion is CSS: under reduced motion the
+     flip is instant, so there's nothing here to skip. */
+  function flip(el, { auto = true, delay = 1400 } = {}) {
+    if (!el) return;
+    const btns = [...el.querySelectorAll(".lp-flip-switch button[data-to]")];
+    let touched = false;
+    const side = s => {
+      el.dataset.side = s;
+      btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.to === s)));
+      el.querySelectorAll(".lp-face").forEach(f => f.setAttribute("aria-hidden", String(!f.classList.contains(s))));
+    };
+    el.querySelectorAll(".lp-flip-cell").forEach((c, i) => { if (!c.style.getPropertyValue("--i")) c.style.setProperty("--i", String(i)); });
+    btns.forEach(b => b.addEventListener("click", () => { touched = true; side(b.dataset.to); }));
+    side(el.dataset.side === "after" ? "after" : "before");
+    if (!auto) return;
+    new IntersectionObserver((es, io) => es.forEach(e => {
+      if (!e.isIntersecting || (e.intersectionRatio < .35 && e.intersectionRect.height < innerHeight * .35)) return;
+      io.disconnect(); setTimeout(() => touched || side("after"), delay);
+    }), { threshold: [0, .1, .2, .35] }).observe(el.querySelector(".lp-flip-grid") || el);
+  }
+
+  window.Omxqua = Object.assign(window.Omxqua || {}, { writeLogo, placeThumb, settle, gentleIn, gentleOut, toast, sizeBeacon, layoutTopnav, openTopnav, foldTopnavLater, holdTopnav, playOnView, lineWave, flip, grow, openMenu, closeMenu });
 })();

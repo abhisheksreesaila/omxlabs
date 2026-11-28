@@ -14,6 +14,10 @@ MXFRAME_BENCH = Path("/home/abhisheksreesaila/Projects/mxframe/docs/bench")
 OMXQUA = Path("/home/abhisheksreesaila/Projects/omxqua")
 
 def clean_dir(d: Path):
+    # Only ever wipe a folder inside omxlabs: run outside this file (exec, stdin), __file__ once pointed at ~/Projects
+    # and this deleted the omxqua repo itself (2026-11-28).
+    if OMXLABS not in d.resolve().parents or not (OMXLABS / "CNAME").exists():
+        raise SystemExit(f"refusing to clean {d}: not inside the omxlabs site")
     if d.exists():
         shutil.rmtree(d)
     d.mkdir(parents=True, exist_ok=True)

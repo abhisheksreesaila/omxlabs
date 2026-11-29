@@ -4,7 +4,7 @@
 Run from anywhere:
     python3 /home/abhisheksreesaila/Projects/omxlabs/tools/sync_suite.py
 """
-import re, shutil
+import re, shutil, subprocess
 from pathlib import Path
 
 OMXLABS = Path(__file__).resolve().parent.parent
@@ -13,14 +13,30 @@ MXFRAME_SITE = Path("/home/abhisheksreesaila/Projects/mxframe/docs/site")
 MXFRAME_BENCH = Path("/home/abhisheksreesaila/Projects/mxframe/docs/bench")
 OMXQUA = Path("/home/abhisheksreesaila/Projects/omxqua")
 
+# Pages made here in omxlabs, not in the product repos: a wipe must keep them (the slides were one sync from
+# being deleted, 2026-11-29). check_nothing_lost() below catches any page added later and not listed here.
+SITE_OWNED = {"omxqua": ["deck.html"], "omxcode": ["deck.html"]}
+
 def clean_dir(d: Path):
     # Only ever wipe a folder inside omxlabs: run outside this file (exec, stdin), __file__ once pointed at ~/Projects
     # and this deleted the omxqua repo itself (2026-11-28).
     if OMXLABS not in d.resolve().parents or not (OMXLABS / "CNAME").exists():
         raise SystemExit(f"refusing to clean {d}: not inside the omxlabs site")
+    kept = {fn: (d / fn).read_bytes() for fn in SITE_OWNED.get(d.name, []) if (d / fn).is_file()}
     if d.exists():
         shutil.rmtree(d)
     d.mkdir(parents=True, exist_ok=True)
+    for fn, data in kept.items():
+        (d / fn).parent.mkdir(parents=True, exist_ok=True)
+        (d / fn).write_bytes(data)
+
+def check_nothing_lost():
+    # Any tracked file the sync removed is a page or asset the live site would lose: stop before it gets committed.
+    gone = subprocess.run(["git", "ls-files", "--deleted", "omxcore", "omxcode", "omxqua"],
+                          cwd=OMXLABS, capture_output=True, text=True).stdout.split()
+    if gone:
+        raise SystemExit("sync removed tracked files the source repos don't have:\n  " + "\n  ".join(gone)
+                         + "\nAdd them to SITE_OWNED, or `git rm` them on purpose, then sync again.")
 
 def dir_mb(d: Path) -> float:
     return sum(p.stat().st_size for p in d.rglob("*") if p.is_file()) / (1024 * 1024)
@@ -119,3 +135,6 @@ for html in list(dst_code.rglob("*.html")):
         html.write_text(new)
 
 print(f"Synced omxcode/ ({dir_mb(dst_code):.2f} MB, {len(copied_refs)} referenced asset files)")
+
+check_nothing_lost()
+print("Nothing tracked was lost.")

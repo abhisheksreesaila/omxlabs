@@ -70,6 +70,22 @@
 .tiers .card b { display: block; font-size: 15px; } .tiers .card span { font-size: 13px; color: var(--oq-ink-2); }
 .toast.cover { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); }
 
+/* the closing O: two equal arms draw the o of omxqua */
+.stage.orbit { height: 400px; display: block; cursor: pointer; }
+.orbit canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.orbit:focus-visible { outline: 2px solid var(--qua); outline-offset: 2px; }
+.orbit .ocap { position: absolute; left: 0; right: 0; top: 18px; text-align: center; font: 13px var(--oq-font-mono); color: var(--oq-ink-2); transition: opacity var(--oq-spring-fast-dur) var(--oq-ease); }
+.orbit .ocap em { font-style: normal; color: var(--qua); }
+.orbit .owm { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 560 clamp(56px, 9vw, 104px)/1 var(--sans); letter-spacing: -.045em; white-space: nowrap; pointer-events: none; color: var(--oq-ink); }
+.orbit .owm .slot { display: inline-block; width: .64em; height: .64em; margin-right: .03em; }
+.orbit .owm .ch { display: inline-block; opacity: 0; transform: translateY(.18em) scale(.96); }
+.orbit.done .owm .ch { opacity: 1; transform: none; transition: opacity var(--oq-spring-fast-dur) var(--oq-ease) calc(var(--i) * 45ms), transform var(--oq-spring-dur) var(--oq-spring) calc(var(--i) * 45ms); }
+@media (prefers-reduced-motion: reduce) { .orbit .owm .ch { opacity: 1; transform: none; transition: none; } .orbit .ocap { opacity: 0; } }
+.orbit .oread { position: absolute; left: 16px; bottom: 12px; font: 12px var(--oq-font-mono); color: var(--oq-ink-2); }
+.orbit .oread b { color: var(--oq-ink); font-weight: 500; }
+@container (max-width: 640px) { .orbit .oread { left: 0; right: 0; bottom: 34px; text-align: center; } }
+@media (max-width: 560px) { .stage.orbit { height: 340px; } }
+
 /* themes: the same app, four personalities */
 .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 56px; }
 .th { text-align: center; }
@@ -207,6 +223,17 @@
         <h3>The more often it happens, the less it moves.</h3><p>Panels settle, menus ease in, and anything you do many times a minute doesn't move at all.</p>
         <div class="why"><div><span class="tag r">research</span><span>Large or constant motion makes some people dizzy; with "reduce motion" on, everything becomes a short fade. <a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">WCAG 2.3.3</a></span></div><div><span class="tag t">taste</span><span>The three tiers and their timings.</span></div></div>
       </div>
+      <div class="tile w6 rv">
+        <div class="stage orbit oq-root oq-night oq-family-kids" id="orbit" data-nopress tabindex="0" role="button" aria-label="Draw the O again: two arms of equal length draw a rosette that closes into the o of omxqua">
+          <canvas></canvas>
+          <div class="ocap">If π were <em>22/7</em>, we'd meet again.</div>
+          <div class="owm" aria-hidden="true"><span class="slot"></span><span class="ch" style="--i:0">m</span><span class="ch" style="--i:1">x</span><span class="ch" style="--i:2">q</span><span class="ch" style="--i:3">u</span><span class="ch" style="--i:4">a</span></div>
+          <div class="oread">22 : 7 · 15 loops · turn <b data-turn>0 / 7</b></div>
+          <span class="hint">tap to draw it again</span>
+        </div>
+        <h3>Even the O comes home.</h3><p>Two arms of the same length turn around one pin, one 22 times for every 7 of the other. Because they match, the pen keeps passing back through the centre, and because 22/7 is a π that ends, the line closes: fifteen loops, one O.</p>
+        <div class="why"><div><span class="tag t">taste</span><span>Real π never closes; the O has to. So we cheat by 0.04 %, and it lands where it began.</span></div><div><span class="tag t">credit</span><span>Inspired by a two-arm π animation from Odd Theorems.</span></div></div>
+      </div>
     </div>
     <p class="cap rv" style="margin-top:28px"><a href="craft.html" style="color:var(--ink)">Every component, in detail ›</a> &nbsp;·&nbsp; <a href="research.html" style="color:var(--ink)">Every rule, its source, and which parts are only taste ›</a></p>
   </section>
@@ -295,6 +322,65 @@ addEventListener("DOMContentLoaded", () => {
     const cp = t.closest("[data-copy]"); if (cp) { navigator.clipboard && navigator.clipboard.writeText(cp.dataset.copy).catch(() => {}); cp.textContent = "Copied"; setTimeout(() => cp.textContent = "Copy", 1400); }
   });
   $$("#pill a, a[href^='#']").forEach(a => a.addEventListener("click", e => { const id = a.getAttribute("href"); if (id.length < 2) return; e.preventDefault(); document.querySelector(id).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }));
+
+  /* the closing O: z(t) = r·e^{i7t} − r·e^{i22t}; equal arms, so |z| = 2r·|sin(15t/2)| returns to the pin 15 times */
+  (() => {
+    const st = $("#orbit"); if (!st) return;
+    const cv = $("canvas", st), slot = $(".slot", st), cap = $(".ocap", st), turn = $("[data-turn]", st);
+    if (reduce) $(".hint", st).hidden = true;
+    const TAU = Math.PI * 2, A = 7, B = 22, ROT = -Math.PI / 2, N = 3600, DRAW = 5200, HOLD = 520, MORPH = 900;
+    const P = new Float32Array(N * 2 + 2);
+    for (let i = 0; i <= N; i++) { const t = i / N * TAU; P[i * 2] = (Math.cos(A * t + ROT) - Math.cos(B * t + ROT)) / 2; P[i * 2 + 1] = (Math.sin(A * t + ROT) - Math.sin(B * t + ROT)) / 2; }
+    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const spring = x => x >= 1 ? 1 : 1 - Math.exp(-8 * x) * (1 + 8 * x);
+    let g, t0 = 0, raf = 0, played = false;
+    const layout = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 3), w = cv.clientWidth, h = cv.clientHeight;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      /* rects are in screen space (a press or zoom may scale them); bring them back to canvas space */
+      const a = cv.getBoundingClientRect(), b = slot.getBoundingClientRect(), kx = a.width / w || 1, ky = a.height / h || 1;
+      const cs = getComputedStyle(st);
+      g = { ctx, w, h, ink: cs.color, acc: cs.getPropertyValue("--qua").trim() || cs.color,
+        big: { x: w / 2, y: h / 2 - 4, R: Math.min(w, h) * .36 },
+        sm: { x: (b.left - a.left + b.width / 2) / kx, y: (b.top - a.top + b.height / 2) / ky, R: b.width / 2 / kx } };
+    };
+    const draw = el => {
+      el = Math.max(0, el);
+      const { ctx, w, h, big, sm, ink, acc } = g;
+      ctx.clearRect(0, 0, w, h);
+      const u = ease(Math.min(el / DRAW, 1)), mEl = el - DRAW - HOLD, m = mEl > 0 ? spring(mEl / MORPH) : 0;
+      const x = big.x + (sm.x - big.x) * m, y = big.y + (sm.y - big.y) * m, R = big.R + (sm.R - big.R) * m;
+      const ring = mEl > 120 ? spring((mEl - 120) / 780) : 0, rw = R * .2, r = ring ? R - rw * 1.15 * Math.min(1, ring * 1.3) : R;
+      ctx.lineJoin = ctx.lineCap = "round"; ctx.strokeStyle = ink; ctx.lineWidth = R > 60 ? 1.1 : .75;
+      ctx.beginPath(); ctx.moveTo(x + P[0] * r, y + P[1] * r);
+      const last = Math.floor(N * u); for (let i = 1; i <= last; i++) ctx.lineTo(x + P[i * 2] * r, y + P[i * 2 + 1] * r);
+      ctx.stroke();
+      if (ring) { ctx.lineCap = "butt"; ctx.lineWidth = rw; ctx.beginPath(); ctx.arc(x, y, R - rw / 2, ROT, ROT + TAU * ring); ctx.stroke(); }
+      const armA = el < DRAW + HOLD ? 1 : Math.max(0, 1 - (el - DRAW - HOLD) / 260);
+      if (armA > 0) {
+        const t = u * TAU, a2 = R / 2, ex = x + Math.cos(A * t + ROT) * a2, ey = y + Math.sin(A * t + ROT) * a2, px = ex - Math.cos(B * t + ROT) * a2, py = ey - Math.sin(B * t + ROT) * a2;
+        ctx.globalAlpha = armA; ctx.strokeStyle = ctx.fillStyle = acc; ctx.lineWidth = 2; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey); ctx.lineTo(px, py); ctx.stroke();
+        ctx.beginPath(); ctx.arc(ex, ey, 3, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(px, py, 5, 0, TAU); ctx.fill();
+        if (el > DRAW) { const k = Math.min((el - DRAW) / (HOLD + 260), 1); ctx.beginPath(); ctx.arc(x, y, 3 + 9 * Math.sin(k * Math.PI), 0, TAU); ctx.fill(); }
+        ctx.globalAlpha = 1;
+      }
+      turn.textContent = `${Math.min(A, Math.floor(u * A + 1e-6))} / ${A}`;
+      if (mEl > 0 && !st.classList.contains("done")) { st.classList.add("done"); cap.style.opacity = 0; }
+      return mEl < MORPH + 400;
+    };
+    const tick = now => { if (draw(now - t0)) raf = requestAnimationFrame(tick); };
+    const play = () => { played = true; seen.disconnect(); layout(); st.classList.remove("done"); cap.style.opacity = 1; cancelAnimationFrame(raf);
+      if (reduce) { draw(1e9); return; } t0 = performance.now(); raf = requestAnimationFrame(tick); };
+    st.addEventListener("click", play);
+    st.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
+    addEventListener("resize", () => { if (played) { layout(); draw(reduce ? 1e9 : performance.now() - t0); } });
+    const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+    const seen = new IntersectionObserver(es => { if (es[0].isIntersecting) { seen.disconnect(); fonts.then(play); } }, { threshold: .5 });
+    if (reduce) fonts.then(play); /* reduced motion: the finished O, at once */
+    else seen.observe(st);
+  })();
 
   /* sections rise once as they come in */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });

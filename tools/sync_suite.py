@@ -98,7 +98,7 @@ for sub in ["gallery", "omxqua", "learn"]:
         shutil.copytree(OMXCODE / sub, dst_code / sub)
 
 # Parse all referenced relative assets from all copied HTML/CSS/JS files so we copy only used img/ & launch/ files
-pat = re.compile(r'''(?:src|href|poster|data-src)\\s*=\s*["']([^"'#?]+)''')
+pat = re.compile(r'''(?:src|href|poster|data-src)\s*=\s*["']([^"'#?]+)''')
 url_pat = re.compile(r'''url\(["']?([^"')#?]+)''')
 js_pat = re.compile(r'''["']((?:\.\./)?(?:img|launch)/[^"'#?]+)["']''')
 

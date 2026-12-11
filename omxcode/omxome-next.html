@@ -32,15 +32,6 @@ html.oq-root.oq-night { --oq-accent: #3fc8b0; --oq-on-accent: #04110e; }
 .tab .scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .tab .cam { position: absolute; top: 50%; left: 6px; width: 4px; height: 4px; border-radius: 50%; background: #2a2c31; translate: 0 -50%; }
 
-/* two distances: the same screen, far and near; the near face grows in on the spring */
-.dist .face { opacity: 0; scale: .985; transition: opacity .26s var(--ease), scale .26s var(--ease); }
-.dist .face.on { opacity: 1; scale: 1; transition: opacity .42s var(--ease) .16s, scale .7s var(--oq-spring, var(--ease)) .16s; }
-.seg { display: inline-flex; gap: 2px; padding: 4px; margin-top: 30px; border-radius: 999px; background: var(--oq-surface-1); box-shadow: 0 0 0 1px var(--line); }
-.seg button { all: unset; cursor: pointer; font: 500 15px var(--sans); color: var(--ink2); padding: 10px 18px; min-height: 44px; box-sizing: border-box;
-  display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; transition: background .2s var(--ease), color .2s var(--ease), scale .2s var(--ease); }
-.seg button:active { scale: .96; }
-.seg button[aria-pressed="true"] { color: var(--ink); background: color-mix(in srgb, var(--oq-accent) 18%, var(--oq-surface-2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--oq-accent) 45%, transparent); }
-.seg button:focus-visible { outline: 2px solid var(--oq-accent); outline-offset: 2px; }
 
 .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 40px; text-align: left; }
 .cols.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -60,8 +51,6 @@ html.oq-root.oq-night { --oq-accent: #3fc8b0; --oq-on-accent: #04110e; }
   font: 600 14px var(--mono); color: var(--word); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--oq-accent) 50%, transparent); }
 .why li b { display: block; font: 650 20px/1.25 var(--sans); letter-spacing: -.015em; color: var(--ink); }
 .why li span { display: block; color: var(--ink2); font-size: 16.5px; line-height: 1.55; margin-top: 6px; }
-.why .tab { margin: 0; padding: 10px; border-radius: 26px; position: sticky; top: 96px; }
-.why .tab .scr { border-radius: 16px; }
 
 /* profiles, drawn as the app's own picker rows */
 .who { max-width: 620px; margin: 40px auto 0; text-align: left; border-radius: 22px; padding: 10px; background: var(--oq-surface-1); box-shadow: 0 0 0 1px var(--line); }
@@ -101,15 +90,66 @@ html.oq-root.oq-night { --oq-accent: #3fc8b0; --oq-on-accent: #04110e; }
 .stand li b { color: var(--ink); font-weight: 600; }
 
 .f-links { display: inline-flex; gap: 18px; align-items: center; }
-@media (prefers-reduced-motion: reduce) { .dist .face, .dist .face.on { transition: none; scale: 1; } .wire::before, .wire::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .wire::before, .wire::after { animation: none; } }
 @media (max-width: 900px) {
   .cols, .cols.two, .why { grid-template-columns: 1fr; }
-  .why .tab { position: static; order: -1; }
   .house { grid-template-columns: 1fr; }
   .wire { height: 70px; transform: rotate(90deg); width: 70px; margin: 0 auto; }
   .wire span { display: none; }
   .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tab { padding: 8px; border-radius: 22px; } .tab .scr { border-radius: 14px; }
+}
+/* the tour: steps scroll on the left, the tablet stays pinned on the right and zooms to the part each step is about */
+@property --s { syntax: "<number>"; inherits: true; initial-value: 1; }
+.tour { padding: 0 24px; }
+.tgrid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; max-width: 1320px; margin: 0 auto; }
+.tsteps { padding: 12svh 0 30svh; }
+.tstep { min-height: 72svh; display: flex; flex-direction: column; justify-content: center; opacity: .35; transition: opacity .5s var(--ease); }
+.tstep.now { opacity: 1; }
+.tstep .k { font: 600 12.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--word); }
+.tstep h2 { font: 800 clamp(28px, 3.1vw, 44px)/1.05 var(--display); letter-spacing: -.04em; margin: 12px 0 0; }
+.tstep p { color: var(--ink2); font-size: 17.5px; line-height: 1.55; margin: 14px 0 0; max-width: 430px; text-wrap: pretty; }
+.tpin { position: sticky; top: max(84px, calc(50svh - 290px)); align-self: start; margin: 12svh 0 16svh; }
+.tframe { margin: 0; max-width: none; }
+.tframe .scr { isolation: isolate; }
+.zoom { position: absolute; inset: 0; transform-origin: 0 0; --s: 1;
+  transition: transform 1.05s cubic-bezier(.22, 1, .36, 1), --s 1.05s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
+.zoom .face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s var(--ease); }
+.zoom .face.on { opacity: 1; }
+.ring { position: absolute; border-radius: calc(16px / var(--s)); opacity: 0; pointer-events: none;
+  box-shadow: 0 0 0 calc(2.5px / var(--s)) var(--oq-accent), 0 0 0 calc(10px / var(--s)) color-mix(in srgb, var(--oq-accent) 22%, transparent), 0 0 0 300vmax rgb(0 0 0 / .5);
+  transition: left 1.05s cubic-bezier(.22, 1, .36, 1), top 1.05s cubic-bezier(.22, 1, .36, 1), width 1.05s cubic-bezier(.22, 1, .36, 1), height 1.05s cubic-bezier(.22, 1, .36, 1), opacity .5s var(--ease); }
+.ring.on { opacity: 1; }
+.tnote { font: 12.5px/1.6 var(--mono); color: var(--ink2); margin: 14px 0 0; text-align: center; }
+
+/* the flip card demo */
+.flipwrap { position: sticky; top: 120px; perspective: 1400px; }
+.flip { all: unset; cursor: pointer; display: block; position: relative; width: min(100%, 440px); aspect-ratio: 1.25; margin: 0 auto; transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.3, 1.35, .5, 1); }
+.flip.over { transform: rotateY(180deg); }
+.flip:focus-visible { outline: 2px solid var(--oq-accent); outline-offset: 6px; border-radius: 26px; }
+.flip .side { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 26px; padding: 26px 28px; box-sizing: border-box; display: flex; flex-direction: column;
+  background: linear-gradient(160deg, #141823, #0d0f15); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09), var(--oq-shadow-3); text-align: left; }
+.flip .back { transform: rotateY(180deg); background: linear-gradient(160deg, #18202c, #0f1219); }
+.fk { display: flex; justify-content: space-between; align-items: center; font: 500 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+.fb { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; letter-spacing: 0; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); color: var(--ink); }
+.fbig { font: 300 clamp(64px, 8vw, 104px)/1 var(--sans); letter-spacing: -.03em; margin-top: auto; }
+.fsub { color: var(--ink2); font-size: 17px; margin-top: 10px; }
+.hours { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: auto; }
+.hours span { border-radius: 14px; padding: 14px 10px; text-align: center; font: 300 30px var(--sans); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
+.hours b { display: block; font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); margin-bottom: 6px; }
+.why { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+
+@media (prefers-reduced-motion: reduce) { .zoom, .ring, .flip { transition: none; } }
+@media (max-width: 900px) {
+  .tgrid { grid-template-columns: 1fr; gap: 0; }
+  .tpin { order: -1; top: 64px; z-index: 3; margin: 0; padding: 10px 0 12px; background: linear-gradient(#000 88%, transparent); }
+  .tsteps { padding: 4svh 0 24svh; }
+  .tstep { min-height: 58svh; justify-content: flex-start; padding-top: 4svh; }
+  .tnote { display: none; }
+  .why { grid-template-columns: 1fr; }
+  .flipwrap { position: static; }
+  .flipwrap .tnote { display: block; }
 }
 </style>
 <noscript><style>.rv { opacity: 1; transform: none; }</style></noscript>
@@ -118,7 +158,7 @@ html.oq-root.oq-night { --oq-accent: #3fc8b0; --oq-on-accent: #04110e; }
 
 <nav class="lnav">
   <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="snap" viewBox="0 0 24 24"><path class="p1" d="m6 8-4 4 4 4"/><path class="p2" d="m14.5 4-5 16"/><path class="p3" d="m18 16 4-4-4-4"/><circle class="k" cx="8" cy="12" r="1"/><circle class="k" cx="16" cy="12" r="1"/></svg></span>omxome</a>
-  <div class="pill"><span class="ind" aria-hidden="true"></span><a href="#distance">Distance</a><a href="#stage">Stage</a><a href="#household">Household</a><a href="#local">Local AI</a><a href="#tablet">Tablet</a><a href="#status">Status</a></div>
+  <div class="pill"><span class="ind" aria-hidden="true"></span><a href="#tour">Tour</a><a href="#stage">Cards</a><a href="#household">Household</a><a href="#local">Local AI</a><a href="#tablet">Tablet</a><a href="#status">Status</a></div>
   <div class="right"><a class="cta" href="#status">Where it stands</a></div>
 </nav>
 
@@ -131,32 +171,42 @@ html.oq-root.oq-night { --oq-accent: #3fc8b0; --oq-on-accent: #04110e; }
     <p class="lede sub rise">omxome turns a Pixel Tablet on the counter into one quiet screen for the whole household. Inside it lives Luma, an assistant you talk to. Luma thinks on the graphics card in your own desktop, so what you say stays in your house.</p>
     <p class="needs rise">Pixel Tablet · a 24 GB graphics card at home · early: in daily use in one kitchen</p>
   </div>
-  <div class="tab rv" aria-label="omxome on the Pixel Tablet, up close">
-    <span class="cam" aria-hidden="true"></span>
-    <div class="scr"><img src="img/omx/tablet-near.jpg" alt="omxome up close on the Pixel Tablet: time and weather and today's checklist on the left; on the right a morning brief with when to leave and a household digest; Luma's chat bar along the bottom"></div>
+</section>
+
+<section id="tour" class="tour" aria-label="A tour of the screen">
+  <div class="tgrid">
+    <div class="tsteps">
+      <article class="tstep now" data-img="far" data-r=""><div class="k">Across the room</div><h2>A clock you can read from the sink.</h2><p>A counter screen is mostly seen from far away, where small text is useless. So the far view shows only the time, the day, three suggestions and four glance cards.</p></article>
+      <article class="tstep" data-img="near" data-r=""><div class="k">Walk up</div><h2>It opens as you come close.</h2><p>Touch it or say "Hey Luma", and the same cards open into a studio you can work with. Step away, and it settles back into the calm view.</p></article>
+      <article class="tstep" data-img="near" data-r="1,1.4,26.6,6.6"><div class="k">Profiles</div><h2>Who's here.</h2><p>The shared household view is the default. Tap to switch to a person, or to a child's safe view.</p></article>
+      <article class="tstep" data-img="near" data-r="29.2,20.4,33.6,66.2"><div class="k">Calendar</div><h2>When to leave, not just when it starts.</h2><p>Luma reads the family calendar and works out when to walk out the door. A ten-minute timer and the route are one tap away.</p></article>
+      <article class="tstep" data-img="near" data-r="1.2,40.9,25.8,45"><div class="k">Checklist</div><h2>Tick it off at the counter.</h2><p>Add things by voice, tick them with a finger. Every card has two buttons: one moves it, the other flips it over to its other side.</p></article>
+      <article class="tstep" data-img="near" data-r="63.9,20.4,33.6,66.2"><div class="k">Household digest</div><h2>The house in three lines.</h2><p>Lights and locks, what the dock is playing, and the brain itself: Luma, a 27B model, with its count of cloud calls. It reads zero.</p></article>
+      <article class="tstep" data-img="near" data-r="29.2,87.6,68.4,9.2"><div class="k">Ask</div><h2>Say "Hey Luma", or tap the orb.</h2><p>The orb glows while she listens and while she talks. Type with Ask when the kitchen is loud. Her answer opens on the stage, as a card you can keep.</p></article>
+      <article class="tstep" data-img="near" data-r="60.2,3.6,37.4,6.6"><div class="k">Nothing hidden</div><h2>Every answer is timed.</h2><p>The first pill shows how long the last answer took, measured step by step. Calm Frame sends the screen back to its far view; Settings picks the layout.</p></article>
+    </div>
+    <div class="tpin">
+      <div class="tab tframe" aria-hidden="true">
+        <span class="cam"></span>
+        <div class="scr"><div class="zoom">
+          <img class="face on" data-img="far" src="img/omx/tablet-far.jpg" alt="">
+          <img class="face" data-img="near" src="img/omx/tablet-near.jpg" alt="">
+          <div class="ring"></div>
+        </div></div>
+      </div>
+      <p class="tnote">Screenshots from our Pixel Tablet. The calendar still shows a sample family.</p>
+    </div>
   </div>
 </section>
 
 <section id="distance" class="center">
   <div class="wrap">
-    <div class="eyebrow rv">Two distances</div>
-    <h2 class="rv">From across the room, a clock. <span class="two">Walk up, and it opens.</span></h2>
-    <p class="lede rv">A screen on the counter is mostly seen from the sink, the table or the doorway. Small text is useless from there, so the far view shows one large clock, the date and four glance cards. When someone comes close, the same cards open into a studio you can work with.</p>
-    <div class="seg rv" role="group" aria-label="Show the screen from">
-      <button type="button" data-d="0" aria-pressed="true">Across the room</button>
-      <button type="button" data-d="1" aria-pressed="false">Up close</button>
-    </div>
-    <div class="tab dist rv">
-      <span class="cam" aria-hidden="true"></span>
-      <div class="scr">
-        <img class="face on" data-d="0" src="img/omx/tablet-far.jpg" alt="Across the room: a large clock, the greeting and date, three suggestions, and four glance cards: leave by, checklist, smart home, speaker">
-        <img class="face" data-d="1" src="img/omx/tablet-near.jpg" alt="Up close: the same cards opened into a studio, with a checklist you can tick and cards you can flip or move" loading="lazy">
-      </div>
-    </div>
+    <div class="eyebrow rv">How it knows you're close</div>
+    <h2 class="rv">Three ways <span class="two">to walk up.</span></h2>
     <div class="cols">
-      <div class="card rv"><div class="k">How it knows · touch</div><h3>Tap anywhere</h3><p>A touch on the far view opens the studio and keeps it open while you use it.</p><div class="tag"><i></i>Working today</div></div>
-      <div class="card rv"><div class="k">How it knows · voice</div><h3>Say "Hey Luma"</h3><p>Luma's orb lights up and listens. Her answer is spoken through the tablet's dock and shown on a card.</p><div class="tag"><i></i>Working today</div></div>
-      <div class="card rv"><div class="k">How it knows · presence</div><h3>A small radar on the wall</h3><p>A $20 Wi-Fi presence sensor tells omxome someone is within arm's reach. Step back, and twenty seconds later it settles into the calm view.</p><div class="tag soon"><i></i>Supported in the app · sensor not yet installed</div></div>
+      <div class="card rv"><div class="k">Touch</div><h3>Tap anywhere</h3><p>A touch on the far view opens the studio and keeps it open while you use it.</p><div class="tag"><i></i>Working today</div></div>
+      <div class="card rv"><div class="k">Voice</div><h3>Say "Hey Luma"</h3><p>Luma's orb lights up and listens. Her answer is spoken through the tablet's dock and shown on a card.</p><div class="tag"><i></i>Working today</div></div>
+      <div class="card rv"><div class="k">Presence</div><h3>A small radar on the wall</h3><p>A $20 Wi-Fi presence sensor tells omxome someone is within arm's reach. Step back, and twenty seconds later it settles into the calm view.</p><div class="tag soon"><i></i>Supported in the app · sensor not yet installed</div></div>
     </div>
   </div>
 </section>
@@ -168,13 +218,27 @@ html.oq-root.oq-night { --oq-accent: #3fc8b0; --oq-on-accent: #04110e; }
     <p class="lede rv">Most assistants answer in a chat that scrolls away. A kitchen needs the opposite: the timer, the list and the time to leave should still be there when you look back. So in omxome every answer is a card, and every card has a place.</p>
     <div class="why">
       <ol>
-        <li class="rv"><b>One stage in the middle</b><span>The middle is for what matters now. When Luma explains something, she takes the stage, shows it, then gives the space back to your cards.</span></li>
-        <li class="rv"><b>Always on the left</b><span>Things you want in view all the time: the speaker, the tablet, a note. Drag a card there to pin it.</span></li>
-        <li class="rv"><b>Live on the right</b><span>Cards that keep themselves up to date: the weather, a timer, when to leave. Ask about something once and you can keep it as a live card.</span></li>
-        <li class="rv"><b>Cards move like water</b><span>A card grows out of where you touched it and folds back into it. Nothing jumps; every move follows one soft spring, and you can flip a card to see its other side.</span></li>
-        <li class="rv"><b>Your layout, your choice</b><span>Adaptive (far and near), Ambient, Studio, or the three-column Counter shown here. Switch any time in Settings.</span></li>
+        <li class="rv"><b>The stage is the big panel</b><span>Morning Brief, Conversation and Notes live there. When Luma answers, the answer lands on the stage as a card you can use, not as a line of text.</span></li>
+        <li class="rv"><b>Glance cards beside it</b><span>The time and weather and today's checklist sit to the side, where your eye goes first.</span></li>
+        <li class="rv"><b>Flip a card for its other side</b><span>The weather turns over to the hours ahead, the checklist to a pinned note, when-to-leave to the route. Tap the card here to try it.</span></li>
+        <li class="rv"><b>Move a card, and it stays moved</b><span>Swap cards around; omxome remembers your order.</span></li>
+        <li class="rv"><b>Cards move like water</b><span>A card grows out of where you touched it and folds back into it. Nothing jumps; every move follows one soft spring.</span></li>
       </ol>
-      <div class="tab rv"><span class="cam" aria-hidden="true"></span><div class="scr"><img src="img/omx/tablet-counter.jpg" alt="The Counter layout on the Pixel Tablet: Always on the left with the speaker and tablet, a stage with a large clock in the middle, and live weather, to-do, timer and music cards on the right" loading="lazy"></div></div>
+      <div class="flipwrap rv">
+        <button type="button" class="flip" aria-label="Flip the card">
+          <span class="side front">
+            <span class="fk">Time &amp; weather <span class="fb">↻</span></span>
+            <span class="fbig">7:42</span>
+            <span class="fsub">Partly cloudy · 50°</span>
+          </span>
+          <span class="side back">
+            <span class="fk">Hourly forecast <span class="fb">↺</span></span>
+            <span class="hours"><span><b>8 am</b>51°</span><span><b>11 am</b>56°</span><span><b>2 pm</b>58°</span><span><b>5 pm</b>54°</span></span>
+            <span class="fsub">Dry until evening</span>
+          </span>
+        </button>
+        <p class="tnote">An illustration of one card, drawn in the app's style.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -270,16 +334,33 @@ html.oq-root.oq-night { --oq-accent: #3fc8b0; --oq-on-accent: #04110e; }
 <script src="omxqua/src/omxqua.js"></script>
 <script src="site.js"></script>
 <script>
-// far / near: the buttons swap the face; until someone touches them, the page walks up and back on its own while in view
+// the tour: the step nearest the middle of the screen picks the picture and the part to zoom to
 (() => {
-  const box = document.querySelector(".dist"), btns = [...document.querySelectorAll(".seg button")], faces = [...box.querySelectorAll(".face")];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let d = 0, auto = !reduce, t = null, seen = false;
-  const show = k => { d = k; faces.forEach(f => f.classList.toggle("on", +f.dataset.d === k)); btns.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.d === k))); };
-  const tick = () => { if (auto && seen) show(1 - d); t = setTimeout(tick, d ? 5200 : 3600); };
-  btns.forEach(b => b.addEventListener("click", () => { auto = false; show(+b.dataset.d); }));
-  new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; })).observe(box);
-  t = setTimeout(tick, 3600);
+  const steps = [...document.querySelectorAll(".tstep")], zoom = document.querySelector(".zoom"), ring = zoom.querySelector(".ring"),
+        faces = [...zoom.querySelectorAll(".face")];
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  let cur = -1;
+  const go = i => {
+    if (i === cur) return; cur = i;
+    const st = steps[i]; steps.forEach(s => s.classList.toggle("now", s === st));
+    faces.forEach(f => f.classList.toggle("on", f.dataset.img === st.dataset.img));
+    const r = st.dataset.r ? st.dataset.r.split(",").map(Number) : null;
+    if (!r) { zoom.style.transform = "translate(0%, 0%) scale(1)"; zoom.style.setProperty("--s", 1); ring.classList.remove("on"); return; }
+    const [x, y, w, h] = r, s = Math.min(78 / w, 78 / h, 2.4), cx = x + w / 2, cy = y + h / 2;
+    const X = clamp(50 - cx * s, 100 - 100 * s, 0), Y = clamp(50 - cy * s, 100 - 100 * s, 0);
+    zoom.style.transform = `translate(${X}%, ${Y}%) scale(${s})`; zoom.style.setProperty("--s", s);
+    Object.assign(ring.style, { left: x + "%", top: y + "%", width: w + "%", height: h + "%" }); ring.classList.add("on");
+  };
+  const pick = () => { const mid = innerHeight * (innerWidth > 900 ? .5 : .72); let best = 0, d = 1e9;
+    steps.forEach((s, i) => { const b = s.getBoundingClientRect(), m = Math.abs((b.top + b.bottom) / 2 - mid); if (m < d) { d = m; best = i; } }); go(best); };
+  let q = false; addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; pick(); }); } }, { passive: true });
+  addEventListener("resize", pick); go(0);
+
+  // the flip card: turns on its own while in view until someone taps it
+  const flip = document.querySelector(".flip"); let auto = !matchMedia("(prefers-reduced-motion: reduce)").matches, seen = false;
+  flip.addEventListener("click", () => { auto = false; flip.classList.toggle("over"); });
+  new IntersectionObserver(es => es.forEach(e => seen = e.isIntersecting), { threshold: .5 }).observe(flip);
+  setInterval(() => { if (auto && seen) flip.classList.toggle("over"); }, 3200);
 })();
 </script>
 </body>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" class="oq-root oq-night oq-family-dev">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omxome · a calm screen for the kitchen counter</title>
+<meta name="description" content="omxome turns a Pixel Tablet on the kitchen counter into a calm screen for the household, with Luma inside: an assistant that thinks on the graphics card in your own desktop.">
+<meta property="og:title" content="omxome: a calm screen for the kitchen counter">
+<meta property="og:image" content="https://omxlabs.tech/omxcode/img/omx/tablet-near.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="omxqua/src/fonts.css">
+<link rel="stylesheet" href="omxqua/src/tokens.css">
+<link rel="stylesheet" href="omxqua/src/components.css">
+<link rel="stylesheet" href="site.css">
+<!-- Draft (2026-12-10): the tablet cover. Owner: explain the interface's reasoning slowly; local AI streamed from the desktop GPU;
+     the stage and cards; profiles; far/near presence; the Pixel Tablet; say what is still being built. Not linked from anywhere yet. -->
+<style>
+/* the omxome accent: Luma's teal, replacing the site's coral on this page only */
+html.oq-root.oq-night { --oq-accent: #3fc8b0; --oq-on-accent: #04110e; }
+.ohero { padding-top: 40px; padding-bottom: 30px; text-align: center; }
+.ohero h1 { font-size: clamp(68px, 9.6vw, 132px); margin-top: 8px; }
+.ohero .eyebrow { justify-content: center; }
+.ohero .lede { max-width: 780px; margin: 14px auto 0; }
+.ohero .lede.sub { max-width: 860px; margin-top: 14px; font-size: clamp(16.5px, 1.45vw, 20px); line-height: 1.5; }
+.needs { font: 12.5px/1.6 var(--mono); color: var(--ink2); margin: 14px 0 0; }
+
+/* the tablet: a device frame around a real screenshot from the Pixel */
+.tab { position: relative; margin: 34px auto 0; max-width: 1080px; padding: 14px; border-radius: 34px; background: #16171b;
+  box-shadow: var(--oq-shadow-4), 0 0 0 1px var(--line), inset 0 0 0 1px rgb(255 255 255 / .04); }
+.tab .scr { position: relative; aspect-ratio: 1600 / 1000; border-radius: 20px; overflow: hidden; background: #07080b; }
+.tab .scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.tab .cam { position: absolute; top: 50%; left: 6px; width: 4px; height: 4px; border-radius: 50%; background: #2a2c31; translate: 0 -50%; }
+
+/* two distances: the same screen, far and near; the near face grows in on the spring */
+.dist .face { opacity: 0; scale: .985; transition: opacity .26s var(--ease), scale .26s var(--ease); }
+.dist .face.on { opacity: 1; scale: 1; transition: opacity .42s var(--ease) .16s, scale .7s var(--oq-spring, var(--ease)) .16s; }
+.seg { display: inline-flex; gap: 2px; padding: 4px; margin-top: 30px; border-radius: 999px; background: var(--oq-surface-1); box-shadow: 0 0 0 1px var(--line); }
+.seg button { all: unset; cursor: pointer; font: 500 15px var(--sans); color: var(--ink2); padding: 10px 18px; min-height: 44px; box-sizing: border-box;
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; transition: background .2s var(--ease), color .2s var(--ease), scale .2s var(--ease); }
+.seg button:active { scale: .96; }
+.seg button[aria-pressed="true"] { color: var(--ink); background: color-mix(in srgb, var(--oq-accent) 18%, var(--oq-surface-2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--oq-accent) 45%, transparent); }
+.seg button:focus-visible { outline: 2px solid var(--oq-accent); outline-offset: 2px; }
+
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 40px; text-align: left; }
+.cols.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { border-radius: 22px; padding: 24px 24px 26px; background: var(--oq-surface-1); box-shadow: 0 0 0 1px var(--line); }
+.card .k { font: 600 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--word); }
+.card h3 { font: 700 24px/1.15 var(--display); letter-spacing: -.025em; margin-top: 10px; }
+.card p { color: var(--ink2); font-size: 16px; line-height: 1.55; margin: 10px 0 0; text-wrap: pretty; }
+.tag { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); }
+.tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--oq-ok, #3ccf6e); }
+.tag.soon i { background: var(--soon, #f5a623); }
+
+/* the reasoning: a slow, numbered read beside the counter shot */
+.why { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; text-align: left; margin-top: 46px; }
+.why ol { list-style: none; counter-reset: w; margin: 0; padding: 0; }
+.why li { counter-increment: w; padding: 0 0 26px 52px; position: relative; }
+.why li::before { content: counter(w); position: absolute; left: 0; top: 2px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  font: 600 14px var(--mono); color: var(--word); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--oq-accent) 50%, transparent); }
+.why li b { display: block; font: 650 20px/1.25 var(--sans); letter-spacing: -.015em; color: var(--ink); }
+.why li span { display: block; color: var(--ink2); font-size: 16.5px; line-height: 1.55; margin-top: 6px; }
+.why .tab { margin: 0; padding: 10px; border-radius: 26px; position: sticky; top: 96px; }
+.why .tab .scr { border-radius: 16px; }
+
+/* profiles, drawn as the app's own picker rows */
+.who { max-width: 620px; margin: 40px auto 0; text-align: left; border-radius: 22px; padding: 10px; background: var(--oq-surface-1); box-shadow: 0 0 0 1px var(--line); }
+.who .row { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 14px; border-radius: 14px; }
+.who .row.on { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--oq-accent) 70%, transparent); background: color-mix(in srgb, var(--oq-accent) 6%, transparent); }
+.who .av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 600 14px var(--sans); background: var(--oq-surface-2); }
+.who .nm { font: 600 17px var(--sans); }
+.who .ds { color: var(--ink2); font-size: 14.5px; margin-top: 2px; }
+.who .bd { font: 600 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; border-radius: 8px; background: var(--oq-surface-2); color: var(--ink2); }
+.who .bd.kid { color: #f59a3c; background: color-mix(in srgb, #f59a3c 14%, transparent); }
+
+/* the house: tablet and desktop, with the voice travelling between them */
+.house { display: grid; grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr); align-items: center; gap: 0; margin-top: 46px; text-align: left; }
+.house .card ul { margin: 12px 0 0; padding: 0; list-style: none; color: var(--ink2); font-size: 15.5px; line-height: 1.5; }
+.house .card li { padding: 7px 0; border-top: 1px solid var(--line); }
+.house .card li:first-child { border-top: 0; }
+.wire { position: relative; height: 92px; }
+.wire::before, .wire::after { content: ""; position: absolute; left: 10px; right: 10px; height: 2px; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--oq-accent) 70%, transparent) 0 10px, transparent 10px 20px); background-size: 40px 2px; }
+.wire::before { top: 30px; animation: flow 1.6s linear infinite; }
+.wire::after { top: 58px; animation: flow 1.6s linear infinite reverse; opacity: .55; }
+.wire span { position: absolute; left: 0; right: 0; text-align: center; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
+.wire .a { top: 6px; } .wire .b { top: 68px; }
+@keyframes flow { to { background-position: 40px 0; } }
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.nums div { border-radius: 18px; padding: 18px 18px 20px; text-align: left; box-shadow: 0 0 0 1px var(--line); }
+.nums b { display: block; font: 750 34px/1 var(--display); letter-spacing: -.035em; }
+.nums span { display: block; color: var(--ink2); font-size: 14px; line-height: 1.4; margin-top: 8px; }
+.fine-note { font: 13px/1.65 var(--mono); color: var(--ink2); margin: 22px auto 0; max-width: 760px; }
+
+/* where it stands */
+.stand ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.stand li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); color: var(--ink2); font-size: 16px; line-height: 1.45; }
+.stand li:first-child { border-top: 0; }
+.stand li i { width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; background: var(--oq-ok, #3ccf6e); }
+.stand .soon li i { background: var(--soon, #f5a623); }
+.stand li b { color: var(--ink); font-weight: 600; }
+
+.f-links { display: inline-flex; gap: 18px; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .dist .face, .dist .face.on { transition: none; scale: 1; } .wire::before, .wire::after { animation: none; } }
+@media (max-width: 900px) {
+  .cols, .cols.two, .why { grid-template-columns: 1fr; }
+  .why .tab { position: static; order: -1; }
+  .house { grid-template-columns: 1fr; }
+  .wire { height: 70px; transform: rotate(90deg); width: 70px; margin: 0 auto; }
+  .wire span { display: none; }
+  .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tab { padding: 8px; border-radius: 22px; } .tab .scr { border-radius: 14px; }
+}
+</style>
+<noscript><style>.rv { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+
+<nav class="lnav">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="snap" viewBox="0 0 24 24"><path class="p1" d="m6 8-4 4 4 4"/><path class="p2" d="m14.5 4-5 16"/><path class="p3" d="m18 16 4-4-4-4"/><circle class="k" cx="8" cy="12" r="1"/><circle class="k" cx="16" cy="12" r="1"/></svg></span>omxome</a>
+  <div class="pill"><span class="ind" aria-hidden="true"></span><a href="#distance">Distance</a><a href="#stage">Stage</a><a href="#household">Household</a><a href="#local">Local AI</a><a href="#tablet">Tablet</a><a href="#status">Status</a></div>
+  <div class="right"><a class="cta" href="#status">Where it stands</a></div>
+</nav>
+
+<main>
+<section class="ohero">
+  <div class="wrap">
+    <div class="eyebrow rise"><span>A screen for the kitchen counter</span></div>
+    <h1 class="rise" data-words data-step="0" data-d0="120">omxome</h1>
+    <p class="lede rise"><span data-words data-step="45" data-d0="380">Calm from across the room.</span> <span class="two" data-words data-step="35" data-d0="620">Useful up close.</span></p>
+    <p class="lede sub rise">omxome turns a Pixel Tablet on the counter into one quiet screen for the whole household. Inside it lives Luma, an assistant you talk to. Luma thinks on the graphics card in your own desktop, so what you say stays in your house.</p>
+    <p class="needs rise">Pixel Tablet · a 24 GB graphics card at home · early: in daily use in one kitchen</p>
+  </div>
+  <div class="tab rv" aria-label="omxome on the Pixel Tablet, up close">
+    <span class="cam" aria-hidden="true"></span>
+    <div class="scr"><img src="img/omx/tablet-near.jpg" alt="omxome up close on the Pixel Tablet: time and weather and today's checklist on the left; on the right a morning brief with when to leave and a household digest; Luma's chat bar along the bottom"></div>
+  </div>
+</section>
+
+<section id="distance" class="center">
+  <div class="wrap">
+    <div class="eyebrow rv">Two distances</div>
+    <h2 class="rv">From across the room, a clock. <span class="two">Walk up, and it opens.</span></h2>
+    <p class="lede rv">A screen on the counter is mostly seen from the sink, the table or the doorway. Small text is useless from there, so the far view shows one large clock, the date and four glance cards. When someone comes close, the same cards open into a studio you can work with.</p>
+    <div class="seg rv" role="group" aria-label="Show the screen from">
+      <button type="button" data-d="0" aria-pressed="true">Across the room</button>
+      <button type="button" data-d="1" aria-pressed="false">Up close</button>
+    </div>
+    <div class="tab dist rv">
+      <span class="cam" aria-hidden="true"></span>
+      <div class="scr">
+        <img class="face on" data-d="0" src="img/omx/tablet-far.jpg" alt="Across the room: a large clock, the greeting and date, three suggestions, and four glance cards: leave by, checklist, smart home, speaker">
+        <img class="face" data-d="1" src="img/omx/tablet-near.jpg" alt="Up close: the same cards opened into a studio, with a checklist you can tick and cards you can flip or move" loading="lazy">
+      </div>
+    </div>
+    <div class="cols">
+      <div class="card rv"><div class="k">How it knows · touch</div><h3>Tap anywhere</h3><p>A touch on the far view opens the studio and keeps it open while you use it.</p><div class="tag"><i></i>Working today</div></div>
+      <div class="card rv"><div class="k">How it knows · voice</div><h3>Say "Hey Luma"</h3><p>Luma's orb lights up and listens. Her answer is spoken through the tablet's dock and shown on a card.</p><div class="tag"><i></i>Working today</div></div>
+      <div class="card rv"><div class="k">How it knows · presence</div><h3>A small radar on the wall</h3><p>A $20 Wi-Fi presence sensor tells omxome someone is within arm's reach. Step back, and twenty seconds later it settles into the calm view.</p><div class="tag soon"><i></i>Supported in the app · sensor not yet installed</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="stage" class="center">
+  <div class="wrap">
+    <div class="eyebrow rv">Everything is a card on a stage</div>
+    <h2 class="rv">Answers that stay <span class="two">where you left them.</span></h2>
+    <p class="lede rv">Most assistants answer in a chat that scrolls away. A kitchen needs the opposite: the timer, the list and the time to leave should still be there when you look back. So in omxome every answer is a card, and every card has a place.</p>
+    <div class="why">
+      <ol>
+        <li class="rv"><b>One stage in the middle</b><span>The middle is for what matters now. When Luma explains something, she takes the stage, shows it, then gives the space back to your cards.</span></li>
+        <li class="rv"><b>Always on the left</b><span>Things you want in view all the time: the speaker, the tablet, a note. Drag a card there to pin it.</span></li>
+        <li class="rv"><b>Live on the right</b><span>Cards that keep themselves up to date: the weather, a timer, when to leave. Ask about something once and you can keep it as a live card.</span></li>
+        <li class="rv"><b>Cards move like water</b><span>A card grows out of where you touched it and folds back into it. Nothing jumps; every move follows one soft spring, and you can flip a card to see its other side.</span></li>
+        <li class="rv"><b>Your layout, your choice</b><span>Adaptive (far and near), Ambient, Studio, or the three-column Counter shown here. Switch any time in Settings.</span></li>
+      </ol>
+      <div class="tab rv"><span class="cam" aria-hidden="true"></span><div class="scr"><img src="img/omx/tablet-counter.jpg" alt="The Counter layout on the Pixel Tablet: Always on the left with the speaker and tablet, a stage with a large clock in the middle, and live weather, to-do, timer and music cards on the right" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="household" class="center">
+  <div class="wrap">
+    <div class="eyebrow rv">Profiles</div>
+    <h2 class="rv">One tablet, <span class="two">the whole household.</span></h2>
+    <p class="lede rv">The counter is shared, so the default view belongs to the house. Each person can switch to their own view, and children get a safe one.</p>
+    <div class="who rv" role="list" aria-label="Who is asking">
+      <div class="row on" role="listitem"><div class="av">HO</div><div><div class="nm">Household</div><div class="ds">The shared counter view</div></div><span class="bd">Counter</span></div>
+      <div class="row" role="listitem"><div class="av">A</div><div><div class="nm">A parent</div><div class="ds">Their calendar, their mail, and approvals that ask first</div></div><span class="bd">Adult</span></div>
+      <div class="row" role="listitem"><div class="av">K</div><div><div class="nm">A child</div><div class="ds">Lights and timers yes; private mail and anything risky no</div></div><span class="bd kid">Kid-Guard</span></div>
+    </div>
+    <p class="fine-note rv">Today you pick who is asking with a tap. Telling voices apart on its own is being tested.</p>
+  </div>
+</section>
+
+<section id="local" class="center">
+  <div class="wrap">
+    <div class="eyebrow rv">Local AI, streamed from your desk</div>
+    <h2 class="rv">The tablet listens. <span class="two">Your desktop thinks.</span></h2>
+    <p class="lede rv">A tablet can't run a large model, and it shouldn't send your kitchen to a data centre either. So the tablet does the listening, speaking and drawing, and the thinking happens on the desktop down the hall, over your home Wi-Fi.</p>
+    <div class="house">
+      <div class="card rv"><div class="k">On the counter · Pixel Tablet</div><h3>Ears, voice and screen</h3>
+        <ul><li>Hears "Hey Luma" and notices when you start and stop talking</li><li>Draws every card and gesture on its own graphics chip</li><li>Plays answers through the charging dock's speaker</li><li>Keeps the last values on screen if the Wi-Fi drops</li></ul></div>
+      <div class="wire rv" aria-hidden="true"><span class="a">your voice</span><span class="b">her answer</span></div>
+      <div class="card rv"><div class="k">At your desk · one RTX 3090</div><h3>The brain</h3>
+        <ul><li>Turns speech into text</li><li>Thinks with a 27-billion-parameter open model (Qwen)</li><li>Speaks the answer back in Luma's voice</li><li>Looks things up on the web only when you ask about live facts</li></ul></div>
+    </div>
+    <div class="nums">
+      <div class="rv"><b>0</b><span>cloud calls: shown on the tablet as a running count</span></div>
+      <div class="rv"><b>43</b><span>tokens a second from the model on one 3090</span></div>
+      <div class="rv"><b>0.9 s</b><span>from you stopping to her starting, in our lab test</span></div>
+      <div class="rv"><b>230 ms</b><span>for her to stop when you talk over her</span></div>
+    </div>
+    <p class="fine-note rv">Measured on our own 3090. On the tablet today a spoken turn that uses tools can take several seconds; making every turn feel like the lab number is the current work.</p>
+  </div>
+</section>
+
+<section id="tablet" class="center">
+  <div class="wrap">
+    <div class="eyebrow rv">Made for one tablet first</div>
+    <h2 class="rv">The Pixel Tablet, <span class="two">turned into a counter screen.</span></h2>
+    <p class="lede rv">We run our own Linux on the Google Pixel Tablet. It starts straight into omxome, with no app grid and no lock screen to get past, and it sits on its speaker dock all day.</p>
+    <div class="cols">
+      <div class="card rv"><div class="k">Drawn on the tablet's GPU</div><h3>Smooth, measured</h3><p>omxome is built with omxcode, our app framework. We time every animation on the tablet itself: a card growing onto the stage went from stalls of 100–170 ms to under 50 ms.</p></div>
+      <div class="card rv"><div class="k">Wakes up for your finger</div><h3>Fast when touched</h3><p>A touch raises the tablet's processor speed for a moment, then lets it rest again, so it stays cool on the counter.</p></div>
+      <div class="card rv"><div class="k">Never a blank screen</div><h3>Comes back by itself</h3><p>If omxome stops, it is back on screen in about two seconds. Apps opened from it, like the browser, close back to it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="status" class="center stand">
+  <div class="wrap">
+    <div class="eyebrow rv">Where it stands</div>
+    <h2 class="rv">Early, and honest <span class="two">about it.</span></h2>
+    <p class="lede rv">omxome runs in our own kitchen every day. Here is what works there now, and what we are building next.</p>
+    <div class="cols two">
+      <div class="card rv"><div class="k">Working today</div>
+        <ul>
+          <li><i></i><span><b>Far and near views</b>, opened by touch or voice</span></li>
+          <li><i></i><span><b>Cards</b> you pin, keep live, flip and move</span></li>
+          <li><i></i><span><b>Luma on your own 3090</b>, with no cloud calls</span></li>
+          <li><i></i><span><b>Timers, the checklist and the weather</b></span></li>
+          <li><i></i><span><b>Web search</b> for live facts, asking before it acts afterwards</span></li>
+          <li><i></i><span><b>Profiles</b>, including Kid-Guard</span></li>
+        </ul></div>
+      <div class="card soon rv"><div class="k" style="color:var(--soon)">Being built</div>
+        <ul>
+          <li><i></i><span><b>Your own calendar</b>: the link is ready; the tablet still shows a sample family</span></li>
+          <li><i></i><span><b>Searching your own mail</b>, kept on your desktop</span></li>
+          <li><i></i><span><b>Lights and locks</b> through Home Assistant</span></li>
+          <li><i></i><span><b>A shared shopping list</b></span></li>
+          <li><i></i><span><b>The presence sensor</b> on the wall</span></li>
+          <li><i></i><span><b>Faster spoken turns</b> on the tablet</span></li>
+          <li><i></i><span><b>Reaching home</b> from outside the house</span></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fine">
+      <span>omxome · MIT licence · Pixel is a trademark of Google. omxome is an independent project, not affiliated with or endorsed by Google.</span>
+      <span class="f-links"><a href="index.html">omxcode</a><a href="https://omxlabs.tech">omxlabs</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="omxqua/src/omxqua.js"></script>
+<script src="site.js"></script>
+<script>
+// far / near: the buttons swap the face; until someone touches them, the page walks up and back on its own while in view
+(() => {
+  const box = document.querySelector(".dist"), btns = [...document.querySelectorAll(".seg button")], faces = [...box.querySelectorAll(".face")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let d = 0, auto = !reduce, t = null, seen = false;
+  const show = k => { d = k; faces.forEach(f => f.classList.toggle("on", +f.dataset.d === k)); btns.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.d === k))); };
+  const tick = () => { if (auto && seen) show(1 - d); t = setTimeout(tick, d ? 5200 : 3600); };
+  btns.forEach(b => b.addEventListener("click", () => { auto = false; show(+b.dataset.d); }));
+  new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; })).observe(box);
+  t = setTimeout(tick, 3600);
+})();
+</script>
+</body>
+</html>

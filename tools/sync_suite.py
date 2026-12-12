@@ -86,7 +86,7 @@ clean_dir(dst_code)
 public_top_files = [
     "index.html", "agents.html", "components.html", "how.html", "models.html",
     "omxconsole.html", "omxome.html", "omxplorer.html", "start.html", "tasks.html",
-    "why.html", "why-details.html", "site.css", "site.js", "llms.txt",
+    "why.html", "why-details.html", "site.css", "site.js", "projects.css", "projects.js", "llms.txt",
 ]
 for fn in public_top_files:
     f = OMXCODE / fn

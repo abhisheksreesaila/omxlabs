@@ -29,6 +29,20 @@ class DemoEvidence(unittest.TestCase):
         self.assertEqual(db.execute("SELECT * FROM fleet WHERE episode='F00118'").fetchone(),
                          ("F00118", 0, 1, 0, 0))
 
+    def test_episode_replay(self):
+        trace = json.loads((SITE / "omxplorer/grip-v1/trace.json").read_text())
+        self.assertEqual(trace["fps"], 15)
+        self.assertEqual(len(trace["gripper"]), 244)
+        self.assertEqual(trace["events"], [{"frame": 80, "event": "close"},
+                                           {"frame": 203, "event": "open"}])
+        self.assertEqual(trace["gripper"][190:193], [0.97357, 0.96476, 0.91189])
+        self.assertLess(trace["gripper"][203], 0.1)
+
+    def test_shared_project_menu(self):
+        for asset in ["projects.js", "projects.css"]:
+            for app in ["omxcore", "omxcode"]:
+                self.assertEqual((SITE / app / asset).read_bytes(), (SITE / "assets" / asset).read_bytes())
+
     def test_settings_tools(self):
         trace = json.loads((SITE / "omxcode/img/host/trace.json").read_text())
         before, opened, closed = [set(step["tools"]) for step in trace["screens"]]

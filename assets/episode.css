@@ -1,0 +1,53 @@
+.hero .hrow { max-width: 1260px; gap: clamp(28px,5vw,80px); }
+.hero h1 { font-size: clamp(40px,4.45vw,66px); line-height: 1.03; }
+.hero .phrases > span { white-space: normal; }
+.hero .hrow .lede { max-width: 36ch; line-height: 1.5; text-wrap: pretty; }
+.hero.px-plorer { padding-block: clamp(42px,5vw,82px); }
+.hero .hrow .ctas { gap: 14px; }
+.hero .webnote { margin-top: 22px; max-width: 41ch; }
+.hero .hcap { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; margin: 12px 0 0; }
+.hcap .tease, .hcap .also2 { color: var(--ink); font: 500 14px/1.6 var(--sans); text-decoration: none; margin: 0; padding: 6px 0; }
+.hcap a:hover { text-decoration: underline; text-underline-offset: 4px; }
+#episode { margin: 0; padding: 10px; background: #111614; border: 1px solid #303934; border-radius: 22px; box-shadow: 0 24px 80px #0006; }
+#episode video { width: 100%; aspect-ratio: 16/9; display: block; border-radius: 13px; }
+#episode .readings { padding: 16px 9px 6px; }
+#episode .meter { display: flex; align-items: center; justify-content: space-between; font: 500 14px var(--mono); color: #b3bfb7; }
+#episode output { color: var(--px); }
+#episode time { color: var(--ink); }
+#episode .signal { position: relative; margin: 10px 7px 14px; }
+#episode svg { display: block; width: 100%; height: 56px; background: repeating-linear-gradient(90deg,#ffffff0a 0 1px,transparent 1px 10%); border-block: 1px solid #ffffff12; }
+#episode polyline { stroke: var(--px); fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+#episode .signal::before, #episode .signal::after { position: absolute; left: var(--point); content: ""; background: white; transform: translateX(-50%); }
+#episode .signal::before { width: 2px; height: 100%; }
+#episode .signal::after { bottom: -5px; width: 12px; height: 12px; border-radius: 50%; }
+#episode input { position: absolute; inset: 0 -7px; width: calc(100% + 14px); height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+#episode .signal:focus-within { outline: 2px solid var(--px); outline-offset: 3px; }
+#episode .jumps { display: flex; gap: 6px; align-items: center; }
+#episode button { color: var(--ink); background: transparent; cursor: pointer; font: 550 14px/1 var(--sans); border: 1px solid transparent; padding: 0 14px; min-height: 40px; border-radius: 20px; }
+#episode button:hover, #episode button[aria-pressed=true] { color: var(--px); background: #203329; }
+#episode button.play-clip { background: var(--ink); color: #101413; min-width: 78px; margin-right: auto; }
+#episode .clip-error { padding: 12px; font-size: 15px; }
+@media(max-width: 960px) {
+  .hero .hrow { grid-template-columns: minmax(0,1fr); max-width: 680px; }
+  .hero .webnote { max-width: 60ch; margin-top: 14px; }
+  .hero .hrow .lede { max-width: 54ch; }
+}
+@media(max-width: 560px) {
+  .hero.px-plorer { padding: 34px 18px; }
+  .hero h1 { font-size: clamp(35px,9vw,45px); }
+  .hero .hrow .ctas { margin-top: 20px; }
+  .hero .webnote { font-size: 14px; }
+  #episode { padding: 6px; border-radius: 18px; }
+  #episode .readings { padding: 14px 5px 3px; }
+  #episode .meter { font-size: 12px; }
+  #episode .jumps { gap: 0; justify-content: space-between; }
+  #episode button { padding: 0 7px; font-size: 13px; }
+  #episode button.play-clip { min-width: 54px; margin: 0; }
+  .hcap .tease,.hcap .also2 { font-size: 13px; }
+}
+.cover-nav { display: flex; justify-content: space-between; align-items: center; position: sticky; z-index: 50; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 24px; }
+.cover-nav > div { display: flex; gap: 28px; }
+.cover-nav > div a { color: var(--ink2); text-decoration: none; font: 500 14px var(--sans); }
+.cover-nav > div a:hover { color: var(--ink); }
+.cover-nav .cta { height: 36px; padding-inline: 18px; font-size: 14px; }
+@media(max-width:780px) { .cover-nav { padding: 8px 16px; } .cover-nav > div { display: none; } }

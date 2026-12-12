@@ -199,33 +199,51 @@ a.layer:hover { transform: translateX(4px); box-shadow: 0 0 0 1px color-mix(in s
 #query .downloads{display:flex;gap:12px 24px;flex-wrap:wrap;margin-top:20px;font-size:15px}
 #query summary{cursor:pointer}#query details{padding-block:18px;border-block:1px solid var(--line)}
 @media(max-width:800px){#query .evidence{display:block}#query pre{font-size:12px;padding:14px;white-space:pre-wrap}#query .downloads{font-size:14px}}
-.hero .tease video{aspect-ratio:16/9;object-fit:cover}
-</style></head>
-<body id="top">
+</style>
+<link rel="stylesheet" href="assets/episode.css">
+<script defer src="assets/episode.js"></script>
+<link rel="stylesheet" href="assets/projects.css">
+<script defer src="assets/projects.js"></script>
+</head>
+<body data-project="omxplorer" id="top">
 <!-- tile icons: Lucide v0.460.0, ISC licence, lucide.dev --><svg class="icsprite" aria-hidden="true" style="display:none"><symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></symbol><symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" /><path d="m6.2 5.3 3.1 3.9" /><path d="m12.4 3.4 3.1 4" /><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2" /><rect width="6" height="6" x="9" y="9" rx="1" /><path d="M15 2v2" /><path d="M15 20v2" /><path d="M2 15h2" /><path d="M2 9h2" /><path d="M20 15h2" /><path d="M20 9h2" /><path d="M9 2v2" /><path d="M9 20v2" /></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /><path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-package-check" viewBox="0 0 24 24"><path d="m16 16 2 2 4-4" /><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol><symbol id="i-scan-face" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><path d="M9 9h.01" /><path d="M15 9h.01" /></symbol><symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="3" /><path d="m16 16-1.9-1.9" /></symbol><symbol id="i-scan-text" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 8h8" /><path d="M7 12h10" /><path d="M7 16h6" /></symbol><symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18" /><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /></symbol><symbol id="i-tags" viewBox="0 0 24 24"><path d="m15 5 6.3 6.3a2.4 2.4 0 0 1 0 3.4L17 19" /><path d="M9.586 5.586A2 2 0 0 0 8.172 5H3a1 1 0 0 0-1 1v5.172a2 2 0 0 0 .586 1.414L8.29 18.29a2.426 2.426 0 0 0 3.42 0l3.58-3.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="6.5" cy="9.5" r=".5" fill="currentColor" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol></svg>
-<nav class="top" data-cta="Download" data-cta-href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app" data-gh="https://github.com/abhisheksreesaila/omxcode"></nav>
+<nav class="cover-nav" aria-label="omxplorer">
+  <a class="project-brand" href="./">omxplorer</a>
+  <div><a href="#query">Fleet query</a><a href="#numbers">Benchmarks</a><a href="how.html">How it works</a></div>
+  <a class="cta" href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download</a></nav>
 
 <!-- 1 · what it is -->
 <section class="hero px-plorer"><canvas class="wave" aria-hidden="true"></canvas><div class="wrap hrow">
   <div class="intro">
     <div class="kick">omxplorer · Robotics workbench</div>
     <h1 class="rise phrases"><span>Why did the robot</span> <span class="two">drop the shirt?</span></h1>
-    <p class="lede">Freeze the video at 12.73 seconds. The gripper opens above the box. Check the sensor trace, then look for signs of grip trouble across thousands of runs.</p>
-    <div class="ctas"><a class="cta" href="https://app.omxlabs.tech/">Inspect the failed run</a><a class="btn2" href="#query">See the query ↓</a></div>
-    <p class="webnote">The browser uses a 5,000-run CPU sample. <a href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download for Linux</a> to explore all 63,344 DROID runs on an NVIDIA GPU.</p>
+    <p class="lede">At 12.73 seconds, the gripper starts to open. Drag the white line to see what happened, then look for similar failures across the fleet.</p>
+    <div class="ctas"><a class="cta" href="https://app.omxlabs.tech/">Open omxplorer ↗</a><a class="btn2" href="#query">See the query ↓</a></div>
+    <p class="webnote">Try 5,000 runs in your browser. <a href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download for Linux</a> to explore all 63,344 DROID runs on an NVIDIA GPU.</p>
   </div>
   <div class="rv">
-    <a class="bframe tease" href="#story" data-film-open="story" aria-haspopup="dialog" aria-label="Watch the full desktop investigation, 56 seconds">
-      <div class="bar"><i></i><i></i><i></i><span>omxplorer · Linux · DROID · F00118</span></div>
-      <video src="assets/img/drop.mp4" poster="assets/img/robots-06-drop-falling.jpg" data-play muted loop playsinline preload="none" aria-hidden="true"></video>
-      <span class="tplay"><b>▶</b><span>Full investigation <em>56 s</em></span></span>
-    </a>
-    <p class="hcap">Another way to search · <a class="also2" href="#search" data-film-open="search">Find similar clips in 1,851 LeRobot episodes ↗</a></p>
+    <figure id="episode" aria-label="DROID run F00118. Scrub the recording to inspect gripper closure, from 0 open to 1 closed.">
+      <video muted controls playsinline preload="metadata" poster="omxplorer/grip-v1/release.jpg" src="omxplorer/grip-v1/F00118.mp4" aria-label="The robot lifts a shirt over the edge of a box and releases it"></video>
+      <div class="readings" hidden>
+        <div class="meter"><span>Gripper closure <output for="scrub"></output></span><time></time></div>
+        <div class="signal">
+          <svg aria-hidden="true" viewBox="0 0 1000 62" preserveAspectRatio="none"><polyline/></svg>
+          <input type="range" id="scrub" min="0" max="243" value="191" aria-label="Scrub F00118 frame by frame">
+        </div>
+        <div class="jumps">
+          <button class="play-clip">Play</button>
+          <button data-frame="80">Grasp</button><button data-frame="191">Release</button><button data-frame="203">Open</button>
+        </div>
+      </div>
+      <p class="clip-error" hidden>Recording unavailable? <a href="#query">Inspect the sensor readings below.</a></p>
+    </figure>
+    <p class="hcap"><a class="tease" href="#story" data-film-open="story" aria-haspopup="dialog">▶ Full investigation · 56s</a>
+    <a class="also2" href="#search" data-film-open="search" aria-haspopup="dialog">Search 1,851 LeRobot clips ↗</a></p>
   </div>
 </div></section>
 <section id="query" class="px-plorer"><div class="wrap">
  <div class="kick">01 / From video to SQL</div>
- <h2>How often does it happen?</h2>
+ <h2>Which runs should we check next?</h2>
  <div class="evidence">
  <div><p class="lede">In the browser sample, <b>712 of 1,240 failed runs</b> show a possible miss, a second grasp or a slip. Review those clips first.</p>
  <p>A second grasp can be intentional. A robot might reposition the shirt, then fail later for another reason. The query can flag that run too.</p>
@@ -241,6 +259,7 @@ WHERE success = 0;</pre>
  <div class="downloads"><a href="omxplorer/grip-v1/sample.csv" download>Sample CSV</a><a href="omxplorer/grip-v1/check.sql" download>SQL</a><a href="omxplorer/grip-v1/manifest.json">Manifest v1 ↗</a></div></div>
  </div>
  <details><summary>How we derived the signals and chose the sample</summary>
+ <p><a href="omxplorer/grip-v1/trace.json">F00118 telemetry ↗</a> · 244 frames at 15 Hz. A reading of 0 means open and 1 means closed. The gripper starts opening at 12.73 s and reaches the open event at 13.53 s. Video and readings from DROID, Khazatsky et al., via jnogga/droid_failure, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
  <p>F00118 triggered the missed-grasp rule. The median closure reading after settling exceeded 0.85. The footage shows a shirt in the fingers before release, a reason to check that label. We count closures after the first as regrasps. A hold that tightens by more than 0.2 without opening can indicate a slip. <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/scripts/robot_data.py">Signal definitions ↗</a></p>
  <p>We included the featured runs, selected regrasp cases and runs near the velocity limit. We sampled the remainder proportionally by lab with seed 47. The CSV keeps just the episode ID, outcome and three derived signals. Source data from <a href="https://arxiv.org/abs/2403.12945">DROID, Khazatsky et al. (2024)</a>, via jnogga/droid_success and jnogga/droid_failure, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
  </details>
@@ -249,7 +268,7 @@ WHERE success = 0;</pre>
 <section id="why" class="px-plorer" style="padding-top:48px"><div class="wrap">
   <div class="center rv">
     <div class="kick">Why it's different</div>
-    <h2>Everything in one place. <span class="two">Three ways that shows.</span></h2>
+    <h2>From a single frame <span class="two">to a fleet of robots.</span></h2>
     <p class="lede">Most data work is spread across separate programs, with copies and exports between them. omxplorer keeps it together.</p>
   </div>
   <div class="feats">
@@ -293,6 +312,7 @@ WHERE success = 0;</pre>
 </div></section>
 
 <!-- 2b · and all this, today: every feature as a tile over a sky, the robotics three lit; each tile opens its wiki page -->
+<details class="project-fold"><summary>Explore formats, exports and editing tools</summary>
 <section id="all" class="px-plorer oq-sky"><div class="wrap">
   <div class="center rv">
     <div class="kick">And all this, today</div>
@@ -340,6 +360,7 @@ WHERE success = 0;</pre>
   </div>
   <p class="srcline bxnote">Measured on Linux with one NVIDIA RTX 3090 · <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/benchmarks.md">benchmark methodology</a></p>
 </div></section>
+</details>
 
 <!-- 3 · the details, measured -->
 <section id="numbers" class="px-plorer"><div class="wrap">
@@ -369,6 +390,7 @@ WHERE success = 0;</pre>
 </div></section>
 
 <!-- 4b · under the hood: what omxplorer is made of, each layer its own product with its own site -->
+<details class="project-fold"><summary>Inside the workbench</summary>
 <section id="hood" class="px-plorer"><div class="wrap">
   <div class="center rv">
     <div class="kick">Under the hood</div>
@@ -386,8 +408,10 @@ WHERE success = 0;</pre>
     <a class="also px-console" href="omxcode/gallery/"><i class="pm"></i><span class="role">Gallery · More apps built on omxcode</span><h3>omxconsole &amp; more</h3><p>See <b>omxconsole</b> (local Hugging Face models served on your GPU via MAX), <b>omxome</b>, and native GPU demos like Globe and Sketch — all written in Mojo.</p><span class="go">Open the gallery</span></a>
   </div>
 </div></section>
+</details>
 
 <!-- 5 · now · next · beyond -->
+<details class="project-fold"><summary>What works today and what’s next</summary>
 <section id="road" class="px-plorer"><div class="wrap">
   <div class="center rv">
     <div class="kick">Roadmap</div>
@@ -425,6 +449,7 @@ WHERE success = 0;</pre>
     </div>
   </div>
 </div></section>
+</details>
 
 <footer data-suite></footer>
 <!-- robot search as a film, in a lightbox: the hero clip opens it -->

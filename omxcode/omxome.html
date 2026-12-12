@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>omxome · give your home the X factor</title>
-<meta name="description" content="omxome turns a Pixel Tablet on the kitchen counter into a calm screen for the household, with Luma inside: an assistant that thinks on the graphics card in your own desktop.">
-<meta property="og:title" content="omxome: give your home the X factor">
+<title>omxome · A shared kitchen screen with a local assistant</title>
+<meta name="description" content="A Pixel Tablet for timers, lists and household profiles. Luma runs on a desktop GPU at home. See the working prototype and the next experiments.">
+<meta property="og:title" content="omxome · A shared kitchen screen with a local assistant">
 <meta property="og:image" content="https://omxlabs.tech/omxcode/img/omx/tablet-near.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
@@ -249,20 +249,21 @@ section { padding: 112px 24px; }
 }
 </style>
 <noscript><style>.rv { opacity: 1; transform: none; }</style></noscript>
-</head>
+<style>.ohero h1{font-size:clamp(32px,4.35vw,62px);line-height:1.05;margin:14px 0}.ohero .tagline{font-size:clamp(17px,1.6vw,20px);line-height:1.5}.sample-label{color:var(--ink2);font-size:15px;margin:16px 0 0}.hero-stage{max-width:clamp(470px,53vw,740px);width:100%}.ohero{padding-top:42px}.stand{padding-block:50px}</style></head>
 <body>
 
 <nav class="lnav">
   <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg class="snap" viewBox="0 0 24 24"><path class="p1" d="m6 8-4 4 4 4"/><path class="p2" d="m14.5 4-5 16"/><path class="p3" d="m18 16 4-4-4-4"/><circle class="k" cx="8" cy="12" r="1"/><circle class="k" cx="16" cy="12" r="1"/></svg></span>omxome</a>
-  <div class="pill"><span class="ind" aria-hidden="true"></span><a href="#tour">Tour</a><a href="#stage">Cards</a><a href="#household">Household</a><a href="#local">Local AI</a><a href="#tablet">Tablet</a><a href="#status">Status</a></div>
-  <div class="right"><a class="cta" href="#status">Where it stands</a></div>
+  <div class="pill"><span class="ind" aria-hidden="true"></span><a href="#status">Status</a><a href="#tour">Tour</a><a href="#stage">Cards</a><a href="#household">Household</a><a href="#local">Local AI</a><a href="#tablet">Tablet</a></div>
+  <div class="right"><a class="cta" href="#tour">Take the tour</a></div>
 </nav>
 
 <main>
 <section class="ohero">
   <div class="wrap">
-    <h1 class="rise" aria-label="omxome"><span style="animation-delay:80ms">om<em class="x">x</em>ome</span></h1>
-    <p class="tagline rise"><span data-words data-step="40" data-d0="260">Give your home the <b>X factor.</b></span></p>
+    <div class="eyebrow">omxome · Kitchen prototype</div>
+    <h1>What should a shared screen<br>remember <em class="x">about you?</em></h1>
+    <p class="tagline">A Pixel Tablet holds the family checklist, timers and profiles. Luma, the voice assistant, runs on a desktop GPU at home.</p>
     <div class="hero-stage">
       <div class="tab hero-tab">
         <span class="cam" aria-hidden="true"></span>
@@ -271,6 +272,7 @@ section { padding: 112px 24px; }
           <img class="face" data-hero="far" src="img/omx/tablet-far.jpg" alt="omxome from across the room: large readable clock, date, three prompts and four glance cards">
         </div>
       </div>
+      <p class="sample-label">Pixel Tablet · Sample calendar and home status</p>
       <div class="hero-bar">
         <div class="seg" data-mode="near" role="group" aria-label="Switch tablet distance view">
           <span class="thumb" aria-hidden="true"></span>
@@ -282,15 +284,48 @@ section { padding: 112px 24px; }
   </div>
 </section>
 
+<section id="status" class="center stand">
+  <div class="wrap">
+    <div class="eyebrow rv">Where it stands</div>
+    <h2 class="rv">What works in our kitchen?</h2>
+    <p class="lede rv">omxome runs in our own kitchen every day. Here is what works there now, and what we are building next.</p>
+    <div class="cols two">
+      <div class="card live rv">
+        <div class="card-head"><div class="k">Working today</div><span class="cnt">6 live</span></div>
+        <ul>
+          <li><i></i><span><b>Far and near views</b>, opened by touch or voice</span></li>
+          <li><i></i><span><b>Cards</b> you pin, keep live, flip and move</span></li>
+          <li><i></i><span><b>Luma on your own 3090</b>, for local inference</span></li>
+          <li><i></i><span><b>Timers, the checklist and the weather</b></span></li>
+          <li><i></i><span><b>Web search</b> for live facts, asking before it acts afterwards</span></li>
+          <li><i></i><span><b>Profiles</b>, including Kid-Guard</span></li>
+        </ul>
+      </div>
+      <div class="card soon rv">
+        <div class="card-head"><div class="k" style="color:var(--soon)">Being built</div><span class="cnt">7 next</span></div>
+        <ul>
+          <li><i></i><span><b>Your own calendar</b>: the link is ready; the tablet still shows a sample family</span></li>
+          <li><i></i><span><b>Searching your own mail</b>, kept on your desktop</span></li>
+          <li><i></i><span><b>Lights and locks</b> through Home Assistant</span></li>
+          <li><i></i><span><b>A shared shopping list</b></span></li>
+          <li><i></i><span><b>The presence sensor</b> on the wall</span></li>
+          <li><i></i><span><b>Faster spoken turns</b> on the tablet</span></li>
+          <li><i></i><span><b>Reaching home</b> from outside the house</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="tour" class="tour" aria-label="A tour of the screen">
   <div class="tgrid">
     <div class="tsteps">
       <article class="tstep now" data-img="far" data-r="" data-label="Far"><div class="k"><span class="idx">01</span> Across the room</div><h2>A clock you can read from the sink.</h2><p>A counter screen is mostly seen from far away, where small text is useless. So the far view shows only the time, the day, three suggestions and four glance cards.</p></article>
-      <article class="tstep" data-img="near" data-r="" data-label="Near"><div class="k"><span class="idx">02</span> Walk up</div><h2>It opens as you come close.</h2><p>Touch it or say "Hey Luma", and the same cards open into a studio you can work with. Step away, and it settles back into the calm view.</p></article>
+      <article class="tstep" data-img="near" data-r="" data-label="Near"><div class="k"><span class="idx">02</span> Walk up</div><h2>Open it with a tap or your voice.</h2><p>Touch it or say "Hey Luma", and the same cards open into a studio you can work with. Step away, and it settles back into the calm view.</p></article>
       <article class="tstep" data-img="near" data-r="0.9,1.1,13.5,6.4" data-label="Profiles"><div class="k"><span class="idx">03</span> Profiles</div><h2>Who's here.</h2><p>The shared household view is the default. Tap to switch to a person, or to a child's safe view.</p></article>
-      <article class="tstep" data-img="near" data-r="28.8,20.0,34.4,67.0" data-label="Leave by"><div class="k"><span class="idx">04</span> Calendar</div><h2>When to leave, not just when it starts.</h2><p>Luma reads the family calendar and works out when to walk out the door. A ten-minute timer and the route are one tap away.</p></article>
+      <article class="tstep" data-img="near" data-r="28.8,20.0,34.4,67.0" data-label="Leave by"><div class="k"><span class="idx">04</span> Calendar</div><h2>When to leave, not just when it starts.</h2><p>This sample calendar shows a suggested departure time. Linking your own calendar is still in development. A ten-minute timer and the route are one tap away.</p></article>
       <article class="tstep" data-img="near" data-r="0.8,40.3,26.5,46.0" data-label="Checklist"><div class="k"><span class="idx">05</span> Checklist</div><h2>Tick it off at the counter.</h2><p>Add things by voice, tick them with a finger. Every card has two buttons: one moves it, the other flips it over to its other side.</p></article>
-      <article class="tstep" data-img="near" data-r="63.5,20.0,34.4,67.0" data-label="Digest"><div class="k"><span class="idx">06</span> Household digest</div><h2>The house in three lines.</h2><p>Lights and locks, what the dock is playing, and the brain itself: Luma, a 27B model, with its count of cloud calls. It reads zero.</p></article>
+      <article class="tstep" data-img="near" data-r="63.5,20.0,34.4,67.0" data-label="Digest"><div class="k"><span class="idx">06</span> Household digest</div><h2>The house in three lines.</h2><p>The lights and locks show sample data. Luma runs locally on the desktop. Web searches make external requests.</p></article>
       <article class="tstep" data-img="near" data-r="28.8,87.2,69.2,9.8" data-label="Ask"><div class="k"><span class="idx">07</span> Ask</div><h2>Say "Hey Luma", or tap the orb.</h2><p>The orb glows while she listens and while she talks. Type with Ask when the kitchen is loud. Her answer opens on the stage, as a card you can keep.</p></article>
       <article class="tstep" data-img="near" data-r="59.8,3.2,38.2,7.2" data-label="Timing"><div class="k"><span class="idx">08</span> Nothing hidden</div><h2>Every answer is timed.</h2><p>The first pill shows how long the last answer took, measured step by step. Calm Frame sends the screen back to its far view; Settings picks the layout.</p></article>
     </div>
@@ -329,7 +364,7 @@ section { padding: 112px 24px; }
       <div class="card rv">
         <div class="card-head"><div class="k">Presence</div><span class="ic soon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/><path d="M4.9 19.1a10 10 0 0 1 0-14.2"/></svg></span></div>
         <h3>A small radar on the wall</h3>
-        <p>A $20 Wi-Fi presence sensor tells omxome someone is within arm's reach. Step back, and twenty seconds later it settles into the calm view.</p>
+        <p>We’re testing whether a $20 Wi-Fi presence sensor can tell omxome someone is within arm's reach. Step back, and twenty seconds later it settles into the calm view.</p>
         <div class="tag soon"><i></i>Supported in the app · sensor not yet installed</div>
       </div>
     </div>
@@ -376,11 +411,11 @@ section { padding: 112px 24px; }
     <p class="lede rv">The counter is shared, so the default view belongs to the house. Switch to your own view with a tap, or to a safe view for kids.</p>
     <div class="who rv" role="group" aria-label="Preview household profiles">
       <button type="button" class="row on" aria-pressed="true" data-role="counter" data-summary="Shared view · timers, weather, checklist &amp; counter controls"><span class="av">HO</span><span><span class="nm">Household</span><span class="ds">The shared counter view</span></span><span class="bd">Counter</span></button>
-      <button type="button" class="row" aria-pressed="false" data-role="adult" data-summary="Personal calendar &amp; desktop mail · asks before acting"><span class="av">A</span><span><span class="nm">A parent</span><span class="ds">Their calendar, their mail, and approvals that ask first</span></span><span class="bd">Adult</span></button>
-      <button type="button" class="row kid-row" aria-pressed="false" data-role="kid" data-summary="Kid-Guard active · lights &amp; timers only, private mail locked"><span class="av">K</span><span><span class="nm">A child</span><span class="ds">Lights and timers yes; private mail and anything risky no</span></span><span class="bd kid">Kid-Guard</span></button>
+      <button type="button" class="row" aria-pressed="false" data-role="adult" data-summary="Preview · sample calendar and proposed mail access"><span class="av">A</span><span><span class="nm">A parent</span><span class="ds">Their calendar, their mail, and approvals that ask first</span></span><span class="bd">Adult</span></button>
+      <button type="button" class="row kid-row" aria-pressed="false" data-role="kid" data-summary="Kid-Guard · timer controls, planned lights integration"><span class="av">K</span><span><span class="nm">A child</span><span class="ds">Lights and timers yes; private mail and anything risky no</span></span><span class="bd kid">Kid-Guard</span></button>
       <div class="who-foot" aria-live="polite"><i></i><span><b>Household:</b> <span class="who-msg">Shared view · timers, weather, checklist &amp; counter controls</span></span></div>
     </div>
-    <p class="fine-note rv">Today you pick who is asking with a tap. Telling voices apart on its own is being tested.</p>
+    <p class="fine-note rv">These profiles preview planned calendar, mail and lighting integrations. Today you pick who is asking with a tap. Telling voices apart on its own is being tested.</p>
   </div>
 </section>
 
@@ -419,38 +454,7 @@ section { padding: 112px 24px; }
   </div>
 </section>
 
-<section id="status" class="center stand">
-  <div class="wrap">
-    <div class="eyebrow rv">Where it stands</div>
-    <h2 class="rv">Early, and honest <span class="two">about it.</span></h2>
-    <p class="lede rv">omxome runs in our own kitchen every day. Here is what works there now, and what we are building next.</p>
-    <div class="cols two">
-      <div class="card live rv">
-        <div class="card-head"><div class="k">Working today</div><span class="cnt">6 live</span></div>
-        <ul>
-          <li><i></i><span><b>Far and near views</b>, opened by touch or voice</span></li>
-          <li><i></i><span><b>Cards</b> you pin, keep live, flip and move</span></li>
-          <li><i></i><span><b>Luma on your own 3090</b>, with no cloud calls</span></li>
-          <li><i></i><span><b>Timers, the checklist and the weather</b></span></li>
-          <li><i></i><span><b>Web search</b> for live facts, asking before it acts afterwards</span></li>
-          <li><i></i><span><b>Profiles</b>, including Kid-Guard</span></li>
-        </ul>
-      </div>
-      <div class="card soon rv">
-        <div class="card-head"><div class="k" style="color:var(--soon)">Being built</div><span class="cnt">7 next</span></div>
-        <ul>
-          <li><i></i><span><b>Your own calendar</b>: the link is ready; the tablet still shows a sample family</span></li>
-          <li><i></i><span><b>Searching your own mail</b>, kept on your desktop</span></li>
-          <li><i></i><span><b>Lights and locks</b> through Home Assistant</span></li>
-          <li><i></i><span><b>A shared shopping list</b></span></li>
-          <li><i></i><span><b>The presence sensor</b> on the wall</span></li>
-          <li><i></i><span><b>Faster spoken turns</b> on the tablet</span></li>
-          <li><i></i><span><b>Reaching home</b> from outside the house</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+
 </main>
 
 <footer>

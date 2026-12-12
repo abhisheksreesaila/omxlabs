@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><link rel="icon" href="../assets/favicon-plorer.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>omxplorer · ask your data in a sentence · omxlabs</title>
-<meta name="description" content="A data workspace where a million rows answer in under a millisecond on your own GPU, and every button is a tool your AI agent can call. Built in Mojo by omxlabs.">
+<meta name="description" content="Look for grip problems across robot recordings. Inspect video, telemetry and the SQL behind the sample.">
 <meta property="og:title" content="omxplorer · Ask your data in a sentence.">
 <link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/omxqua/src/tokens.css">
 <link rel="stylesheet" href="../assets/omxqua/src/components.css"><link rel="stylesheet" href="../assets/suite.css">
@@ -80,8 +80,8 @@
   <div class="intro">
     <div class="eyebrow"><span class="px">omxplorer</span> · Deep dive &amp; 2-minute deck <span class="tag live"><i></i>Live now</span></div>
     <h1 class="rise"><span>Ask</span> <span>your</span> <span>data</span> <span class="ac">in</span> <span class="ac">a</span> <span class="ac">sentence.</span></h1>
-    <p class="lede">Robotics viewers replay one recording. <b>omxplorer starts from a question across the whole fleet, then shows you the moment.</b> A million rows answer in under a millisecond on your own GPU, and every button is a tool your AI agent can call.</p>
-    <div class="ctas"><a class="cta" href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download for Linux</a><a class="more" href="#slides">▶ Watch the 2-minute slides</a><a class="more" href="#robots">The robot story</a></div>
+    <p class="lede"><b>Which runs should I watch first?</b> Search thousands of robot recordings, then check the video and sensor readings together. A person and an AI agent can use the same controls.</p>
+    <div class="ctas"><a class="cta" href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download for Linux</a><a class="more" href="#slides">▶ Watch the 2-minute slides</a><a class="more" href="../#query">Check the grip query</a></div>
     <div class="plats" aria-label="Where omxplorer runs today"><span><i></i><b>Linux</b> runs</span><span><i></i><b>Mac</b> runs on CI Macs</span><span><i></i><b>Web</b> runs</span></div>
   </div>
   <div class="rv">
@@ -121,7 +121,7 @@
     <figure class="gi w6"><div class="m"><img src="../assets/img/robots-11-pack.jpg" alt="Export pack: a PDF per picked failure with the frame at the release and the telemetry there" loading="lazy"></div>
       <figcaption><b>A pack per failure.</b>A PDF with the frame where it let go, the telemetry there and the paper's page, plus a 6 s clip.<small>Export pack · goal 47</small></figcaption></figure>
   </div>
-  <p class="srcline">What the data doesn't support: DROID has no force or torque, so "dropped" is read from the gripper and the video; the per-episode gripper features don't predict failure across labs, so they're filters, not a detector · omxcode docs/goals/47-report.md</p>
+  <p class="srcline"><a href="../#query">See the sample, SQL and full-fleet counts ↗</a> · DROID has no force or torque readings. Check the video alongside gripper position to confirm a drop. These signals alone did not predict failure across labs. <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/goals/47-report.md">Experiment log ↗</a></p>
 </div></section>
 
 <!-- not a replay, an investigation: where omxplorer is different, five cards (the links card leads) -->

@@ -46,7 +46,7 @@ const GH = "https://github.com/abhisheksreesaila";
       <div class="cols">
         <div><h4>omxplorer</h4><ul>${li(href("labs"), "Overview")}${li(`${root}/omxplorer/`, "Deep dive & slides")}${li(`${root}/how.html`, "How it works")}${li(GH + "/omxcode/releases/tag/linux-app", "Download")}</ul></div>
         <div><h4>The stack</h4><ul>${li(href("core"), "omxcore · Engine", "core")}${li(href("code"), "omxcode · Framework", "code")}${li(href("qua"), "omxqua · Design", "qua")}</ul></div>
-        <div><h4>Gallery</h4><ul>${li(GALLERY, "All apps")}${li(`${root}/omxcode/omxconsole.html`, "omxconsole", "console")}${li("${root}/omxcode/omxome.html", "omxome")}</ul></div>
+        <div><h4>Gallery</h4><ul>${li(GALLERY, "All apps")}${li(`${root}/omxcode/omxconsole.html`, "omxconsole", "console")}${li(`${root}/omxcode/omxome.html`, "omxome")}</ul></div>
         <div><h4>Follow along</h4><ul>${li("https://x.com/ablearn23", "X: @ablearn23")}${li("https://www.youtube.com/@mojomondayai", "Mojo Monday")}${li(GH, "GitHub")}</ul></div>
       </div>
       <p class="note tm">Mojo and MAX are products and trademarks of Modular Inc. omxlabs is an independent project, not affiliated with or endorsed by Modular.</p>
@@ -185,7 +185,7 @@ const GH = "https://github.com/abhisheksreesaila";
   // clips play only while on screen (and never on their own when motion is reduced)
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !reduce) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause(); }), { threshold: .4 });
-  document.querySelectorAll("video[data-play]").forEach(v => { vio.observe(v); if (reduce) v.controls = true; });
+  document.querySelectorAll("video[data-play]").forEach(v => { vio.observe(v); if (reduce && !v.closest("[data-film-open]")) v.controls = true; });
   // isometric diagrams: a segmented switch swaps the frame (<div class="isoframe" data-iso='[["a.html","caption"],…]'>)
   document.querySelectorAll(".isoframe[data-iso]").forEach(f => {
     const ISO = JSON.parse(f.dataset.iso), seg = f.querySelector(".seg2"), ifr = f.querySelector("iframe"), open = f.querySelector(".open"), cap = f.querySelector(".isocap");

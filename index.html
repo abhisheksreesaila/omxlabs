@@ -2,9 +2,9 @@
 <html lang="en" class="oq-root oq-night oq-family-dev px-labs" data-here="labs" data-root=".">
 <head>
 <meta charset="utf-8"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>omxplorer by omxlabs · GPU native, agent native, multimodal</title>
+<title>omxplorer · Why did the robot drop the shirt?</title>
 <meta name="description" content="omxplorer, from omxlabs: a GPU-native workbench for robot learning data. Episodes and their video, telemetry, ROS 2 bags and any table in one app; find runs by example, ask in plain words, export a LeRobot dataset. It runs on your own GPU, and an AI agent can work in it with you. Written in Mojo.">
-<meta property="og:title" content="omxplorer · GPU native. Agent native. Multimodal.">
+<meta property="og:title" content="omxplorer · From one dropped shirt to a fleet query">
 <link rel="stylesheet" href="assets/omxqua/src/fonts.css"><link rel="stylesheet" href="assets/omxqua/src/tokens.css">
 <link rel="stylesheet" href="assets/omxqua/src/components.css"><link rel="stylesheet" href="assets/suite.css">
 <style>
@@ -189,7 +189,18 @@ a.layer:hover { transform: translateX(4px); box-shadow: 0 0 0 1px color-mix(in s
   .road3 > div { padding: 22px 20px; }
 }
 </style>
-</head>
+<style>
+.hero .webnote,.hero .hcap{font:400 15px/1.55 var(--sans)}
+.hero .webnote a,#query a{color:var(--px);text-decoration:underline;text-underline-offset:4px}
+#query{border-block:1px solid var(--line);padding:56px 0;scroll-margin-top:62px}
+#query .evidence{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:22px 0}
+#query .evidence>div{min-width:0}#query p{font:400 17px/1.55 var(--sans);color:var(--ink2);margin:12px 0;max-width:66ch}
+#query b{color:var(--ink)}#query pre{background:#101615;border:1px solid #25392d;color:#a2edbd;font:14px/1.65 var(--mono);border-radius:12px;padding:20px;margin:0;overflow:auto}
+#query .downloads{display:flex;gap:12px 24px;flex-wrap:wrap;margin-top:20px;font-size:15px}
+#query summary{cursor:pointer}#query details{padding-block:18px;border-block:1px solid var(--line)}
+@media(max-width:800px){#query .evidence{display:block}#query pre{font-size:12px;padding:14px;white-space:pre-wrap}#query .downloads{font-size:14px}}
+.hero .tease video{aspect-ratio:16/9;object-fit:cover}
+</style></head>
 <body id="top">
 <!-- tile icons: Lucide v0.460.0, ISC licence, lucide.dev --><svg class="icsprite" aria-hidden="true" style="display:none"><symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></symbol><symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" /><path d="m6.2 5.3 3.1 3.9" /><path d="m12.4 3.4 3.1 4" /><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2" /><rect width="6" height="6" x="9" y="9" rx="1" /><path d="M15 2v2" /><path d="M15 20v2" /><path d="M2 15h2" /><path d="M2 9h2" /><path d="M20 15h2" /><path d="M20 9h2" /><path d="M9 2v2" /><path d="M9 20v2" /></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /><path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-package-check" viewBox="0 0 24 24"><path d="m16 16 2 2 4-4" /><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol><symbol id="i-scan-face" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><path d="M9 9h.01" /><path d="M15 9h.01" /></symbol><symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="3" /><path d="m16 16-1.9-1.9" /></symbol><symbol id="i-scan-text" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 8h8" /><path d="M7 12h10" /><path d="M7 16h6" /></symbol><symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18" /><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /></symbol><symbol id="i-tags" viewBox="0 0 24 24"><path d="m15 5 6.3 6.3a2.4 2.4 0 0 1 0 3.4L17 19" /><path d="M9.586 5.586A2 2 0 0 0 8.172 5H3a1 1 0 0 0-1 1v5.172a2 2 0 0 0 .586 1.414L8.29 18.29a2.426 2.426 0 0 0 3.42 0l3.58-3.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="6.5" cy="9.5" r=".5" fill="currentColor" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol></svg>
 <nav class="top" data-cta="Download" data-cta-href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app" data-gh="https://github.com/abhisheksreesaila/omxcode"></nav>
@@ -197,24 +208,44 @@ a.layer:hover { transform: translateX(4px); box-shadow: 0 0 0 1px color-mix(in s
 <!-- 1 · what it is -->
 <section class="hero px-plorer"><canvas class="wave" aria-hidden="true"></canvas><div class="wrap hrow">
   <div class="intro">
-    <div class="kick">omxlabs presents omxplorer</div>
-    <h1 class="rise phrases"><span>Robot data,</span> <span>sheets and agents.</span> <span class="two">One app.</span></h1>
-    <p class="lede">omxplorer is a workbench for robot learning data: episodes and their video, sensor logs, ROS 2 bags and any table, side by side. Find runs by showing one, ask in plain words, export a LeRobot dataset. It runs on <b>your own GPU</b>, the graphics card in your computer, and <b>an AI agent can work in it with you</b>.</p>
-    <div class="ctas"><a class="cta" href="https://app.omxlabs.tech">Try it in your browser</a><a class="btn2" href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download for Linux</a><a class="btn2" href="omxplorer/deck.html">▶ Watch the slides</a><a class="more" href="omxplorer/">Deep dive</a></div>
-    <p class="webnote">The browser copy is a 5,000-run sample on a shared CPU, there to give you the feel. The download runs all 63,344 runs on your own GPU.</p>
-    <div class="plats" aria-label="Where omxplorer runs today"><span><i></i><b>Linux</b> runs</span><span><i></i><b>Web</b> runs</span><span class="am"><i></i><b>Mac</b> next</span></div>
+    <div class="kick">omxplorer · Robotics workbench</div>
+    <h1 class="rise phrases"><span>Why did the robot</span> <span class="two">drop the shirt?</span></h1>
+    <p class="lede">Freeze the video at 12.73 seconds. The gripper opens above the box. Check the sensor trace, then look for signs of grip trouble across thousands of runs.</p>
+    <div class="ctas"><a class="cta" href="https://app.omxlabs.tech/">Inspect the failed run</a><a class="btn2" href="#query">See the query ↓</a></div>
+    <p class="webnote">The browser uses a 5,000-run CPU sample. <a href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download for Linux</a> to explore all 63,344 DROID runs on an NVIDIA GPU.</p>
   </div>
   <div class="rv">
-    <a class="bframe tease" href="#search" data-film-open="search" aria-haspopup="dialog" aria-label="Watch robot search: which clips show the same task? 34 seconds">
-      <div class="bar"><i></i><i></i><i></i><span>omxplorer · Linux · robot search</span></div>
-      <video src="assets/img/clip-search.mp4" poster="assets/img/clip-search.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-      <span class="tplay"><b>▶</b><span>Watch robot search <em>34 s</em></span></span>
+    <a class="bframe tease" href="#story" data-film-open="story" aria-haspopup="dialog" aria-label="Watch the full desktop investigation, 56 seconds">
+      <div class="bar"><i></i><i></i><i></i><span>omxplorer · Linux · DROID · F00118</span></div>
+      <video src="assets/img/drop.mp4" poster="assets/img/robots-06-drop-falling.jpg" data-play muted loop playsinline preload="none" aria-hidden="true"></video>
+      <span class="tplay"><b>▶</b><span>Full investigation <em>56 s</em></span></span>
     </a>
-    <p class="hcap"><b>Which clips show the same task?</b> 1,851 episodes from 4 LeRobot datasets. Show one clip to find every episode like it, pick three for more like these, and export a LeRobot v3 dataset.<br><a class="also2" href="#story" data-film-open="story">Also: why did the robot drop it? 56 s ›</a></p>
+    <p class="hcap">Another way to search · <a class="also2" href="#search" data-film-open="search">Find similar clips in 1,851 LeRobot episodes ↗</a></p>
   </div>
 </div></section>
-
-<!-- 2 · the three ideas, each: what it means, how it's done today, the difference -->
+<section id="query" class="px-plorer"><div class="wrap">
+ <div class="kick">01 / From video to SQL</div>
+ <h2>How often does it happen?</h2>
+ <div class="evidence">
+ <div><p class="lede">In the browser sample, <b>712 of 1,240 failed runs</b> show a possible miss, a second grasp or a slip. Review those clips first.</p>
+ <p>A second grasp can be intentional. A robot might reposition the shirt, then fail later for another reason. The query can flag that run too.</p>
+ <p>The sample includes selected examples before sampling by lab. Across the full fleet the same test flags <b>6,729 of 13,746 failures</b>. The sample rate doesn’t predict the fleet rate.</p></div>
+ <div><pre>SELECT COUNT(*) AS failed_runs,
+       SUM(CASE WHEN missed_grasp &gt; 0
+                  OR regrasps &gt; 0
+                  OR slipped &gt; 0
+                THEN 1 ELSE 0 END) AS flagged
+FROM fleet
+WHERE success = 0;</pre>
+ <p>Load the CSV as a table named <code>fleet</code> and run this query. The two counts should be 1,240 and 712.</p>
+ <div class="downloads"><a href="omxplorer/grip-v1/sample.csv" download>Sample CSV</a><a href="omxplorer/grip-v1/check.sql" download>SQL</a><a href="omxplorer/grip-v1/manifest.json">Manifest v1 ↗</a></div></div>
+ </div>
+ <details><summary>How we derived the signals and chose the sample</summary>
+ <p>F00118 triggered the missed-grasp rule. The median closure reading after settling exceeded 0.85. The footage shows a shirt in the fingers before release, a reason to check that label. We count closures after the first as regrasps. A hold that tightens by more than 0.2 without opening can indicate a slip. <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/scripts/robot_data.py">Signal definitions ↗</a></p>
+ <p>We included the featured runs, selected regrasp cases and runs near the velocity limit. We sampled the remainder proportionally by lab with seed 47. The CSV keeps just the episode ID, outcome and three derived signals. Source data from <a href="https://arxiv.org/abs/2403.12945">DROID, Khazatsky et al. (2024)</a>, via jnogga/droid_success and jnogga/droid_failure, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+ </details>
+ <div class="downloads"><a href="omxcore/benchmarks.html">When a GPU loses to a CPU ↗</a><a href="omxcode/">How the agent uses the interface ↗</a><a href="omxplorer/deck.html">Slides ↗</a><a href="omxplorer/">Technical tour ↗</a></div>
+</div></section>
 <section id="why" class="px-plorer" style="padding-top:48px"><div class="wrap">
   <div class="center rv">
     <div class="kick">Why it's different</div>
@@ -228,7 +259,7 @@ a.layer:hover { transform: translateX(4px); box-shadow: 0 0 0 1px color-mix(in s
         <h3>One program, from your data to the screen.</h3>
         <dl>
           <div><dt>What it means</dt><dd>Your rows are loaded onto the graphics card once and stay there. The calculations run where the data is, and <b>the same program draws the screen</b>.</dd></div>
-          <div class="diff"><dt>The difference</dt><dd>Nothing is copied, so a chart over a million rows redraws in 0.6 ms.</dd></div>
+          <div class="diff"><dt>The difference</dt><dd>The source rows stay on the GPU. Only the chart values come back for drawing.</dd></div>
         </dl>
         <a class="more" href="how.html#gpu">How it works</a>
       </div>
@@ -239,7 +270,7 @@ a.layer:hover { transform: translateX(4px); box-shadow: 0 0 0 1px color-mix(in s
         <div class="k">02 · Agent native</div>
         <h3>One set of controls, for you and your agent.</h3>
         <dl>
-          <div><dt>What it means</dt><dd>Every button is also <b>a tool an AI agent can call by name</b>, such as Claude Code, over MCP, the standard agents already speak.</dd></div>
+          <div><dt>What it means</dt><dd>An enabled button can also be <b>a tool an AI agent can call by name</b>, such as Claude Code, over MCP, the standard agents already speak.</dd></div>
           <div class="diff"><dt>The difference</dt><dd>The agent calls the button directly, and can do nothing you couldn't: a disabled button isn't on its list.</dd></div>
         </dl>
         <a class="more" href="how.html#agent">How it works</a>
@@ -290,7 +321,7 @@ a.layer:hover { transform: translateX(4px); box-shadow: 0 0 0 1px color-mix(in s
       <div><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-puzzle"/></svg><span>Models as plugins</span></h3><p>Paste a Hugging Face name or drop a file. Its answers land as a column.</p><span class="n"><b>4</b> models it hadn't seen</span></div></a>
     <a class="mid card oq-glass" href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/wiki/Agent-tools.md">
       <img class="shot" src="assets/img/omxcode-agentchat.png" alt="" loading="lazy">
-      <div><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-bot"/></svg><span>Agent tools</span></h3><p>Every button is a tool Claude Code can call, over MCP.</p><span class="n">a disabled button isn't on its list</span></div></a>
+      <div><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-bot"/></svg><span>Agent tools</span></h3><p>Claude Code can call available actions over MCP.</p><span class="n">a disabled button isn't on its list</span></div></a>
 
   </div>
   <div class="bx-pills rv" aria-label="More built-in features">
@@ -366,10 +397,11 @@ a.layer:hover { transform: translateX(4px); box-shadow: 0 0 0 1px color-mix(in s
     <div>
       <span class="tag live"><i></i>Live</span><h3>Now</h3><p class="means">What you can use today, on Linux.</p>
       <ul>
+                <li><b>omxplorer in your browser</b><span>On omxlabs.tech, nothing to install.</span><span class="prf">↳ live: <a href="https://app.omxlabs.tech">app.omxlabs.tech</a> (a 5,000-run sample, CPU)</span></li>
         <li><b>Robot search by example</b><span>Show one clip, get every episode like it, export a LeRobot dataset.</span></li>
         <li><b>ROS 2 bags, video and telemetry</b><span>A fleet's runs in one sheet, every camera on one cursor.</span></li>
         <li><b>Models as plugins</b><span>Paste a model's name; its answers land as a column.</span></li>
-        <li><b>Agents drive it</b><span>Every control is a tool Claude Code can call.</span></li>
+        <li><b>Agents drive it</b><span>An agent can call the available controls over MCP.</span></li>
         <li><b>Sheets at 100 million rows</b><span>Pivots, SQL, sentence charts and reports.</span></li>
       </ul>
     </div>
@@ -380,7 +412,6 @@ a.layer:hover { transform: translateX(4px); box-shadow: 0 0 0 1px color-mix(in s
         <li><b>Live robots</b><span>A running robot's camera and sensors, streaming into the sheet.</span><span class="prf">↳ video and telemetry already share one cursor</span></li>
         <li><b>Labelling</b><span>Tag moments in a clip; the labels train the next model.</span><span class="prf">↳ Learn already turns 20 labels into a rule</span></li>
         <li><b>omxplorer on the Mac</b><span>The same code, a native Mac app.</span><span class="prf">↳ omxcode apps run on CI Macs</span></li>
-        <li><b>omxplorer in your browser</b><span>On omxlabs.tech, nothing to install.</span><span class="prf">↳ live: <a href="https://app.omxlabs.tech">app.omxlabs.tech</a> (a 5,000-run sample, CPU)</span></li>
       </ul>
     </div>
     <div class="beyond">
@@ -413,7 +444,7 @@ a.layer:hover { transform: translateX(4px); box-shadow: 0 0 0 1px color-mix(in s
           <div><b>~1<small>ms</small></b><span>to rank every episode like the one you showed, on the GPU</span></div>
           <div><b>24<small>/24</small></b><span>results the same task, from three picked clips</span></div>
         </div>
-        <p class="tag2"><b>GPU native:</b> decode, search and screen in one Mojo process. <b>Agent native:</b> every button you just saw is a tool an agent can call.</p>
+        <p class="tag2"><b>GPU native:</b> decode, search and screen in one Mojo process. <b>Agent native:</b> the current view supplies tools an agent can call.</p>
         <div class="acts"><button class="cta" data-replay>↺ Watch again</button><a class="more" href="omxplorer/">Meet omxplorer</a></div>
       </div>
     </div>

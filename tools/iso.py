@@ -95,7 +95,7 @@ def gpu_ours():
     d.plane_xz(8.4, -2.6, 3.6, 4.6, 2.8, "win")
     d.label(10.7, -2.6, 6.4, "the window", cls="lb", dy=-6)
     d.arrow((10.4, 2.6, 2.3), (10.6, -2.4, 3.7), cls="ar ok", text="only the answer", side=1)
-    d.chip(0.5, -1.5, 3.6, "😎 nothing copied, nothing serialized", "bub good", w=270)
+    d.chip(0.5, -1.5, 3.6, "Only results return to the screen", "bub good", w=270)
     return d.svg("omxplorer: the data and the kernels live on your GPU inside one Mojo process with the screen; only the answer travels to the window")
 
 

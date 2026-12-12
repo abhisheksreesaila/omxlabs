@@ -1,0 +1,43 @@
+"""Check the downloadable records used by the omxplorer and omxcode demos."""
+import csv
+import hashlib
+import json
+import sqlite3
+import unittest
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parents[1]
+
+
+class DemoEvidence(unittest.TestCase):
+    def test_grip_sample(self):
+        data = SITE / "omxplorer/grip-v1"
+        manifest = json.loads((data / "manifest.json").read_text())
+        sample = data / "sample.csv"
+        self.assertEqual(hashlib.sha256(sample.read_bytes()).hexdigest(), manifest["sample_sha256"])
+        expected = manifest["robot-small"]
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.execute("CREATE TABLE fleet (episode TEXT PRIMARY KEY, success INT, missed_grasp INT, regrasps INT, slipped INT)")
+        with sample.open(newline="") as f:
+            rows = csv.reader(f)
+            self.assertEqual(next(rows), ["episode", "success", "missed_grasp", "regrasps", "slipped"])
+            db.executemany("INSERT INTO fleet VALUES (?,?,?,?,?)", rows)
+        self.assertEqual(db.execute("SELECT count(*) FROM fleet").fetchone()[0], expected["rows"])
+        self.assertEqual(db.execute((data / manifest["sql"]).read_text()).fetchone(),
+                         (expected["failed_runs"], expected["flagged"]))
+        self.assertEqual(db.execute("SELECT * FROM fleet WHERE episode='F00118'").fetchone(),
+                         ("F00118", 0, 1, 0, 0))
+
+    def test_settings_tools(self):
+        trace = json.loads((SITE / "omxcode/img/host/trace.json").read_text())
+        before, opened, closed = [set(step["tools"]) for step in trace["screens"]]
+        self.assertEqual([len(before), len(opened), len(closed)], [17, 24, 17])
+        self.assertEqual(before, closed)
+        self.assertIn("settings-done", opened - closed)
+        self.assertEqual(trace["stale_call"]["name"], "settings-done")
+        self.assertTrue(trace["stale_call"]["isError"])
+
+
+if __name__ == "__main__":
+    unittest.main()

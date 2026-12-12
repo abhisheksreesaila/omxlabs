@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "created": "2026-12-11",
+  "source": "DROID, Khazatsky et al. (2024) https://arxiv.org/abs/2403.12945 via jnogga/droid_success and jnogga/droid_failure. Derived signal counts, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "selection": "Story clips and high-speed cases included first, then proportional samples by lab (Python random seed 47). Not a prevalence estimate.",
+  "sql": "check.sql",
+  "robot-small": {
+    "rows": 5000,
+    "failed_runs": 1240,
+    "flagged": 712,
+    "original_fleet_sha256": "eefef1d36d01fc7da1181d26c0c588cc166872a490fa063a4182ad9e71ea3b65"
+  },
+  "sample_sha256": "fabea31ede55a848d75dd12b280e5e7693020632e90c4a09b9483b277bf69561",
+  "robot": {
+    "rows": 63344,
+    "failed_runs": 13746,
+    "flagged": 6729,
+    "original_fleet_sha256": "5039307ab83027b9f5293bc8c79851c8405cbba8e041ffd3b678f30a056424ad"
+  }
+}

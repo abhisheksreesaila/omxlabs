@@ -4,7 +4,7 @@
 
 **Ask your data in a sentence. A million rows answer in under a millisecond.**
 
-### [🌐 The cover →](https://omxlabs.tech/omxplorer/) &nbsp;·&nbsp; [▶ The slides (2 min) →](https://omxlabs.tech/omxplorer/deck.html)
+### [🌐 The cover →](https://omxlabs.tech/omxplorer/) &nbsp;·&nbsp; [▶ Nine slides →](https://omxlabs.tech/omxplorer/deck.html)
 
 </div>
 

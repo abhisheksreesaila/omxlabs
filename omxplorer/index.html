@@ -69,6 +69,9 @@
 .ivlink .kinds span { font: 600 11px var(--mono); padding: 4px 9px; border-radius: 999px; background: #1d1d21; color: var(--ink2); box-shadow: 0 0 0 1px var(--line); }
 @media (prefers-reduced-motion: reduce) { .ivlink svg path { animation: none; stroke-dashoffset: 0; } .ivlink .ok { animation: none; opacity: 1; transform: none; } .ivlink .ask { display: none; } }
 @media (max-width: 900px) { .inv { grid-template-columns: minmax(0, 1fr); } .ivc, .ivc.wide, .ivc.half { grid-column: auto; grid-row: auto; } .ivc.wide { order: -1; } .ivc.wide h3 { font-size: 21px; } .ivlink svg { width: 44px; } .ivlink .col { font-size: 11px; padding: 6px 8px; } }
+@media (max-width:740px) {
+  #slides .deck iframe { aspect-ratio: auto; height: min(76svh, 780px); }
+}
 </style>
 </head>
 <body id="top">
@@ -78,10 +81,10 @@
 <!-- hero: the words left, the robot story right, the measured numbers under both -->
 <section class="hero"><div class="wrap hrow">
   <div class="intro">
-    <div class="eyebrow"><span class="px">omxplorer</span> · Deep dive &amp; 2-minute deck <span class="tag live"><i></i>Live now</span></div>
+    <div class="eyebrow"><span class="px">omxplorer</span> · Deep dive &amp; nine slides <span class="tag live"><i></i>Live now</span></div>
     <h1 class="rise"><span>Ask</span> <span>your</span> <span>data</span> <span class="ac">in</span> <span class="ac">a</span> <span class="ac">sentence.</span></h1>
     <p class="lede"><b>Which runs should I watch first?</b> Search thousands of robot recordings, then check the video and sensor readings together. A person and an AI agent can use the same controls.</p>
-    <div class="ctas"><a class="cta" href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download for Linux</a><a class="more" href="#slides">▶ Watch the 2-minute slides</a><a class="more" href="../#query">Check the grip query</a></div>
+    <div class="ctas"><a class="cta" href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download for Linux</a><a class="more" href="#slides">View the nine slides</a><a class="more" href="../#query">Check the grip query</a></div>
     <div class="plats" aria-label="Where omxplorer runs today"><span><i></i><b>Linux</b> runs</span><span><i></i><b>Mac</b> runs on CI Macs</span><span><i></i><b>Web</b> runs</span></div>
   </div>
   <div class="rv">
@@ -277,12 +280,17 @@
 
 <!-- slides -->
 <section id="slides" style="padding-top:40px"><div class="wrap center rv">
-  <div class="eyebrow">The slides · 18 · about two minutes</div>
-  <h2>The why, the how, <span class="two">and the code.</span></h2>
-  <p class="lede">Click the slides, then use the arrow keys. Code steps line by line; the architecture moves as a tap runs.</p>
-  <div class="deck"><div class="bar"><span class="dot"></span><span>omxplorer · the slides</span><span class="sp"></span><a href="deck.html" target="_blank">Full screen ↗</a></div>
-    <iframe src="deck.html" title="omxplorer, the slides" loading="lazy" allowfullscreen></iframe></div>
-  <div class="chapters"><button data-slide="1">Why</button><button data-slide="3">The sentence</button><button data-slide="5">Architecture</button><button data-slide="7">The code</button><button data-slide="9">Speed</button><button data-slide="11">Agents</button><button data-slide="13">Video</button><button data-slide="16">Roadmap</button></div>
+  <div class="eyebrow">OMXPLORER · 9 slides</div>
+  <h2>Why did the robot <span class="two">drop it?</span></h2>
+  <p class="lede">Replay the drop, check the gripper readings and see how an agent can share the evidence.</p>
+  <div class="deck"><div class="bar"><span class="dot"></span><span>omxplorer</span><span class="sp"></span><a href="deck.pdf" download="OMXPLORER.pdf">PDF ↓</a><a href="deck.html" target="_blank" rel="noopener">Open slides ↗</a></div>
+    <iframe src="deck.html" title="OMXPLORER slide deck" loading="lazy" allowfullscreen></iframe></div>
+  <div class="chapters" aria-label="Slide navigation">
+    <button data-slide="0">Start</button><button data-slide="1">Problem</button><button data-slide="2">Video + sensors</button>
+    <button data-slide="3">GPU</button><button data-slide="4">Agents</button><button data-slide="5">Impact</button>
+    <button data-slide="6">Engineering</button><button data-slide="7">Customers</button><button data-slide="8">Pilots</button>
+  </div>
+  <p><a class="more" href="technical-deck.html">Explore the longer technical deck ↗</a></p>
 </div></section>
 
 <!-- powered by: the four technologies under omxplorer, each in its own colour -->
@@ -295,6 +303,6 @@
 <div class="band"><h2>See a million rows answer <span class="two">in under a millisecond.</span></h2><div class="ctas center" style="justify-content:center"><a class="cta" href="#slides">▶ Watch the slides</a><a class="more" href="https://github.com/abhisheksreesaila/omxcode">Run it from GitHub</a></div></div>
 
 <footer data-suite></footer>
-<script src="../assets/suite.js"></script>
+<script src="../assets/suite.js?v=9slides"></script>
 <script src="../assets/marks.js"></script>
 </body></html>

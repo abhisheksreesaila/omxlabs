@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en" class="oq-root oq-night oq-family-dev px-plorer">
+<head>
+<meta charset="utf-8"><link rel="icon" href="../assets/favicon-plorer.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omxplorer · the slides</title>
+<meta name="description" content="omxplorer, the GPU-native workbench for robot learning data, in twenty-one slides: robot search, what an episode, a bag and LeRobot are, the back and forth between tools today, one GPU process, every button an agent tool, models as plugins, everything it does today, what's under the hood, what comes next, and an honest comparison.">
+<link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/omxqua/src/tokens.css">
+<link rel="stylesheet" href="../assets/omxqua/src/components.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+<link rel="stylesheet" href="../assets/suite.css"><link rel="stylesheet" href="../assets/deck.css">
+<style>
+/* omxplorer's brand deck (2026-11-15): the robot search film first, then one idea a slide. Apple-style: show three
+   things, let the bento and the wiki carry the rest. omxqua v0.1.8: the bento slide is the one sky, its tiles glass. */
+.reveal .cold { position: relative; max-width: 1180px; margin: 0 auto; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1px var(--oq-line), var(--oq-shadow-3); }
+.reveal .cold video { display: block; width: 100%; }
+.reveal .cap { font: 650 34px/1.25 var(--sans); color: var(--oq-ink); letter-spacing: -.02em; margin: 26px auto 0; max-width: 1180px; }
+.reveal .cap span { color: var(--oq-ink-2); font-weight: 500; }
+/* the problem: five places, an export between each */
+.five { display: flex; align-items: center; gap: 0; margin-top: 56px; }
+.five .box { flex: 1; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 25px; min-height: 150px; justify-content: flex-start; }
+.five .box small { font-size: 16px; }
+.five .x { flex: none; width: 64px; position: relative; text-align: center; font: 500 13px var(--mono); color: var(--oq-warn); }
+.five .x::before { content: ""; display: block; height: 0; border-top: 2px dashed color-mix(in srgb, var(--oq-warn) 70%, transparent); margin: 0 6px 8px; }
+/* words you'll hear (2026-11-16): one slide, three definitions with a real picture each; then the back and forth */
+.prim h2 { font-size: 58px; margin-bottom: 14px; }
+.words3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 34px; }
+.words3 .card { display: flex; flex-direction: column; gap: 14px; padding: 26px 26px 22px; }
+.words3 .k { font: 600 15px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--oq-accent); }
+.words3 h3 { font-size: 40px; letter-spacing: -.03em; margin: 0; }
+.words3 .def { font-size: 22px; line-height: 1.4; color: var(--oq-ink-2); margin: 0; }
+.words3 .def b { color: var(--oq-ink); font-weight: 650; }
+.words3 .viz { margin-top: auto; padding-top: 18px; }
+.words3 .cap { font: 500 14px/1.45 var(--mono); color: var(--oq-ink-2); margin-top: 10px; }
+.reveal .words3 img { display: block; width: 100%; margin: 0; max-width: none; max-height: none; border-radius: 10px; }
+.mg { display: block; width: 100%; height: 50px; margin-top: 8px; }
+.mg path { fill: none; stroke: var(--oq-accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.mgl { font: 500 13px var(--mono); color: var(--oq-accent); margin-top: 4px; }
+.ml { display: grid; grid-template-columns: 74px 1fr; column-gap: 10px; }
+.ml .nm { display: grid; grid-auto-rows: 24px; font: 500 14px var(--mono); color: var(--oq-ink-2); text-align: right; line-height: 24px; }
+.ml svg { display: block; width: 100%; height: 120px; }
+.ml svg path { stroke: var(--oq-accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.mt { font: 500 17px/1.75 var(--mono); color: var(--oq-ink); white-space: pre; padding: 14px 16px; border-radius: 10px; background: var(--oq-surface-2); box-shadow: 0 0 0 1px var(--oq-line); }
+.mt i { font-style: normal; color: var(--oq-ink-2); }
+.hops { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 26px; }
+.hops figure { margin: 0; }
+.hops .hf { border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--oq-line), var(--oq-shadow-2); background: #fff; aspect-ratio: 2 / 1; }
+.hops .hf img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.hops h3 { font-size: 26px; margin: 10px 0 2px; }
+.pains { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 7px; }
+.pains li { font-size: 19px; line-height: 1.35; color: var(--oq-ink-2); padding-left: 22px; position: relative; }
+.pains li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--oq-warn); opacity: .85; }
+.pains li b { color: var(--oq-ink); font-weight: 650; }
+.hops .pain { margin-top: 16px; color: var(--oq-warn); font: 600 15px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+/* the back and forth: tools as columns, the question zigzagging between them */
+.swim { display: block; width: 100%; height: auto; margin-top: 4px; overflow: visible; }
+.swim .hd text { font: 600 22px var(--sans); fill: var(--oq-ink); }
+.swim .hi { fill: none; stroke: var(--oq-ink-2); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.swim .lane { stroke: var(--oq-line); stroke-width: 1.5; stroke-dasharray: 4 7; }
+.swim .st rect { fill: var(--oq-surface-2); stroke: var(--oq-line); stroke-width: 1.5; }
+.swim .st text { font: 500 20px var(--sans); fill: var(--oq-ink); dominant-baseline: middle; }
+.swim .st text.n { font: 600 16px var(--mono); fill: var(--oq-ink-2); }
+.swim .hop path { fill: none; stroke: var(--oq-warn); stroke-width: 2.5; stroke-dasharray: 7 6; animation: hopflow 1.1s linear infinite; }
+.swim .cy rect { fill: color-mix(in srgb, var(--oq-warn) 16%, var(--oq-bg, #000)); stroke: color-mix(in srgb, var(--oq-warn) 55%, transparent); }
+.swim .cy text { font: 500 15px var(--mono); fill: var(--oq-warn); text-anchor: middle; dominant-baseline: middle; }
+@keyframes hopflow { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .swim .hop path { animation: none; } }
+.tally { display: flex; gap: 14px; align-items: center; margin-top: 6px; font-size: 26px; color: var(--oq-ink-2); }
+.tally b { font: 700 26px var(--mono); color: var(--oq-warn); }
+.tally .ac { margin-left: 10px; }
+/* the one line */
+.three { display: flex; gap: 18px; margin-top: 44px; }
+.three span { font: 600 26px var(--mono); padding: 14px 24px; border-radius: 999px; color: var(--oq-accent); background: color-mix(in srgb, var(--oq-accent) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--oq-accent) 40%, transparent); }
+/* today vs with omxplorer */
+.vs { width: 100%; border-collapse: collapse; font-size: 25px; margin-top: 10px; }
+.vs th { text-align: left; font: 600 16px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--oq-ink-2); padding: 0 18px 14px; }
+.vs th.me { color: var(--oq-accent); }
+.vs td { padding: 15px 18px; border-top: 1px solid var(--oq-line); color: var(--oq-ink-2); vertical-align: top; }
+.vs td:first-child { color: var(--oq-ink); font-weight: 600; width: 27%; }
+.vs td.me { color: var(--oq-ink); background: color-mix(in srgb, var(--oq-accent) 7%, transparent); }
+/* gpu native: three programs become one */
+.prog3 { display: flex; align-items: center; gap: 14px; margin-top: 50px; }
+.prog3 .box { flex: 1; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 120px; justify-content: center; }
+.prog3 .cp { flex: none; font: 500 15px var(--mono); color: var(--oq-warn); text-align: center; width: 90px; }
+.prog3 .cp::before { content: "→"; display: block; font-size: 30px; color: var(--oq-warn); }
+.one { margin-top: 50px; padding: 30px; border-radius: 28px; border: 2px dashed color-mix(in srgb, var(--oq-accent) 55%, transparent); background: color-mix(in srgb, var(--oq-accent) 5%, transparent); }
+.one .lab { font: 600 17px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--oq-accent); margin-bottom: 18px; }
+.one .flow .box { min-height: 96px; }
+.nums3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+.nums3 .card b.n { display: block; font: 800 68px/1 var(--sans); letter-spacing: -.05em; color: var(--oq-accent); }
+.nums3 .card b.n small { font-size: 28px; color: var(--oq-ink-2); margin-left: 4px; }
+.nums3 .card p { font-size: 22px; margin-top: 10px; }
+/* agent native: the arm */
+.arm { display: grid; grid-template-columns: 1.25fr 1fr; gap: 34px; align-items: start; }
+.arm pre { font-size: 18px; padding: 16px 22px; } .reveal .arm pre code { line-height: 1.42; }
+#agent h2 { font-size: 54px; margin-bottom: 18px; }
+.arm .armside { display: grid; gap: 18px; }
+.arm .armside .card { padding: 22px 24px; }
+.arm .armside .card p { font-size: 22px; }
+.fake { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.fake .t { font: 650 22px var(--sans); color: var(--oq-ink); }
+.fake button { all: unset; align-self: flex-start; padding: 10px 20px; border-radius: 999px; font: 600 19px var(--sans); background: var(--oq-surface-2); box-shadow: 0 0 0 1px var(--oq-line); color: var(--oq-ink); }
+.fake button.p { background: var(--oq-accent); color: #04120a; box-shadow: none; }
+.toolz { font: 18px/1.65 var(--mono); color: var(--oq-ink-2); margin-top: 10px; white-space: pre; }
+.toolz b { color: var(--oq-accent); font-weight: 600; }
+.reveal .small-note { font: 16px/1.5 var(--mono); color: var(--oq-ink-2); margin-top: 18px; }
+/* models: the stopwatch */
+.watch td.rt, .watch th.rt { text-align: right; font-family: var(--mono); }
+/* the bento slide: the deck's one sky, glass tiles */
+.reveal section.skyslide { position: relative; }
+.skyfill { position: absolute; inset: -60px -120px; border-radius: 40px; z-index: -1; }
+.bxd { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 26px; }
+.bxd .card { padding: 14px 16px 16px; border-radius: 20px; }
+.bxd .card h3 { font-size: 22px; margin: 8px 0 4px; } .bxd .card p { font-size: 17px; line-height: 1.35; color: var(--oq-ink-2); }
+.bxd .big { grid-column: span 2; }
+.oq-root .oq-sky .bxd .big.oq-glass { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--oq-accent) 60%, transparent), var(--oq-shadow-2); }
+.bxd .big img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 0 0; border-radius: 10px; }
+.bxd .mid { grid-column: span 2; }
+.bxd .sm { grid-column: span 1; padding: 12px 14px; }
+.bxd .sm h3 { font-size: 18px; margin: 0; color: color-mix(in srgb, var(--oq-ink) 80%, transparent); }
+.bxd .wiki { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .25) !important; }
+.bxd .wiki h3 { color: var(--oq-accent); }
+.bxd h3.ih { display: flex; align-items: center; gap: 10px; }
+.bxd .bic { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--oq-accent); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.bxd .sm h3.ih { flex-direction: column; align-items: flex-start; gap: 10px; }
+.bxd .sm .bic { box-sizing: border-box; width: 44px; height: 44px; padding: 10px; border-radius: 13px; background: color-mix(in srgb, var(--oq-accent) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--oq-accent) 32%, transparent); }
+/* under the hood: three facts */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+.facts .card { display: flex; flex-direction: column; gap: 12px; min-height: 380px; }
+.facts .card .k { font: 600 15px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--oq-accent); }
+.facts .card b.n { font: 800 64px/1 var(--sans); letter-spacing: -.05em; color: var(--oq-ink); }
+.facts .card b.n small { font-size: 26px; color: var(--oq-ink-2); }
+.facts .card p { font-size: 22px; }
+.facts .card .src { margin-top: auto; font: 15px/1.5 var(--mono); color: var(--oq-ink-2); }
+.facts .card .src::before { content: "↳ "; opacity: .6; }
+/* what if: a real picture, the idea, and the proof it stands on */
+.wi { display: grid; grid-template-columns: 1.35fr 1fr; gap: 50px; align-items: center; }
+.wi .eyebrow { margin-bottom: 18px; }
+.wi h2 { font-size: 60px; }
+.wi .lede { font-size: 30px; }
+.wi .proof { display: inline-flex; gap: 12px; align-items: center; margin-top: 10px; padding: 12px 18px; border-radius: 16px; font: 500 18px/1.4 var(--mono); color: var(--oq-ink); background: color-mix(in srgb, var(--oq-accent) 9%, var(--oq-surface-1)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--oq-accent) 35%, transparent); }
+.wi .proof b { color: var(--oq-accent); }
+.wi .shot { position: relative; }
+.wi .shot .concept { position: absolute; top: 14px; right: 14px; font: 600 14px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 6px 12px; border-radius: 6px; background: var(--oq-warn); color: #1a1100; }
+.wi .shot .who { position: absolute; display: flex; align-items: center; gap: 8px; font: 600 16px var(--sans); color: #fff; padding: 6px 12px 6px 6px; border-radius: 999px; box-shadow: var(--oq-shadow-2); }
+.wi .shot .who i { width: 26px; height: 26px; border-radius: 50%; background: rgb(255 255 255 / .9); display: grid; place-items: center; font: 700 12px var(--sans); font-style: normal; color: #222; }
+/* the foundation and the rooms */
+.house { display: grid; gap: 12px; margin-top: 26px; }
+.rooms { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.rooms div { padding: 16px 14px; border-radius: 14px; font: 600 19px var(--sans); color: var(--oq-ink); text-align: center; }
+.rooms .b { background: color-mix(in srgb, var(--oq-accent) 16%, var(--oq-surface-1)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--oq-accent) 45%, transparent); }
+.rooms .n { border: 2px dashed color-mix(in srgb, var(--oq-warn) 60%, transparent); color: var(--oq-ink-2); }
+.rooms .y { border: 2px dashed var(--oq-line); color: var(--oq-ink-2); opacity: .8; }
+.slab { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.slab div { padding: 18px 22px; border-radius: 14px; background: var(--oq-surface-2); box-shadow: 0 0 0 1px var(--oq-line); font-size: 20px; }
+.slab div b { display: block; font-size: 26px; margin-bottom: 2px; }
+.ground { padding: 14px 22px; border-radius: 14px; border: 1px dashed var(--oq-line); font: 500 18px var(--mono); color: var(--oq-ink-2); text-align: center; }
+.legend { display: flex; gap: 26px; font: 500 17px var(--mono); color: var(--oq-ink-2); margin-top: 14px; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 8px; vertical-align: -1px; }
+/* the honest chart */
+.cmp { width: 100%; border-collapse: collapse; font-size: 21px; }
+.cmp th { font: 600 16px var(--mono); letter-spacing: .06em; color: var(--oq-ink-2); padding: 0 10px 12px; text-align: center; }
+.cmp th:first-child { text-align: left; }
+.cmp th.me { color: var(--oq-accent); }
+.cmp td { padding: 9px 10px; border-top: 1px solid var(--oq-line); text-align: center; color: var(--oq-ink-2); font-size: 19px; }
+.cmp td:first-child { text-align: left; color: var(--oq-ink); font-size: 21px; }
+.cmp td.me { background: color-mix(in srgb, var(--oq-accent) 8%, transparent); color: var(--oq-ink); }
+.cmp .y { color: var(--oq-ok); font-weight: 700; } .cmp .p { color: var(--oq-warn); } .cmp .no { opacity: .5; }
+/* close */
+.ctas2 { display: flex; gap: 18px; margin-top: 40px; flex-wrap: wrap; }
+.ctas2 a { display: inline-flex; align-items: center; height: 64px; padding: 0 30px; border-radius: 999px; font: 650 26px var(--sans); text-decoration: none; background: var(--oq-surface-2); color: var(--oq-ink); box-shadow: 0 0 0 1px var(--oq-line); }
+.ctas2 a.f { background: var(--oq-accent); color: #04120a; box-shadow: none; }
+</style>
+</head>
+<body>
+<!-- tile icons: Lucide v0.460.0, ISC licence, lucide.dev --><svg class="icsprite" aria-hidden="true" style="display:none"><symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></symbol><symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" /><path d="m6.2 5.3 3.1 3.9" /><path d="m12.4 3.4 3.1 4" /><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2" /><rect width="6" height="6" x="9" y="9" rx="1" /><path d="M15 2v2" /><path d="M15 20v2" /><path d="M2 15h2" /><path d="M2 9h2" /><path d="M20 15h2" /><path d="M20 9h2" /><path d="M9 2v2" /><path d="M9 20v2" /></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /><path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-package-check" viewBox="0 0 24 24"><path d="m16 16 2 2 4-4" /><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol><symbol id="i-scan-face" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><path d="M9 9h.01" /><path d="M15 9h.01" /></symbol><symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="3" /><path d="m16 16-1.9-1.9" /></symbol><symbol id="i-scan-text" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 8h8" /><path d="M7 12h10" /><path d="M7 16h6" /></symbol><symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18" /><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /></symbol><symbol id="i-tags" viewBox="0 0 24 24"><path d="m15 5 6.3 6.3a2.4 2.4 0 0 1 0 3.4L17 19" /><path d="M9.586 5.586A2 2 0 0 0 8.172 5H3a1 1 0 0 0-1 1v5.172a2 2 0 0 0 .586 1.414L8.29 18.29a2.426 2.426 0 0 0 3.42 0l3.58-3.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="6.5" cy="9.5" r=".5" fill="currentColor" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol></svg>
+<a class="dk-brand" href="./"><span class="mark"></span><span>omxlabs ›</span> omxplorer</a>
+<div class="reveal"><div class="slides">
+
+<!-- 1 · the cold open: robot search, a real recording -->
+<section id="cold-open">
+  <div class="cold"><video data-autoplay muted playsinline src="../assets/img/clip-search.mp4" poster="../assets/img/clip-search.jpg" aria-label="Robot search in omxplorer: show one clip, get every episode like it, pick three, export a LeRobot dataset"></video></div>
+  <p class="cap">Robot search in omxplorer. <span>Recorded live, on one GPU.</span></p>
+  <aside class="notes">Don't talk over the first half. Let the film run: the pool, one tap, the ranking, three picks, More like these, Export. Then: "That was one app, on one graphics card, and nothing in it was exported to another tool until the very end, when we asked for a LeRobot dataset."</aside>
+</section>
+
+<!-- 2 · the problem -->
+<section id="problem">
+  <div class="eyebrow">The problem</div>
+  <h2>Robot learning runs on data. <span class="two">The data lives in five places.</span></h2>
+  <div class="five">
+    <div class="box fragment rise" data-fragment-index="0">Episodes<small>LeRobot folders</small></div><div class="x fragment" data-fragment-index="1">export</div>
+    <div class="box fragment rise" data-fragment-index="0">Bags<small>ROS 2 tools</small></div><div class="x fragment" data-fragment-index="1">export</div>
+    <div class="box fragment rise" data-fragment-index="0">Video<small>a player</small></div><div class="x fragment" data-fragment-index="1">export</div>
+    <div class="box fragment rise" data-fragment-index="0">Telemetry<small>a notebook</small></div><div class="x fragment" data-fragment-index="1">export</div>
+    <div class="box fragment rise" data-fragment-index="0">Models<small>another script</small></div>
+  </div>
+  <p class="lede fragment rise" data-fragment-index="2" style="margin-top:46px">Every question is a copy, a script and a wait.</p>
+  <aside class="notes">The people training robots spend their days moving data between tools. The episodes are in one format, the bags in another, the video plays somewhere else, the sensors are in a notebook, and the model lives in its own script. Each hop is an export.</aside>
+</section>
+
+<!-- 2b · three words you'll hear: an episode, a bag, LeRobot (each picture from real data) -->
+<section id="words" class="prim">
+  <div class="eyebrow">Three words you'll hear</div>
+  <h2>Episode, bag, <span class="two">LeRobot.</span></h2>
+  <div class="words3">
+    <div class="card"><div class="k">Episode</div><h3>One try at one task.</h3>
+      <p class="def">The <b>cameras and every joint</b>, recorded together, start to finish.</p>
+      <div class="viz"><img src="../assets/img/primer-episode-3.jpg" alt="Three frames of an SO-100 arm picking up a red cube and dropping it in a box">
+        <svg class="mg" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0,56.0 L2.1,56.0 L4.3,56.0 L6.4,56.0 L8.6,56.0 L10.7,56.0 L12.8,56.0 L15.0,56.0 L17.1,56.0 L19.3,56.0 L21.4,56.0 L23.6,56.0 L25.7,56.0 L27.8,56.0 L30.0,56.0 L32.1,56.0 L34.3,56.0 L36.4,56.0 L38.5,56.0 L40.7,56.0 L42.8,56.0 L45.0,56.0 L47.1,56.0 L49.3,56.0 L51.4,56.0 L53.5,56.0 L55.7,56.0 L57.8,56.0 L60.0,56.0 L62.1,56.0 L64.2,56.0 L66.4,56.0 L68.5,56.0 L70.7,56.0 L72.8,56.0 L74.9,56.0 L77.1,56.0 L79.2,56.0 L81.4,56.0 L83.5,56.0 L85.7,56.0 L87.8,56.0 L89.9,56.0 L92.1,56.0 L94.2,56.0 L96.4,56.0 L98.5,56.0 L100.6,56.0 L102.8,56.0 L104.9,56.0 L107.1,56.0 L109.2,56.0 L111.3,56.0 L113.5,56.0 L115.6,56.0 L117.8,56.0 L119.9,56.0 L122.1,56.0 L124.2,56.0 L126.3,56.0 L128.5,56.0 L130.6,56.0 L132.8,56.0 L134.9,56.0 L137.0,56.0 L139.2,56.0 L141.3,56.0 L143.5,56.0 L145.6,56.0 L147.8,56.0 L149.9,56.0 L152.0,56.0 L154.2,56.0 L156.3,56.0 L158.5,56.0 L160.6,56.0 L162.7,56.0 L164.9,56.0 L167.0,56.0 L169.2,56.0 L171.3,56.0 L173.4,56.0 L175.6,56.0 L177.7,56.0 L179.9,56.0 L182.0,56.0 L184.2,56.0 L186.3,56.0 L188.4,56.0 L190.6,56.0 L192.7,56.0 L194.9,56.0 L197.0,56.0 L199.1,56.0 L201.3,56.0 L203.4,55.8 L205.6,55.2 L207.7,54.4 L209.9,53.6 L212.0,52.6 L214.1,51.6 L216.3,51.0 L218.4,49.7 L220.6,47.9 L222.7,45.8 L224.8,44.1 L227.0,42.5 L229.1,40.8 L231.3,38.8 L233.4,36.5 L235.5,35.4 L237.7,33.8 L239.8,31.8 L242.0,30.4 L244.1,28.5 L246.3,25.9 L248.4,24.6 L250.5,23.1 L252.7,21.8 L254.8,21.0 L257.0,19.6 L259.1,18.0 L261.2,17.4 L263.4,16.8 L265.5,16.1 L267.7,15.7 L269.8,15.2 L271.9,14.6 L274.1,13.5 L276.2,12.7 L278.4,12.1 L280.5,11.1 L282.7,10.4 L284.8,9.8 L286.9,8.9 L289.1,7.9 L291.2,7.2 L293.4,6.6 L295.5,6.2 L297.6,6.1 L299.8,6.0 L301.9,6.0 L304.1,6.0 L306.2,6.0 L308.4,6.0 L310.5,6.0 L312.6,6.0 L314.8,6.0 L316.9,6.0 L319.1,6.0 L321.2,6.0 L323.3,6.0 L325.5,6.0 L327.6,6.0 L329.8,6.0 L331.9,6.4 L334.0,7.6 L336.2,8.4 L338.3,9.6 L340.5,10.6 L342.6,12.1 L344.8,13.8 L346.9,15.2 L349.0,17.2 L351.2,19.3 L353.3,20.8 L355.5,21.8 L357.6,23.2 L359.7,25.2 L361.9,26.5 L364.0,28.3 L366.2,30.2 L368.3,31.4 L370.4,32.0 L372.6,32.1 L374.7,32.1 L376.9,32.1 L379.0,32.2 L381.2,32.2 L383.3,32.2 L385.4,32.2 L387.6,32.2 L389.7,32.2 L391.9,32.2 L394.0,32.2 L396.1,32.2 L398.3,32.2 L400.4,32.2 L402.6,32.2 L404.7,32.2 L406.9,32.2 L409.0,32.2 L411.1,32.2 L413.3,32.2 L415.4,32.2 L417.6,32.2 L419.7,32.2 L421.8,32.2 L424.0,32.2 L426.1,32.2 L428.3,32.2 L430.4,32.2 L432.5,32.2 L434.7,32.2 L436.8,32.2 L439.0,32.2 L441.1,32.2 L443.3,32.2 L445.4,32.2 L447.5,32.2 L449.7,32.2 L451.8,32.2 L454.0,32.2 L456.1,32.2 L458.2,32.2 L460.4,32.2 L462.5,32.3 L464.7,33.3 L466.8,33.5 L469.0,33.5 L471.1,33.5 L473.2,33.5 L475.4,33.5 L477.5,33.5 L479.7,33.5 L481.8,33.5 L483.9,33.5 L486.1,33.5 L488.2,33.5 L490.4,33.5 L492.5,33.5 L494.6,33.5 L496.8,33.5 L498.9,33.5 L501.1,33.5 L503.2,33.5 L505.4,33.5 L507.5,33.5 L509.6,33.5 L511.8,33.5 L513.9,33.5 L516.1,33.5 L518.2,33.5 L520.3,33.5 L522.5,33.5 L524.6,33.5 L526.8,33.5 L528.9,33.5 L531.0,33.5 L533.2,33.5 L535.3,33.5 L537.5,33.5 L539.6,33.5 L541.8,33.5 L543.9,33.5 L546.0,33.5 L548.2,33.5 L550.3,33.5 L552.5,33.5 L554.6,33.5 L556.7,33.5 L558.9,33.5 L561.0,33.5 L563.2,33.5 L565.3,33.5 L567.5,33.5 L569.6,33.5 L571.7,33.5 L573.9,33.5 L576.0,33.5 L578.2,33.5 L580.3,33.5 L582.4,33.5 L584.6,33.5 L586.7,33.5 L588.9,33.5 L591.0,33.5 L593.1,33.5 L595.3,33.5 L597.4,33.5 L599.6,33.5 L601.7,33.5 L603.9,33.5 L606.0,33.5 L608.1,33.4 L610.3,33.4 L612.4,33.4 L614.6,32.6 L616.7,31.2 L618.8,31.1 L621.0,31.1 L623.1,31.1 L625.3,31.1 L627.4,31.1 L629.6,30.4 L631.7,29.9 L633.8,29.9 L636.0,29.7 L638.1,29.1 L640.3,28.6 L642.4,28.1 L644.5,27.6 L646.7,27.4 L648.8,26.1 L651.0,25.2 L653.1,24.8 L655.2,24.8 L657.4,24.8 L659.5,25.7 L661.7,28.2 L663.8,30.4 L666.0,32.8 L668.1,35.7 L670.2,38.6 L672.4,41.3 L674.5,45.1 L676.7,47.6 L678.8,50.4 L680.9,52.8 L683.1,53.9 L685.2,54.7 L687.4,55.3 L689.5,55.5 L691.6,55.9 L693.8,55.9 L695.9,55.9 L698.1,55.9 L700.2,55.9 L702.4,55.9 L704.5,55.9 L706.6,55.9 L708.8,55.9 L710.9,55.9 L713.1,55.9 L715.2,55.9 L717.3,55.9 L719.5,55.9 L721.6,55.9 L723.8,55.9 L725.9,55.9 L728.1,55.9 L730.2,55.9 L732.3,55.9 L734.5,55.9 L736.6,55.9 L738.8,55.9 L740.9,55.9 L743.0,55.9 L745.2,55.9 L747.3,55.9 L749.5,55.9 L751.6,55.9 L753.7,55.9 L755.9,55.9 L758.0,55.9 L760.2,55.9 L762.3,55.9 L764.5,55.9 L766.6,55.9 L768.7,55.9 L770.9,55.9 L773.0,55.9 L775.2,55.9 L777.3,55.9 L779.4,55.9 L781.6,55.9 L783.7,55.9 L785.9,55.9 L788.0,55.9 L790.1,55.9 L792.3,55.9 L794.4,55.9 L796.6,55.9 L798.7,55.9 L800.9,55.9 L803.0,55.9 L805.1,55.9 L807.3,55.9 L809.4,55.9 L811.6,55.9 L813.7,55.9 L815.8,55.9 L818.0,55.9 L820.1,55.9 L822.3,55.9 L824.4,55.9 L826.6,55.9 L828.7,55.9 L830.8,55.9 L833.0,55.9 L835.1,55.9 L837.3,55.9 L839.4,55.9 L841.5,55.9 L843.7,55.9 L845.8,55.9 L848.0,55.9 L850.1,55.9 L852.2,55.9 L854.4,55.9 L856.5,55.9 L858.7,55.9 L860.8,55.9 L863.0,55.9 L865.1,55.9 L867.2,55.9 L869.4,55.9 L871.5,55.9 L873.7,55.9 L875.8,55.9 L877.9,55.9 L880.1,55.9 L882.2,55.9 L884.4,55.9 L886.5,55.9 L888.7,55.9 L890.8,55.9 L892.9,55.9 L895.1,55.9 L897.2,55.9 L899.4,55.9 L901.5,55.9 L903.6,55.9 L905.8,55.9 L907.9,55.9 L910.1,55.9 L912.2,55.9 L914.3,55.9 L916.5,55.9 L918.6,55.9 L920.8,55.9 L922.9,55.9 L925.1,55.9 L927.2,55.9 L929.3,55.9 L931.5,55.9 L933.6,55.9 L935.8,55.9 L937.9,55.9 L940.0,55.9 L942.2,55.9 L944.3,55.9 L946.5,55.9 L948.6,55.9 L950.7,55.9 L952.9,55.9 L955.0,55.9 L957.2,55.9 L959.3,55.9 L961.5,55.9 L963.6,55.9 L965.7,55.9 L967.9,55.9 L970.0,55.9 L972.2,55.9 L974.3,55.9 L976.4,55.9 L978.6,55.9 L980.7,55.9 L982.9,55.9 L985.0,55.9 L987.2,55.9 L989.3,55.9 L991.4,55.9 L993.6,55.9 L995.7,55.9 L997.9,55.9 L1000.0,55.9"/></svg><div class="mgl">gripper, 0 to 15.6 s</div>
+        <div class="cap">"Pick up the cube and place it in the box." · SO-100 · 468 frames</div></div></div>
+    <div class="card"><div class="k">Bag</div><h3>A robot's flight recorder.</h3>
+      <p class="def">A ROS 2 file holding <b>every topic</b>, each message with its time.</p>
+      <div class="viz"><div class="ml"><div class="nm"><span>camera</span><span>lidar</span><span>tf</span><span>cmd_vel</span><span>pose</span></div>
+        <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M7.5,5V19M7.8,5V19M22.5,5V19M30.8,5V19M39.5,5V19M47.5,5V19M56.5,5V19M63.5,5V19M72.2,5V19M80.5,5V19M88.5,5V19M97.0,5V19M106.5,5V19M114.0,5V19M121.8,5V19M130.2,5V19M138.8,5V19M147.0,5V19M155.5,5V19M163.5,5V19M172.2,5V19M180.5,5V19M189.0,5V19M197.8,5V19M205.8,5V19M214.0,5V19M222.5,5V19M231.8,5V19M239.0,5V19M247.5,5V19M256.5,5V19M264.5,5V19M272.8,5V19M280.2,5V19M289.5,5V19M297.2,5V19M305.5,5V19M313.5,5V19M322.0,5V19M330.2,5V19M338.8,5V19M347.2,5V19M355.2,5V19M363.8,5V19M372.0,5V19M380.5,5V19M389.0,5V19M397.8,5V19M408.0,5V19M414.0,5V19M422.5,5V19M431.2,5V19M439.8,5V19M447.5,5V19M456.8,5V19M463.8,5V19M473.5,5V19M480.8,5V19M488.8,5V19M497.2,5V19M505.8,5V19M514.0,5V19M522.0,5V19M530.2,5V19M539.0,5V19M547.0,5V19M555.2,5V19M563.5,5V19M571.8,5V19M581.2,5V19M588.8,5V19M596.8,5V19M605.2,5V19M614.2,5V19M622.5,5V19M630.8,5V19M638.8,5V19M646.8,5V19M655.2,5V19M663.5,5V19M671.8,5V19M680.2,5V19M689.0,5V19M697.0,5V19M705.5,5V19M713.5,5V19M721.5,5V19M730.0,5V19M738.2,5V19M746.5,5V19M755.5,5V19M763.2,5V19M771.2,5V19M780.0,5V19M788.0,5V19M796.2,5V19M804.8,5V19M813.5,5V19M821.5,5V19M830.5,5V19M838.0,5V19M847.0,5V19M854.8,5V19M863.0,5V19M871.8,5V19M880.8,5V19M888.8,5V19M897.0,5V19M905.5,5V19M914.0,5V19M921.8,5V19M930.5,5V19M938.5,5V19M947.5,5V19M955.8,5V19M964.0,5V19M972.8,5V19M981.5,5V19M988.8,5V19M997.5,5V19"/><path d="M0.0,29V43M23.8,29V43M24.2,29V43M49.8,29V43M49.8,29V43M74.5,29V43M75.2,29V43M99.0,29V43M99.2,29V43M124.2,29V43M124.8,29V43M149.8,29V43M150.0,29V43M174.5,29V43M174.8,29V43M199.5,29V43M199.5,29V43M224.2,29V43M225.0,29V43M249.2,29V43M250.2,29V43M274.0,29V43M275.0,29V43M299.2,29V43M299.8,29V43M324.2,29V43M325.0,29V43M349.2,29V43M349.8,29V43M374.0,29V43M375.0,29V43M399.5,29V43M399.5,29V43M425.0,29V43M425.0,29V43M449.5,29V43M449.8,29V43M474.5,29V43M474.5,29V43M499.2,29V43M500.2,29V43M524.0,29V43M525.8,29V43M549.2,29V43M549.2,29V43M574.2,29V43M574.8,29V43M599.2,29V43M599.5,29V43M624.2,29V43M624.8,29V43M649.5,29V43M649.8,29V43M674.2,29V43M674.5,29V43M699.0,29V43M699.2,29V43M724.5,29V43M724.8,29V43M750.0,29V43M751.2,29V43M774.2,29V43M774.5,29V43M799.5,29V43M799.5,29V43M824.5,29V43M824.5,29V43M849.0,29V43M850.0,29V43M874.8,29V43M874.8,29V43M898.8,29V43M899.5,29V43M923.8,29V43M924.5,29V43M949.2,29V43M950.0,29V43M974.2,29V43M975.0,29V43M999.2,29V43"/><path d="M3.2,53V67M8.0,53V67M8.0,53V67M8.2,53V67M9.0,53V67M9.5,53V67M13.2,53V67M13.5,53V67M14.5,53V67M18.2,53V67M19.5,53V67M23.2,53V67M24.8,53V67M25.2,53V67M28.2,53V67M29.5,53V67M33.2,53V67M34.0,53V67M34.5,53V67M38.5,53V67M38.5,53V67M39.8,53V67M43.5,53V67M44.8,53V67M48.5,53V67M53.2,53V67M54.5,53V67M58.0,53V67M58.2,53V67M59.2,53V67M63.2,53V67M63.5,53V67M64.5,53V67M68.2,53V67M69.5,53V67M73.2,53V67M74.5,53V67M75.5,53V67M76.2,53V67M78.2,53V67M83.5,53V67M84.2,53V67M84.5,53V67M88.5,53V67M88.8,53V67M93.2,53V67M94.8,53V67M98.5,53V67M103.2,53V67M104.5,53V67M107.0,53V67M107.2,53V67M108.2,53V67M109.2,53V67M109.5,53V67M113.2,53V67M113.8,53V67M114.5,53V67M118.2,53V67M123.5,53V67M124.8,53V67M125.2,53V67M126.0,53V67M128.5,53V67M133.5,53V67M134.2,53V67M134.5,53V67M138.2,53V67M138.8,53V67M143.5,53V67M144.5,53V67M148.2,53V67M149.8,53V67M153.2,53V67M158.0,53V67M158.2,53V67M159.2,53V67M159.5,53V67M163.2,53V67M163.8,53V67M164.5,53V67M168.2,53V67M169.5,53V67M173.2,53V67M175.0,53V67M178.2,53V67M179.5,53V67M183.2,53V67M184.2,53V67M184.5,53V67M188.2,53V67M188.8,53V67M193.5,53V67M194.5,53V67M198.2,53V67M199.5,53V67M203.2,53V67M207.8,53V67M207.8,53V67M208.2,53V67M209.2,53V67M209.5,53V67M213.2,53V67M214.2,53V67M214.5,53V67M218.2,53V67M219.5,53V67M223.2,53V67M225.0,53V67M225.5,53V67M228.5,53V67M229.5,53V67M233.2,53V67M234.5,53V67M234.5,53V67M238.5,53V67M239.0,53V67M239.5,53V67M243.2,53V67M244.5,53V67M248.5,53V67M253.2,53V67M254.5,53V67M258.2,53V67M258.5,53V67M258.5,53V67M259.5,53V67M259.5,53V67M263.2,53V67M264.0,53V67M264.5,53V67M268.5,53V67M273.5,53V67M275.0,53V67M275.0,53V67M275.5,53V67M278.2,53V67M279.8,53V67M283.2,53V67M284.5,53V67M284.5,53V67M288.2,53V67M289.0,53V67M293.2,53V67M294.5,53V67M298.2,53V67M303.2,53V67M304.5,53V67M308.2,53V67M308.8,53V67M308.8,53V67M309.5,53V67M309.5,53V67M313.2,53V67M314.0,53V67M318.2,53V67M319.5,53V67M323.2,53V67M325.5,53V67M326.5,53V67M328.8,53V67M329.5,53V67M333.2,53V67M334.5,53V67M338.5,53V67M339.0,53V67M339.5,53V67M344.2,53V67M348.2,53V67M349.5,53V67M353.2,53V67M358.2,53V67M358.2,53V67M359.5,53V67M359.5,53V67M363.2,53V67M364.2,53V67M364.5,53V67M368.2,53V67M369.5,53V67M373.5,53V67M375.0,53V67M376.0,53V67M378.5,53V67M379.5,53V67M383.2,53V67M384.5,53V67M384.8,53V67M388.5,53V67M389.2,53V67M393.5,53V67M394.5,53V67M398.2,53V67M400.2,53V67M403.5,53V67M404.5,53V67M408.5,53V67M409.5,53V67M409.8,53V67M413.2,53V67M414.2,53V67M418.2,53V67M419.5,53V67M423.5,53V67M425.0,53V67M425.8,53V67M428.2,53V67M429.8,53V67M433.2,53V67M434.8,53V67M438.2,53V67M439.5,53V67M439.8,53V67M443.5,53V67M448.5,53V67M449.8,53V67M450.5,53V67M451.5,53V67M453.2,53V67M458.2,53V67M459.5,53V67M459.8,53V67M463.2,53V67M464.2,53V67M464.5,53V67M468.2,53V67M473.5,53V67M474.5,53V67M475.2,53V67M476.0,53V67M478.5,53V67M483.8,53V67M484.5,53V67M484.8,53V67M488.2,53V67M489.5,53V67M489.5,53V67M493.2,53V67M494.8,53V67M498.5,53V67M500.5,53V67M501.5,53V67M503.5,53V67M504.5,53V67M508.2,53V67M509.8,53V67M513.2,53V67M514.5,53V67M514.5,53V67M518.5,53V67M523.5,53V67M524.5,53V67M528.2,53V67M532.8,53V67M533.0,53V67M533.2,53V67M534.5,53V67M534.8,53V67M538.2,53V67M539.5,53V67M539.5,53V67M543.2,53V67M544.5,53V67M548.5,53V67M549.8,53V67M550.5,53V67M553.5,53V67M554.5,53V67M558.2,53V67M559.5,53V67M559.8,53V67M563.2,53V67M564.5,53V67M568.2,53V67M569.5,53V67M573.5,53V67M575.0,53V67M575.0,53V67M575.5,53V67M578.5,53V67M579.8,53V67M583.2,53V67M585.0,53V67M588.2,53V67M589.5,53V67M589.5,53V67M593.5,53V67M598.2,53V67M599.8,53V67M603.2,53V67M607.5,53V67M607.5,53V67M608.2,53V67M609.5,53V67M610.0,53V67M613.2,53V67M614.5,53V67M614.5,53V67M618.2,53V67M619.8,53V67M623.5,53V67M625.0,53V67M625.5,53V67M628.2,53V67M629.5,53V67M633.2,53V67M635.0,53V67M638.2,53V67M639.5,53V67M639.5,53V67M643.5,53V67M644.5,53V67M648.2,53V67M650.0,53V67M650.8,53V67M653.2,53V67M654.5,53V67M658.2,53V67M659.5,53V67M660.0,53V67M663.2,53V67M664.5,53V67M664.5,53V67M668.2,53V67M673.5,53V67M674.5,53V67M678.2,53V67M683.5,53V67M683.5,53V67M683.5,53V67M684.5,53V67M685.0,53V67M688.2,53V67M689.5,53V67M689.8,53V67M693.2,53V67M694.5,53V67M698.8,53V67M699.5,53V67M700.5,53V67M703.5,53V67M704.5,53V67M708.2,53V67M709.5,53V67M710.0,53V67M713.5,53V67M714.8,53V67M718.5,53V67M719.5,53V67M723.5,53V67M725.2,53V67M726.0,53V67M728.2,53V67M729.8,53V67M733.2,53V67M735.0,53V67M738.2,53V67M739.8,53V67M739.8,53V67M743.2,53V67M744.8,53V67M748.2,53V67M753.2,53V67M754.5,53V67M758.2,53V67M758.2,53V67M758.2,53V67M760.2,53V67M763.2,53V67M764.5,53V67M764.8,53V67M768.2,53V67M769.5,53V67M773.2,53V67M774.8,53V67M775.0,53V67M775.8,53V67M778.2,53V67M783.5,53V67M784.5,53V67M785.2,53V67M788.5,53V67M789.8,53V67M789.8,53V67M793.5,53V67M798.5,53V67M799.5,53V67M799.8,53V67M803.5,53V67M808.2,53V67M809.5,53V67M810.2,53V67M813.2,53V67M815.0,53V67M818.2,53V67M819.5,53V67M823.2,53V67M824.5,53V67M828.2,53V67M833.2,53V67M833.8,53V67M834.5,53V67M835.2,53V67M838.2,53V67M840.0,53V67M843.5,53V67M844.5,53V67M848.2,53V67M849.5,53V67M850.0,53V67M850.8,53V67M853.2,53V67M858.2,53V67M859.5,53V67M860.2,53V67M863.2,53V67M865.0,53V67M868.5,53V67M869.5,53V67M873.2,53V67M874.8,53V67M875.0,53V67M875.8,53V67M878.5,53V67M883.2,53V67M884.5,53V67M885.2,53V67M888.2,53V67M890.0,53V67M893.2,53V67M894.5,53V67M898.5,53V67M899.5,53V67M903.2,53V67M907.8,53V67M907.8,53V67M908.2,53V67M909.5,53V67M910.2,53V67M913.2,53V67M914.5,53V67M915.0,53V67M918.2,53V67M923.8,53V67M924.8,53V67M925.0,53V67M925.5,53V67M928.5,53V67M933.2,53V67M934.5,53V67M935.5,53V67M938.5,53V67M940.0,53V67M944.2,53V67M944.5,53V67M948.2,53V67M949.5,53V67M950.0,53V67M950.8,53V67M953.2,53V67M958.2,53V67M959.5,53V67M960.5,53V67M963.2,53V67M965.0,53V67M968.2,53V67M969.5,53V67M973.5,53V67M978.2,53V67M979.5,53V67M983.2,53V67M983.2,53V67M983.2,53V67M984.5,53V67M985.5,53V67M988.2,53V67M990.2,53V67M993.2,53V67M995.5,53V67M998.2,53V67"/><path d="M8.8,77V91M34.2,77V91M59.8,77V91M85.0,77V91M110.2,77V91M135.5,77V91M160.8,77V91M185.8,77V91M211.2,77V91M236.5,77V91M261.5,77V91M286.8,77V91M312.0,77V91M337.0,77V91M362.2,77V91M388.0,77V91M413.0,77V91M438.2,77V91M463.5,77V91M488.8,77V91M513.8,77V91M539.0,77V91M564.2,77V91M589.8,77V91M615.0,77V91M640.2,77V91M665.5,77V91M690.8,77V91M716.0,77V91M741.2,77V91M766.5,77V91M791.8,77V91M817.0,77V91M842.2,77V91M867.5,77V91M892.8,77V91M918.0,77V91M943.0,77V91M968.2,77V91M993.5,77V91"/><path d="M8.0,101V115M58.0,101V115M107.0,101V115M157.8,101V115M207.5,101V115M258.5,101V115M308.5,101V115M358.2,101V115M532.8,101V115M607.5,101V115M683.5,101V115M758.2,101V115M833.5,101V115M907.8,101V115M983.2,101V115"/></svg></div>
+        <div class="cap">4 s of navwareset_15_0.mcap, a tick per message · 9 topics, 58 MB · CC BY 4.0</div></div></div>
+    <div class="card"><div class="k">LeRobot</div><h3>How robot learning shares data.</h3>
+      <p class="def">Hugging Face's open format: <b>tables for the numbers, videos for the cameras.</b></p>
+      <div class="viz"><div class="mt">meta/<i>  info · tasks · episodes</i>
+data/<i>  every joint, every frame</i>
+videos/<i>top/ wrist/  one per camera</i></div>
+        <div class="cap">omxplorer reads it, and robot search exports to it</div></div></div>
+  </div>
+  <aside class="notes">Three words you'll hear. An episode is one try at one task: the robot's cameras and every joint, recorded together from start to finish. This one is a small arm picking up a cube; the green line is its gripper opening and closing. A bag is a robot's flight recorder: on ROS 2, every part of the robot publishes messages on a topic, and a bag keeps every message with its time in one file. Each tick here is one real message. And LeRobot is Hugging Face's open format for sharing robot-learning data: tables for the numbers, videos for the cameras. omxplorer reads it, and robot search exports to it.</aside>
+</section>
+
+<!-- 2e · today's tools: real screenshots (Hugging Face's LeRobot dataset viewer; a Jupyter notebook over the same episode) -->
+<section id="hops" class="prim">
+  <div class="eyebrow">Today</div>
+  <h2>Each kind of data <span class="two">opens in its own tool.</span></h2>
+  <div class="hops">
+    <figure><div class="hf"><img src="../assets/img/tool-lerobot-viewer.jpg" alt="Hugging Face's LeRobot dataset viewer showing one SO-100 episode: two cameras, the task and joint charts"></div>
+      <div class="pain">one episode at a time</div><h3>Episodes: a dataset viewer</h3>
+      <ul class="pains">
+        <li><b>You watch, one by one.</b> This small dataset is 50 episodes, 11 minutes of video. DROID is 63,344 episodes.</li>
+        <li><b>No "like this one".</b> You can't ask for every episode where the same thing happens.</li>
+        <li><b>What you find, you write down.</b> Episode number, the second it happened, by hand.</li>
+      </ul></figure>
+    <figure><div class="hf"><img src="../assets/img/tool-notebook.jpg" alt="A Jupyter notebook loading the episode's table with pandas and plotting its six joints"></div>
+      <div class="pain">code for every question</div><h3>Telemetry: a notebook</h3>
+      <ul class="pains">
+        <li><b>Every question is new code.</b> Load the table, filter, plot, then do it again for the next one.</li>
+        <li><b>The plot has no video.</b> A spike at 6.2 s means going back to the viewer and scrubbing to it.</li>
+        <li><b>The answer stays in the notebook.</b> Sharing it, or acting on it, is another export.</li>
+      </ul></figure>
+  </div>
+  <aside class="notes">So today, each kind of data opens in its own tool. Episodes go in a dataset viewer like this one from Hugging Face. It's good for watching an episode. But you watch them one by one: this small dataset is fifty episodes, eleven minutes of video, and DROID, a public robot dataset, is sixty-three thousand. There's no way to say "show me every episode like this one", and whatever you find, you write down by hand. Telemetry goes in a notebook, where every question is new code. The plot has no video: if you see a spike at six seconds, you go back to the viewer and scrub to it. And the answer stays in the notebook. Both screenshots are the same episode you just saw.</aside>
+</section>
+
+<!-- 2d · the back and forth: one question bouncing between four tools (fragments draw each hop) -->
+<section id="question" class="prim">
+  <div class="eyebrow">One question, today</div>
+  <h2>"Which episodes <span class="two">dropped the cube?"</span></h2>
+  <svg class="swim" viewBox="0 0 1460 530" aria-label="One question bouncing between four tools: the viewer, a notebook, the viewer again, a model's Python, the notebook, a conversion script"><g class="hd"><g transform="translate(73 14) scale(1.25)" class="hi"><path d="M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z" /><path d="M12 17v4" /><path d="M8 21h8" /><rect x="2" y="3" width="20" height="14" rx="2" /></g><text x="109" y="36">dataset viewer</text></g><line class="lane" x1="185" y1="70" x2="185" y2="520"/><g class="hd"><g transform="translate(433 14) scale(1.25)" class="hi"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></g><text x="469" y="36">notebook</text></g><line class="lane" x1="545" y1="70" x2="545" y2="520"/><g class="hd"><g transform="translate(793 14) scale(1.25)" class="hi"><polyline points="4 17 10 11 4 5" /><line x1="12" x2="20" y1="19" y2="19" /></g><text x="829" y="36">a model's Python</text></g><line class="lane" x1="905" y1="70" x2="905" y2="520"/><g class="hd"><g transform="translate(1153 14) scale(1.25)" class="hi"><path d="M10 12.5 8 15l2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" /></g><text x="1189" y="36">conversion script</text></g><line class="lane" x1="1265" y1="70" x2="1265" y2="520"/><g class="st"><rect x="35.0" y="87.0" width="300" height="46" rx="14"/><text class="n" x="57.0" y="111">1</text><text x="83.0" y="111">watch 50 episodes</text></g><g class="hop fragment" data-fragment-index="1"><path d="M335.0,110 H531 Q545,110 545,124 V157.0"/><g class="cy"><rect x="356.5" y="77" width="167.0" height="24" rx="12"/><text x="440.0" y="89">episode numbers</text></g></g><g class="st fragment" data-fragment-index="1"><rect x="395.0" y="161.0" width="300" height="46" rx="14"/><text class="n" x="417.0" y="185">2</text><text x="443.0" y="185">code a rule</text></g><g class="hop fragment" data-fragment-index="2"><path d="M395.0,184 H199 Q185,184 185,198 V231.0"/><g class="cy"><rect x="226.9" y="151" width="126.19999999999999" height="24" rx="12"/><text x="290.0" y="163">a timestamp</text></g></g><g class="st fragment" data-fragment-index="2"><rect x="35.0" y="235.0" width="300" height="46" rx="14"/><text class="n" x="57.0" y="259">3</text><text x="83.0" y="259">find 6.2 s by hand</text></g><g class="hop fragment" data-fragment-index="3"><path d="M335.0,258 H891 Q905,258 905,272 V305.0"/><g class="cy"><rect x="582.4" y="225" width="75.19999999999999" height="24" rx="12"/><text x="620.0" y="237">frames</text></g></g><g class="st fragment" data-fragment-index="3"><rect x="755.0" y="309.0" width="300" height="46" rx="14"/><text class="n" x="777.0" y="333">4</text><text x="803.0" y="333">is the cube in the gripper?</text></g><g class="hop fragment" data-fragment-index="4"><path d="M755.0,332 H559 Q545,332 545,346 V379.0"/><g class="cy"><rect x="607.3" y="299" width="85.39999999999999" height="24" rx="12"/><text x="650.0" y="311">answers</text></g></g><g class="st fragment" data-fragment-index="4"><rect x="395.0" y="383.0" width="300" height="46" rx="14"/><text class="n" x="417.0" y="407">5</text><text x="443.0" y="407">join answers on time</text></g><g class="hop fragment" data-fragment-index="5"><path d="M695.0,406 H1251 Q1265,406 1265,420 V453.0"/><g class="cy"><rect x="896.5" y="373" width="167.0" height="24" rx="12"/><text x="980.0" y="385">an episode list</text></g></g><g class="st fragment" data-fragment-index="5"><rect x="1115.0" y="457.0" width="300" height="46" rx="14"/><text class="n" x="1137.0" y="481">6</text><text x="1163.0" y="481">write a LeRobot dataset</text></g></svg>
+  <div class="tally fragment rise" data-fragment-index="6"><b>6</b> steps <b>4</b> tools <b>5</b> hops <span class="ac">And no one has opened the bags yet.</span></div>
+  <aside class="notes">Here's the back and forth one ordinary question costs today: which episodes dropped the cube? You start in the viewer and watch fifty episodes. You carry the episode numbers to a notebook and code a rule: the gripper closed, then opened before the box. The plot gives you a moment, so you carry that timestamp back to the viewer and find it by hand. To ask the camera whether the cube is really in the gripper, you pull frames out into a model's own Python environment. Its answers come back to the notebook and get joined on time. And the episode list goes to a conversion script that writes a new LeRobot dataset. Six steps, four tools, five hops, and nobody has even opened the bags yet.</aside>
+</section>
+
+<!-- 3 · the one line -->
+<section id="one-line">
+  <div class="eyebrow">omxlabs presents</div>
+  <h1>omxplorer.</h1>
+  <p class="lede">The GPU-native workbench <span class="ac">for robot learning data.</span></p>
+  <div class="three"><span class="fragment rise">GPU native</span><span class="fragment rise">agent native</span><span class="fragment rise">multimodal</span></div>
+  <aside class="notes">One app. It runs on your own graphics card, an AI agent can use every part of it, and it holds every kind of robot data side by side.</aside>
+</section>
+
+<!-- 4 · today vs with omxplorer -->
+<section id="today">
+  <div class="eyebrow">What changes</div>
+  <h2>Same questions. <span class="two">Fewer hops.</span></h2>
+  <table class="vs">
+    <tr><th></th><th>Usually</th><th class="me">In omxplorer</th></tr>
+    <tr class="fragment rise"><td>Find episodes like this one</td><td>Embed every clip, stand up a vector search</td><td class="me">Tap the clip</td></tr>
+    <tr class="fragment rise"><td>Open a ROS 2 bag</td><td>A bag viewer, then a converter for analysis</td><td class="me">Open it: topics become rows, cameras video</td></tr>
+    <tr class="fragment rise"><td>Video beside its sensors</td><td>Two tools, lined up by hand</td><td class="me">One cursor</td></tr>
+    <tr class="fragment rise"><td>Try a model</td><td>A Python environment and a script</td><td class="me">Paste its name; answers land as a column</td></tr>
+    <tr class="fragment rise"><td>Let an agent help</td><td>Screenshots, or an API someone wrote</td><td class="me">Every button is already a tool</td></tr>
+    <tr class="fragment rise"><td>Hand off a training set</td><td>A conversion script</td><td class="me">Export LeRobot v3</td></tr>
+  </table>
+  <aside class="notes">"Usually" is the common do-it-yourself path, not any one product. Other tools do some of these well; the comparison slide near the end is honest about who does what.</aside>
+</section>
+
+<!-- 5a · GPU native: today, three programs -->
+<section id="gpu" data-auto-animate>
+  <div class="eyebrow">01 · GPU native</div>
+  <h2>Usually, three programs <span class="two">and copies between them.</span></h2>
+  <div class="prog3">
+    <div class="box" data-id="dec">Decode<small>a video library</small></div><div class="cp" data-id="c1">copy</div>
+    <div class="box" data-id="srch">Search<small>a vector database</small></div><div class="cp" data-id="c2">copy</div>
+    <div class="box" data-id="scr">Screen<small>a viewer</small></div>
+  </div>
+  <aside class="notes">A frame is decoded in one program, copied to another to be searched, and copied again to be drawn.</aside>
+</section>
+
+<!-- 5b · GPU native: one process -->
+<section data-auto-animate>
+  <div class="eyebrow">01 · GPU native</div>
+  <h2>One process, <span class="ac">on one GPU.</span></h2>
+  <div class="one">
+    <div class="lab">one Mojo process · your graphics card</div>
+    <div class="flow">
+      <div class="box hot" data-id="dec">Decode<small>NVDEC, on the card</small></div><div class="arrow"></div>
+      <div class="box hot" data-id="srch">Search<small>on the card</small></div><div class="arrow"></div>
+      <div class="box hot" data-id="mdl">Models<small>plugins, in process</small></div><div class="arrow"></div>
+      <div class="box hot" data-id="scr">Screen<small>drawn by the same program</small></div>
+    </div>
+  </div>
+  <div class="nums3">
+    <div class="card fragment rise"><b class="n">0.10<small>ms</small></b><p>a search by example, warm, over 1,851 episodes</p></div>
+    <div class="card fragment rise"><b class="n">537<small>ms</small></b><p>24 clips decoded on the GPU, cold, ready as posters</p></div>
+    <div class="card fragment rise"><b class="n">0.6<small>ms</small></b><p>a chart over a million rows, redrawn</p></div>
+  </div>
+  <p class="note">RTX 3090, Linux · omxcode docs/goals/71-report.md (M1, M2) · README (chart)</p>
+  <aside class="notes">Here it's one program. The frames are decoded on the card, searched on the card, read by models in the same process, and drawn by the same program. Nothing is exported. These are small-collection numbers, 1,851 episodes; they're real, and the scale tests are ahead.</aside>
+</section>
+
+<!-- 6 · agent native: the robot arm -->
+<section id="agent">
+  <div class="eyebrow">02 · Agent native</div>
+  <h2>The human gets a button. <span class="two">The agent gets a tool.</span></h2>
+  <div class="arm">
+    <div>
+      <div class="file">panel.mojo · an example written for this slide</div>
+<pre><code class="language-python" data-trim data-noescape data-line-numbers="|17-19|9-13|17-18">
+from mojoui import App, Event, View, VStack, Text, Button
+from robot import Arm          # your robot's driver
+
+comptime HOME = 1
+comptime GRIP = 2
+
+struct Panel(App):
+    var arm: Arm
+    def update(mut self, event: Event):
+        if event.message == HOME:
+            self.arm.home()
+        elif event.message == GRIP:
+            self.arm.toggle_grip()
+
+    def view(self) -> View:
+        return VStack(Text("SO-100 · " + self.arm.state()),
+            Button("Home the arm", on_tap=HOME)
+                .tooltip("Move every joint to its rest pose"),
+            Button("Grip", on_tap=GRIP),
+            Text("Every line is Mojo."))
+</code></pre>
+    </div>
+    <div class="armside">
+      <div class="card fragment rise" data-fragment-index="0"><h3>You get a button</h3><div class="fake"><span class="t">SO-100 · ready</span><button class="p">Home the arm</button><button>Grip</button></div></div>
+      <div class="card fragment rise" data-fragment-index="1"><h3>Pressing it runs update</h3><p>One message, one place it's handled.</p></div>
+      <div class="card fragment rise" data-fragment-index="2"><h3>Your agent gets a tool</h3><div class="toolz">Button "Home the arm" → <b>home-the-arm</b>
+  Move every joint to its rest pose
+Button "Grip" → <b>grip</b></div></div>
+    </div>
+  </div>
+  <p class="small-note fragment" data-fragment-index="2">No second API to keep in step. The tool's name is the button's text; its description, the tooltip. That's omxcode, the framework under omxplorer.</p>
+  <aside class="notes">Here's a small panel for a robot arm. One button homes the arm. Step: that's what the human sees. Step: pressing it sends one message to update. Step: and the very same line is what the agent sees, a tool called home-the-arm, described by the tooltip. Nobody wrote an agent API. A disabled button isn't on the agent's list, so it can't do anything you couldn't. Every button in omxplorer works this way. Other robotics tools ship agent servers too; ours is how the framework was built from day one, not a second layer.</aside>
+</section>
+
+<!-- 7 · models as plugins -->
+<section id="models">
+  <div class="eyebrow">03 · Models as plugins</div>
+  <h2>Paste a model's name. <span class="two">Its answers land as a column.</span></h2>
+  <table class="vs watch">
+    <tr><th>Model</th><th>Kind</th><th class="rt">Its first answer, after the download</th></tr>
+    <tr class="fragment rise"><td>stops (XGBoost file)</td><td>tabular</td><td class="me rt">0.0 s</td></tr>
+    <tr class="fragment rise"><td>google/vit-base-patch16-224</td><td>picture classifier</td><td class="me rt">2.7 s</td></tr>
+    <tr class="fragment rise"><td>hustvl/yolos-tiny</td><td>detector</td><td class="me rt">2.6 s</td></tr>
+    <tr class="fragment rise"><td>BAAI/bge-small-en-v1.5</td><td>text embedder</td><td class="me rt">2.9 s</td></tr>
+  </table>
+  <p class="note">Four models the app had never seen · omxcode docs/goals/68-report.md (M2) · a pickle, a ../ path and a file holding eval are refused</p>
+  <aside class="notes">Models are plugins. A dropped file, or a Hugging Face name pasted in. omxplorer says what the model is, asks before downloading, and its answers fill a column you can sort, filter and chart. The agent can add a model too, but the yes to download is yours alone: the agent has no tool for it.</aside>
+</section>
+
+<!-- 8 · the bento: everything, today -->
+<section id="all" class="skyslide">
+  <div class="skyfill oq-sky"></div>
+  <div class="oq-sky" style="background:none">
+    <div class="eyebrow">And all this, today</div>
+    <h2 style="margin-bottom:0">Built for robot data. <span class="two">Ready for any data.</span></h2>
+    <div class="bxd">
+      <div class="card oq-glass big"><img src="../assets/img/bento-robots.jpg" alt=""><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-scan-search"/></svg><span>Robot search</span></h3><p>Tap a clip, get every episode like it</p></div>
+      <div class="card oq-glass big"><img src="../assets/img/bento-bags.jpg" alt=""><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-package"/></svg><span>ROS 2 bags</span></h3><p>MCAP and rosbag2: topics become rows</p></div>
+      <div class="card oq-glass big"><img src="../assets/img/robots-04-telemetry-17m.jpg" alt=""><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-activity"/></svg><span>Video + telemetry</span></h3><p>A run's camera and sensors, one cursor</p></div>
+      <div class="card oq-glass mid"><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-table"/></svg><span>Any table</span></h3><p>CSV and Parquet, 100M rows in one sheet</p></div>
+      <div class="card oq-glass mid"><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-puzzle"/></svg><span>Models as plugins</span></h3><p>Answers land as a column</p></div>
+      <div class="card oq-glass mid"><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-bot"/></svg><span>Agent tools</span></h3><p>Every button, over MCP</p></div>
+      <div class="card oq-glass sm"><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-package-check"/></svg><span>LeRobot export</span></h3></div>
+      <div class="card oq-glass sm"><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-tags"/></svg><span>Learn from labels</span></h3></div>
+      <div class="card oq-glass sm"><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-link"/></svg><span>Links</span></h3></div>
+      <div class="card oq-glass sm"><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-database"/></svg><span>SQL</span></h3></div>
+      <div class="card oq-glass sm"><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-chart-column"/></svg><span>Sentence charts</span></h3></div>
+      <div class="card oq-glass sm wiki"><h3 class="ih"><svg class="bic" aria-hidden="true"><use href="#i-book-open"/></svg><span>Plenty more ›</span></h3></div>
+    </div>
+  </div>
+  <aside class="notes">This is everything it does today, on Linux. Three for robotics, three that make it yours, and a long tail: pivots, reels, PDFs, blurring faces, undo. Each has a page in the wiki, with a picture and an honest line on what isn't there yet.</aside>
+</section>
+
+<!-- 9 · under the hood -->
+<section id="hood">
+  <div class="eyebrow">Under the hood</div>
+  <h2>Three parts we built. <span class="two">One language.</span></h2>
+  <div class="facts">
+    <div class="card fragment rise"><span class="k">omxcore · the engine</span><b class="n">3.15<small> s</small></b><p>All 22 TPC-H queries at SF10, on the GPU and CPU. DuckDB on the same machine: 5.08 s.</p><span class="src">omxcore benchmarks</span></div>
+    <div class="card fragment rise"><span class="k">Mojo · the compiler</span><b class="n">1<small> language</small></b><p>The GPU kernel, the SIMD loops and the button are the same language, compiled together into one program.</p><span class="src">every file in omxcode and omxcore</span></div>
+    <div class="card fragment rise"><span class="k">omxcode · the framework</span><b class="n">1<small> codebase</small></b><p>Native on Linux and the web today, Mac builds on CI Macs, Android on the emulator. Same Mojo file.</p><span class="src">omxcode docs/components.md</span></div>
+  </div>
+  <aside class="notes">Three facts for the technical folks. The engine, omxcore, runs the standard TPC-H benchmark faster than DuckDB on the same machine. Mojo is a compiler that does GPU kernels and vectorized CPU code in the same language as the app, so there's no C++ here, no CUDA C++, no Python glue. And omxcode, the framework, draws the same app with each platform's own toolkit. omxplorer is built on all three.</aside>
+</section>
+
+<!-- 10 · what if: 3D -->
+<section id="whatif-3d">
+  <div class="wi">
+    <div class="shot"><img src="../assets/img/omxcode-lens.jpg" alt="omxcode's Data Lens: 20 million points drawn on the GPU"></div>
+    <div>
+      <div class="eyebrow">What if · 3D</div>
+      <h2>Point clouds, <span class="two">beside the run that made them.</span></h2>
+      <p class="lede">Lidar and depth drawn on the GPU, on the same cursor as the camera.</p>
+      <div class="proof"><b>Runs in omxcode today</b> 20M points, 1.6 ms a frame</div>
+      <p class="note" style="margin-top:22px">Next in omxplorer · omxcode docs/goals/06-report.md</p>
+    </div>
+  </div>
+  <aside class="notes">What if your point clouds sat beside the camera and the joints? The framework already draws twenty million points in under two milliseconds a frame. Bringing it into omxplorer is a room on a foundation that's built. Others are ahead on 3D today; we're honest about that on the comparison slide.</aside>
+</section>
+
+<!-- 11 · what if: live robots -->
+<section id="whatif-live">
+  <div class="wi">
+    <div class="shot"><img src="../assets/img/robots-04-telemetry-17m.jpg" alt="A robot run's camera and its telemetry on one cursor"></div>
+    <div>
+      <div class="eyebrow">What if · live robots</div>
+      <h2>Watch the robot <span class="two">while it runs.</span></h2>
+      <p class="lede">The camera and sensors streaming into the sheet, searched as they arrive.</p>
+      <div class="proof"><b>Today</b> a run's video and 16.8M telemetry rows share one cursor</div>
+      <p class="note" style="margin-top:22px">Next in omxplorer · omxcode docs/goals/47-report.md</p>
+    </div>
+  </div>
+  <aside class="notes">Today we open recordings. The next step is the robot itself, live: the same one-cursor view, filling as it runs.</aside>
+</section>
+
+<!-- 12 · what if: labelling -->
+<section id="whatif-labels">
+  <div class="wi">
+    <div class="shot"><img src="../assets/img/whatif-labels.jpg" alt="omxplorer's Learn: 20 labels became a rule, right on 19 of 20 rows it never saw"></div>
+    <div>
+      <div class="eyebrow">What if · labelling</div>
+      <h2>Tag a moment. <span class="two">Train the next model.</span></h2>
+      <p class="lede">Label clips where you watch them; the labels flow into training.</p>
+      <div class="proof"><b>Today</b> 20 labels become a rule, right on 19 of 20 rows it never saw</div>
+      <p class="note" style="margin-top:22px">Next in omxplorer · omxcode docs/goals/68-report.md (M1)</p>
+    </div>
+  </div>
+  <aside class="notes">Learn already turns a handful of labels into a rule you can read. Labelling clips is the next room.</aside>
+</section>
+
+<!-- 13 · what if: a team, a cloud -->
+<section id="whatif-team">
+  <div class="wi">
+    <div class="shot"><img src="../assets/img/bento-robots.jpg" alt="Robot search, with two teammates drawn in as a concept">
+      <span class="concept">Concept</span>
+      <span class="who" style="left:52%;top:38%;background:#7c5cff"><i>MA</i>Maya picked 3</span>
+      <span class="who" style="left:18%;top:70%;background:#d9480f"><i>JO</i>Jon is labelling</span></div>
+    <div>
+      <div class="eyebrow">What if · a team, a cloud</div>
+      <h2>One dataset, <span class="two">many hands.</span></h2>
+      <p class="lede">Picks and labels shared as you make them. Your laptop for a day's runs, a cloud GPU for a year's.</p>
+      <div class="proof"><b>Same engine</b> on any NVIDIA GPU: no rewrite to scale up</div>
+      <p class="note" style="margin-top:22px">Beyond: not built. The picture is a concept.</p>
+    </div>
+  </div>
+  <aside class="notes">This one is further out, and the picture is a mock-up, labelled as one. The point: the same program runs on a bigger GPU, so scaling up is a deployment question, not a rewrite.</aside>
+</section>
+
+<!-- 14 · what if: the Mac -->
+<section id="whatif-mac">
+  <div class="wi">
+    <div class="shot"><img src="../assets/img/omxplorer-sheet-mac.png" alt="An earlier omxplorer build on a Mac"></div>
+    <div>
+      <div class="eyebrow">What if · the Mac</div>
+      <h2>The same code, <span class="two">a native Mac app.</span></h2>
+      <p class="lede">omxcode apps build and run on CI Macs. Robot search on the Mac is next.</p>
+      <div class="proof"><b>Ran in October</b> an earlier omxplorer test build, on a Mac</div>
+      <p class="note" style="margin-top:22px">Next · the current build is being re-linked for the Mac</p>
+    </div>
+  </div>
+  <aside class="notes">The framework is cross-platform by design; omxplorer ran as a Mac test build in October. The current build, with robot search, needs its Mac link fixed and the Mac's own video decoder. That's next.</aside>
+</section>
+
+<!-- 15 · the foundation and the rooms -->
+<section id="foundation">
+  <div class="eyebrow">The shape of it</div>
+  <h2>The foundation is built. <span class="two">Every feature is a room.</span></h2>
+  <div class="house">
+    <div class="rooms">
+      <div class="y">A team</div><div class="y">Cloud scale</div><div class="n">3D</div><div class="n">Live robots</div><div class="n">Labelling</div><div class="n">Mac</div>
+      <div class="b">Robot search</div><div class="b">ROS 2 bags</div><div class="b">Video + telemetry</div><div class="b">Any table</div><div class="b">Models</div><div class="b">Agent tools</div>
+    </div>
+    <div class="slab"><div><b>omxcore</b>the engine: SQL and search on the GPU</div><div><b>omxcode</b>the framework: one app, every screen, agent tools</div><div><b>omxqua</b>the look: one design language</div></div>
+    <div class="ground">Mojo · GPU, SIMD and the app in one compiled language</div>
+  </div>
+  <div class="legend"><span><i style="background:color-mix(in srgb,var(--oq-accent) 40%,transparent)"></i>today</span><span><i style="border:2px dashed var(--oq-warn)"></i>next</span><span><i style="border:2px dashed var(--oq-line)"></i>beyond</span></div>
+  <aside class="notes">The hard part is underneath: the engine, the framework, the look. Every feature on top reuses it. That's why 3D, live robots and labelling are rooms, not rebuilds.</aside>
+</section>
+
+<!-- 16 · the honest chart -->
+<section id="compare">
+  <div class="eyebrow">Who does what · November 2026</div>
+  <h2 style="font-size:54px;margin-bottom:18px">Where others are ahead, <span class="two">we say so.</span></h2>
+  <table class="cmp">
+    <tr><th></th><th>Foxglove</th><th>Rerun</th><th>FiftyOne</th><th>Roboto</th><th class="me">omxplorer</th></tr>
+    <tr><td>ROS 2 bags (MCAP and .db3)</td><td class="y">✓</td><td class="p">MCAP</td><td class="p">MCAP</td><td class="y">✓</td><td class="me y">✓</td></tr>
+    <tr><td>Opens LeRobot datasets</td><td class="p">via bridge</td><td class="y">✓</td><td class="y">✓</td><td class="p">export</td><td class="me y">✓</td></tr>
+    <tr><td>Search by example</td><td class="p">cloud, beta</td><td class="no">–</td><td class="y">✓</td><td class="p">cloud</td><td class="me y">✓ local GPU</td></tr>
+    <tr><td>Export a LeRobot dataset</td><td class="no">–</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="me y">✓</td></tr>
+    <tr><td>Agent tools (MCP)</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="me y">✓ every button</td></tr>
+    <tr><td>Models in the app</td><td class="p">hosted</td><td class="no">–</td><td class="y">✓</td><td class="p">cloud</td><td class="me y">✓ plugins</td></tr>
+    <tr><td>Decode, search and draw in one GPU process</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="me y">✓</td></tr>
+    <tr><td>3D and point clouds</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="no">?</td><td class="me p">next</td></tr>
+    <tr><td>Live robots</td><td class="y">✓</td><td class="y">✓</td><td class="no">–</td><td class="no">–</td><td class="me p">next</td></tr>
+    <tr><td>Teams and cloud scale</td><td class="y">✓</td><td class="p">Hub</td><td class="p">Enterprise</td><td class="y">✓</td><td class="me no">–</td></tr>
+    <tr><td>Mac</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">web</td><td class="me p">next</td></tr>
+  </table>
+  <p class="note">From each tool's own docs, read 2026-11-15; "–" means we found nothing documented · omxcode docs/research/robotics-landscape.md</p>
+  <aside class="notes">This is the slide to be straight on. Foxglove and Rerun are mature and ahead on 3D, live connections and teams. FiftyOne has similarity search and LeRobot export. Everyone has agent servers now. What's different here is the combination: decode, search, models and the screen in one process on your own GPU, free and offline, with every button a tool.</aside>
+</section>
+
+<!-- 17 · close -->
+<section id="close">
+  <div class="eyebrow">omxplorer · by omxlabs</div>
+  <h1>Bring your <span class="ac">robot data.</span></h1>
+  <p class="lede">It runs on the GPU you already have. Send us a dataset you'd like to search, and we'll show you.</p>
+  <div class="ctas2">
+    <a class="f" href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app" target="_top">Download for Linux</a>
+    <a href="https://github.com/abhisheksreesaila/omxcode/issues/new" target="_top">Send us your robot data</a>
+    <a href="../" target="_top">omxlabs.tech</a>
+  </div>
+  <p class="note" style="margin-top:34px">Linux x86_64 with an NVIDIA GPU · MIT licensed · a page for every feature: github.com/abhisheksreesaila/omxcode, docs/wiki</p>
+  <aside class="notes">Close on the ask: download it, or send us a dataset. Robotics teams have the data; we have a fast way to look at it.</aside>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+<script src="../assets/deck.js"></script>
+<script src="../assets/marks.js"></script>
+</body></html>

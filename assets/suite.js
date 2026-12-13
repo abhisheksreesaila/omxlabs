@@ -204,10 +204,13 @@ const GH = "https://github.com/abhisheksreesaila";
   document.querySelectorAll(".rise > span").forEach((s, i) => s.style.animationDelay = i * 80 + "ms");
   // copy buttons
   document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => { navigator.clipboard?.writeText(b.dataset.copy); const t = b.textContent; b.textContent = "Copied"; setTimeout(() => b.textContent = t, 1400); });
-  // chapter buttons jump the embedded deck to a slide (same origin: reach into the iframe's Reveal)
+  // Same-origin decks use either the pitch navigator or Reveal.
   const deck = document.querySelector(".deck iframe");
   document.querySelectorAll(".chapters [data-slide]").forEach(b => b.onclick = () => {
-    const R = deck?.contentWindow?.Reveal; if (!R) return;
-    R.slide(+b.dataset.slide); deck.focus(); deck.scrollIntoView({ block: "center" });
+    const frame = deck?.contentWindow;
+    if (frame?.go) frame.go(+b.dataset.slide);
+    else if (frame?.Reveal) frame.Reveal.slide(+b.dataset.slide);
+    else return;
+    deck.focus(); deck.scrollIntoView({ block: "center" });
   });
 })();

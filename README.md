@@ -4,7 +4,7 @@
 
 **Every kind of data. One GPU. Built for people and agents.**
 
-### [🌐 omxlabs.tech →](https://omxlabs.tech) &nbsp;·&nbsp; [▶ Nine slides →](https://omxlabs.tech/omxplorer/deck.html)
+### [🌐 omxlabs.tech →](https://omxlabs.tech) &nbsp;·&nbsp; [▶ Eleven slides →](https://omxlabs.tech/omxplorer/deck.html)
 
 </div>
 

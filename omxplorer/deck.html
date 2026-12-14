@@ -73,12 +73,32 @@ figcaption{font-size:18px;color:var(--muted);padding:15px 0}
 .flow h3{font-size:33px;line-height:1.13;margin:10px 0 12px}
 .flow p{font-size:25px;line-height:1.34}
 .takeaway{font-size:32px;font-weight:550;letter-spacing:-.025em;color:var(--ink);background:#12231b;padding:21px 30px;border-left:4px solid var(--green);margin-top:38px}
-#multimodal h2{font-size:61px}
-#multimodal .media{margin-top:28px;flex:none;height:363px;position:relative}
-#multimodal .media img{position:absolute;top:-420px;width:100%;left:0}
-#multimodal .cols{gap:50px;grid-template-columns:1fr 1fr;margin-top:20px;align-items:start}
-#multimodal .cols p{font-size:27px}
-#multimodal .label{display:block;margin-bottom:9px}
+#multimodal h2{font-size:62px}
+#multimodal .cols{grid-template-columns:982px 1fr;gap:46px;margin-top:28px}
+.joins>div{border-top:1px solid var(--rule);padding:22px 0}
+.joins dt{font-weight:650;font-size:32px;color:var(--green);letter-spacing:-.03em}
+.joins dd{font-size:26px;color:var(--muted);margin-top:6px}
+#demo .cols{grid-template-columns:1fr 735px;gap:68px;align-items:center}
+#demo h2{font-size:79px;margin-top:20px}
+#demo .lead{font-size:30px}
+.readout{display:flex;gap:72px;border-block:1px solid var(--rule);margin:28px 0;padding:21px 0}
+.readout b{display:block;font-size:48px;color:var(--green);letter-spacing:-.045em}
+.readout span{font:500 20px var(--mono);color:var(--muted)}
+.test{font-size:30px;color:var(--ink)}
+#findings .cols{margin-top:35px;grid-template-columns:1fr 635px;gap:74px}
+.finding p{font-size:27px;line-height:1.32}
+.finding p+p{margin-top:20px}
+.finding b{display:block;margin-bottom:4px}
+.rates{padding:31px 38px;border-radius:16px;background:var(--panel)}
+.rates .line{margin-top:20px;font-size:26px}
+.rates b{font-size:42px;color:var(--green);font-variant-numeric:tabular-nums}
+.track{height:17px;background:#30393b;border-radius:5px;overflow:hidden;margin:6px 0 8px}
+.track i{height:100%;background:var(--green);display:block;border-radius:5px}
+.rates p,.rates figcaption{font-size:21px}
+.rates figcaption{border-top:1px solid var(--rule);margin-top:23px;padding:18px 0 0;font:400 21px Geist,Arial,sans-serif}
+.recap{display:flex;align-items:center;gap:25px;margin-top:34px;background:#12231b;padding:24px 26px;border-left:4px solid var(--green);font-size:27px}
+.recap em{font-weight:640}
+.recap span:last-child{margin-left:auto;color:var(--muted);font-size:24px}
 #gpu .cols{margin-top:33px;grid-template-columns:610px 1fr;gap:56px}
 .metrics>div{display:grid;grid-template-columns:226px 1fr;align-items:center;padding:28px 0;border-top:1px solid var(--rule)}
 .metrics>div:last-child{border-bottom:1px solid var(--rule)}
@@ -109,7 +129,9 @@ figcaption{font-size:18px;color:var(--muted);padding:15px 0}
 .layer:nth-child(3) a,.bench .big{color:#70b9ff}
 .bench{padding:38px;background:var(--panel);border-radius:18px}
 .bench .label{color:#9dccfa}
-.bench .big{font-size:96px;margin:26px 0 18px}
+.bench .big{font-size:84px;margin:20px 0 16px}
+.bench .big small{font-size:.43em;letter-spacing:-.04em}
+.bench .timing{font-size:22px;margin-top:16px}
 .big small{font-size:.55em;color:var(--muted);letter-spacing:-.02em}
 .bench p{font-size:27px}
 .bench .source{display:block;margin-top:26px}
@@ -167,14 +189,25 @@ nav button:disabled{opacity:.35;cursor:default}
   .flow li{padding:12px 0 0}
   .flow li:after{display:none}
   .flow h3{margin:4px 0 6px}
-  #multimodal .media{height:auto;aspect-ratio:3.5}
-  #multimodal .media img{top:-100%}
+  #demo .cols,#findings .cols{grid-template-columns:100%;gap:22px;margin:0}
+  #demo h2{font-size:clamp(32px,9vw,44px);margin-top:12px}
+  #demo .lead,.test,.finding p,.joins dd,.recap,.recap span:last-child,.rates .line{font-size:18px}
+  .rates p,.rates figcaption,.readout span{font-size:15px}
+  .readout{gap:35px;margin:16px 0;padding:12px 0}
+  .readout b,.rates b{font-size:28px}
+  .rates{padding:18px}
+  .recap{display:block;margin:0;padding:16px}
+  .recap span:not(:last-child){display:none}
+  .recap em,.recap span:last-child{display:block;margin-top:6px}
+  .joins dt{font-size:22px}
+  .joins>div{padding:12px 0}
   #agent .report{width:75%;margin:auto}
   .metrics>div,.layer{grid-template-columns:36% 1fr;gap:8px;padding:16px 0}
   .metrics dt{font-size:32px}
   .layer a{font-size:18px}
   .bench,.takeaway{padding:19px}
-  .bench .big{font-size:56px}
+  .bench .big{font-size:52px}
+  .bench .timing{font-size:16px}
   #expansion table{margin:0}
   thead{display:none}
   table,tbody,tr,td{display:block}
@@ -224,7 +257,7 @@ nav button:disabled{opacity:.35;cursor:default}
 </section>
 
 <section id="problem" data-chapter="The problem">
-  <h2>One robot dropped a shirt.<br><em>Which runs should we check next?</em></h2>
+  <h2>The robot dropped a shirt.<br><em>Is there a pattern across runs?</em></h2>
   <p class="lead">A viewer can replay one run. To find similar failures across thousands of runs, engineers often carry timestamps and results between tools.</p>
   <ol class="flow">
     <li><span>01 / Viewer</span><h3>Inspect</h3><p>Find the drop in Foxglove or Rerun.</p></li>
@@ -233,18 +266,64 @@ nav button:disabled{opacity:.35;cursor:default}
     <li><span>04 / Viewer</span><h3>Verify</h3><p>Check the video for each match.</p></li>
     <li><span>05 / Export</span><h3>Share</h3><p>Pair each clip with the right sensor readings.</p></li>
   </ol>
-  <p class="takeaway">OMXPLORER keeps <em>the query, the clip and the evidence</em> in one workspace.</p>
+  <p class="takeaway">OMXPLORER links <em>each run to its video and sensor readings</em> in one workspace.</p>
   <footer><span>Example workflow for a robot learning team</span></footer>
 </section>
 
-<section id="multimodal" data-chapter="Multimodal">
-  <h2>The sensor rule flagged a missed grasp.<br><em>The video shows the shirt in the gripper.</em></h2>
-  <figure class="media"><img src="../assets/img/robots-06-drop-falling.jpg" alt="OMXPLORER’s Linux view of the shirt at the box edge with the gripper trace and other sensor readings on one time cursor"></figure>
+<section id="multimodal" data-chapter="Multimodal  /  How the join works">
+  <h2>Pick a run. <em>See what the robot saw and did.</em></h2>
   <div class="cols">
-    <p><span class="label">Run F00118 &nbsp; / &nbsp; 12.73 seconds</span>The gripper opens over the edge of the box. The shirt falls outside.</p>
-    <p><span class="label">Across 63,344 DROID runs</span>Signs of a slip, missed grasp or second attempt flag <b>6,729 of 13,746 failures</b> for review.</p>
+    <figure class="film media">
+      <img src="pitch/linkage.png" alt="The run ID connects F00118 to 244 sensor readings. Its clip name opens the video, and time links frames to readings.">
+      <video src="pitch/linkage.mp4" muted playsinline controls preload="metadata" aria-label="How the run, sensor readings and video connect in OMXPLORER"></video>
+    </figure>
+    <dl class="joins">
+      <div><dt>Run ID</dt><dd>F00118 picks out 244 sensor readings from 16.8 million.</dd></div>
+      <div><dt>Clip name</dt><dd>The same row points to the recording for that run.</dd></div>
+      <div><dt>Shared clock</dt><dd>Scrub the video to follow the readings. Click a reading to see that frame.</dd></div>
+    </dl>
   </div>
-  <footer><div><a href="https://omxlabs.tech/#query">Inspect the rules, data and SQL ↗</a><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/goals/47-report.md">Experiment log ↗</a></div></footer>
+  <footer><span>DROID · 63,344 runs · 13 labs</span><a href="https://omxlabs.tech/omxplorer/pitch/linkage.mp4">Watch the 30-second animation ↗</a></footer>
+</section>
+
+<section id="demo" data-chapter="Live demo  /  Linux desktop">
+  <div class="cols">
+    <div>
+      <div class="label">DROID &nbsp; / &nbsp; Failed run F00118</div>
+      <h2>Did the robot let go <em>too high?</em></h2>
+      <p class="lead">The shirt catches on the edge of the box. When the gripper registers open, the hand is 62 cm high.</p>
+      <div class="readout">
+        <div><b>13.53 s</b><span>Gripper open</span></div>
+        <div><b>0.62 m</b><span>Hand height</span></div>
+      </div>
+      <p class="test">One query can test the idea. Do runs with a release above 60 cm fail more often?</p>
+    </div>
+    <figure class="media"><img src="pitch/hunch.png" alt="Native Linux app showing row 1,927 for F00118 and the selected sensor reading at 0.62065 metres"></figure>
+  </div>
+  <footer><span>OMXPLORER on Linux · Fleet, video and telemetry</span><a href="https://omxlabs.tech/omxplorer/pitch/release-height.txt">View the demo query ↗</a></footer>
+</section>
+
+<section id="findings" data-chapter="What we found">
+  <h2>Higher releases <em>didn’t fail more often.</em></h2>
+  <div class="cols">
+    <div class="finding">
+      <p><b>What happened</b>The robot held the shirt, then opened its gripper over the edge of the box.</p>
+      <p><b>What we tested</b>We grouped runs by their highest recorded opening. About 13% failed in either group.</p>
+      <p><b>What to check next</b>Before changing the height, check where the hand was relative to the box.</p>
+    </div>
+    <figure class="rates" aria-label="Failure rates by highest recorded opening. The higher group had a slightly lower rate.">
+      <div class="label">Failure rate &nbsp; / &nbsp; 48,344 runs</div>
+      <div class="line"><strong>At or below 60 cm</strong><b>13.7%</b></div>
+      <div class="track"><i style="width:68.355%"></i></div>
+      <p>6,237 failures in 45,622 runs</p>
+      <div class="line"><strong>Above 60 cm</strong><b>12.9%</b></div>
+      <div class="track"><i style="width:64.29%"></i></div>
+      <p>350 failures in 2,722 runs</p>
+      <figcaption>15,000 runs had no recorded opening.</figcaption>
+    </figure>
+  </div>
+  <div class="recap"><strong>Five steps across tools</strong><span>→</span><em>Three steps in OMXPLORER</em><span>Pick a run · Check the clip · Test the idea</span></div>
+  <footer><span>DROID · 63,344 runs in total</span><a href="https://omxlabs.tech/omxplorer/pitch/release-height.txt">Check the comparison ↗</a></footer>
 </section>
 
 <section id="gpu" data-chapter="GPU-native">
@@ -301,10 +380,11 @@ nav button:disabled{opacity:.35;cursor:default}
       <div class="layer"><a href="https://omxlabs.tech/omxcore/">omxcore ↗</a><p><b>Data engine</b><br>Runs SQL and dataframe operations on CPUs and GPUs.</p></div>
     </div>
     <div class="bench">
-      <div class="label">CPU benchmark · Linux</div>
-      <div class="big">74<small> / 100</small></div>
-      <p>omxcore ran faster than DuckDB on 74 of 100 random SQL queries at scale factor 10. All results matched.</p>
-      <a class="source" href="https://omxlabs.tech/omxcore/bench/2026-11-12-night/summary.md">Full results, including losses ↗</a>
+      <div class="label">Google Colab · NVIDIA A100</div>
+      <div class="big">2.6× <small>speedup</small></div>
+      <p>omxcore in AUTO mode ran all 22 TPC-H SF10 queries faster than DuckDB 1.5.1.</p>
+      <p class="timing">Total query time with data preloaded<br><b>2.22 s</b> for omxcore · <b>5.77 s</b> for DuckDB</p>
+      <a class="source" href="https://github.com/abhisheksreesaila/omxcore/blob/b89bd3e6c5db70cf97ed0d18e252b5fc565df8d2/docs/bench/2026-12-14-wave6/a100-sf10-inmem.md">See all 22 timings ↗</a>
     </div>
   </div>
   <footer><div><a href="https://github.com/abhisheksreesaila/omxcode">Framework source ↗</a><a href="https://omxlabs.tech/omxcore/benchmarks.html">Explore benchmarks ↗</a></div></footer>
@@ -465,6 +545,12 @@ function keyboard(e) {
   if(e.altKey||e.ctrlKey||e.metaKey||(e.target.tagName==='INPUT' && e.key!=='f')) return;
   if(e.key===' ' && e.target.closest?.('button,video')) return;
   switch(e.key.toLowerCase()){
+    case 'k': {
+      const clip=slides[current].querySelector('video:not(#episode)');
+      if(!clip) return;
+      if(clip.paused) play(clip); else clip.pause();
+      break;
+    }
     case 'f': fullscreen(); break;
     case 'home': go(0); break;
     case 'end': go(slides.length-1); break;

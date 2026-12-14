@@ -73,11 +73,58 @@ figcaption{font-size:18px;color:var(--muted);padding:15px 0}
 .flow h3{font-size:33px;line-height:1.13;margin:10px 0 12px}
 .flow p{font-size:25px;line-height:1.34}
 .takeaway{font-size:32px;font-weight:550;letter-spacing:-.025em;color:var(--ink);background:#12231b;padding:21px 30px;border-left:4px solid var(--green);margin-top:38px}
-#multimodal h2{font-size:62px}
-#multimodal .cols{grid-template-columns:982px 1fr;gap:46px;margin-top:28px}
-.joins>div{border-top:1px solid var(--rule);padding:22px 0}
-.joins dt{font-weight:650;font-size:32px;color:var(--green);letter-spacing:-.03em}
-.joins dd{font-size:26px;color:var(--muted);margin-top:6px}
+#multimodal h2,#agent h2{font-size:60px}
+.joinGrid{display:grid;grid-template-columns:535px 1fr;gap:48px;margin-top:34px}
+.joinSteps{display:grid;grid-template-rows:repeat(4,1fr)}
+.joinSteps button{display:grid;grid-template-columns:52px 1fr;align-content:center;text-align:left;padding:12px 10px 12px 17px;border-top:1px solid var(--rule);border-left:3px solid transparent}
+.joinSteps span{font:500 21px var(--mono);color:var(--quiet);grid-row:span 2;padding-top:6px}
+.joinSteps b{font-size:30px;letter-spacing:-.03em}
+.joinSteps code{font:500 21px var(--mono);color:var(--muted);margin-top:8px}
+.joinSteps button:hover,.events button:hover{background:#20292b}
+.joinSteps [aria-current=step],.joinSteps [aria-current=step]:hover{background:#11241b;border-left-color:var(--green)}
+.joinSteps [aria-current=step] :is(span,code),#joinNext{color:var(--green)}
+.joinPanel{padding:24px 30px 14px;height:554px}
+.joinPanel .clipText{margin-bottom:0}
+.joinPanel .line,.mapping .line{color:var(--muted);font:500 21px/1.3 var(--mono)}
+.joinData p,.clipText{font-size:28px;margin:28px 0}
+.records{font:450 24px/1.3 var(--mono);letter-spacing:0}
+.records>*{display:grid;grid-template-columns:24% 25% 51%;border-top:1px solid var(--rule);padding:13px 20px;text-align:left;width:100%}
+.records>:first-child{font-size:21px;color:var(--quiet)}
+#pickRun,.readings .eventRow{background:#17392a;color:var(--green)}
+#pickRun:hover{background:#21543e}
+.readings>*{grid-template-columns:21% 18% 25% 36%}
+.readings>div+div span:first-child{color:var(--green)}
+.camera{display:grid;grid-template-columns:524px 1fr;align-items:center;gap:34px;margin-top:16px}
+#joinFrame{aspect-ratio:16/9;border-radius:8px}
+.values span{display:block;color:var(--muted);font-size:21px}
+.values b{display:block;font:540 33px/1.3 var(--mono);color:var(--green)}
+.values b:not(:last-child){margin-bottom:19px}
+.joinPanel input{display:block;margin:0;width:100%;height:28px;cursor:ew-resize;touch-action:pan-y}
+.heightPlot{position:relative;margin:2px 0 8px}
+.heightPlot svg{display:block;width:100%;height:64px;overflow:visible}
+.heightPlot input{position:absolute;inset:0;height:100%;opacity:0}
+.heightPlot:focus-within{outline:2px solid var(--green)}
+.events{display:flex;gap:10px;justify-content:space-between}
+.events button{flex:auto;font:500 19px var(--mono);padding:10px 0;border-radius:7px;background:#242b30}
+.events [aria-pressed=true]{background:#193e2c;color:var(--green)}
+#multimodal:not(.synced) :is(.timeRange,.values,.syncTools),#multimodal.synced .clipText{display:none}
+#multimodal:not(.synced) .camera{grid-template-columns:100%}
+#multimodal:not(.synced) #joinFrame{width:620px;margin:auto}
+#joinNext{font:inherit}
+.joinPaper{display:none}
+#agent .cols{grid-template-columns:1000px 1fr;gap:43px;margin-top:32px}
+.mapping .line{font-size:19px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.mapping dl>div{display:flex;align-items:center;justify-content:space-between;font-size:25px;padding:15px 9px;border-top:1px solid var(--rule)}
+.mapping dd{font:500 21px var(--mono);color:var(--green)}
+.mapping .inUse{background:#17392a;box-shadow:inset 3px 0 var(--green)}
+.mapping p{font-size:25px;margin-top:21px}
+@media print{
+  .joinPanel{display:none}
+  .joinPaper{display:block}
+  .joinPaper figcaption{font:400 23px/1.35 Geist,sans-serif;padding-bottom:0}
+  .joinSteps button[aria-current=step],.mapping .inUse{background:none;border-left-color:transparent;box-shadow:none}
+  .joinSteps button code{color:var(--green)}
+}
 #demo .cols{grid-template-columns:1fr 735px;gap:68px;align-items:center}
 #demo h2{font-size:79px;margin-top:20px}
 #demo .lead{font-size:30px}
@@ -106,15 +153,6 @@ figcaption{font-size:18px;color:var(--muted);padding:15px 0}
 .metrics dt small{font-size:.53em;font-weight:550;letter-spacing:-.025em}
 .metrics dd{font-size:25px;color:var(--muted)}
 #gpu figcaption{padding-bottom:0}
-#agent h2{font-size:62px}
-#agent .cols{grid-template-columns:1fr 345px;gap:70px;margin-top:32px;align-items:center}
-#agent .columns{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-#agent .columns p{font-size:25px}
-#agent .columns h3{font-size:33px;margin:10px 0 16px}
-#agent .columns .label{font-size:17px}
-#agent .report{border-radius:9px;box-shadow:0 10px 30px #0006}
-#agent .output{border-top:1px solid var(--rule);margin-top:32px;padding-top:26px;font-size:27px}
-#agent .output b{display:block;margin:7px 0 4px}
 #impact .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:44px}
 .trio img{aspect-ratio:16/8;object-fit:cover;border-radius:12px}
 .trio .label{display:block;margin:23px 0 11px}
@@ -174,16 +212,16 @@ nav button:disabled{opacity:.35;cursor:default}
   header img,#hook header img{width:25px}
   h1{font-size:clamp(36px,12.5vw,62px)}
   h2,#agent h2,#multimodal h2,#close h2{font-size:clamp(29px,8.5vw,44px)}
-  h3,#agent .columns h3,.trio h3,#close h3,.flow h3{font-size:23px}
-  .cols,#hook .cols,#gpu .cols,#agent .cols,#close .cols,#tech .cols,#multimodal .cols,#agent .columns,#impact .trio,.flow{display:grid;grid-template-columns:100%;margin:0;gap:22px;padding:0}
+  h3,.trio h3,#close h3,.flow h3{font-size:23px}
+  .cols,#hook .cols,#gpu .cols,#agent .cols,#close .cols,#tech .cols,#impact .trio,.flow{display:grid;grid-template-columns:100%;margin:0;gap:22px;padding:0}
   #hook .lead,#hook .byline,#hook figcaption,.trio p{margin:14px 0 0}
   #hook .lead{margin-bottom:18px}
-  #hook .lead,#hook .byline,.lead,.flow p,#multimodal .cols p,.takeaway,.metrics dd,#agent .columns p,#agent .output,.trio p,.layer p,.bench p,#close p,#close li{font-size:18px}
+  #hook .lead,#hook .byline,.lead,.flow p,.takeaway,.metrics dd,.trio p,.layer p,.bench p,#close p,#close li{font-size:18px}
   .lead,.takeaway,#multimodal .media{margin:0}
   .cta{font-size:17px;padding:12px 15px}
   #hook figcaption{margin:0;padding:13px}
   .line,footer,#close figcaption{flex-wrap:wrap;gap:10px}
-  .line,footer,figcaption,.source,.bench .source,.label,#agent .columns .label,.flow span{font-size:13px}
+  .line,footer,figcaption,.source,.bench .source,.label,.flow span{font-size:13px}
   footer div{display:grid;gap:10px}
   footer a+a{margin:0}
   .flow li{padding:12px 0 0}
@@ -191,7 +229,7 @@ nav button:disabled{opacity:.35;cursor:default}
   .flow h3{margin:4px 0 6px}
   #demo .cols,#findings .cols{grid-template-columns:100%;gap:22px;margin:0}
   #demo h2{font-size:clamp(32px,9vw,44px);margin-top:12px}
-  #demo .lead,.test,.finding p,.joins dd,.recap,.recap span:last-child,.rates .line{font-size:18px}
+  #demo .lead,.test,.finding p,.recap,.recap span:last-child,.rates .line{font-size:18px}
   .rates p,.rates figcaption,.readout span{font-size:15px}
   .readout{gap:35px;margin:16px 0;padding:12px 0}
   .readout b,.rates b{font-size:28px}
@@ -199,9 +237,26 @@ nav button:disabled{opacity:.35;cursor:default}
   .recap{display:block;margin:0;padding:16px}
   .recap span:not(:last-child){display:none}
   .recap em,.recap span:last-child{display:block;margin-top:6px}
-  .joins dt{font-size:22px}
-  .joins>div{padding:12px 0}
-  #agent .report{width:75%;margin:auto}
+  .joinGrid{grid-template-columns:100%;margin:0;gap:15px}
+  .joinSteps button{grid-template-columns:30px 1fr;padding:7px 5px}
+  .joinSteps span{font-size:13px;padding-top:3px}
+  .joinSteps b{font-size:17px}
+  .joinSteps code{font-size:clamp(11px,3.5vw,16px);margin-top:3px}
+  .joinPanel{padding:14px 10px;height:auto}
+  .joinPanel .line,.mapping .line{font-size:clamp(11px,3.2vw,15px);gap:4px}
+  .joinData p,.clipText,.mapping p{font-size:16px;margin:14px 0}
+  .records,.records>:first-child{font-size:clamp(10px,3.25vw,17px)}
+  .records>*{padding:10px 0}
+  #multimodal:not(.synced) #joinFrame{width:100%}
+  .camera{grid-template-columns:100%;gap:4px;margin:10px 0 16px}
+  .values{display:grid;grid-template-columns:28% 37% 35%}
+  .values b,.values span{font-size:clamp(11px,3.7vw,17px)}
+  .values b{grid-row:2}
+  .values b:not(:last-child){margin:0}
+  .events{gap:4px}
+  .events button{padding:8px 3px;font-size:12px}
+  .mapping dl>div{font-size:17px;padding:9px 6px}
+  .mapping dd{font-size:15px}
   .metrics>div,.layer{grid-template-columns:36% 1fr;gap:8px;padding:16px 0}
   .metrics dt{font-size:32px}
   .layer a{font-size:18px}
@@ -271,19 +326,60 @@ nav button:disabled{opacity:.35;cursor:default}
 </section>
 
 <section id="multimodal" data-chapter="Multimodal  /  How the join works">
-  <h2>Pick a run. <em>See what the robot saw and did.</em></h2>
-  <div class="cols">
-    <figure class="film media">
-      <img src="pitch/linkage.png" alt="The run ID connects F00118 to 244 sensor readings. Its clip name opens the video, and time links frames to readings.">
-      <video src="pitch/linkage.mp4" muted playsinline controls preload="metadata" aria-label="How the run, sensor readings and video connect in OMXPLORER"></video>
-    </figure>
-    <dl class="joins">
-      <div><dt>Run ID</dt><dd>F00118 picks out 244 sensor readings from 16.8 million.</dd></div>
-      <div><dt>Clip name</dt><dd>The same row points to the recording for that run.</dd></div>
-      <div><dt>Shared clock</dt><dd>Scrub the video to follow the readings. Click a reading to see that frame.</dd></div>
-    </dl>
+  <h2>One robot run. <em>Two views of the same moment.</em></h2>
+  <div class="joinGrid">
+    <div class="joinSteps" role="group" aria-label="Explore the links">
+      <button><span>01</span><b>Pick a failed run</b><code>fleet.episode = 'F00118'</code></button>
+      <button><span>02</span><b>Match the sensor readings</b><code>fleet.episode = telemetry.episode</code></button>
+      <button><span>03</span><b>Open the matching clip</b><code>fleet.clip = episode.file</code></button>
+      <button><span>04</span><b>Line up the timestamps</b><code>telemetry.t ~ episode.t +0</code></button>
+    </div>
+    <div class="joinPanel media">
+      <div class="joinData" data-view="0">
+        <div class="line"><em>fleet.csv</em><span>63,344 runs</span></div>
+        <p>Each row describes one run. We’ll use the ID and clip name from the highlighted row.</p>
+        <div class="records">
+          <div><span>episode</span><span>outcome</span><span>clip</span></div>
+          <div><span>F00116</span><span>failure</span><span>clips/F00116.mp4</span></div>
+          <div><span>F00119</span><span>failure</span><span>clips/F00119.mp4</span></div>
+          <button id="pickRun" aria-label="Select F00118 and match sensor readings"><span>F00118</span><span>failure</span><span>clips/F00118.mp4 →</span></button>
+          <div><span>F00124</span><span>failure</span><span>clips/F00124.mp4</span></div>
+          <div><span>F00129</span><span>failure</span><span>clips/F00129.mp4</span></div>
+        </div>
+      </div>
+      <div class="joinData" data-view="1" hidden>
+        <div class="line"><em>telemetry.parquet</em><span>16,847,616 readings</span></div>
+        <p>Matching the run ID gives us <b>244 readings</b> for F00118. Each one records the hand height and time in seconds.</p>
+        <div class="records readings">
+          <div><span>episode</span><span>t</span><span>pos_z</span><span>gripper_event</span></div>
+        </div>
+      </div>
+      <div data-view="2" hidden>
+        <div class="line"><em>F00118</em><span>clips/F00118.mp4</span></div>
+        <div class="camera">
+          <div><video id="joinFrame" src="pitch/demo.mp4" playsinline muted preload="metadata" aria-label="Selected camera frame from F00118"></video>
+            <input class="timeRange" aria-label="Scrub the recording" type="range" min="0" max="243" value="191">
+          </div>
+          <div class="values"><span>Time</span><b id="joinClock"></b><span>Hand height</span><b id="joinHeight"></b><span>Gripper event</span><b id="joinEvent"></b></div>
+        </div>
+        <div class="syncTools">
+          <div class="line"><em>Hand height</em><span>Drag to explore · 0–16.2 s</span></div>
+          <div class="heightPlot">
+            <svg viewBox="0 0 729 90" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 8H729 M0 45H729 M0 82H729" stroke="#39423f" fill="none"/>
+              <path id="heightPath" fill="none" stroke="#55df89" stroke-width="3"/>
+              <g id="joinCursor"><path d="M0 0V90" stroke="#fff" stroke-width="2"/><circle r="6" fill="#fff"/></g>
+            </svg>
+            <input class="timeRange" type="range" min="0" max="243" value="191" aria-label="Scrub the hand height chart">
+          </div>
+          <div class="events"><button data-frame="80">Close · 5.33 s</button><button data-frame="191">Before release · 12.73 s</button><button data-frame="203">Open · 13.53 s</button></div>
+        </div>
+        <p class="clipText">The clip name opens this recording. The camera captured 15 frames per second.</p>
+      </div>
+    </div>
+    <figure class="joinPaper"><img src="pitch/linkage.png" alt="F00118 links 244 readings to one clip."><figcaption>The run ID selects 244 readings from 16.8 million. The clip name opens the recording. Each timestamp connects a reading to a frame.</figcaption></figure>
   </div>
-  <footer><span>DROID · 63,344 runs · 13 labs</span><a href="https://omxlabs.tech/omxplorer/pitch/linkage.mp4">Watch the 30-second animation ↗</a></footer>
+  <footer><span>DROID · 63,344 runs · 13 labs</span><button id="joinNext" class="screen"></button><a class="joinPaper" href="https://omxlabs.tech/omxplorer/deck.html#/multimodal">Explore the join ↗</a></footer>
 </section>
 
 <section id="demo" data-chapter="Live demo  /  Linux desktop">
@@ -343,20 +439,24 @@ nav button:disabled{opacity:.35;cursor:default}
   <footer><span>Linux · RTX 3090 · 100M-row test build 856a7e9</span><div><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/data-benchmark.md">Filter benchmark ↗</a><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/goals/71-report.md">Search benchmark ↗</a></div></footer>
 </section>
 
-<section id="agent" data-chapter="Agent-native">
-  <h2>Agents can use the <em>same controls</em> you do.</h2>
-  <p class="lead">OMXPLORER exposes the interface to agents through the Model Context Protocol (MCP).</p>
+<section id="agent" data-chapter="Agent-native  /  Recorded demo">
+  <h2>Claude repeats the test <em>with the same controls.</em></h2>
   <div class="cols">
-    <div>
-      <div class="columns">
-        <div><div class="label">Scripted tool run</div><h3>Find failed runs where the gripper closed twice or more.</h3><p>The query returned <b>2,997 runs</b> across 16.8 million sensor readings.</p></div>
-        <div class="film media"><img src="pitch/result.jpg" alt="The regrasp query returned 2,997 rows"><video src="pitch/agent.mp4" muted playsinline controls preload="metadata" aria-label="Recorded tool-driven query and evidence export"></video></div>
-      </div>
-      <div class="output"><span class="label">Separate export</span><b>Package three runs selected by the engineer.</b><p>For each run, the agent tools export a PDF with sensor readings and a six-second video clip.</p></div>
+    <div class="film media"><img src="pitch/agent-guided.jpg" alt="Claude checks the release at 13.53 seconds alongside the recorded MCP tool log"><video id="agentReplay" src="pitch/agent-guided.mp4" muted playsinline controls preload="metadata" aria-label="Guided Claude Sonnet replay with tool calls, from loading the data to comparing failure rates"></video></div>
+    <div class="mapping">
+      <div class="line"><span>In the app</span><span>MCP tool</span></div>
+      <dl>
+        <div><dt>Add a table</dt><dd>insert-table</dd></div>
+        <div><dt>Link data</dt><dd>link</dd></div>
+        <div><dt>Pick a run</dt><dd>table-fleet</dd></div>
+        <div><dt>Scrub video</dt><dd>seek</dd></div>
+        <div><dt>Run a query</dt><dd>run-query</dd></div>
+        <div><dt>Read results</dt><dd>read</dd></div>
+      </dl>
+      <p>OMXPLORER makes each control available to agents through the Model Context Protocol (MCP).</p>
     </div>
-    <img class="report" src="pitch/evidence.jpg" alt="First page of the exported F00118 evidence report with the camera frame and sensor readings">
   </div>
-  <footer><div><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/scripts/scenario.py">Tool script ↗</a><a href="https://omxlabs.tech/assets/img/clip-robots.mp4">Full recording ↗</a></div><span>F00118 · Exported PDF · Page 1</span></footer>
+  <footer><span>Guided Claude Sonnet run · Linux · Sped up with pauses cut</span><a href="https://omxlabs.tech/omxplorer/pitch/agent-guided.mp4">Watch the 20-second replay ↗</a></footer>
 </section>
 
 <section id="impact" data-chapter="Why it matters">
@@ -367,7 +467,7 @@ nav button:disabled{opacity:.35;cursor:default}
     <div><img src="pitch/F00119.jpg" alt="A second run with a robot gripper above a box"><span class="label">02 / Model iteration</span><h3>Improve the next dataset.</h3><p>Catch misleading labels and collect edge cases for the next training run.</p></div>
     <div><img src="pitch/F00124.jpg" alt="A third recorded attempt on the same workbench"><span class="label">03 / Overnight review</span><h3>Give agents the first pass.</h3><p>Have an agent repeat a saved check overnight so engineers can start the morning with clips to review.</p></div>
   </div>
-  <footer><span>Frames from the three exported DROID clips · F00118, F00119 and F00124</span></footer>
+  <footer><span>Frames from DROID · F00118, F00119 and F00124</span></footer>
 </section>
 
 <section id="tech" data-chapter="Engineering">
@@ -510,14 +610,83 @@ $('#replay').onclick=()=>{
   episode.currentTime=10.5;
   play(episode);
 };
+// Each position is one recorded sample and one frame of F00118 at 15 Hz.
+const heights = [0.44351, 0.44621, 0.44727, 0.44529, 0.44213, 0.4386, 0.43529, 0.43164, 0.42797, 0.42433, 0.42033, 0.4158, 0.41111, 0.40605, 0.40049, 0.39452, 0.38818, 0.38144, 0.37468, 0.36791, 0.36101, 0.35392, 0.34647, 0.33912, 0.33143, 0.32409, 0.31735, 0.31095, 0.30463, 0.29852, 0.29243, 0.28674, 0.28091, 0.27513, 0.26931, 0.26307, 0.25671, 0.25024, 0.24363, 0.2375, 0.23192, 0.22654, 0.22162, 0.2166, 0.21246, 0.20842, 0.20468, 0.20111, 0.19765, 0.1946, 0.19183, 0.18899, 0.18656, 0.18444, 0.18247, 0.1809, 0.17952, 0.17844, 0.17778, 0.17711, 0.17628, 0.17506, 0.17378, 0.17193, 0.16907, 0.16563, 0.16099, 0.15561, 0.14998, 0.14412, 0.13859, 0.13374, 0.1288, 0.12483, 0.1225, 0.12118, 0.12004, 0.11872, 0.11771, 0.1171, 0.11663, 0.11658, 0.11733, 0.11804, 0.11744, 0.11644, 0.11577, 0.11604, 0.11706, 0.11821, 0.11967, 0.12212, 0.12586, 0.12994, 0.13485, 0.14059, 0.14736, 0.15579, 0.16444, 0.17428, 0.18388, 0.19421, 0.20489, 0.21511, 0.22462, 0.23392, 0.24346, 0.25226, 0.26095, 0.26964, 0.27885, 0.28787, 0.29726, 0.30722, 0.31646, 0.32619, 0.33563, 0.34514, 0.35485, 0.36425, 0.37405, 0.38397, 0.39389, 0.4041, 0.41319, 0.42261, 0.43204, 0.44147, 0.45008, 0.45805, 0.46549, 0.47223, 0.47824, 0.48368, 0.4887, 0.49334, 0.49754, 0.5014, 0.50498, 0.50872, 0.51269, 0.51726, 0.52204, 0.52626, 0.53022, 0.53314, 0.53552, 0.53712, 0.53826, 0.53947, 0.54069, 0.54214, 0.54365, 0.54548, 0.54802, 0.55101, 0.55386, 0.55718, 0.56013, 0.56236, 0.5635, 0.56334, 0.56178, 0.55908, 0.55553, 0.55115, 0.54733, 0.54464, 0.54332, 0.54328, 0.54467, 0.54791, 0.55211, 0.55708, 0.56302, 0.56999, 0.57745, 0.58486, 0.59183, 0.59811, 0.60359, 0.60834, 0.61233, 0.6153, 0.61737, 0.61917, 0.62061, 0.62238, 0.62404, 0.62593, 0.62732, 0.62854, 0.62973, 0.63098, 0.63097, 0.63065, 0.63034, 0.62989, 0.62863, 0.62739, 0.62617, 0.62484, 0.62319, 0.62065, 0.61761, 0.61376, 0.60935, 0.60456, 0.59855, 0.59193, 0.58426, 0.57531, 0.56593, 0.55579, 0.54495, 0.53403, 0.52214, 0.51041, 0.49759, 0.48501, 0.47175, 0.45911, 0.4461, 0.43283, 0.41981, 0.41004, 0.40478, 0.40355, 0.4041, 0.40557, 0.40716, 0.40806, 0.4083, 0.40819, 0.40807, 0.40801, 0.40798, 0.40797, 0.40795, 0.40789, 0.40785, 0.40783, 0.40782, 0.40781];
+const joinSlide = $('#multimodal'), joinFrame = $('#joinFrame');
+const joinSteps = [...document.querySelectorAll('.joinSteps button')];
+const ranges = [...document.querySelectorAll('.timeRange')];
+let joinStep=0;
+const sampleTime = i => (i/trace.fps).toFixed(2)+' s';
+const eventAt = i => trace.events.find(e=>e.frame===i)?.event;
+const sampleY = z => 82-(z-0.1)*135;
+$('#heightPath').setAttribute('d',heights.map((v,i)=>(i?'L':'M')+3*i+' '+sampleY(v).toFixed(2)).join(' '));
+for (const i of [0,80,191,203,243]){
+  const row=document.createElement('div');
+  if(i===203) row.className='eventRow';
+  for(const value of [trace.episode,sampleTime(i),heights[i].toFixed(5)+' m',eventAt(i)||'—']){
+    const cell=document.createElement('span');
+    cell.textContent=value;
+    row.append(cell);
+  }
+  $('.readings').append(row);
+}
+function selectFrame(i){
+  joinFrame.currentTime=(i+0.01)/trace.fps;
+  $('#joinClock').textContent=sampleTime(i);
+  $('#joinHeight').textContent=heights[i].toFixed(5)+' m';
+  $('#joinEvent').textContent=eventAt(i)||'—';
+  $('#joinCursor').setAttribute('transform','translate('+i*3+' 0)');
+  $('#joinCursor circle').setAttribute('cy',sampleY(heights[i]));
+  for(const range of ranges){
+    range.value=i;
+    range.setAttribute('aria-valuetext',sampleTime(i)+', '+heights[i]+' m');
+  }
+  for(const b of document.querySelectorAll('.events button')) b.setAttribute('aria-pressed',+b.dataset.frame===i);
+}
+for(const range of ranges){
+  range.oninput=()=>selectFrame(+range.value);
+  range.addEventListener('pointerup',()=>range.blur());
+}
+for(const b of document.querySelectorAll('.events button')) b.onclick=()=>selectFrame(+b.dataset.frame);
+function setJoinStep(n){
+  joinStep=n;
+  joinSlide.classList.toggle('synced',n===3);
+  joinSteps.forEach((b,i)=>b.setAttribute('aria-current',i===n?'step':'false'));
+  for(const view of joinSlide.querySelectorAll('[data-view]')) view.hidden=+view.dataset.view!==Math.min(n,2);
+  if(n>=2) selectFrame(191);
+  $('#joinNext').textContent=(n===3?'Linux demo':joinSteps[n+1].querySelector('b').textContent)+' →';
+  if(typeof syncNotes==='function') syncNotes();
+}
+function stepDeck(direction){
+  const n=joinStep+direction;
+  if(slides[current]===joinSlide && n>=0 && n<joinSteps.length) setJoinStep(n);
+  else go(current+direction);
+}
+joinSteps.forEach((b,i)=>b.onclick=()=>setJoinStep(i));
+$('#pickRun').onclick=()=>setJoinStep(1);
+$('#joinNext').onclick=()=>stepDeck(1);
+
+// These times refer to the edited replay. Each row identifies the main action in that excerpt.
+const agentReplay=$('#agentReplay');
+const toolRows=[...document.querySelectorAll('.mapping dl>div')];
+const replayCues=[[0,'insert-table'],[3.2,'link'],[5.6,'table-fleet'],[8,'run-query'],[10,'seek'],[12.4,'run-query'],[16,'read']];
+function showTool(){
+  const cue=replayCues.findLast(([time])=>time<=agentReplay.currentTime);
+  for(const row of toolRows) row.classList.toggle('inUse',row.querySelector('dd').textContent===cue?.[1]);
+}
+agentReplay.addEventListener('timeupdate',showTool);
+agentReplay.addEventListener('seeked',showTool);
+
 function show(index) {
   if(index<0 || index>=slides.length || current===index) return;
   document.querySelectorAll('video').forEach(v=>v.pause());
+  const previous=slides[current];
   current=index;
+  if(slides[index]===joinSlide) setJoinStep(previous?.id==='demo'?3:0);
   slides.forEach((slide,i)=>slide.classList.toggle('active',index===i));
   $('#back').disabled=index===0;
   $('#next').disabled=index===slides.length-1;
-  const clip=slides[index].querySelector('video:not(#episode)');
+  const clip=slides[index].querySelector('video[controls]');
   if(clip) {
     clip.currentTime=0;
     clip.poster=clip.previousElementSibling.src;
@@ -542,11 +711,16 @@ function fullscreen(){
   else document.documentElement.requestFullscreen?.();
 }
 function keyboard(e) {
+  if(e.target.classList?.contains('timeRange') && ['PageUp','PageDown',' '].includes(e.key)){
+    e.preventDefault();
+    stepDeck(e.key==='PageUp'?-1:1);
+    return;
+  }
   if(e.altKey||e.ctrlKey||e.metaKey||(e.target.tagName==='INPUT' && e.key!=='f')) return;
   if(e.key===' ' && e.target.closest?.('button,video')) return;
   switch(e.key.toLowerCase()){
     case 'k': {
-      const clip=slides[current].querySelector('video:not(#episode)');
+      const clip=slides[current].querySelector('video[controls]');
       if(!clip) return;
       if(clip.paused) play(clip); else clip.pause();
       break;
@@ -554,21 +728,21 @@ function keyboard(e) {
     case 'f': fullscreen(); break;
     case 'home': go(0); break;
     case 'end': go(slides.length-1); break;
-    case 'arrowleft': case 'arrowup': case 'pageup': go(current-1);break;
-    case ' ': case 'arrowright': case 'arrowdown': case 'pagedown': go(current+1);break;
+    case 'arrowleft': case 'arrowup': case 'pageup': stepDeck(-1);break;
+    case ' ': case 'arrowright': case 'arrowdown': case 'pagedown': stepDeck(1);break;
     default:return;
   }
   e.preventDefault();
 }
-$('#back').onclick=()=>go(current-1);
-$('#next').onclick=()=>go(current+1);
+$('#back').onclick=()=>stepDeck(-1);
+$('#next').onclick=()=>stepDeck(1);
 $('#full').onclick=fullscreen;
 let start;
 addEventListener('touchstart',e=>{start=e.target.closest('input,video')?null:e.touches[0];},{passive:true});
 addEventListener('touchend',e=>{
   if(!start) return;
   const dx=e.changedTouches[0].clientX-start.clientX;
-  if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)) go(current-Math.sign(dx));
+  if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)) stepDeck(-Math.sign(dx));
   start=null;
 });
 addEventListener('hashchange',fromHash);

@@ -336,6 +336,23 @@ nav button:disabled{opacity:.35;cursor:default}
   nav,video,.screen,.trace input{display:none!important}
   a{text-decoration:none}
 }
+
+/* The recording includes its own heading, tool log and highlighted actions. */
+@media screen {
+  #agent .film img,#agent .film video{object-fit:contain;background:black}
+  body.replay #agent{padding:0;background:black}
+  body.replay #agent :is(header,h2,.mapping,footer){display:none}
+  body.replay #agent .cols{display:block;width:100%;height:100%;margin:0}
+  body.replay #agent .film{width:100%;height:100%;border:0;border-radius:0}
+  body.replay nav{top:6px;bottom:auto;opacity:0;transition:opacity .15s}
+  body.replay nav:is(:hover,:has(:focus-visible)),body.replay.replayStopped nav{opacity:1}
+  body.replay:not(.replayStopped):not(.replayPointer) #agentReplay::-webkit-media-controls{display:none}
+  body.replay:not(.replayStopped):not(.replayPointer) #agentReplay{cursor:none}
+}
+
+@media screen and (max-width:700px) and (orientation:portrait){
+  #agent .film{width:100vw;margin-inline:-20px;border:0;border-radius:0}
+}
 </style>
 </head>
 <body>
@@ -656,15 +673,17 @@ function prepare() {
   fit(); moveCursor(191); fromHash();
 }
 function fit() {
+  const replay=slides[current]?.id==='agent' && !matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
+  document.body.classList.toggle('replay',replay);
   if (matchMedia('(max-width: 700px) and (orientation: portrait)').matches) {
     deck.removeAttribute('style');
     $('nav').hidden=false;
     return;
   }
-  const scale = Math.min(innerWidth/1600,Math.max(1,innerHeight-(document.fullscreenElement?0:50))/900);
+  const scale = Math.min(innerWidth/1600,Math.max(1,innerHeight-(document.fullscreenElement||replay?0:50))/900);
   deck.style.transform = 'scale('+scale+')';
   deck.style.left = (innerWidth-1600*scale)/2+'px';
-  deck.style.top = Math.max(0,(innerHeight-900*scale-(document.fullscreenElement?0:50))/2)+'px';
+  deck.style.top = Math.max(0,(innerHeight-900*scale-(document.fullscreenElement||replay?0:50))/2)+'px';
   $('nav').hidden = !!document.fullscreenElement;
 }
 function moveCursor(frame) {
@@ -759,6 +778,16 @@ $('#joinNext').onclick=()=>stepDeck(1);
 
 // These times refer to the edited replay. Each row identifies the main action in that excerpt.
 const agentReplay=$('#agentReplay');
+// Keep the lower tool strip clear during capture. Moving the pointer reveals playback controls.
+let replayTimer;
+agentReplay.addEventListener('pointermove',()=>{
+  document.body.classList.add('replayPointer');
+  clearTimeout(replayTimer);
+  replayTimer=setTimeout(()=>document.body.classList.remove('replayPointer'),1800);
+});
+for(const event of ['playing','pause','ended','loadedmetadata']){
+  agentReplay.addEventListener(event,()=>document.body.classList.toggle('replayStopped',agentReplay.paused));
+}
 const toolRows=[...document.querySelectorAll('.mapping dl>div')];
 const replayCues=[[0,'insert-table'],[3.2,'link'],[5.6,'table-fleet'],[8,'run-query'],[10,'seek'],[12.4,'run-query'],[16,'read']];
 function showTool(){
@@ -773,6 +802,7 @@ function show(index) {
   document.querySelectorAll('video').forEach(v=>v.pause());
   const previous=slides[current];
   current=index;
+  if(previous?.id==='agent' || slides[index].id==='agent') fit();
   if(slides[index]===joinSlide) setJoinStep(previous?.id==='demo'?3:0);
   slides.forEach((slide,i)=>slide.classList.toggle('active',index===i));
   $('#back').disabled=index===0;

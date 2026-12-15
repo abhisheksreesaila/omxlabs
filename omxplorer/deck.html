@@ -63,16 +63,16 @@ figcaption{font-size:18px;color:var(--muted);padding:15px 0}
 .trace input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize}
 .trace:focus-within{outline:2px solid var(--green)}
 #replay{font:inherit;color:var(--green);padding:0}
-#problem h2{max-width:1350px}
+#problem h2{max-width:100%}
 #problem .lead{max-width:1270px}
-.flow{display:grid;grid-template-columns:repeat(5,1fr);list-style:none;gap:30px;padding:0;margin-top:54px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);list-style:none;gap:30px;padding:0;margin-top:46px}
 .flow li{position:relative;padding-top:29px;border-top:2px solid #495157}
 .flow li:before{content:'';position:absolute;left:0;top:-7px;width:12px;height:12px;background:#ffc273;border-radius:50%}
 .flow li:not(:last-child):after{content:'→';position:absolute;right:-24px;top:-23px;font:400 28px var(--mono);color:#ffc273}
 .flow span{color:#ffc273;font:500 19px var(--mono)}
 .flow h3{font-size:33px;line-height:1.13;margin:10px 0 12px}
 .flow p{font-size:25px;line-height:1.34}
-.takeaway{font-size:32px;font-weight:550;letter-spacing:-.025em;color:var(--ink);background:#12231b;padding:21px 30px;border-left:4px solid var(--green);margin-top:38px}
+.takeaway{font-size:32px;font-weight:550;letter-spacing:-.025em;color:var(--ink);background:#12231b;padding:21px 30px;border-left:4px solid var(--green);margin-top:20px}
 #multimodal h2,#agent h2{font-size:60px}
 .joinGrid{display:grid;grid-template-columns:535px 1fr;gap:48px;margin-top:34px}
 .joinSteps{display:grid;grid-template-rows:repeat(4,1fr)}
@@ -153,11 +153,12 @@ figcaption{font-size:18px;color:var(--muted);padding:15px 0}
 .metrics dt small{font-size:.53em;font-weight:550;letter-spacing:-.025em}
 .metrics dd{font-size:25px;color:var(--muted)}
 #gpu figcaption{padding-bottom:0}
-#impact .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:44px}
-.trio img{aspect-ratio:16/8;object-fit:cover;border-radius:12px}
-.trio .label{display:block;margin:23px 0 11px}
-.trio h3{font-size:34px}
-.trio p{margin-top:14px;font-size:26px}
+#impact .cols{grid-template-columns:915px 1fr;gap:54px;margin-top:28px}
+.questions p{border-top:1px solid var(--rule);padding:27px 0;font-size:37px;line-height:1.2;letter-spacing:-.03em;color:var(--ink);font-weight:540}
+.questions p:last-child{border-bottom:1px solid var(--rule)}
+.returnPath{position:relative;margin-top:14px;color:#ffc273;font:500 23px var(--mono);letter-spacing:0}
+.returnPath svg{display:block;width:100%;height:88px}
+.returnPath span{position:absolute;left:0;bottom:10px}
 #tech .cols{grid-template-columns:1.55fr 1fr;gap:65px;margin-top:44px}
 .layer{display:grid;grid-template-columns:245px 1fr;gap:18px;border-top:1px solid var(--rule);padding:24px 0;align-items:center}
 .layer:last-child{border-bottom:1px solid var(--rule)}
@@ -267,11 +268,11 @@ nav button:disabled{opacity:.35;cursor:default}
   header img,#hook header img{width:25px}
   h1{font-size:clamp(36px,12.5vw,62px)}
   h2,#agent h2,#multimodal h2,#close h2{font-size:clamp(29px,8.5vw,44px)}
-  h3,.trio h3,#close h3,.flow h3{font-size:23px}
-  .cols,#hook .cols,#gpu .cols,#agent .cols,#close .cols,#tech .cols,#impact .trio,.flow{display:grid;grid-template-columns:100%;margin:0;gap:22px;padding:0}
-  #hook .lead,#hook .byline,#hook figcaption,.trio p{margin:14px 0 0}
+  h3,#close h3,.flow h3{font-size:23px}
+  .cols,#hook .cols,#gpu .cols,#agent .cols,#close .cols,#tech .cols,#impact .cols,.flow{display:grid;grid-template-columns:100%;margin:0;gap:22px;padding:0}
+  #hook .lead,#hook .byline,#hook figcaption{margin:14px 0 0}
   #hook .lead{margin-bottom:18px}
-  #hook .lead,#hook .byline,.lead,.flow p,.takeaway,.metrics dd,.trio p,.layer p,.bench p,#close p,#close li{font-size:18px}
+  #hook .lead,#hook .byline,.lead,.flow p,.takeaway,.metrics dd,.layer p,.bench p,#close p,#close li{font-size:18px}
   .lead,.takeaway,#multimodal .media{margin:0}
   .cta{font-size:17px;padding:12px 15px}
   #hook figcaption{margin:0;padding:13px}
@@ -279,6 +280,11 @@ nav button:disabled{opacity:.35;cursor:default}
   .line,footer,figcaption,.source,.bench .source,.label,.flow span{font-size:13px}
   footer div{display:grid;gap:10px}
   footer a+a{margin:0}
+  .questions p{padding:15px 0;font-size:23px}
+  .returnPath{font-size:15px;margin:0}
+  .returnPath svg{display:none}
+  .returnPath span{position:static}
+  .returnPath span:before{content:'↶ ';font-size:22px}
   .flow li{padding:12px 0 0}
   .flow li:after{display:none}
   .flow h3{margin:4px 0 6px}
@@ -383,29 +389,40 @@ nav button:disabled{opacity:.35;cursor:default}
   <footer><span>Multimodal &nbsp; / &nbsp; GPU-native &nbsp; / &nbsp; Agent-native</span><a href="https://omxlabs.tech/#query">DROID · Khazatsky et al. · CC BY 4.0 ↗</a></footer>
 </section>
 
-<section id="impact" data-chapter="Robot learning  /  Training data">
-  <h2>Same label. <em>Different failures.</em></h2>
-  <p class="lead">Did the gripper miss, lose its grip or open too soon? All three runs could carry the same “failure” label.</p>
-  <div class="trio">
-    <div><img src="pitch/F00118.jpg" alt="The shirt rests across the rim of a box"><span class="label">01 / Data curation</span><h3>Label the failure.</h3><p>Separate missed grasps from early releases before selecting examples for training.</p></div>
-    <div><img src="pitch/F00119.jpg" alt="Robot hand reaching into a box"><span class="label">02 / Reinforcement learning</span><h3>Check the reward.</h3><p>If the policy earns a reward for opening the gripper, did the shirt actually land in the box?</p></div>
-    <div><img src="pitch/F00124.jpg" alt="The robot approaches a piece of clothing on the workbench"><span class="label">03 / World models</span><h3>Check the prediction.</h3><p>Compare the frame a model predicted after an action with what the camera recorded.</p></div>
+<section id="impact" data-chapter="The failed run">
+  <h2>The shirt caught on the rim. <em>Why?</em></h2>
+  <div class="cols">
+    <figure>
+      <div class="film media"><img src="pitch/F00118.jpg" alt="The shirt hangs over the rim of the box"><video id="shirtRun" src="pitch/demo.mp4" muted playsinline controls preload="metadata" aria-label="The robot picks up a shirt and leaves it hanging over the edge of the box"></video></div>
+      <figcaption class="line"><span>DROID · F00118</span><a href="https://omxlabs.tech/omxplorer/pitch/demo.mp4">Watch the 16-second run ↗</a></figcaption>
+    </figure>
+    <div class="questions">
+      <p>Did the shirt <em>slip</em> out of the gripper?</p>
+      <p>Did the gripper <em>open too soon?</em></p>
+      <p>Was the hand <em>too high</em> when it let go?</p>
+    </div>
   </div>
-  <footer><span>Example checks for robot learning teams · DROID runs F00118, F00119 and F00124</span></footer>
+  <footer><span>The video shows the outcome. What do the sensors tell us?</span></footer>
 </section>
 
-<section id="problem" data-chapter="The problem">
-  <h2>One question can take <em>five steps.</em></h2>
-  <p class="lead">To check whether a failure repeats, an engineer may move between a video viewer, a notebook and a set of scripts.</p>
+<section id="problem" data-chapter="How teams investigate today">
+  <h2>One question. <em>Five steps.</em> Then back again.</h2>
+  <p class="lead">If the robot lets go higher up, does it fail more often?</p>
   <ol class="flow">
-    <li><span>01 / Viewer</span><h3>Inspect</h3><p>Find the failure in Foxglove or Rerun.</p></li>
-    <li><span>02 / Notebook</span><h3>Query</h3><p>Match the timestamp to a sensor reading.</p></li>
-    <li><span>03 / Script</span><h3>Search</h3><p>Find similar events across the dataset.</p></li>
-    <li><span>04 / Viewer</span><h3>Verify</h3><p>Check the video for each match.</p></li>
-    <li><span>05 / Export</span><h3>Share</h3><p>Pair each clip with the right sensor readings.</p></li>
+    <li><span>01 / Viewer</span><h3>Find the frame</h3><p>Replay the drop in Foxglove or Rerun. Note the run ID and time.</p></li>
+    <li><span>02 / Export</span><h3>Pull the logs</h3><p>Export the gripper and hand position readings around the drop.</p></li>
+    <li><span>03 / Python</span><h3>Match times</h3><p>Line up the clocks. Find other runs where the hand opened above 60 cm.</p></li>
+    <li><span>04 / Export</span><h3>Make a list</h3><p>Save the matching run IDs and timestamps. Find the corresponding clips.</p></li>
+    <li><span>05 / Viewer</span><h3>Check the clips</h3><p>Reopen each clip. Was the robot releasing a shirt or just opening an empty hand?</p></li>
   </ol>
-  <p class="takeaway">Each time you switch tools, you have to keep track of <em>the run, the frame and the reading.</em></p>
-  <footer><span>Example workflow for a robot learning team</span></footer>
+  <div class="returnPath">
+    <svg viewBox="0 0 1444 88" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M1312 0V41Q1312 64 1289 64H745Q722 64 722 41V5M710 19L722 5L734 19" fill="none" stroke="#ffc273" stroke-width="3"/>
+    </svg>
+    <span>False matches? Go back to step 3.</span>
+  </div>
+  <p class="takeaway">Change the filter in Python, <em>export a new list</em> and check the clips again.</p>
+  <footer><span>Example workflow for a robotics engineer</span></footer>
 </section>
 
 <section id="product" data-chapter="The product  /  OMXPLORER">

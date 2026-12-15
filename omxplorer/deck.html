@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OMXPLORER · Why did the robot drop it? · OMX Labs</title>
+<title>OMXPLORER · Robot data for better training decisions · OMX Labs</title>
 <meta name="description" content="Abhishek Sreesaila, solo founder of OMX Labs, presents OMXPLORER to the No Excuses Fund.">
 <base target="_blank">
 <link rel="icon" href="../assets/favicon-plorer.svg" type="image/svg+xml">
@@ -191,6 +191,42 @@ tbody tr:first-child td:first-child{color:var(--green)}
 #close .label{margin-top:32px;display:block}
 #close figcaption{padding:18px 0 0}
 #close figcaption a{white-space:nowrap}
+#hook h1{font-size:81px}
+#hook .lead{font-size:30px}
+#product .cols{margin-top:48px;grid-template-columns:1fr 1fr;gap:78px}
+.promises>div,.stack>div,.actors>div{border-top:1px solid var(--rule);padding:22px 0}
+.promises h3{font-size:37px;color:var(--green)}
+.promises p,.stack p,.actors p{font-size:27px;margin-top:10px}
+.schema{background:var(--panel);padding:32px 38px;border-radius:16px}
+.schema .line{font:550 26px var(--mono);padding-bottom:14px}
+.schema>div+div{position:relative;padding:26px 0 16px 145px;border-top:1px solid #394147}
+.schema span{position:absolute;left:0;top:34px;color:var(--green);font:500 22px var(--mono)}
+.schema b{font-size:31px}
+.schema small{display:block;color:var(--muted);font-size:23px}
+.paths{display:grid;grid-template-columns:1fr 150px 665px;align-items:center;margin-top:34px}
+.actors .label{display:block;margin-bottom:9px}
+.actors>div{padding:26px 0}
+.paths svg{width:100%;height:330px}
+.paths figcaption{padding:15px 22px}
+#tech .cols{grid-template-columns:1fr 682px;gap:76px;margin-top:38px}
+.stack a{font:570 22px var(--mono)}
+.stack h3{margin-top:8px}
+.stack>div+div a{color:#70b9ff}
+#tech .bench .big{font-size:75px;margin:20px 0}
+#tech .bench .big small{font-size:32px}
+#tech .bench p{font-size:24px}
+.times{margin-top:16px}
+.times>div{display:grid;grid-template-columns:185px 1fr 95px;gap:16px;align-items:center;font:500 21px var(--mono);padding:12px 0}
+.times i{display:block;height:17px;background:#70b9ff;border-radius:3px}
+.times>div:first-child i{background:#939fa8}
+.times>div:last-child i{background:var(--green)}
+.times b{text-align:right}
+#expansion table{margin-top:33px}
+#expansion td{padding:21px 18px;font-size:25px}
+#expansion td:first-child{width:25%;font-size:29px}
+#expansion td:nth-child(2){width:44%}
+#expansion td:last-child{width:31%}
+
 nav{position:fixed;bottom:5px;left:50%;transform:translateX(-50%);display:flex;gap:8px;font:500 15px var(--mono);color:var(--muted);padding:4px 10px;border-radius:10px;background:#171c20}
 nav button,nav a{padding:4px 9px}
 nav a{font:inherit}
@@ -203,6 +239,25 @@ nav button:disabled{opacity:.35;cursor:default}
   section:not(.active){display:none}
 }
 @media screen and (max-width:700px) and (orientation:portrait) {
+  #hook h1{font-size:clamp(35px,10vw,54px)}
+  #product .cols,.paths{grid-template-columns:100%;gap:14px;margin:0}
+  .promises>div,.actors>div,.stack>div{padding:15px 0}
+  .promises h3{font-size:24px}
+  .promises p,.actors p,.stack p{font-size:18px}
+  .schema{padding:16px}
+  .schema .line,.schema b,.stack a{font-size:17px}
+  .schema>div+div{padding:12px 0}
+  .schema span{font-size:13px;display:block;position:static}
+  .schema small{font-size:15px}
+  .paths svg{display:none}
+  .paths figcaption{padding:10px}
+  #tech .bench .big{font-size:47px;margin:10px 0}
+  #tech .bench .big small{display:block;font-size:22px}
+  #tech .bench p{font-size:17px}
+  .times>div{grid-template-columns:38% 1fr 24%;gap:6px;font-size:clamp(12px,3.6vw,17px)}
+  .times i{height:11px}
+  #expansion tr td:nth-child(n){width:100%;padding:5px;font-size:17px}
+  #expansion tr td:first-child{font-size:20px}
   body{font-size:18px}
   main{position:static;width:100%;height:calc(100dvh - 65px);overflow:auto}
   section{width:100%;height:auto;min-height:100%;padding:22px 20px 28px;gap:23px}
@@ -285,11 +340,11 @@ nav button:disabled{opacity:.35;cursor:default}
 </head>
 <body>
 <main>
-<section id="hook" class="active" data-title="OMXPLORER" data-chapter="OMX Labs  /  No Excuses Fund">
+<section id="hook" class="active" data-title="OMXPLORER" data-chapter="OMX Labs  /  Robot learning">
   <div class="cols">
     <div>
-      <h1>Why did the<br>robot <em>drop it?</em></h1>
-      <p class="lead">OMXPLORER lets robotics engineers and AI agents investigate failures together using video and sensor data on a local GPU.</p>
+      <h1>What can a robot learn from <em>a failed run?</em></h1>
+      <p class="lead">A robot records what it sees and how it moves. Which moments should shape its next training run?</p>
       <a class="cta" href="https://app.omxlabs.tech/">Try the four-step demo <span>↗</span></a>
       <p class="byline"><b>Abhishek Sreesaila</b> · Solo founder, OMX Labs</p>
     </div>
@@ -311,18 +366,47 @@ nav button:disabled{opacity:.35;cursor:default}
   <footer><span>Multimodal &nbsp; / &nbsp; GPU-native &nbsp; / &nbsp; Agent-native</span><a href="https://omxlabs.tech/#query">DROID · Khazatsky et al. · CC BY 4.0 ↗</a></footer>
 </section>
 
+<section id="impact" data-chapter="Robot learning  /  Training data">
+  <h2>Same label. <em>Different failures.</em></h2>
+  <p class="lead">Did the gripper miss, lose its grip or open too soon? All three runs could carry the same “failure” label.</p>
+  <div class="trio">
+    <div><img src="pitch/F00118.jpg" alt="The shirt rests across the rim of a box"><span class="label">01 / Data curation</span><h3>Label the failure.</h3><p>Separate missed grasps from early releases before selecting examples for training.</p></div>
+    <div><img src="pitch/F00119.jpg" alt="Robot hand reaching into a box"><span class="label">02 / Reinforcement learning</span><h3>Check the reward.</h3><p>If the policy earns a reward for opening the gripper, did the shirt actually land in the box?</p></div>
+    <div><img src="pitch/F00124.jpg" alt="The robot approaches a piece of clothing on the workbench"><span class="label">03 / World models</span><h3>Check the prediction.</h3><p>Compare the frame a model predicted after an action with what the camera recorded.</p></div>
+  </div>
+  <footer><span>Example checks for robot learning teams · DROID runs F00118, F00119 and F00124</span></footer>
+</section>
+
 <section id="problem" data-chapter="The problem">
-  <h2>The robot dropped a shirt.<br><em>Is there a pattern across runs?</em></h2>
-  <p class="lead">A viewer can replay one run. To find similar failures across thousands of runs, engineers often carry timestamps and results between tools.</p>
+  <h2>One question can take <em>five steps.</em></h2>
+  <p class="lead">To check whether a failure repeats, an engineer may move between a video viewer, a notebook and a set of scripts.</p>
   <ol class="flow">
-    <li><span>01 / Viewer</span><h3>Inspect</h3><p>Find the drop in Foxglove or Rerun.</p></li>
-    <li><span>02 / Notebook</span><h3>Query</h3><p>Write a filter for the gripper readings in Python.</p></li>
-    <li><span>03 / Script</span><h3>Search</h3><p>Run the filter across recordings.</p></li>
+    <li><span>01 / Viewer</span><h3>Inspect</h3><p>Find the failure in Foxglove or Rerun.</p></li>
+    <li><span>02 / Notebook</span><h3>Query</h3><p>Match the timestamp to a sensor reading.</p></li>
+    <li><span>03 / Script</span><h3>Search</h3><p>Find similar events across the dataset.</p></li>
     <li><span>04 / Viewer</span><h3>Verify</h3><p>Check the video for each match.</p></li>
     <li><span>05 / Export</span><h3>Share</h3><p>Pair each clip with the right sensor readings.</p></li>
   </ol>
-  <p class="takeaway">OMXPLORER links <em>each run to its video and sensor readings</em> in one workspace.</p>
+  <p class="takeaway">Each time you switch tools, you have to keep track of <em>the run, the frame and the reading.</em></p>
   <footer><span>Example workflow for a robot learning team</span></footer>
+</section>
+
+<section id="product" data-chapter="The product  /  OMXPLORER">
+  <h2>One workspace for <em>robot data.</em></h2>
+  <div class="cols">
+    <div class="promises">
+      <div><h3>Multimodal</h3><p>Link tables, video and PDFs by run ID, filename and time. Query the linked data with SQL.</p></div>
+      <div><h3>GPU-native</h3><p>Use the local GPU to filter millions of rows and search for similar clips.</p></div>
+      <div><h3>Agent-native</h3><p>Give an agent the same controls an engineer uses to investigate a run.</p></div>
+    </div>
+    <figure class="schema">
+      <div class="line"><strong>One DROID run</strong><em>F00118</em></div>
+      <div><span>Run ID</span><b>244 sensor readings</b><small>Gripper position and hand height</small></div>
+      <div><span>Clip</span><b>F00118.mp4</b><small>Match each reading to a camera frame</small></div>
+      <div><span>Source</span><b>DROID paper · PDF</b><small>Check the recording rate of 15 Hz</small></div>
+    </figure>
+  </div>
+  <footer><span>OMXPLORER · Local data exploration</span><a href="https://omxlabs.tech/assets/img/robots-08-paper-15hz.jpg">See the linked paper in the app ↗</a></footer>
 </section>
 
 <section id="multimodal" data-chapter="Multimodal  /  How the join works">
@@ -379,15 +463,15 @@ nav button:disabled{opacity:.35;cursor:default}
     </div>
     <figure class="joinPaper"><img src="pitch/linkage.png" alt="F00118 links 244 readings to one clip."><figcaption>The run ID selects 244 readings from 16.8 million. The clip name opens the recording. Each timestamp connects a reading to a frame.</figcaption></figure>
   </div>
-  <footer><span>DROID · 63,344 runs · 13 labs</span><button id="joinNext" class="screen"></button><a class="joinPaper" href="https://omxlabs.tech/omxplorer/deck.html#/multimodal">Explore the join ↗</a></footer>
+  <footer><a href="https://huggingface.co/datasets/jnogga/droid_failure">DROID · Hugging Face ↗</a><button id="joinNext" class="screen"></button><a class="joinPaper" href="https://omxlabs.tech/omxplorer/deck.html#/multimodal">Explore the join ↗</a></footer>
 </section>
 
 <section id="demo" data-chapter="Live demo  /  Linux desktop">
   <div class="cols">
     <div>
-      <div class="label">DROID &nbsp; / &nbsp; Failed run F00118</div>
+      <div class="label">Demo &nbsp; / &nbsp; DROID run F00118</div>
       <h2>Did the robot let go <em>too high?</em></h2>
-      <p class="lead">The shirt catches on the edge of the box. When the gripper registers open, the hand is 62 cm high.</p>
+      <p class="lead">The shirt catches on the edge of the box. My hunch is that the robot opened its gripper too far above it.</p>
       <div class="readout">
         <div><b>13.53 s</b><span>Gripper open</span></div>
         <div><b>0.62 m</b><span>Hand height</span></div>
@@ -403,7 +487,7 @@ nav button:disabled{opacity:.35;cursor:default}
   <h2>Higher releases <em>didn’t fail more often.</em></h2>
   <div class="cols">
     <div class="finding">
-      <p><b>What happened</b>The robot held the shirt, then opened its gripper over the edge of the box.</p>
+      <p><b>What happened</b>The video showed the shirt catch on the rim. The sensors put the hand at 62 cm when the gripper opened.</p>
       <p><b>What we tested</b>We grouped runs by their highest recorded opening. About 13% failed in either group.</p>
       <p><b>What to check next</b>Before changing the height, check where the hand was relative to the box.</p>
     </div>
@@ -418,25 +502,22 @@ nav button:disabled{opacity:.35;cursor:default}
       <figcaption>15,000 runs had no recorded opening.</figcaption>
     </figure>
   </div>
-  <div class="recap"><strong>Five steps across tools</strong><span>→</span><em>Three steps in OMXPLORER</em><span>Pick a run · Check the clip · Test the idea</span></div>
-  <footer><span>DROID · 63,344 runs in total</span><a href="https://omxlabs.tech/omxplorer/pitch/release-height.txt">Check the comparison ↗</a></footer>
+  <div class="recap"><strong>Five steps across tools</strong><span>→</span><em>Three steps in one app</em><span>Link the data · Inspect the clip · Test the idea</span></div>
+  <footer><span>DROID via Hugging Face · 63,344 runs</span><a href="https://omxlabs.tech/omxplorer/pitch/release-height.txt">Check the comparison ↗</a></footer>
 </section>
 
-<section id="gpu" data-chapter="GPU-native">
-  <h2>Filter 100 million rows in <em>30 milliseconds.</em></h2>
-  <p class="lead">On Linux, OMXPLORER uses the local GPU to query tables, decode video and search for similar clips.</p>
-  <div class="cols">
-    <dl class="metrics">
-      <div><dt>0.2 <small>s</small></dt><dd>First rows appear as the file streams from disk.</dd></div>
-      <div><dt>30 <small>ms</small></dt><dd>Median time from a filter change to the screen update.</dd></div>
-      <div><dt>0.10 <small>ms</small></dt><dd>Warm GPU search across 1,851 indexed robot episodes.</dd></div>
-    </dl>
-    <figure>
-      <div class="film media"><img src="pitch/search.jpg" alt="Robot search in OMXPLORER with clips from multiple robot tasks"><video src="../assets/img/clip-search.mp4" playsinline muted controls preload="metadata" aria-label="Search by example in the native app"></video></div>
-      <figcaption>LeRobot · Select a clip to find similar movements.</figcaption>
-    </figure>
+<section id="controls" data-chapter="Agent-native  /  How it works">
+  <h2>One slider for <em>engineers and agents.</em></h2>
+  <p class="lead">A separate command for every button can drift out of sync with the app. OMXCODE generates agent tools from the controls already on screen.</p>
+  <div class="paths">
+    <div class="actors">
+      <div><span class="label">Engineer</span><h3>Drag the video slider</h3><p>Stop at 13.53 seconds.</p></div>
+      <div><span class="label">Agent</span><h3>Call the <em>seek</em> tool</h3><p>Set the time to 13.53 seconds.</p></div>
+    </div>
+    <svg viewBox="0 0 150 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 65H35Q55 65 55 85V130Q55 150 75 150H140 M0 235H35Q55 235 55 215V170Q55 150 75 150 M125 138L140 150L125 162" fill="none" stroke="#55df89" stroke-width="3"/></svg>
+    <figure class="media"><img src="pitch/at-open.jpg" alt="Camera frame at the open event with the shirt caught at the rim"><figcaption class="line"><b>F00118 · Gripper open</b><em>13.53 s</em></figcaption></figure>
   </div>
-  <footer><span>Linux · RTX 3090 · 100M-row test build 856a7e9</span><div><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/data-benchmark.md">Filter benchmark ↗</a><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/goals/71-report.md">Search benchmark ↗</a></div></footer>
+  <footer><span>Model Context Protocol (MCP) · Only enabled controls become tools</span><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/agent.md">How the agent connects ↗</a></footer>
 </section>
 
 <section id="agent" data-chapter="Agent-native  /  Recorded demo">
@@ -453,55 +534,65 @@ nav button:disabled{opacity:.35;cursor:default}
         <div><dt>Run a query</dt><dd>run-query</dd></div>
         <div><dt>Read results</dt><dd>read</dd></div>
       </dl>
-      <p>OMXPLORER makes each control available to agents through the Model Context Protocol (MCP).</p>
+      <p>The log shows what Claude called. The green highlight pairs each tool with its on-screen control.</p>
     </div>
   </div>
   <footer><span>Guided Claude Sonnet run · Linux · Sped up with pauses cut</span><a href="https://omxlabs.tech/omxplorer/pitch/agent-guided.mp4">Watch the 20-second replay ↗</a></footer>
 </section>
 
-<section id="impact" data-chapter="Why it matters">
-  <h2>What changes if review takes <em>minutes?</em></h2>
-  <p class="lead">My goal is to cut a multi-day investigation to minutes. The first pilots will test that goal.</p>
-  <div class="trio">
-    <div><img src="pitch/F00118.jpg" alt="Shirt draped over the outside edge of a box"><span class="label">01 / Field debugging</span><h3>Find where to look.</h3><p>Check the release against the video before deciding whether to investigate the sensor, the grip or the timing.</p></div>
-    <div><img src="pitch/F00119.jpg" alt="A second run with a robot gripper above a box"><span class="label">02 / Model iteration</span><h3>Improve the next dataset.</h3><p>Catch misleading labels and collect edge cases for the next training run.</p></div>
-    <div><img src="pitch/F00124.jpg" alt="A third recorded attempt on the same workbench"><span class="label">03 / Overnight review</span><h3>Give agents the first pass.</h3><p>Have an agent repeat a saved check overnight so engineers can start the morning with clips to review.</p></div>
-  </div>
-  <footer><span>Frames from DROID · F00118, F00119 and F00124</span></footer>
-</section>
-
-<section id="tech" data-chapter="Engineering">
-  <h2>I built the stack behind <em>OMXPLORER.</em></h2>
-  <p class="lead">I used Mojo for all three layers, from GPU queries to the controls that agents use.</p>
+<section id="gpu" data-chapter="GPU-native">
+  <h2>Filter 100 million rows in <em>30 milliseconds.</em></h2>
+  <p class="lead">On Linux, the local NVIDIA GPU runs queries, decodes video and finds similar clips.</p>
   <div class="cols">
-    <div>
-      <div class="layer"><a href="https://omxlabs.tech/omxplorer/">omxplorer ↗</a><p><b>Application</b><br>Links the recording, sensor traces and query results in one workspace.</p></div>
-      <div class="layer"><a href="https://omxlabs.tech/omxcode/">omxcode ↗</a><p><b>Open-source UI framework</b><br>Turns interface controls into tools that agents can call.</p></div>
-      <div class="layer"><a href="https://omxlabs.tech/omxcore/">omxcore ↗</a><p><b>Data engine</b><br>Runs SQL and dataframe operations on CPUs and GPUs.</p></div>
-    </div>
-    <div class="bench">
-      <div class="label">Google Colab · NVIDIA A100</div>
-      <div class="big">2.6× <small>speedup</small></div>
-      <p>omxcore in AUTO mode ran all 22 TPC-H SF10 queries faster than DuckDB 1.5.1.</p>
-      <p class="timing">Total query time with data preloaded<br><b>2.22 s</b> for omxcore · <b>5.77 s</b> for DuckDB</p>
-      <a class="source" href="https://github.com/abhisheksreesaila/omxcore/blob/b89bd3e6c5db70cf97ed0d18e252b5fc565df8d2/docs/bench/2026-12-14-wave6/a100-sf10-inmem.md">See all 22 timings ↗</a>
-    </div>
+    <dl class="metrics">
+      <div><dt>0.2 <small>s</small></dt><dd>First rows appear as the file streams from disk.</dd></div>
+      <div><dt>30 <small>ms</small></dt><dd>Median time from a filter change to the screen update.</dd></div>
+      <div><dt>0.10 <small>ms</small></dt><dd>Warm GPU search across 1,851 indexed robot episodes.</dd></div>
+    </dl>
+    <figure>
+      <div class="film media"><img src="pitch/search.jpg" alt="Robot search in OMXPLORER with clips from multiple robot tasks"><video src="../assets/img/clip-search.mp4" playsinline muted controls preload="metadata" aria-label="Search by example in the native app"></video></div>
+      <figcaption>LeRobot · Select a clip to find similar movements.</figcaption>
+    </figure>
   </div>
-  <footer><div><a href="https://github.com/abhisheksreesaila/omxcode">Framework source ↗</a><a href="https://omxlabs.tech/omxcore/benchmarks.html">Explore benchmarks ↗</a></div></footer>
+  <footer><span>Linux · RTX 3090 · 100M-row test build 856a7e9</span><div><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/data-benchmark.md">Filter benchmark ↗</a><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/goals/71-report.md">Search benchmark ↗</a></div></footer>
 </section>
 
-<section id="expansion" data-chapter="First customers and expansion">
-  <h2>Start with teams <em>training robots.</em></h2>
-  <p class="lead">I’ll ask robot learning teams that review failed grasps every week to try OMXPLORER on their own recordings. Would they pay for the time they save?</p>
+<section id="tech" data-chapter="Engineering  /  Built in Mojo">
+  <h2>Two layers power <em>OMXPLORER.</em></h2>
+  <div class="cols">
+    <div class="stack">
+      <div><a href="https://omxlabs.tech/omxcode/">OMXCODE ↗</a><h3>Application framework</h3><p>One set of controls powers the Linux, Mac and web interfaces and generates the agent’s MCP tools.</p></div>
+      <div><a href="https://omxlabs.tech/omxcore/">OMXCORE ↗</a><h3>Query engine</h3><p>Runs SQL and dataframe operations locally. AUTO chooses the CPU or GPU for each query.</p></div>
+    </div>
+    <figure class="bench">
+      <div class="label">22 TPC-H queries · SF10</div>
+      <div class="big">2.6× <small>as fast as DuckDB</small></div>
+      <p>AUTO vs. DuckDB · Data preloaded</p>
+      <div class="times">
+        <div><span>DuckDB 1.5.1</span><i style="width:100%"></i><b>5.77 s</b></div>
+        <div><span>OMXCORE CPU</span><i style="width:69.48%"></i><b>4.01 s</b></div>
+        <div><span>OMXCORE GPU</span><i style="width:39.24%"></i><b>2.26 s</b></div>
+        <div><span>OMXCORE AUTO</span><i style="width:38.53%"></i><b>2.22 s</b></div>
+      </div>
+      <a class="source" href="https://github.com/abhisheksreesaila/omxcore/blob/b89bd3e6c5db70cf97ed0d18e252b5fc565df8d2/docs/bench/2026-12-14-wave6/a100-sf10-inmem.md">Colab · NVIDIA A100 · See timings ↗</a>
+    </figure>
+  </div>
+  <footer><span>GPU support · NVIDIA on Linux · Selected queries on Apple Metal · AMD planned</span><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/goals/apple-gpu/report.md">Apple GPU tests ↗</a></footer>
+</section>
+
+<section id="expansion" data-chapter="First market  /  Expansion">
+  <h2>Robotics first. <em>Where else does this fit?</em></h2>
+  <p class="lead">Start with teams reviewing failed grasps. Then take the same workflow to teams that need to reconstruct an event from several data sources.</p>
   <table>
-    <thead><tr><th>Potential customer</th><th>What they need to do</th><th>Model to test</th></tr></thead>
+    <thead><tr><th>Team</th><th>Question to investigate</th><th>Data to connect</th></tr></thead>
     <tbody>
-      <tr><td>Robot learning teams</td><td>Verify failures and prepare examples for the next training run.</td><td>Professional licenses</td></tr>
-      <tr><td>Energy operators</td><td>Match equipment anomalies to thermal inspection footage.</td><td>Team subscriptions</td></tr>
-      <tr><td>Enterprise data teams</td><td>Review sensitive recordings and millions of readings on their own hardware.</td><td>Private deployments</td></tr>
+      <tr><td>Robot learning</td><td>Which failures belong in the next training set?</td><td>Camera frames, actions and sensor readings</td></tr>
+      <tr><td>Autonomous fleets</td><td>What changed just before the operator took over?</td><td>Camera feeds and control logs</td></tr>
+      <tr><td>Power utilities</td><td>Did a transformer heat up before the alarm?</td><td>Grid telemetry and thermal images</td></tr>
+      <tr><td>Trading operations</td><td>What happened between order and execution?</td><td>Orders, fills and market data</td></tr>
     </tbody>
   </table>
-  <footer><span>Proposed expansion · Local workbench → shared review → enterprise deployment</span></footer>
+  <footer><span>Proposed applications · The first pilots focus on robot learning teams</span></footer>
 </section>
 
 <section id="close" data-chapter="No Excuses Fund">
@@ -515,7 +606,7 @@ nav button:disabled{opacity:.35;cursor:default}
       <ul>
         <li>Recruit five robotics teams to run pilots on their own data.</li>
         <li>Compare review time and accuracy against each team’s current workflow.</li>
-        <li>Ship Mac GPU support and convert the first pilots to paid licenses.</li>
+        <li>Use the results to improve the app and offer paid licenses.</li>
       </ul>
     </div>
     <figure>

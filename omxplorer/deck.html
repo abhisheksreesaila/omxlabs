@@ -130,6 +130,31 @@ figcaption{font-size:18px;color:var(--muted);padding:15px 0}
 .finding p{font-size:27px;line-height:1.32}
 .finding p+p{margin-top:20px}
 .finding em{font-weight:650}
+#agent-native h2{font-size:64px}
+#agent-native .lead{max-width:1270px}
+.equation{display:grid;grid-template-columns:1fr 100px 1fr 130px 1fr;align-items:center;margin:46px 0;text-align:center;font-size:39px;font-weight:620;letter-spacing:-.035em}
+.equation>div{display:flex;align-items:center;justify-content:center;gap:20px;background:var(--panel);border:1px solid #394047;border-radius:14px;padding:42px 10px}
+.equation svg{width:58px;stroke:#bbc1c6;stroke-width:3;fill:none;stroke-linejoin:round}
+.equation>span{font:500 62px/1 var(--mono);color:var(--muted)}
+.equation strong{font-size:48px;color:#ffc273}
+.equals{position:relative}
+.equals:after{content:'';position:absolute;top:50%;left:50%;width:1.2em;height:.09em;border-radius:5px;background:#ff8893;transform:translate(-50%,-50%) rotate(-54deg)}
+.principle{border-top:1px solid var(--rule);padding-top:32px}
+.principle h3{font-size:44px}
+.principle p{font-size:29px;margin-top:16px}
+#ideaNext{color:var(--green);font:inherit}
+@media screen {
+  #agent-native:not(.revealed) .equals:after,#agent-native:not(.revealed) .answer,#agent-native.revealed .initial,#agent-native.revealed .questionMark{display:none}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  .revealed .equals:after{animation:strike .32s ease-out both}
+  .revealed .answer{animation:appear .4s .3s ease-out both}
+  @keyframes strike{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}
+@media print {
+  #agent-native .questionMark,.initial h3{display:none}
+  .initial p{margin:0 0 24px}
+}
 #native .stages{display:flex;gap:20px;margin-top:38px}
 .stages button{flex:1;font-size:25px;text-align:left;padding:16px 20px;border-top:2px solid var(--rule);color:var(--muted)}
 .stages button[aria-current=step]{background:#11241b;border-color:var(--green);color:var(--green)}
@@ -326,6 +351,16 @@ nav button:disabled{opacity:.35;cursor:default}
   .rates p,.rates figcaption{font-size:15px}
   .rates b{font-size:28px}
   .rates{padding:18px}
+  #agent-native h2{font-size:clamp(29px,8.5vw,44px)}
+  .equation{grid-template-columns:1fr 28px 1fr;margin:0;gap:6px;font-size:17px}
+  .equation>div{flex-direction:column;gap:8px;padding:14px 0}
+  .equation svg{width:33px}
+  .equation>span{font-size:32px}
+  .equation .equals,.equation strong{grid-column:1/-1}
+  .equation strong{font-size:27px}
+  .principle{padding-top:17px}
+  .principle h3{font-size:24px}
+  .principle p{font-size:18px;margin-top:10px}
   #native .stages{margin:0;gap:4px}
   .stages button{font-size:14px;padding:8px}
   .models{gap:15px}
@@ -565,10 +600,27 @@ nav button:disabled{opacity:.35;cursor:default}
   <footer><span>DROID · 63,344 runs across 13 labs</span><div><a href="https://omxlabs.tech/omxplorer/pitch/release-height.txt">Height query ↗</a><a href="https://omxlabs.tech/omxplorer/pitch/tri-runs.txt">TRI query ↗</a></div></footer>
 </section>
 
+<section id="agent-native" data-chapter="Agent-native  /  The idea">
+  <h2>What Does It Truly Mean to Be <em>Agent Native?</em></h2>
+  <p class="lead">One approach is to build an app for people, then add a command-line interface (CLI) so agents can use it.</p>
+  <div class="equation" aria-hidden="true">
+    <div><svg viewBox="0 0 64 52"><rect x="3" y="4" width="58" height="44" rx="5"/><path d="M3 16H61M20 16V48M9 10H12M15 10H18M27 25H52M27 33H43"/></svg>Existing app</div>
+    <span>+</span>
+    <div><svg viewBox="0 0 64 52"><rect x="3" y="4" width="58" height="44" rx="5"/><path d="M14 16L24 26L14 36M31 36H48"/></svg>Separate CLI</div>
+    <span class="equals">=</span>
+    <strong>Agent native<span class="questionMark">?</span></strong>
+  </div>
+  <div class="principle" aria-live="polite">
+    <div class="initial"><h3>What happens when the app changes?</h3><p>Someone has to keep the buttons and commands in sync.</p></div>
+    <div class="answer"><h3>In OMXPLORER, <em>one action powers both.</em></h3><p>Add a button for a person and the agent automatically gets a tool for that same action.</p></div>
+  </div>
+  <footer><span>OMXPLORER · Agent-native design</span><button id="ideaNext" class="screen">Show the difference →</button></footer>
+</section>
+
 <section id="native" data-chapter="Agent-native  /  One set of controls" data-phase="0">
   <h2>What happens when we add <em>Pause?</em></h2>
   <div class="stages screen" role="group" aria-label="Compare ways to give an agent access">
-    <button aria-current="step">01 &nbsp; Add a CLI</button>
+    <button aria-current="step">01 &nbsp; Start with Play</button>
     <button>02 &nbsp; Add a button</button>
     <button>03 &nbsp; Build it into the app</button>
   </div>
@@ -597,7 +649,7 @@ nav button:disabled{opacity:.35;cursor:default}
     </div>
   </div>
   <div class="lessons">
-    <p>A team adds a command-line interface (CLI) so an agent can play the same video an engineer can.</p>
+    <p>An engineer clicks Play. An agent runs the play command. Both start the video.</p>
     <p>The engineer can pause. The agent has to wait until someone adds the matching command.</p>
     <p>OMXCODE turns the enabled Pause button into an agent tool automatically. Both trigger the same action.</p>
   </div>
@@ -848,6 +900,13 @@ function setJoinStep(n){
   $('#joinNext').textContent=(n===3?'Demo recap':joinSteps[n+1].querySelector('b').textContent)+' →';
   if(typeof syncNotes==='function') syncNotes();
 }
+const ideaSlide=$('#agent-native');
+function showIdea(revealed){
+  ideaSlide.classList.toggle('revealed',revealed);
+  $('#ideaNext').textContent=revealed?'Try Play and Pause →':'Show the difference →';
+  if(typeof syncNotes==='function') syncNotes();
+}
+$('#ideaNext').onclick=()=>stepDeck(1);
 const nativeSlide=$('#native'), stages=[...nativeSlide.querySelectorAll('.stages button')];
 let phase=0;
 function setPhase(n){
@@ -860,6 +919,7 @@ function setPhase(n){
 stages.forEach((b,i)=>b.onclick=()=>setPhase(i));
 $('#nativeNext').onclick=()=>stepDeck(1);
 function stepDeck(direction){
+  if(slides[current]===ideaSlide && ideaSlide.classList.contains('revealed')!==(direction>0)) return showIdea(direction>0);
   if(slides[current]===nativeSlide && stages[phase+direction]) return setPhase(phase+direction);
   const n=joinStep+direction;
   if(slides[current]===joinSlide && n>=0 && n<joinSteps.length) setJoinStep(n);
@@ -896,6 +956,7 @@ function show(index) {
   const previous=slides[current];
   current=index;
   if(previous?.id==='agent' || slides[index].id==='agent') fit();
+  if(slides[index]===ideaSlide) showIdea(previous===nativeSlide);
   if(slides[index]===nativeSlide) setPhase(previous?.id==='controls'?2:0);
   if(slides[index]===joinSlide) setJoinStep(previous?.id==='findings'?3:0);
   slides.forEach((slide,i)=>slide.classList.toggle('active',index===i));

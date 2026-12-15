@@ -125,17 +125,52 @@ figcaption{font-size:18px;color:var(--muted);padding:15px 0}
   .joinSteps button[aria-current=step],.mapping .inUse{background:none;border-left-color:transparent;box-shadow:none}
   .joinSteps button code{color:var(--green)}
 }
-#demo .cols{grid-template-columns:1fr 735px;gap:68px;align-items:center}
-#demo h2{font-size:79px;margin-top:20px}
-#demo .lead{font-size:30px}
-.readout{display:flex;gap:72px;border-block:1px solid var(--rule);margin:28px 0;padding:21px 0}
-.readout b{display:block;font-size:48px;color:var(--green);letter-spacing:-.045em}
-.readout span{font:500 20px var(--mono);color:var(--muted)}
-.test{font-size:30px;color:var(--ink)}
-#findings .cols{margin-top:35px;grid-template-columns:1fr 635px;gap:74px}
+#findings .cols{margin-top:42px;grid-template-columns:1fr 1fr;gap:68px}
+.finding h3{font-size:43px;margin:16px 0 20px}
 .finding p{font-size:27px;line-height:1.32}
 .finding p+p{margin-top:20px}
-.finding b{display:block;margin-bottom:4px}
+.finding em{font-weight:650}
+#native .stages{display:flex;gap:20px;margin-top:38px}
+.stages button{flex:1;font-size:25px;text-align:left;padding:16px 20px;border-top:2px solid var(--rule);color:var(--muted)}
+.stages button[aria-current=step]{background:#11241b;border-color:var(--green);color:var(--green)}
+.stages button:hover{background:#1b2722}
+.models{display:grid;gap:24px;margin-top:36px}
+.route{display:grid;grid-template-columns:1fr 330px 1fr;align-items:center}
+.interface{padding:26px 32px;border:1px solid #394047;background:var(--panel);border-radius:14px}
+.tokens{display:flex;gap:14px;margin-top:18px;align-items:center}
+.tokens>*{font:540 25px var(--mono);padding:10px 20px;border:1px solid #535a60;border-radius:8px}
+.tokens code{background:#0a1011}
+.separate .label,.gap{color:#ffc273}
+.tokens .gap{border:1px dashed #b78343;background:#261e17}
+.shared .tokens>:last-child{color:var(--green);background:#103123;border-color:#359662}
+.bridge{position:relative;text-align:center;font:500 21px var(--mono);color:#ffc273}
+.bridge:before{content:'';position:absolute;top:50%;left:0;right:0;border-top:2px dashed currentColor}
+.bridge:after{content:'';position:absolute;right:2px;top:calc(50% - 6px);height:12px;width:12px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
+.bridge span{position:relative;background:var(--bg);padding:0 14px}
+.shared .bridge,#nativeNext{color:var(--green)}
+.shared .bridge:before{border-top-style:solid}
+.lessons p{color:var(--ink);font-size:30px;line-height:1.32}
+#nativeNext{font:inherit}
+@media screen{
+  .models{flex:1;align-content:center;margin:0}
+  #native:not([data-phase="2"]) .shared,#native[data-phase="0"] .added,.lessons p{display:none}
+  #native[data-phase="0"] .lessons p:first-child,#native[data-phase="1"] .lessons p:nth-child(2),#native[data-phase="2"] .lessons p:last-child{display:block}
+  #native[data-phase="2"] .separate{opacity:.75}
+  .lessons{margin:0 0 27px}
+  #native:not([data-phase="2"]) .interface{padding-block:48px}
+  #native:not([data-phase="2"]) .tokens{margin-top:32px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  #native.active .separate .interface:last-child,#native.active .bridge span,#native.active .added,#native.active .shared,#native.active .generated{animation:appear .45s ease-out both}
+  #native.active .bridge span{display:inline-block;animation-delay:.12s}
+  #native.active .separate .interface:last-child,#native.active .gap{animation-delay:.4s}
+  #native.active .generated{animation-delay:.65s}
+  @keyframes appear{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:translateX(0)}}
+}
+@media print{
+  .lessons p:first-child{display:none}
+  .lessons p{font-size:24px;margin-top:20px}
+}
 .rates{padding:31px 38px;border-radius:16px;background:var(--panel)}
 .rates .line{margin-top:20px;font-size:26px}
 .rates b{font-size:42px;color:var(--green);font-variant-numeric:tabular-nums}
@@ -143,9 +178,6 @@ figcaption{font-size:18px;color:var(--muted);padding:15px 0}
 .track i{height:100%;background:var(--green);display:block;border-radius:5px}
 .rates p,.rates figcaption{font-size:21px}
 .rates figcaption{border-top:1px solid var(--rule);margin-top:23px;padding:18px 0 0;font:400 21px Geist,Arial,sans-serif}
-.recap{display:flex;align-items:center;gap:25px;margin-top:34px;background:#12231b;padding:24px 26px;border-left:4px solid var(--green);font-size:27px}
-.recap em{font-weight:640}
-.recap span:last-child{margin-left:auto;color:var(--muted);font-size:24px}
 #gpu .cols{margin-top:33px;grid-template-columns:610px 1fr;gap:56px}
 .metrics>div{display:grid;grid-template-columns:226px 1fr;align-items:center;padding:28px 0;border-top:1px solid var(--rule)}
 .metrics>div:last-child{border-bottom:1px solid var(--rule)}
@@ -288,16 +320,24 @@ nav button:disabled{opacity:.35;cursor:default}
   .flow li{padding:12px 0 0}
   .flow li:after{display:none}
   .flow h3{margin:4px 0 6px}
-  #demo .cols,#findings .cols{grid-template-columns:100%;gap:22px;margin:0}
-  #demo h2{font-size:clamp(32px,9vw,44px);margin-top:12px}
-  #demo .lead,.test,.finding p,.recap,.recap span:last-child,.rates .line{font-size:18px}
-  .rates p,.rates figcaption,.readout span{font-size:15px}
-  .readout{gap:35px;margin:16px 0;padding:12px 0}
-  .readout b,.rates b{font-size:28px}
+  #findings .cols{grid-template-columns:100%;gap:22px;margin:0}
+  .finding p,.rates .line{font-size:18px}
+  .finding h3{font-size:25px;margin:8px 0 14px}
+  .rates p,.rates figcaption{font-size:15px}
+  .rates b{font-size:28px}
   .rates{padding:18px}
-  .recap{display:block;margin:0;padding:16px}
-  .recap span:not(:last-child){display:none}
-  .recap em,.recap span:last-child{display:block;margin-top:6px}
+  #native .stages{margin:0;gap:4px}
+  .stages button{font-size:14px;padding:8px}
+  .models{gap:15px}
+  .route{grid-template-columns:100%}
+  #native .route .interface{padding:12px 16px}
+  #native .route .tokens{gap:10px;margin-top:7px}
+  .tokens>*{font-size:14px;padding:6px 10px}
+  .bridge{font-size:14px;margin:7px 0}
+  .bridge:before,.bridge:after{display:none}
+  .bridge span:before{content:'↓ '}
+  .lessons{margin:0}
+  .lessons p{font-size:18px}
   .joinGrid{grid-template-columns:100%;margin:0;gap:15px}
   .joinSteps button{grid-template-columns:30px 1fr;padding:7px 5px}
   .joinSteps span{font-size:13px;padding-top:3px}
@@ -500,49 +540,73 @@ nav button:disabled{opacity:.35;cursor:default}
   <footer><a href="https://huggingface.co/datasets/jnogga/droid_failure">DROID · Hugging Face ↗</a><button id="joinNext" class="screen"></button><a class="joinPaper" href="https://omxlabs.tech/omxplorer/deck.html#/multimodal">Explore the join ↗</a></footer>
 </section>
 
-<section id="demo" data-chapter="Live demo  /  Linux desktop">
-  <div class="cols">
-    <div>
-      <div class="label">Demo &nbsp; / &nbsp; DROID run F00118</div>
-      <h2>Did the robot let go <em>too high?</em></h2>
-      <p class="lead">The shirt catches on the edge of the box. My hunch is that the robot opened its gripper too far above it.</p>
-      <div class="readout">
-        <div><b>13.53 s</b><span>Gripper open</span></div>
-        <div><b>0.62 m</b><span>Hand height</span></div>
-      </div>
-      <p class="test">One query can test the idea. Do runs with a release above 60 cm fail more often?</p>
-    </div>
-    <figure class="media"><img src="pitch/hunch.png" alt="Native Linux app showing row 1,927 for F00118 and the selected sensor reading at 0.62065 metres"></figure>
-  </div>
-  <footer><span>OMXPLORER on Linux · Fleet, video and telemetry</span><a href="https://omxlabs.tech/omxplorer/pitch/release-height.txt">View the demo query ↗</a></footer>
-</section>
-
-<section id="findings" data-chapter="What we found">
+<section id="findings" data-chapter="Linux demo  /  What we found">
   <h2>Higher releases <em>didn’t fail more often.</em></h2>
+  <p class="lead">The hand opened at 62 cm in the shirt video. We tested our hunch across 48,344 runs.</p>
   <div class="cols">
-    <div class="finding">
-      <p><b>What happened</b>The video showed the shirt catch on the rim. The sensors put the hand at 62 cm when the gripper opened.</p>
-      <p><b>What we tested</b>We grouped runs by their highest recorded opening. About 13% failed in either group.</p>
-      <p><b>What to check next</b>Before changing the height, check where the hand was relative to the box.</p>
-    </div>
     <figure class="rates" aria-label="Failure rates by highest recorded opening. The higher group had a slightly lower rate.">
-      <div class="label">Failure rate &nbsp; / &nbsp; 48,344 runs</div>
+      <div class="label">Failure rate by opening height</div>
       <div class="line"><strong>At or below 60 cm</strong><b>13.7%</b></div>
       <div class="track"><i style="width:68.355%"></i></div>
       <p>6,237 failures in 45,622 runs</p>
       <div class="line"><strong>Above 60 cm</strong><b>12.9%</b></div>
       <div class="track"><i style="width:64.29%"></i></div>
       <p>350 failures in 2,722 runs</p>
-      <figcaption>15,000 runs had no recorded opening.</figcaption>
+      <figcaption>We used each run’s highest recorded opening. We excluded 15,000 runs with no opening recorded.</figcaption>
     </figure>
+    <div class="finding">
+      <div class="label">A new question at TRI</div>
+      <h3>Why did recorded failures stop?</h3>
+      <p>Through November 30, 2023, the DROID dataset shows <b>1,707 failures in 9,690 TRI runs.</b></p>
+      <p>From December 4, 2023 to February 13, 2024, it shows <em>zero failures in 7,631 runs.</em></p>
+      <p>Did performance change, or did different runs make it into the dataset?</p>
+    </div>
   </div>
-  <div class="recap"><strong>Five steps across tools</strong><span>→</span><em>Three steps in one app</em><span>Link the data · Inspect the clip · Test the idea</span></div>
-  <footer><span>DROID via Hugging Face · 63,344 runs</span><a href="https://omxlabs.tech/omxplorer/pitch/release-height.txt">Check the comparison ↗</a></footer>
+  <footer><span>DROID · 63,344 runs across 13 labs</span><div><a href="https://omxlabs.tech/omxplorer/pitch/release-height.txt">Height query ↗</a><a href="https://omxlabs.tech/omxplorer/pitch/tri-runs.txt">TRI query ↗</a></div></footer>
+</section>
+
+<section id="native" data-chapter="Agent-native  /  One set of controls" data-phase="0">
+  <h2>What happens when we add <em>Pause?</em></h2>
+  <div class="stages screen" role="group" aria-label="Compare ways to give an agent access">
+    <button aria-current="step">01 &nbsp; Add a CLI</button>
+    <button>02 &nbsp; Add a button</button>
+    <button>03 &nbsp; Build it into the app</button>
+  </div>
+  <div class="models" aria-live="polite">
+    <div class="route separate">
+      <div class="interface">
+        <div class="label">App controls</div>
+        <div class="tokens"><span>▶ Play</span><span class="added">Ⅱ Pause</span></div>
+      </div>
+      <div class="bridge"><span>Separate CLI</span></div>
+      <div class="interface">
+        <div class="label">Agent commands</div>
+        <div class="tokens"><code>play</code><code class="added gap">pause missing</code></div>
+      </div>
+    </div>
+    <div class="route shared">
+      <div class="interface">
+        <div class="label">OMXPLORER controls</div>
+        <div class="tokens"><span>▶ Play</span><span>Ⅱ Pause</span></div>
+      </div>
+      <div class="bridge"><span>Automatic via MCP</span></div>
+      <div class="interface">
+        <div class="label">Agent tools</div>
+        <div class="tokens"><code>play</code><code class="generated">pause</code></div>
+      </div>
+    </div>
+  </div>
+  <div class="lessons">
+    <p>A team adds a command-line interface (CLI) so an agent can play the same video an engineer can.</p>
+    <p>The engineer can pause. The agent has to wait until someone adds the matching command.</p>
+    <p>OMXCODE turns the enabled Pause button into an agent tool automatically. Both trigger the same action.</p>
+  </div>
+  <footer><span>Illustrative example · Model Context Protocol (MCP)</span><button id="nativeNext" class="screen">Add a button →</button><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/agent.md">How it works ↗</a></footer>
 </section>
 
 <section id="controls" data-chapter="Agent-native  /  How it works">
   <h2>One slider for <em>engineers and agents.</em></h2>
-  <p class="lead">A separate command for every button can drift out of sync with the app. OMXCODE generates agent tools from the controls already on screen.</p>
+  <p class="lead">Drag the slider or ask an agent to find the release. Both take you to the same frame and sensor reading.</p>
   <div class="paths">
     <div class="actors">
       <div><span class="label">Engineer</span><h3>Drag the video slider</h3><p>Stop at 13.53 seconds.</p></div>
@@ -574,7 +638,29 @@ nav button:disabled{opacity:.35;cursor:default}
   <footer><span>Guided Claude Sonnet run · Linux · Sped up with pauses cut</span><a href="https://omxlabs.tech/omxplorer/pitch/agent-guided.mp4">Watch the 20-second replay ↗</a></footer>
 </section>
 
-<section id="gpu" data-chapter="GPU-native">
+<section id="close" data-chapter="No Excuses Fund">
+  <h2>My next goal is <em>five robotics pilots.</em></h2>
+  <div class="cols">
+    <div>
+      <h3>Abhishek Sreesaila</h3>
+      <p>Solo founder of OMX Labs · Pre-revenue</p>
+      <p>The No Excuses Fund gave me the push to start OMX Labs. I’ve shipped a browser demo and a native Linux app.</p>
+      <span class="label">What I’d use the grant for</span>
+      <ul>
+        <li>Recruit five robotics teams to run pilots on their own data.</li>
+        <li>Compare review time and accuracy against each team’s current workflow.</li>
+        <li>Use the results to improve the app and offer paid licenses.</li>
+      </ul>
+    </div>
+    <figure>
+      <a href="https://app.omxlabs.tech/"><img class="media" src="pitch/tour-step3.png" alt="Open the guided OMXPLORER browser tour with the F00118 video linked to the table at 12.73 seconds"></a>
+      <figcaption class="line"><a class="cta" href="https://app.omxlabs.tech/">Try the demo ↗</a><span>5,000 DROID runs · No install</span></figcaption>
+    </figure>
+  </div>
+  <footer><div><a href="https://app.omxlabs.tech/">app.omxlabs.tech ↗</a><a href="https://omxlabs.tech/">OMX Labs ↗</a><a href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Linux app · Data separate ↗</a></div></footer>
+</section>
+
+<section id="gpu" data-chapter="Appendix  /  GPU-native">
   <h2>Filter 100 million rows in <em>30 milliseconds.</em></h2>
   <p class="lead">On Linux, the local NVIDIA GPU runs queries, decodes video and finds similar clips.</p>
   <div class="cols">
@@ -591,7 +677,7 @@ nav button:disabled{opacity:.35;cursor:default}
   <footer><span>Linux · RTX 3090 · 100M-row test build 856a7e9</span><div><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/data-benchmark.md">Filter benchmark ↗</a><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/goals/71-report.md">Search benchmark ↗</a></div></footer>
 </section>
 
-<section id="tech" data-chapter="Engineering  /  Built in Mojo">
+<section id="tech" data-chapter="Appendix  /  Engineering  /  Built in Mojo">
   <h2>Two layers power <em>OMXPLORER.</em></h2>
   <div class="cols">
     <div class="stack">
@@ -614,7 +700,7 @@ nav button:disabled{opacity:.35;cursor:default}
   <footer><span>GPU support · NVIDIA on Linux · Selected queries on Apple Metal · AMD planned</span><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/goals/apple-gpu/report.md">Apple GPU tests ↗</a></footer>
 </section>
 
-<section id="expansion" data-chapter="First market  /  Expansion">
+<section id="expansion" data-chapter="Appendix  /  First market  /  Expansion">
   <h2>Robotics first. <em>Where else does this fit?</em></h2>
   <p class="lead">Start with teams reviewing failed grasps. Then take the same workflow to teams that need to reconstruct an event from several data sources.</p>
   <table>
@@ -627,28 +713,6 @@ nav button:disabled{opacity:.35;cursor:default}
     </tbody>
   </table>
   <footer><span>Proposed applications · The first pilots focus on robot learning teams</span></footer>
-</section>
-
-<section id="close" data-chapter="No Excuses Fund">
-  <h2>My next goal is <em>five robotics pilots.</em></h2>
-  <div class="cols">
-    <div>
-      <h3>Abhishek Sreesaila</h3>
-      <p>Solo founder of OMX Labs · Pre-revenue</p>
-      <p>The No Excuses Fund gave me the push to start OMX Labs. I’ve shipped a browser demo and a native Linux app.</p>
-      <span class="label">What I’d use the grant for</span>
-      <ul>
-        <li>Recruit five robotics teams to run pilots on their own data.</li>
-        <li>Compare review time and accuracy against each team’s current workflow.</li>
-        <li>Use the results to improve the app and offer paid licenses.</li>
-      </ul>
-    </div>
-    <figure>
-      <a href="https://app.omxlabs.tech/"><img class="media" src="pitch/tour-step3.png" alt="Open the guided OMXPLORER browser tour with the F00118 video linked to the table at 12.73 seconds"></a>
-      <figcaption class="line"><a class="cta" href="https://app.omxlabs.tech/">Try the demo ↗</a><span>5,000 DROID runs · No install</span></figcaption>
-    </figure>
-  </div>
-  <footer><div><a href="https://app.omxlabs.tech/">app.omxlabs.tech ↗</a><a href="https://omxlabs.tech/">OMX Labs ↗</a><a href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Linux app · Data separate ↗</a></div></footer>
 </section>
 </main>
 
@@ -781,10 +845,22 @@ function setJoinStep(n){
   joinSteps.forEach((b,i)=>b.setAttribute('aria-current',i===n?'step':'false'));
   for(const view of joinSlide.querySelectorAll('[data-view]')) view.hidden=+view.dataset.view!==Math.min(n,2);
   if(n>=2) selectFrame(191);
-  $('#joinNext').textContent=(n===3?'Linux demo':joinSteps[n+1].querySelector('b').textContent)+' →';
+  $('#joinNext').textContent=(n===3?'Demo recap':joinSteps[n+1].querySelector('b').textContent)+' →';
   if(typeof syncNotes==='function') syncNotes();
 }
+const nativeSlide=$('#native'), stages=[...nativeSlide.querySelectorAll('.stages button')];
+let phase=0;
+function setPhase(n){
+  phase=n;
+  nativeSlide.dataset.phase=n;
+  stages.forEach((b,i)=>b.setAttribute('aria-current',i===n?'step':'false'));
+  $('#nativeNext').textContent=['Add a button','Show OMXPLORER','See the slider'][n]+' →';
+  if(typeof syncNotes==='function') syncNotes();
+}
+stages.forEach((b,i)=>b.onclick=()=>setPhase(i));
+$('#nativeNext').onclick=()=>stepDeck(1);
 function stepDeck(direction){
+  if(slides[current]===nativeSlide && stages[phase+direction]) return setPhase(phase+direction);
   const n=joinStep+direction;
   if(slides[current]===joinSlide && n>=0 && n<joinSteps.length) setJoinStep(n);
   else go(current+direction);
@@ -820,7 +896,8 @@ function show(index) {
   const previous=slides[current];
   current=index;
   if(previous?.id==='agent' || slides[index].id==='agent') fit();
-  if(slides[index]===joinSlide) setJoinStep(previous?.id==='demo'?3:0);
+  if(slides[index]===nativeSlide) setPhase(previous?.id==='controls'?2:0);
+  if(slides[index]===joinSlide) setJoinStep(previous?.id==='findings'?3:0);
   slides.forEach((slide,i)=>slide.classList.toggle('active',index===i));
   $('#back').disabled=index===0;
   $('#next').disabled=index===slides.length-1;
@@ -841,7 +918,8 @@ function go(index) {
   show(index);
 }
 function fromHash() {
-  const id=location.hash.replace(/^#\/?/,'');
+  let id=location.hash.replace(/^#\/?/,'');
+  if(id==='demo') id='findings';
   show(Math.max(0,slides.findIndex((s,i)=>s.id===id || String(i)===id)));
 }
 function fullscreen(){

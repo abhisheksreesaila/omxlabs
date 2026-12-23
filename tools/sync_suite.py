@@ -22,13 +22,12 @@ SITE_OWNED = {
     "omxqua": ["deck.html"],
     "omxcode": [
         "deck.html",
-        # used by omxplorer/index.html and omxplorer/deck-v1.html, which the asset scan below doesn't read
-        "img/clip-claims.jpg", "img/clip-claims.mp4", "img/clip-drone.jpg", "img/clip-drone.mp4",
-        "img/clip-warehouse.jpg", "img/clip-warehouse.mp4",
         # on no page since the paper redesign (2026-12-22); kept so links people already have still work
-        "img/android-gallery.png", "img/clip-console.jpg", "img/clip-console.mp4", "img/console-https.jpg",
+        "img/android-gallery.png", "img/clip-claims.jpg", "img/clip-claims.mp4", "img/clip-drone.jpg", "img/clip-drone.mp4",
+        "img/clip-warehouse.jpg", "img/clip-warehouse.mp4", "img/clip-console.jpg", "img/clip-console.mp4", "img/console-https.jpg",
         "img/console-jupyter.jpg", "img/console-port.jpg", "img/omx/clip-live.mp4", "img/omx/clip-map.mp4",
-        "img/omx/clip-pin.mp4", "img/omx/phone-dark.jpg", "img/omx/phone-home.jpg",
+        "img/omx/clip-pin.jpg", "img/omx/clip-pin.mp4", "img/omx/mac-heatpump.jpg", "img/clip-robots.jpg", "img/clip-robots.mp4",
+        "img/omx/phone-dark.jpg", "img/omx/phone-home.jpg",
         "launch/iso/one-app.html", "launch/iso/smooth-tap.html",
     ],
 }
@@ -101,7 +100,7 @@ clean_dir(dst_code)
 public_top_files = [
     "index.html", "agents.html", "components.html", "how.html", "models.html",
     "omxconsole.html", "omxome.html", "omxplorer.html", "start.html", "tasks.html",
-    "why.html", "why-details.html", "site.css", "site.js", "paper.css", "cover.js", "console.js", "projects.css", "projects.js", "llms.txt",
+    "why.html", "why-details.html", "site.css", "site.js", "paper.css", "cover.js", "console.js", "tour.js", "projects.css", "projects.js", "llms.txt",
 ]
 for fn in public_top_files:
     f = OMXCODE / fn

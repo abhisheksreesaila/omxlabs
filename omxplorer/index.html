@@ -1,316 +1,81 @@
 <!doctype html>
-<html lang="en" class="oq-root oq-night oq-family-dev px-plorer" data-here="plorer" data-root="..">
+<html lang="en">
 <head>
-<meta charset="utf-8"><link rel="icon" href="../assets/favicon-plorer.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>omxplorer · ask your data in a sentence · omxlabs</title>
-<meta name="description" content="Look for grip problems across robot recordings. Inspect video, telemetry and the SQL behind the sample.">
-<meta property="og:title" content="omxplorer · Ask your data in a sentence.">
-<link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/omxqua/src/tokens.css">
-<link rel="stylesheet" href="../assets/omxqua/src/components.css"><link rel="stylesheet" href="../assets/suite.css">
-<style>
-/* omxplorer's own: video becomes rows (g39): two recorded clips in frames, then what's built and what isn't */
-.clips { display: grid; grid-template-columns: 1.2fr 1fr;  /* (equal heights: the warehouse is 16:10, the drone 4:3) */ gap: 24px; margin-top: 48px; text-align: left; }
-.clips figure { margin: 0; min-width: 0; }
-.clips .frame { margin: 0; }
-.clips .cap { text-align: left; }
-.clips.one { grid-template-columns: minmax(0, 1fr); max-width: 1040px; margin-left: auto; margin-right: auto; }
-.scen { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 40px; text-align: left; }
-.scen > div { padding: 28px; border-radius: 24px; background: var(--oq-surface-1); box-shadow: 0 0 0 1px var(--line); }
-.scen h3 { margin: 0; }
-.scen ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-.scen li { font-size: 15.5px; color: var(--ink2); padding-left: 20px; position: relative; }
-.scen li b { color: var(--ink); font-weight: 600; }
-.scen li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--oq-ok)); }
-.scen .nx li { --c: var(--oq-warn); }
-.road li a { color: inherit; text-underline-offset: 3px; }
-@media (max-width: 900px) { .scen, .clips { grid-template-columns: minmax(0, 1fr); } }
-
-/* ---- not a replay, an investigation: five cards, each with a tiny visual; the links card leads, a link drawn and confirmed ---- */
-.inv { --iv: #3ccf6e; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 40px; text-align: left; }
-.ivc { grid-column: span 2; min-width: 0; border-radius: 22px; background: var(--oq-surface-1); box-shadow: 0 0 0 1px var(--line); padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 10px; }
-.ivc.half { grid-column: span 3; }
-.ivc.wide { grid-column: span 4; grid-row: span 2; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--iv) 55%, transparent); }
-.ivc .k { font: 600 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--iv); }
-.ivc h3 { margin: 0; font: 650 18px/1.25 var(--sans); letter-spacing: -.02em; color: var(--ink); }
-.ivc.wide h3 { font-size: 24px; }
-.ivc p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink2); } .ivc p b { color: var(--ink); font-weight: 600; }
-.ivv { height: 92px; border-radius: 14px; background: var(--oq-surface-2); box-shadow: inset 0 0 0 1px var(--oq-line-2); position: relative; overflow: hidden; display: grid; place-items: center; font: 600 11.5px var(--mono); color: var(--ink2); }
-/* 1 · a tiny pivot */
-.ivv.piv { grid-template-columns: 64px 1fr 48px; grid-auto-rows: 1fr; place-items: stretch; gap: 3px; padding: 12px; }
-.ivv.piv i { border-radius: 4px; background: var(--oq-surface-3); font-style: normal; display: grid; place-items: center; font-size: 10.5px; color: var(--ink2); }
-.ivv.piv i.h { background: none; color: var(--ink); justify-content: start; } .ivv.piv i.h:first-child { grid-column: 1 / -1; color: var(--ink2); }
-.ivv.piv i.bar { background: var(--oq-surface-3); display: flex; justify-content: flex-start; align-items: stretch; overflow: hidden; } .ivv.piv i.bar s { display: block; flex: none; margin: 0; height: auto; background: color-mix(in srgb, var(--iv) 55%, transparent); } .ivv.piv i.on { background: color-mix(in srgb, var(--iv) 30%, var(--oq-surface-3)); color: var(--ink); }
-/* 2 · question → answer → moment */
-.ivv.qm { display: flex; gap: 8px; padding: 0 12px; justify-content: center; }
-.ivv.qm span { padding: 6px 10px; border-radius: 999px; background: var(--oq-surface-3); color: var(--ink); white-space: nowrap; }
-.ivv.qm span.a { background: color-mix(in srgb, var(--iv) 22%, var(--oq-surface-3)); } .ivv.qm b { color: var(--iv); font-weight: 600; }
-/* 3 · a page, its passage marked */
-.ivv.doc { place-items: center; }
-.ivv.doc .pg { width: 120px; height: 72px; border-radius: 6px; background: var(--oq-surface-3); padding: 9px 10px; display: grid; gap: 5px; align-content: start; }
-.ivv.doc .pg i { display: block; height: 4px; border-radius: 2px; background: var(--line); } .ivv.doc .pg i.m { height: 7px; background: color-mix(in srgb, var(--iv) 70%, transparent); }
-/* 5 · one process */
-.ivv.proc { display: flex; gap: 6px; padding: 0 14px; }
-.ivv.proc span { padding: 6px 9px; border-radius: 8px; background: var(--oq-surface-3); color: var(--ink); } .ivv.proc em { font-style: normal; color: var(--iv); }
-.ivv.proc::before { content: "one process"; position: absolute; top: 8px; left: 12px; font: 600 9.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
-/* 4 · the links card: the real screen, a link drawn and confirmed over it */
-.ivlink { position: relative; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--oq-line-2); background: var(--oq-surface-2); aspect-ratio: 16 / 9; }
-.ivlink img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; opacity: .55; }
-.ivlink .ov { position: absolute; inset: 0; display: grid; place-items: center; }
-.ivlink .row { display: flex; align-items: center; gap: 0; }
-.ivlink .col { padding: 8px 12px; border-radius: 10px; background: #1d1d21; box-shadow: 0 0 0 1px var(--line), var(--oq-shadow-2); font: 600 13px var(--mono); color: var(--ink); white-space: nowrap; }
-.ivlink svg { width: 90px; height: 20px; overflow: visible; }
-.ivlink svg path { fill: none; stroke: var(--iv); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 90; stroke-dashoffset: 90; animation: ivdraw 4.2s var(--oq-ease-in, ease) infinite; }
-.ivlink .ok { position: absolute; left: 50%; top: calc(50% + 34px); translate: -50% 0; padding: 7px 14px; border-radius: 999px; background: var(--iv); color: #0b0b0d; font: 650 13px var(--sans); white-space: nowrap; opacity: 0; transform: scale(.8); animation: ivok 4.2s infinite; }
-.ivlink .ask { position: absolute; left: 50%; top: calc(50% - 52px); translate: -50% 0; font: 600 12px var(--sans); color: var(--ink); padding: 5px 11px; border-radius: 999px; background: #25252a; opacity: 0; animation: ivask 4.2s infinite; }
-@keyframes ivdraw { 0%, 12% { stroke-dashoffset: 90; } 40%, 100% { stroke-dashoffset: 0; } }
-@keyframes ivask { 0%, 38% { opacity: 0; } 46%, 62% { opacity: 1; } 70%, 100% { opacity: 0; } }
-@keyframes ivok { 0%, 62% { opacity: 0; transform: scale(.8); } 72%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-.ivlink .kinds { position: absolute; left: 12px; bottom: 10px; display: flex; gap: 6px; }
-.ivlink .kinds span { font: 600 11px var(--mono); padding: 4px 9px; border-radius: 999px; background: #1d1d21; color: var(--ink2); box-shadow: 0 0 0 1px var(--line); }
-@media (prefers-reduced-motion: reduce) { .ivlink svg path { animation: none; stroke-dashoffset: 0; } .ivlink .ok { animation: none; opacity: 1; transform: none; } .ivlink .ask { display: none; } }
-@media (max-width: 900px) { .inv { grid-template-columns: minmax(0, 1fr); } .ivc, .ivc.wide, .ivc.half { grid-column: auto; grid-row: auto; } .ivc.wide { order: -1; } .ivc.wide h3 { font-size: 21px; } .ivlink svg { width: 44px; } .ivlink .col { font-size: 11px; padding: 6px 8px; } }
-@media (max-width:740px) {
-  #slides .deck iframe { aspect-ratio: auto; height: min(76svh, 780px); }
-}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omxplorer · Which robot runs should I watch first?</title>
+<meta name="description" content="omxplorer is a robotics workbench: go from thousands of recorded robot runs to the one moment worth watching, with the video and the sensors on one clock.">
+<meta property="og:title" content="Which robot runs should I watch first?">
+<meta property="og:description" content="Go from 63,344 recorded robot runs to the one moment worth watching.">
+<meta property="og:url" content="https://omxlabs.tech/omxplorer/"><meta name="author" content="Abhishek Sreesaila"><meta name="theme-color" content="#faf9f4">
+<link rel="canonical" href="https://omxlabs.tech/omxplorer/"><link rel="icon" href="../assets/favicon-plorer.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/omxqua/fonts/newsreader-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/paper.css"><script defer src="../assets/tour.js"></script>
 </head>
-<body id="top">
-<!-- The cover template (same on every product): top · hero · numbers · five things · slides · the idea · agents · now/next/later · in progress: rows · powered by · band · footer -->
-<nav class="top" data-cta="Download" data-cta-href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app" data-gh="https://github.com/abhisheksreesaila/omxcode"></nav>
-
-<!-- hero: the words left, the robot story right, the measured numbers under both -->
-<section class="hero"><div class="wrap hrow">
-  <div class="intro">
-    <div class="eyebrow"><span class="px">omxplorer</span> · Deep dive &amp; eleven slides <span class="tag live"><i></i>Live now</span></div>
-    <h1 class="rise"><span>Ask</span> <span>your</span> <span>data</span> <span class="ac">in</span> <span class="ac">a</span> <span class="ac">sentence.</span></h1>
-    <p class="lede"><b>Which runs should I watch first?</b> Search thousands of robot recordings, then check the video and sensor readings together. A person and an AI agent can use the same controls.</p>
-    <div class="ctas"><a class="cta" href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download for Linux</a><a class="more" href="#slides">View the eleven slides</a><a class="more" href="../#query">Check the grip query</a></div>
-    <div class="plats" aria-label="Where omxplorer runs today"><span><i></i><b>Linux</b> runs</span><span><i></i><b>Mac</b> runs on CI Macs</span><span><i></i><b>Web</b> runs</span></div>
-  </div>
-  <div class="rv">
-    <figure class="bframe"><div class="bar"><i></i><i></i><i></i><span>omxplorer · Linux · why did the robot drop it?</span></div>
-      <video src="../assets/img/clip-robots.mp4" poster="../assets/img/clip-robots.jpg" muted loop playsinline preload="metadata" data-play aria-label="omxplorer opens 63,344 real DROID robot episodes as a sheet, charts success by lab, plays a failed episode's video beside its joint and gripper telemetry on one cursor as the shirt falls, asks in words over 16.8 million telemetry rows, opens the DROID paper by key and exports a pack"></video></figure>
-    <p class="hcap"><b>Why did the robot drop it?</b> 63,344 real robot episodes from 13 labs, their video and 16.8M telemetry rows, linked by key and time. A question in words over every row in about 40 ms.<br>↳ DROID (CC-BY-4.0) · omxcode docs/goals/47-report.md</p>
-  </div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast"><a class="brand" href="../">omxlabs</a><nav><a href="#robots">Robot runs</a><a href="#rows">Video</a><a href="#limits">The limits</a></nav><a class="solid" href="https://app.omxlabs.tech/">Try it</a></header>
+<main id="main">
+<div class="wrap hero"><div>
+<p class="label">omxplorer</p>
+<h1>Which robot runs should I <em>watch first?</em></h1>
+<p class="lede">A robot lab records thousands of runs. Nobody can watch them all. omxplorer narrows them down to a short list, then shows you the exact moment something went wrong.</p>
+<div class="links"><a class="solid" href="https://app.omxlabs.tech/">Try it in your browser</a><a href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download for Linux</a></div>
+<p class="by">Designed and built by <a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a> in San Francisco.</p>
 </div>
-<div class="wrap">
-  <div class="proofs rv">
-    <div class="pf"><b>0.6<small>ms</small></b><span>a chart over 1 million rows, grouped and sorted</span><em>RTX 3090 · chart 0.5–0.7 ms · omxcode README</em></div>
-    <div class="pf"><b>0.8<small>ms</small></b><span>a frame, scrolling a 1M-row grid</span><em>p95 · omxcode docs/goals/26-report.md</em></div>
-    <div class="pf"><b>30<small>ms</small></b><span>a filter change over 100M rows, from input to pixels</span><em>median · Rust + Polars 37.0, JS + DuckDB 104.9 · measured at 856a7e9, before the release build · docs/data-benchmark.md</em></div>
-    <div class="pf"><b>0.2<small>s</small></b><span>to open a 100-million-row file, streamed</span><em>first rows on screen; fully in memory from Parquet 1.8 s · goals 22 and 30</em></div>
-  </div>
-  <p class="srcline" style="text-align:left">NVIDIA RTX 3090 · the repo's own checks re-run each number · honest edge: a 100M-row median chart takes about 0.7 s (0.77 s in goal 30)</p>
-</div></section>
+<figure class="tour" data-steps><div class="seg" role="group" aria-label="Steps of an investigation"><button aria-pressed="true" data-src="../assets/img/robots-01-fleet.jpg" data-alt="omxplorer showing the robot runs as a table, one row for each" data-title="Every run is a row" data-text="63,344 robot runs from 13 labs, with the task, the robot and how it ended.">Runs</button><button aria-pressed="false" data-src="../assets/img/robots-02-success-by-lab.jpg" data-alt="A bar chart of average success by lab, under the table" data-title="A chart you write as a sentence" data-text="Average success by lab, largest first. PennPAL is at 95%, RAD at 61%.">Chart</button><button aria-pressed="false" data-src="../assets/img/robots-09-ask-regrasped.jpg" data-alt="A list of 2,997 failed runs beside the DROID paper" data-title="A shorter list to watch" data-text="2,997 failures where the gripper closed, let go and closed again.">Suspects</button><button aria-pressed="false" data-src="../assets/img/robots-06-drop-falling.jpg" data-alt="A robot arm dropping a shirt, beside its sensor readings at the same instant" data-title="The instant it let go" data-text="In run F00118 the shirt falls while the gripper line drops, on the same clock.">Moment</button></div>
+<div class="screen" style="margin-top:14px"><img src="../assets/img/robots-01-fleet.jpg" width="1440" height="900" alt="omxplorer showing the robot runs as a table, one row for each"></div>
+<div class="read" aria-live="polite"><b>Every run is a row</b><span>63,344 robot runs from 13 labs, with the task, the robot and how it ended.</span></div></figure></div>
 
-<!-- the robot story (goal 47): real public data, video + telemetry + a paper, joined by links you confirm -->
-<section id="robots" style="padding-top:40px"><div class="wrap center rv">
-  <div class="eyebrow"><span class="tag live"><i></i>Live · real data</span></div>
-  <h2>Why did the robot drop it? <span class="two">One sheet, its video, its telemetry, its paper.</span></h2>
-  <p class="lede">The whole fleet is a spreadsheet you touch: 63,344 real episodes from 13 labs (DROID, CC-BY-4.0), pivots and charts from a sentence. <b>Ask in words over all 16.8M telemetry rows in about 40 ms, with no Python and no server</b>, then tap an answer: its video and telemetry open on one cursor, its documents linked.</p>
-  <div class="gal">
-    <figure class="gi w8"><div class="m"><img src="../assets/img/robots-06-drop-falling.jpg" alt="A failed episode's video beside four lanes of its telemetry on one cursor: the gripper opens over the box's edge and the shirt falls" loading="lazy"></div>
-      <figcaption><b>The drop, on one cursor.</b>F00118: the gripper pinches the shirt at 5.3 s, opens over the box's edge at 12.7 s, and the shirt falls outside.<small>video + 244 telemetry rows, opened by links alone · goal 47</small></figcaption></figure>
-    <figure class="gi"><div class="m"><img src="../assets/img/robots-01-fleet.jpg" alt="The DROID fleet as a sheet: 63,344 episodes, one row each" loading="lazy"></div>
-      <figcaption><b>The fleet is the sheet.</b>63,344 episodes, one row each: lab, robot, task, outcome, clip.<small>DROID, CC-BY-4.0</small></figcaption></figure>
-    <figure class="gi"><div class="m"><img src="../assets/img/robots-02-success-by-lab.jpg" alt="A chart of average success by lab" loading="lazy"></div>
-      <figcaption><b>Success by lab.</b>From PennPAL's 95 % down to RAD's 61 %, typed as a sentence.<small>chart · goal 47</small></figcaption></figure>
-    <figure class="gi"><div class="m"><img src="../assets/img/robots-05-links.jpg" alt="The Links panel: the episode key, its video file, the clock and the paper, each confirmed" loading="lazy"></div>
-      <figcaption><b>Nothing joins until you link it.</b>The episode key, its video file, the clock, its paper.<small>explicit links · goal 47</small></figcaption></figure>
-    <figure class="gi"><div class="m"><img src="../assets/img/robots-09-ask-regrasped.jpg" alt="A question in words answered by a join over 16.8 million telemetry rows" loading="lazy"></div>
-      <figcaption><b>Asked in words.</b>"Failures where the gripper closed, let go and closed again": 2,997 episodes, about 40 ms.<small>JOIN LINKED over 16.8M rows</small></figcaption></figure>
-    <figure class="gi w6"><div class="m"><img src="../assets/img/robots-08-paper-15hz.jpg" alt="The DROID paper as a document card, the passage 'recorded at 15Hz' marked" loading="lazy"></div>
-      <figcaption><b>The paper, by its key.</b>Every row names the DROID paper; its "recorded at 15Hz" passage is marked, read from the PDF's own text.<small>arXiv 2403.12945, CC-BY-4.0</small></figcaption></figure>
-    <figure class="gi w6"><div class="m"><img src="../assets/img/robots-11-pack.jpg" alt="Export pack: a PDF per picked failure with the frame at the release and the telemetry there" loading="lazy"></div>
-      <figcaption><b>A pack per failure.</b>A PDF with the frame where it let go, the telemetry there and the paper's page, plus a 6 s clip.<small>Export pack · goal 47</small></figcaption></figure>
-  </div>
-  <p class="srcline"><a href="../#query">See the sample, SQL and full-fleet counts ↗</a> · DROID has no force or torque readings. Check the video alongside gripper position to confirm a drop. These signals alone did not predict failure across labs. <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/goals/47-report.md">Experiment log ↗</a></p>
-</div></section>
+<section class="tint" id="robots"><div class="wrap essay"><div><p class="label">Robot runs</p><h2>From a table <em>to a dropped shirt.</em></h2></div>
+<div class="prose"><p>The runs come from DROID, a public set of robot recordings. Each one has a video and a stream of sensor readings, 16.8 million rows of them in all. Usually the list, the video and the readings each open in a different program.</p>
+<p>Here they share one window and one clock. Pick a run and its video opens beside its sensors. Move through either one and the other follows.</p>
+<p>To find the runs worth picking, you ask about the sensors. When did the gripper close, let go, and close again? In my tests that query took <strong>about 40 milliseconds</strong> on one desktop with an RTX 3090, and it found 2,997 failed runs.</p>
+<p>You or your agent write a query like that once. After that you can bring it back by typing the question.</p>
+<p>The sensors can’t settle everything. DROID records no force or touch, so I still watch the video to be sure something was dropped. And these readings alone didn’t predict failures from one lab to the next.</p>
+<p class="note"><a href="../#query">The question I started with, and the answer</a> · <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/goals/47-report.md">The full log</a></p></div></div></section>
 
-<!-- not a replay, an investigation: where omxplorer is different, five cards (the links card leads) -->
-<section id="unique" class="center">
-  <div class="wrap">
-    <div class="eyebrow rv">Where omxplorer is different</div>
-    <h2 class="rv">Not a replay. <span class="two">An investigation.</span></h2>
-    <p class="lede rv">Robotics viewers replay a recording. <b>omxplorer starts from a question across the whole fleet, then shows you the moment.</b></p>
-    <div class="inv rv">
-      <div class="ivc wide"><div class="ivlink" aria-hidden="true"><img src="../assets/img/robots-05-links.jpg" alt="" loading="lazy">
-          <div class="ov"><div class="row"><span class="col">fleet.episode</span><svg viewBox="0 0 90 20"><path d="M2 10 C 30 -4, 60 24, 88 10"/></svg><span class="col">telemetry.episode</span></div></div>
-          <span class="ask">Link these?</span><span class="ok">✓ Linked by key</span>
-          <div class="kinds"><span>key</span><span>time</span><span>place</span></div></div>
-        <div class="k">4 · Links you confirm by hand</div>
-        <h3>Key, time, place: drag, confirm, done.</h3>
-        <p><b>No schema written in code.</b> Drag a column onto a card and say yes. Nothing joins until you link it, and a question uses only the links you made, so every answer can show where it came from.</p></div>
-      <div class="ivc"><div class="ivv piv" aria-hidden="true"><i class="h">success by lab</i><i class="h">PennPAL</i><i class="bar"><s style="width:95%"></s></i><i class="on">95 %</i><i class="h">RAD</i><i class="bar"><s style="width:61%"></s></i><i class="on">61 %</i></div>
-        <div class="k">1</div><h3>The fleet is a spreadsheet you touch.</h3><p>Pivots, charts from a sentence, formulas and edits, <b>over every run</b>.</p></div>
-      <div class="ivc"><div class="ivv qm" aria-hidden="true"><span>ask</span>→<span class="a"><b>2,997</b> · 40 ms</span>→<span>▶ 0:12</span></div>
-        <div class="k">2</div><h3>Question → moment, in one motion.</h3><p>Ask in words over <b>16.8M rows (~40 ms)</b>, tap an answer row, and its video and telemetry open on the same cursor.</p></div>
-      <div class="ivc half"><div class="ivv doc" aria-hidden="true"><div class="pg"><i></i><i style="width:80%"></i><i class="m"></i><i style="width:60%"></i><i></i></div></div>
-        <div class="k">3</div><h3>Documents in the same join.</h3><p>A manual or paper <b>linked by key</b>, with the passage marked.</p></div>
-      <div class="ivc half"><div class="ivv proc" aria-hidden="true"><span>sheet</span><span>query</span><span><em>GPU</em></span></div>
-        <div class="k">5</div><h3>No server for the analytics.</h3><p>The query runs <b>in the app's process</b>, on your GPU.</p></div>
-    </div>
-    <p class="srcline rv">16.8M telemetry rows · 37–42 ms in the check's runs · links, documents and the pack: omxcode docs/goals/47-report.md</p>
-  </div>
-</section>
+<section id="links"><div class="wrap essay"><div><p class="label">Connecting data</p><h2>Nothing is joined <em>until you say so.</em></h2></div>
+<div class="prose"><p>A run’s video, its readings and the paper that describes it are separate files. omxplorer doesn’t guess how they fit together. You drag a column onto a file, it asks if you want to link them, and you say yes.</p>
+<p>Queries then follow only the links you made, so you can always see where an answer came from.</p>
+<figure><img src="../assets/img/robots-05-links.jpg" width="1440" height="900" loading="lazy" alt="A panel listing four links: the run's name, its video, the clock and the paper"><figcaption>Four links, each one confirmed by hand: the run’s name, its video, the clock and the paper.</figcaption></figure></div></div></section>
 
-<!-- five things -->
-<section style="padding-top:40px"><div class="wrap center rv">
-  <div class="eyebrow">What it is</div>
-  <h2>Five things <span class="two">nothing else does together.</span></h2>
-  <div class="five">
-    <div><span class="em">💬</span><h3>The title is the chart.</h3><p><b>“Sum of revenue by product, top 5, as bars.”</b> Every coloured word is a setting. Tap one, or type “median”, and the bars move to the new answer.</p></div>
-    <div><span class="em">🤖</span><h3>Every button is a tool.</h3><p>omxplorer is an MCP server from the first line. An agent calls what a person can tap, and <b>nothing more</b>.</p></div>
-    <div><span class="em">⚡</span><h3>Your GPU does the work.</h3><p>Group-bys, medians and charts run as GPU kernels in omxcore, linked in like SQLite.</p></div>
-    <div><span class="em">📂</span><h3>100M rows, no warehouse.</h3><p>Open CSV and Parquet straight from disk. Big files stream in, so the first rows show in 0.2 s.</p></div>
-    <div><span class="em">🖥️</span><h3>Native everywhere.</h3><p>Linux and the web run today, and the Mac runs on CI Macs (GitHub's macOS runners), from the same Mojo. Phones are next.</p></div>
-  </div>
-</div></section>
+<section class="tint" id="sentence"><div class="wrap essay"><div><p class="label">Charts</p><h2>The title <em>is the chart.</em></h2></div>
+<div class="prose"><p>“Sum of revenue by product, largest first, top 5, as bars.” Every coloured word in that title is a setting. Tap <em>sum</em>, choose <em>median</em>, and the bars move to the new answer.</p>
+<p>It understands a set vocabulary, not everything you might type. If it skips a word, it tells you which one.</p>
+<figure><video src="../assets/img/clip-sentence-web.mp4" poster="../assets/img/omxplorer-sentence-web.jpg" width="1742" height="1100" muted controls playsinline preload="none" aria-label="Changing words in a chart's title changes the chart"></video><figcaption>One million rows of made-up orders. Each change is worked out again from all of them.</figcaption></figure></div></div></section>
 
-<!-- the idea -->
-<section id="sentence"><div class="wrap center rv">
-  <h2>Ask in a sentence. <span class="two">Change it with a tap.</span></h2>
-  <p class="sent"><u>Sum</u> of <u>revenue</u> by <u>product</u>, <u>largest first</u>, <u>top 5</u>, as <u>bars</u></p>
-  <div class="side">
-    <figure class="frame"><div class="bar"><i></i><i></i><i></i><span>omxplorer · orders_1m.csv · 1,000,000 rows</span></div><video src="../assets/img/clip-sentence-web.mp4" poster="../assets/img/omxplorer-sentence-web.jpg" muted loop playsinline preload="none" data-play aria-label="Changing a word in a chart's sentence recomputes a million rows on the GPU"></video></figure>
-    <ul>
-      <li><b>⏱️ It shows its work.</b>Every answer says how long it took and where it ran.</li>
-      <li><b>🙋 It's honest.</b>Ask for something it can't do, and it names what it skipped.</li>
-      <li><b>🤫 It's quiet.</b>One accent, short motion, nothing in your way.</li>
-    </ul>
-  </div>
-</div></section>
+<section id="rows"><div class="wrap"><p class="label">Video</p><h2 style="margin-top:14px">What if a video <em>were a table?</em></h2>
+<div class="prose" style="margin-top:28px"><p>Then you could ask it things. omxplorer reads a video at about 400 frames a second and writes down what it sees, one row for each box, code or face in each frame. You can join those rows to a spreadsheet, and use them to cut a shorter video.</p><p>I tested this on footage I generated, because then I know what’s really in every frame. I haven’t tried it on real warehouse or drone footage.</p></div>
+<div class="duo"><figure class="clipbox"><video src="../assets/img/clip-warehouse.mp4" poster="../assets/img/clip-warehouse.jpg" width="1440" height="900" muted controls playsinline preload="none" aria-label="A warehouse video becomes a table, then a short reel of damaged pallets"></video><figcaption><b>The damaged pallets</b>It lists every pallet, then cuts a reel of the damaged ones with the faces blurred.</figcaption></figure>
+<figure class="clipbox"><video src="../assets/img/clip-drone.mp4" poster="../assets/img/clip-drone.jpg" width="1440" height="1080" muted controls playsinline preload="none" aria-label="Two drone inspection flights compared on a map"></video><figcaption><b>The second flight</b>It compares two inspection flights and marks on a map which parts got worse.</figcaption></figure></div></div></section>
 
-<!-- agents -->
-<section id="agents"><div class="wrap center rv">
-  <h2>Every button <span class="ac">is a tool.</span></h2>
-  <p class="lede">Most apps meet AI agents through screenshots and guesswork. In omxplorer, every control your hands can reach, an agent can call. A disabled button is no tool.</p>
-  <div class="pair">
-    <div class="pane"><div class="bar">A real session · no screenshots</div><pre><span class="k">→</span> choose-a-file  {<span class="s">"path"</span>: <span class="s">"orders_1m.csv"</span>}
-<span class="k">→</span> create-table
-<span class="k">→</span> insert-chart
-<span class="k">→</span> ask  {<span class="s">"text"</span>: <span class="s">"revenue by product, largest first, top 5"</span>}
-<span class="c">← Now: chart0: 0.6 ms</span></pre></div>
-    <div class="pane" style="display:grid;align-content:center;gap:16px;padding:24px"><b style="font-size:18px">Give it to Claude Code in one command:</b>
-      <span class="cmd">scripts/agent.sh omxplorer<button data-copy="scripts/agent.sh omxplorer">Copy</button></span>
-      <a class="more" href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/agent.md">Read the agent docs</a>
-      <div class="srcline" style="margin:0">the session is from the omxcode README · docs/agent.md</div></div>
-  </div>
-</div></section>
+<section class="tint" id="claims"><div class="wrap essay"><div><p class="label">Documents</p><h2>One question, <em>three kinds of evidence.</em></h2></div>
+<div class="prose"><p>Which damaged pallets does the carrier have to pay for? The answer is spread over a camera, a spreadsheet and a folder of signed delivery papers.</p>
+<p>omxplorer reads the papers into a table and links all three. Pick a pallet, and the video jumps to the damage while the paper shows what the driver signed: “Exceptions: None.”</p>
+<figure><video src="../assets/img/clip-claims.mp4" poster="../assets/img/clip-claims.jpg" width="1440" height="900" muted controls playsinline preload="none" aria-label="A warehouse video, a shipment list and delivery papers answer one question together"></video><figcaption>Generated data again: a made-up dock, shipments and 17 clean PDFs. I don’t support scanned or handwritten papers yet.</figcaption></figure></div></div></section>
 
-<!-- live: video becomes rows (g39): the warehouse and the drone; in progress: real footage, other GPUs, audio -->
-<section id="rows" style="padding-top:40px"><div class="wrap center rv">
-  <div class="eyebrow"><span class="tag live"><i></i>Live</span><span class="tag prog"><i></i>In progress</span></div>
-  <h2>Video <span class="two">becomes rows.</span></h2>
-  <p class="lede">Open a video and it turns into a table you can ask, like any CSV: <b>about 400 frames a second</b>, on your GPU. Ask for a reel, and the rows cut it.</p>
-  <div class="clips">
-    <figure><div class="frame"><div class="bar"><i></i><i></i><i></i><span>omxplorer · warehouse.mp4 · 1,140 frames</span></div>
-      <video src="../assets/img/clip-warehouse.mp4" muted loop playsinline preload="none" data-play poster="../assets/img/clip-warehouse.jpg" aria-label="omxplorer opens a warehouse video, analyzes it into a detections table, and makes a reel of the damaged pallets with faces blurred and shipment IDs burned in"></video></div>
-      <figcaption class="cap">The warehouse, a real recording driven by omxplorer's agent tools: open, Analyze, the detections table, a reel of damaged pallets (faces blurred, shipment ID burned in). Then the video card's Edit: Cut it makes 3 clips from the rows.</figcaption></figure>
-    <figure><div class="frame"><div class="bar"><i></i><i></i><i></i><span>omxplorer · two drone flights · telemetry</span></div>
-      <video src="../assets/img/clip-drone.mp4" muted loop playsinline preload="none" data-play poster="../assets/img/clip-drone.jpg" aria-label="omxplorer opens a drone inspection video with its telemetry chart and map, analyzes it into assets and defects, compares two flights and makes the next flight plan"></video></div>
-      <figcaption class="cap">The drone, in omxplorer, driven by its agent tools: the flight with its telemetry (the chart's cursor and the map's dot follow the video), Analyze, then two flights compared: the assets that got worse, and the next flight plan.</figcaption></figure>
-  </div>
-  <div class="scen">
-    <div><h3><span class="tag live"><i></i>Built and running</span></h3><ul>
-      <li><b>Video becomes rows on the GPU</b>, about 400 frames a second: every pallet, code and face, frame by frame.</li>
-      <li><b>The reel:</b> the frames where a column is true, faces blurred, the shipment ID burned in.</li>
-      <li><b>SQL joins video rows with a CSV:</b> the delivered shipments whose label never shows is one query.</li>
-      
-      <li><b>The drone:</b> two inspection flights become a table of every asset and defect on the map; which got worse since last time is one tap, and the answer becomes the next flight plan.</li>
-      <li><b>Every step is an agent tool,</b> both clips included.</li></ul></div>
-    <div class="nx"><h3><span class="tag prog"><i></i>Not yet</span></h3><ul>
-      <li><b>The footage is generated</b> (so we know the truth of every frame). Real-world footage hasn't been tried.</li>
-      <li><b>The models (OWLv2, SAM 2.1) run on Linux with NVIDIA only.</b></li>
-      <li><b>The defect severity scale is calibrated to how our footage was drawn.</b> On real footage it would need calibrating again.</li>
-      <li><b>Models inside omxplorer.</b> Find more like this (OWLv2, from one tapped example) runs in process in the framework's tests: recall 1.000, precision 0.886 on our footage. omxplorer itself still uses classic vision.</li>
-      <li><b>Audio.</b></li></ul></div>
-  </div>
-</div></section>
+<section id="agents"><div class="wrap essay"><div><p class="label">With an agent</p><h2>Claude can use it <em>the way you do.</em></h2></div>
+<div class="prose"><p>The buttons in omxplorer are also tools an AI agent can call by name. If a button is disabled for you, the agent doesn’t get it either.</p>
+<p>This is Claude Code opening a file and making a chart, without looking at a screenshot:</p>
+<pre>choose-a-file  {"path": "orders_1m.csv"}
+create-table
+insert-chart
+ask  {"text": "revenue by product, largest first, top 5"}
 
-<!-- live: the claim (g41): a video, a spreadsheet and a folder of paperwork answer one question -->
-<section id="claims" style="padding-top:40px"><div class="wrap center rv">
-  <div class="eyebrow"><span class="tag live"><i></i>Live</span><span class="tag prog"><i></i>In progress</span></div>
-  <h2>One question, <span class="two">three kinds of evidence.</span></h2>
-  <p class="lede">The dock camera, the shipments sheet and the signed bills of lading answer one question: <b>which damaged pallets does the carrier owe for?</b> You link them yourself, then pick any answer to see its proof.</p>
-  <div class="clips one">
-    <figure><div class="frame"><div class="bar"><i></i><i></i><i></i><span>omxplorer · dock.mp4 · shipments.csv · 17 bills of lading</span></div>
-      <video src="../assets/img/clip-claims.mp4" muted loop playsinline preload="none" data-play poster="../assets/img/clip-claims.jpg" aria-label="omxplorer opens a dock video, a shipments spreadsheet and a folder of bills of lading, reads the documents, links the shipment column to the video and to the documents, asks which damaged pallets have no exceptions on their bill, and shows each answer on the video and the page"></video></div>
-      <figcaption class="cap">The video, the sheet and the paperwork land. Analyze turns the video into rows; Read finds the bills' fields. A drag joins shipment_id to the video ("Link these?"), and another joins it to the bills. Hold a card to see what it's linked to. Ask in words, with the SQL beside it. Pick an answer and the video jumps to the damage while the bill marks "Exceptions: None". Then Export pack: a PDF and a clip for each shipment.</figcaption></figure>
-  </div>
-  <div class="scen">
-    <div><h3><span class="tag live"><i></i>Built and running</span></h3><ul>
-      <li><b>Explicit links:</b> drag a column onto a card and confirm. Nothing is joined until you say so, and <code>JOIN LINKED</code> uses only the links you made.</li>
-      <li><b>Documents become rows:</b> a folder of PDFs becomes one card. You name the labels printed on the form and the fields land as a table. The OCR (docTR) runs locally, inside the app, on your GPU.</li>
-      <li><b>Every answer shows its proof:</b> pick a row and the video seeks to that frame while the page highlights the field.</li>
-      <li><b>Claim pack:</b> a PDF and a blurred, captioned clip for each shipment.</li>
-      <li><b>Reproducible:</b> real functionality on generated data. One script rebuilds the same files, byte for byte, and every step in the clip is an agent tool.</li></ul></div>
-    <div class="nx"><h3><span class="tag prog"><i></i>Not yet</span></h3><ul>
-      <li><b>Real warehouse footage.</b> The dock video is generated, so every frame's truth is known.</li>
-      <li><b>Scanned or handwritten documents.</b> Our bills are clean PDFs. Scans are only scored on a public research set, never shipped.</li>
-      <li><b>Uploading a folder on the web.</b> Folders open in the desktop app and through agent tools.</li>
-      <li><b>OCR on Linux with NVIDIA only,</b> for now.</li></ul></div>
-  </div>
-</div></section>
+Now: chart0: 0.6 ms</pre>
+<p class="note"><a href="../omxcode/">How omxcode, the framework underneath, does this</a> · <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/agent.md">Connect your own agent</a></p></div></div></section>
 
-<!-- how it works: an interactive isometric diagram (iso/*.json, built by iso/build.sh with the isoarch skill) -->
-<section id="how" style="padding-top:40px"><div class="wrap center rv">
-  <div class="eyebrow">How it works</div>
-  <h2>One row opens <span class="two">everything linked to it.</span></h2>
-  <p class="lede">Press Play to follow a failure from the sheet to the moment the shirt falls, or click any block to read what it does.</p>
-  <div class="isoframe" data-iso="[[&quot;../iso/omxplorer.html&quot;, &quot;The fleet sheet, its video, its 16.8M telemetry rows and the DROID paper, joined only by the links you confirm; omxcore answers questions over them in the same process.&quot;]]">
-    <div class="bar"><span>Why did it drop?</span><span class="sp"></span><a class="open" href="../iso/omxplorer.html">Open full screen ›</a></div>
-    <iframe src="../iso/omxplorer.html" title="Interactive isometric diagram: Why did it drop?" loading="lazy"></iframe>
-    <p class="isocap">The fleet sheet, its video, its 16.8M telemetry rows and the DROID paper, joined only by the links you confirm; omxcore answers questions over them in the same process.</p>
-  </div>
-</div></section>
+<section class="tint" id="limits"><div class="wrap essay"><div><p class="label">The limits</p><h2>What it <em>doesn’t do yet.</em></h2></div>
+<div class="prose"><p>I build and test it on Linux with an NVIDIA card. The Mac version runs on GitHub’s test machines. There’s no phone version.</p>
+<p>Reading documents works only on Linux with an NVIDIA card. Finding objects in video uses older vision methods; newer models such as SAM 2.1 run in the framework’s tests but aren’t in omxplorer.</p>
+<p>A median over 100 million rows takes about 0.7 seconds. That’s quick, but you notice it.</p>
+<p>It can’t listen to audio or follow a robot live. Those are ideas, not features.</p></div></div></section>
 
-<!-- roadmap as direction (the omxcode cover's): stops on one line -->
-<section id="try"><div class="wrap center rv">
-  <div class="eyebrow">Roadmap</div>
-  <h2>Where it's going. <span class="two">From the fleet to the moment.</span></h2>
-  <p class="lede">Data and robotics first, then every screen. <b>Each step ships when its checks pass.</b></p>
-  <div class="dir" style="--n:4">
-      <div class="stop now"><span class="when">Now</span><div class="scard"><h3>Robotics, video &amp; 100M-row sheets</h3><p>Robot search by example, ROS 2 / MCAP bags, <a href="#robots">video + telemetry</a>, models as plugins, <a href="#rows">video becomes rows</a>, <a href="#claims">linked documents</a>, and MCP agent tools.</p><span class="tag live"><i></i>runs today</span></div></div>
-      <div class="stop"><span class="when">Next</span><div class="scard"><h3>3D scenes &amp; live robots</h3><p>GPU point clouds beside the run, live robot telemetry streams, and interactive clip labelling.</p><span class="tag builds"><i></i>next</span></div></div>
-      <div class="stop"><span class="when">Next</span><div class="scard"><h3>In your browser, models in the app</h3><p>omxplorer live on omxlabs.tech <span class="tbd">(hosting not set up yet)</span>; OWLv2 and SAM 2.1 inside omxplorer; Ask answered by <a href="../omxconsole/">omxconsole</a> on your GPU.</p><span class="tag builds"><i></i>next</span></div></div>
-      <div class="stop"><span class="when">Then</span><div class="scard"><h3>Teams, audio, real footage</h3><p>Share an investigation with a team; audio becomes rows; real-world footage at scale; Apple GPUs on real Macs (CI Macs today).</p><span class="tag plan"><i></i>planned</span></div></div>
-  </div>
-</div></section>
-
-<!-- slides -->
-<section id="slides" style="padding-top:40px"><div class="wrap center rv">
-  <div class="eyebrow">OMXPLORER · 11 slides</div>
-  <h2>How do we learn from a <span class="two">failed robot run?</span></h2>
-  <p class="lede">Connect video and sensor readings, test a hunch across DROID runs, then watch Claude repeat the investigation using the same controls.</p>
-  <div class="deck"><div class="bar"><span class="dot"></span><span>omxplorer</span><span class="sp"></span><a href="deck.pdf" download="OMXPLORER.pdf">PDF ↓</a><a href="deck.html" target="_blank" rel="noopener">Open slides ↗</a></div>
-    <iframe src="deck.html" title="OMXPLORER slide deck" loading="lazy" allowfullscreen></iframe></div>
-  <div class="chapters" aria-label="Slide navigation">
-    <button data-slide="0">Start</button>
-    <button data-slide="1">Failed run</button>
-    <button data-slide="2">Workflow</button>
-    <button data-slide="3">Product</button>
-    <button data-slide="4">How the join works</button>
-    <button data-slide="5">Demo recap</button>
-    <button data-slide="6">Agent-native</button>
-    <button data-slide="7">Agent replay</button>
-    <button data-slide="8">Pilots</button>
-    <button data-slide="9">Engineering</button>
-    <button data-slide="10">Markets</button>
-  </div>
-  <p><a class="more" href="technical-deck.html">Explore the longer technical deck ↗</a></p>
-</div></section>
-
-<!-- powered by: the four technologies under omxplorer, each in its own colour -->
-<section style="padding-top:40px"><div class="wrap center rv">
-  <div class="eyebrow">Under omxplorer</div>
-  <h2>Powered by <span class="two">three technologies.</span></h2>
-  <div class="fam" data-only="tech"></div>
-</div></section>
-
-<div class="band"><h2>See a million rows answer <span class="two">in under a millisecond.</span></h2><div class="ctas center" style="justify-content:center"><a class="cta" href="#slides">▶ Watch the slides</a><a class="more" href="https://github.com/abhisheksreesaila/omxcode">Run it from GitHub</a></div></div>
-
-<footer data-suite></footer>
-<script src="../assets/suite.js?v=11slides"></script>
-<script src="../assets/marks.js"></script>
-</body></html>
+<section id="slides"><div class="wrap"><h2>Read more</h2><div class="index small"><a href="deck.html"><h3>The slides</h3><p>The robot investigation in eleven slides, and what comes next.</p><span class="arrow">→</span></a>
+<a href="../how.html"><h3>How it works</h3><p>Why the data stays on the graphics card, drawn step by step.</p><span class="arrow">→</span></a>
+<a href="technical-deck.html"><h3>The technical slides</h3><p>A longer version, for engineers.</p><span class="arrow">→</span></a>
+<a href="../omxcore/"><h3>omxcore</h3><p>The database engine that answers the queries.</p><span class="arrow">→</span></a></div></div></section>
+</main>
+<footer class="wrap"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="../">omxlabs</a><a href="../omxcode/">omxcode</a><a href="../omxcore/">omxcore</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></div><p>Robot video and readings from <a href="https://arxiv.org/abs/2403.12945">DROID, Khazatsky et al. (2024)</a>, CC BY 4.0. Mojo and MAX are trademarks of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
+</body>
+</html>

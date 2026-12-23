@@ -1,0 +1,17 @@
+/* The before-and-after drawings (made by tools/iso.py), coloured for paper. */
+.iso{--px:var(--accent);--stone:#dcdad0;display:block;width:100%;height:auto;aspect-ratio:4/3;overflow:visible;font-family:Geist,Arial,sans-serif}
+.iso polygon{stroke:var(--bg);stroke-width:.8;stroke-linejoin:round}
+.iso .grey .t{fill:#dedcd2}.iso .grey .l{fill:#c5c3b8}.iso .grey .r{fill:#b1afa3}
+.iso .px .t{fill:color-mix(in srgb,var(--px) 38%,#fff)}.iso .px .l{fill:color-mix(in srgb,var(--px) 58%,#fff)}.iso .px .r{fill:color-mix(in srgb,var(--px) 80%,#fff)}
+.iso .px2 .t{fill:color-mix(in srgb,var(--px) 36%,#fff)}.iso .px2 .l{fill:color-mix(in srgb,var(--px) 62%,#fff)}.iso .px2 .r{fill:color-mix(in srgb,var(--px) 80%,#fff)}
+.iso .px3 .t{fill:color-mix(in srgb,var(--px) 26%,#fff)}.iso .px3 .l{fill:color-mix(in srgb,var(--px) 48%,#fff)}.iso .px3 .r{fill:color-mix(in srgb,var(--px) 64%,#fff)}
+.iso .pxs .t{fill:color-mix(in srgb,var(--px) 12%,#fff)}.iso .pxs .l{fill:color-mix(in srgb,var(--px) 24%,#fff)}.iso .pxs .r{fill:color-mix(in srgb,var(--px) 32%,#fff)}
+.iso .pxf polygon{fill:color-mix(in srgb,var(--px) 8%,transparent);stroke:color-mix(in srgb,var(--px) 55%,transparent);stroke-dasharray:4 4}
+.iso .screen{fill:#fff;stroke:var(--ring)}.iso .win{fill:#fff;stroke:var(--px);stroke-width:1.4}
+.iso .btn{fill:#c5c3b8}.iso .btn.on{fill:var(--px)}.iso .btn.off{fill:transparent;stroke:var(--ring);stroke-dasharray:3 3}
+.iso text{text-anchor:middle;fill:var(--fg)}
+.iso .lb{font-weight:600;font-size:14px}.iso .lp{fill:var(--px);text-anchor:start}.iso .sb,.iso .al{fill:#2f352f;font:12px var(--mono)}
+.iso .ahp{fill:var(--muted)}.iso .ar{stroke:var(--muted);stroke-width:1.5}.iso .ar.ok{stroke:var(--px)}.iso .da{stroke-dasharray:5 5}
+.iso .bub rect{fill:var(--bg);stroke:var(--ring)}.iso .bub.good rect{stroke:var(--px)}.iso .bub text{font-weight:550;font-size:13.5px}
+.iso .cross :is(circle,line){fill:none;stroke:#b0353d;stroke-width:2}.iso .emo{font-size:38px}
+.iso .tool rect{fill:var(--bg);stroke:var(--px)}.iso .tool text{fill:var(--px);font:600 12.5px var(--mono)}

@@ -46,6 +46,7 @@ class DemoEvidence(unittest.TestCase):
     def test_paper_style_is_one_file(self):
         for app in ["omxcore", "omxcode"]:
             self.assertEqual((SITE / app / "paper.css").read_bytes(), (SITE / "assets/paper.css").read_bytes(), app)
+        self.assertEqual((SITE / "omxcode/tour.js").read_bytes(), (SITE / "assets/tour.js").read_bytes())
 
     def test_every_paper_page_names_its_author(self):
         pages = [p for p in [*SITE.glob("*.html"), *SITE.glob("omx*/*.html")] if 'paper.css"' in p.read_text()]

@@ -3,19 +3,35 @@
 
 Run from anywhere:
     python3 /home/abhisheksreesaila/Projects/omxlabs/tools/sync_suite.py
+
+To try it on a branch, run a copy of this site and point OMXCODE_DOCS, MXFRAME_DOCS or OMXQUA_DIR at the worktree.
 """
-import re, shutil, subprocess
+import os, re, shutil, subprocess
 from pathlib import Path
 
 OMXLABS = Path(__file__).resolve().parent.parent
-OMXCODE = Path("/home/abhisheksreesaila/Projects/mxapp/mojo-ui-omxcode/docs")
-MXFRAME_SITE = Path("/home/abhisheksreesaila/Projects/mxframe/docs/site")
-MXFRAME_BENCH = Path("/home/abhisheksreesaila/Projects/mxframe/docs/bench")
-OMXQUA = Path("/home/abhisheksreesaila/Projects/omxqua")
+PROJECTS = Path("/home/abhisheksreesaila/Projects")
+OMXCODE = Path(os.environ.get("OMXCODE_DOCS", PROJECTS / "mxapp/mojo-ui-omxcode/docs"))
+MXFRAME = Path(os.environ.get("MXFRAME_DOCS", PROJECTS / "mxframe/docs"))
+MXFRAME_SITE, MXFRAME_BENCH = MXFRAME / "site", MXFRAME / "bench"
+OMXQUA = Path(os.environ.get("OMXQUA_DIR", PROJECTS / "omxqua"))
 
 # Pages made here in omxlabs, not in the product repos: a wipe must keep them (the slides were one sync from
 # being deleted, 2026-11-29). check_nothing_lost() below catches any page added later and not listed here.
-SITE_OWNED = {"omxqua": ["deck.html"], "omxcode": ["deck.html"]}
+SITE_OWNED = {
+    "omxqua": ["deck.html"],
+    "omxcode": [
+        "deck.html",
+        # used by omxplorer/index.html and omxplorer/deck-v1.html, which the asset scan below doesn't read
+        "img/clip-claims.jpg", "img/clip-claims.mp4", "img/clip-drone.jpg", "img/clip-drone.mp4",
+        "img/clip-warehouse.jpg", "img/clip-warehouse.mp4",
+        # on no page since the paper redesign (2026-12-22); kept so links people already have still work
+        "img/android-gallery.png", "img/clip-console.jpg", "img/clip-console.mp4", "img/console-https.jpg",
+        "img/console-jupyter.jpg", "img/console-port.jpg", "img/omx/clip-live.mp4", "img/omx/clip-map.mp4",
+        "img/omx/clip-pin.mp4", "img/omx/phone-dark.jpg", "img/omx/phone-home.jpg",
+        "launch/iso/one-app.html", "launch/iso/smooth-tap.html",
+    ],
+}
 
 def clean_dir(d: Path):
     # Only ever wipe a folder inside omxlabs: run outside this file (exec, stdin), __file__ once pointed at ~/Projects
@@ -37,6 +53,10 @@ def check_nothing_lost():
     if gone:
         raise SystemExit("sync removed tracked files the source repos don't have:\n  " + "\n  ".join(gone)
                          + "\nAdd them to SITE_OWNED, or `git rm` them on purpose, then sync again.")
+
+def local_links(html: str) -> str:
+    # Links between the suite's pages become root-relative. Only <a> tags: a canonical link must keep the full address.
+    return re.sub(r'(<a\b[^>]*?\bhref=")https://omxlabs\.tech(/(?:omxcore/|omxcode/|omxqua/|omxcode/gallery/)?")', r"\1\2", html)
 
 def dir_mb(d: Path) -> float:
     return sum(p.stat().st_size for p in d.rglob("*") if p.is_file()) / (1024 * 1024)
@@ -68,12 +88,7 @@ for fn in ["site.css", "favicon-qua.svg", "index.html", "craft.html", "research.
         txt = src_f.read_text()
         txt = txt.replace("../src/", "src/").replace("../fonts/", "fonts/")
         # Make suite bar links root-relative when served on omxlabs.tech
-        txt = (txt
-            .replace('href="https://omxlabs.tech/"', 'href="/"')
-            .replace('href="https://omxlabs.tech/omxcore/"', 'href="/omxcore/"')
-            .replace('href="https://omxlabs.tech/omxcode/"', 'href="/omxcode/"')
-            .replace('href="https://omxlabs.tech/omxqua/"', 'href="/omxqua/"')
-            .replace('href="https://omxlabs.tech/omxcode/gallery/"', 'href="/omxcode/gallery/"'))
+        txt = local_links(txt)
         (dst_qua / fn).write_text(txt)
     else:
         shutil.copy2(src_f, dst_qua / fn)
@@ -86,7 +101,7 @@ clean_dir(dst_code)
 public_top_files = [
     "index.html", "agents.html", "components.html", "how.html", "models.html",
     "omxconsole.html", "omxome.html", "omxplorer.html", "start.html", "tasks.html",
-    "why.html", "why-details.html", "site.css", "site.js", "projects.css", "projects.js", "llms.txt",
+    "why.html", "why-details.html", "site.css", "site.js", "paper.css", "cover.js", "console.js", "projects.css", "projects.js", "llms.txt",
 ]
 for fn in public_top_files:
     f = OMXCODE / fn
@@ -125,12 +140,7 @@ for f in scan_files:
 # Also make omxcode's cross-suite links to omxlabs.tech/ root-relative in the synced copy
 for html in list(dst_code.rglob("*.html")):
     txt = html.read_text(errors="ignore")
-    new = (txt
-        .replace('href="https://omxlabs.tech/"', 'href="/"')
-        .replace('href="https://omxlabs.tech/omxcore/"', 'href="/omxcore/"')
-        .replace('href="https://omxlabs.tech/omxcode/"', 'href="/omxcode/"')
-        .replace('href="https://omxlabs.tech/omxqua/"', 'href="/omxqua/"')
-        .replace('href="https://omxlabs.tech/omxcode/gallery/"', 'href="/omxcode/gallery/"'))
+    new = local_links(txt)
     if new != txt:
         html.write_text(new)
 

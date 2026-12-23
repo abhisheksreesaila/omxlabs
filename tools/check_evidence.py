@@ -46,8 +46,9 @@ class DemoEvidence(unittest.TestCase):
     def test_paper_style_is_one_file(self):
         for app in ["omxcore", "omxcode"]:
             self.assertEqual((SITE / app / "paper.css").read_bytes(), (SITE / "assets/paper.css").read_bytes(), app)
-        # omxqua sits next to its fonts, so only the path differs
-        self.assertEqual((SITE / "omxqua/paper.css").read_text(), (SITE / "assets/paper.css").read_text().replace("omxqua/fonts/", "fonts/"))
+        # omxqua src/paper.css is the master; only the font path differs
+        self.assertEqual((SITE / "omxqua/src/paper.css").read_text(), (SITE / "assets/paper.css").read_text().replace("omxqua/fonts/", "../fonts/"))
+        self.assertEqual((SITE / "omxqua/src/paper-dark.css").read_bytes(), (SITE / "omxcode/paper-dark.css").read_bytes())
         self.assertEqual((SITE / "omxcode/tour.js").read_bytes(), (SITE / "assets/tour.js").read_bytes())
 
     def test_every_paper_page_names_its_author(self):

@@ -79,7 +79,7 @@ dst_qua = OMXLABS / "omxqua"
 clean_dir(dst_qua)
 shutil.copytree(OMXQUA / "src", dst_qua / "src")
 shutil.copytree(OMXQUA / "fonts", dst_qua / "fonts")
-for fn in ["site.css", "paper.css", "favicon-qua.svg", "index.html", "craft.html", "research.html", "showcase.html"]:
+for fn in ["site.css", "favicon-qua.svg", "index.html", "craft.html", "research.html", "showcase.html"]:
     src_f = OMXQUA / "docs" / fn
     if not src_f.exists():
         continue
@@ -100,7 +100,7 @@ clean_dir(dst_code)
 public_top_files = [
     "index.html", "agents.html", "components.html", "how.html", "models.html",
     "omxconsole.html", "omxome.html", "omxplorer.html", "start.html", "tasks.html",
-    "why.html", "why-details.html", "site.css", "site.js", "paper.css", "cover.js", "console.js", "tour.js", "projects.css", "projects.js", "llms.txt",
+    "why.html", "why-details.html", "site.css", "site.js", "paper.css", "paper-dark.css", "cover.js", "console.js", "tour.js", "projects.css", "projects.js", "llms.txt",
 ]
 for fn in public_top_files:
     f = OMXCODE / fn

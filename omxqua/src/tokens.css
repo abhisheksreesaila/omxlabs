@@ -216,8 +216,7 @@
 }
 
 /* =====================================================================
-   READING MODE (owner, 2026-11-13): long reading gets a serif display and a reading sans.
-   Add oq-read to the root of a story page, report, grant write-up or landing copy, or to one long-reading section
-   inside an app. Apps stay on Geist. Mono stays Geist Mono everywhere.
+   READING MODE (owner, 2026-11-13): long reading reads like editorial paper (LANGUAGE.md, Editorial paper).
+   Add oq-read to one long-reading section inside an app. A whole page made for reading uses src/paper.css instead.
    ===================================================================== */
-.oq-read { --oq-font-display: "Newsreader", Georgia, "Times New Roman", serif; --oq-font: "Inter", system-ui, sans-serif; --oq-text: 16px; }
+.oq-read { --oq-font-display: "Newsreader", Georgia, "Times New Roman", serif; --oq-font: "Geist", system-ui, sans-serif; --oq-text: 18px; }

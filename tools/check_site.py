@@ -9,7 +9,8 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "build" / "shots"
-PAGES = ["", "how.html", "omxplorer/", "deck.html", "omxplorer/deck.html"]   # the other products forward to their own sites
+# Name pages to check only those ("home" is the front page); each run is independent, so several can go at once.
+PAGES = ["" if a == "home" else a for a in sys.argv[1:]] or ["", "how.html", "omxcore/", "omxplorer/", "deck.html", "omxplorer/deck.html"]
 WIDTHS = [1440, 390]
 
 class Quiet(http.server.SimpleHTTPRequestHandler):

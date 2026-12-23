@@ -43,6 +43,15 @@ class DemoEvidence(unittest.TestCase):
             for app in ["omxcore", "omxcode"]:
                 self.assertEqual((SITE / app / asset).read_bytes(), (SITE / "assets" / asset).read_bytes())
 
+    def test_paper_style_is_one_file(self):
+        self.assertEqual((SITE / "omxcore/paper.css").read_bytes(), (SITE / "assets/paper.css").read_bytes())
+
+    def test_every_paper_page_names_its_author(self):
+        pages = [p for p in [*SITE.glob("*.html"), *SITE.glob("omx*/*.html")] if 'paper.css"' in p.read_text()]
+        self.assertGreaterEqual(len(pages), 2)
+        for p in pages:
+            self.assertIn('href="https://profile.omxlabs.tech/"', p.read_text(), p)
+
     def test_settings_tools(self):
         trace = json.loads((SITE / "omxcode/img/host/trace.json").read_text())
         before, opened, closed = [set(step["tools"]) for step in trace["screens"]]

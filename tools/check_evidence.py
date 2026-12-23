@@ -44,7 +44,8 @@ class DemoEvidence(unittest.TestCase):
                 self.assertEqual((SITE / app / asset).read_bytes(), (SITE / "assets" / asset).read_bytes())
 
     def test_paper_style_is_one_file(self):
-        self.assertEqual((SITE / "omxcore/paper.css").read_bytes(), (SITE / "assets/paper.css").read_bytes())
+        for app in ["omxcore", "omxcode"]:
+            self.assertEqual((SITE / app / "paper.css").read_bytes(), (SITE / "assets/paper.css").read_bytes(), app)
 
     def test_every_paper_page_names_its_author(self):
         pages = [p for p in [*SITE.glob("*.html"), *SITE.glob("omx*/*.html")] if 'paper.css"' in p.read_text()]
@@ -58,6 +59,9 @@ class DemoEvidence(unittest.TestCase):
         self.assertEqual([len(before), len(opened), len(closed)], [17, 24, 17])
         self.assertEqual(before, closed)
         self.assertIn("settings-done", opened - closed)
+        page = (SITE / "omxcode/index.html").read_text()
+        for claim in ["gives an agent 17 tools", "Open Settings and it has 24", "back to 17", "gains seven tools"]:
+            self.assertIn(claim, page)
         self.assertEqual(trace["stale_call"]["name"], "settings-done")
         self.assertTrue(trace["stale_call"]["isError"])
 

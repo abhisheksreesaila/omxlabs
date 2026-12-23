@@ -55,7 +55,7 @@ def check_nothing_lost():
 
 def local_links(html: str) -> str:
     # Links between the suite's pages become root-relative. Only <a> tags: a canonical link must keep the full address.
-    return re.sub(r'(<a\b[^>]*?\bhref=")https://omxlabs\.tech(/(?:omxcore/|omxcode/|omxqua/|omxcode/gallery/)?")', r"\1\2", html)
+    return re.sub(r'(<a\b[^>]*?\bhref=")https://omxlabs\.tech(/(?:omxplorer/|omxcore/|omxcode/|omxqua/|omxcode/gallery/)?")', r"\1\2", html)
 
 def dir_mb(d: Path) -> float:
     return sum(p.stat().st_size for p in d.rglob("*") if p.is_file()) / (1024 * 1024)
@@ -79,11 +79,11 @@ dst_qua = OMXLABS / "omxqua"
 clean_dir(dst_qua)
 shutil.copytree(OMXQUA / "src", dst_qua / "src")
 shutil.copytree(OMXQUA / "fonts", dst_qua / "fonts")
-for fn in ["site.css", "favicon-qua.svg", "index.html", "craft.html", "research.html", "showcase.html"]:
+for fn in ["site.css", "paper.css", "favicon-qua.svg", "index.html", "craft.html", "research.html", "showcase.html"]:
     src_f = OMXQUA / "docs" / fn
     if not src_f.exists():
         continue
-    if fn.endswith(".html"):
+    if fn.endswith((".html", ".css")):
         txt = src_f.read_text()
         txt = txt.replace("../src/", "src/").replace("../fonts/", "fonts/")
         # Make suite bar links root-relative when served on omxlabs.tech

@@ -1,7 +1,7 @@
 """Isometric diagrams for the omxlabs homepage, drawn as inline SVG.
 
 Each diagram is a few boxes, planes, arrows and labels in 3D grid units; this file projects them and
-writes the SVG between <!-- iso:NAME --> and <!-- /iso:NAME --> markers in index.html, so the page keeps
+writes the SVG between <!-- iso:NAME --> and <!-- /iso:NAME --> markers in how.html, so the page keeps
 its fonts and colours (classes are styled in index.html's <style>).
 
     python3 tools/iso.py        # rewrites every diagram in index.html
@@ -93,8 +93,8 @@ def gpu_ours():
     for i, (n, s) in enumerate([("data", "stays here"), ("kernels", "compute"), ("screen", "same process")]):
         d.box(1.8 + i * 3.6, 2.2, 1.05, 2.8, 3, 1.1, "px", n, s)
     d.plane_xz(8.4, -2.6, 3.6, 4.6, 2.8, "win")
-    d.label(10.7, -2.6, 6.4, "the window", cls="lb", dy=-6)
-    d.arrow((10.4, 2.6, 2.3), (10.6, -2.4, 3.7), cls="ar ok", text="only the answer", side=1)
+    d.label(10.7, -2.6, 6.4, "the window", cls="lb", dy=-24)
+    d.arrow((10.4, 2.6, 2.3), (10.6, -2.4, 3.7), cls="ar ok", text="only the answer", side=-1)
     d.chip(0.5, -1.5, 3.6, "Only results return to the screen", "bub good", w=270)
     return d.svg("omxplorer: the data and the kernels live on your GPU inside one Mojo process with the screen; only the answer travels to the window")
 
@@ -124,7 +124,6 @@ def agent_ours():
         a = (bx + 1.9, 1, bz + 0.8)
         d.arrow(a, (bx + 6.4, 1 - 3.2, bz + 2.6 + k * 0.4), cls="ar ok")
         d.chip(bx + 6.4, 1 - 3.2, bz + 2.6 + k * 0.4, tools[k], "tool", dx=74)
-    d.label(2.9, 1, 1.3, "disabled: no tool", cls="al off", dy=-2)
     d.label(9.6, 7.6, 0.4, "🤖", cls="emo")
     d.chip(9.6, 7.6, 0.4, "😄 I'll call make_reel()", "bub good", w=196, dx=-140, dy=-14)
     return d.svg("omxplorer: every button also publishes a tool with a name and its arguments; the agent reads the list and calls one")
@@ -136,8 +135,8 @@ def multi_today():
     for n, s, x, y in apps:
         d.box(x, y, 0, 4, 3.2, 1.0, "grey", n, s)
     d.arrow((4.2, 1.4, 0.8), (6.8, 0.3, 0.8), text="export.csv", side=1, dashed=True)
-    d.arrow((9, 2.4, 0.6), (9.8, 5.8, 0.6), text="re-import", side=1, dashed=True)
-    d.arrow((7.8, 7.6, 0.6), (5.2, 8.6, 0.6), text="upload", side=-1, dashed=True)
+    d.arrow((9, 2.4, 0.6), (9.8, 5.8, 0.6), text="re-import", side=-1, dashed=True)
+    d.arrow((7.8, 7.6, 0.6), (5.2, 8.6, 0.6), text="upload", side=1, dashed=True)
     d.arrow((2.6, 6.8, 0.6), (2.4, 3.4, 0.6), text="copy, paste", side=-1, dashed=True)
     d.chip(3.5, -3, 2.2, "😩 four apps, and copies between them", "bub", w=280)
     return d.svg("Today: a sheet in Excel, charts in Spotfire, footage in a video editor, a model in a notebook, with exports between them")
@@ -146,12 +145,12 @@ def multi_today():
 def multi_ours():
     d = Iso()
     d.box(0, 0, 0, 14, 9, 0.8, "pxs")
-    d.label(1.4, 9, 0.0, "omxplorer · one GPU", cls="lb lp", dy=18)
+    d.label(1.4, 9, 0.0, "omxplorer · one GPU", cls="lb lp", dy=44)
     for k in range(4):
         d.box(1, 1, 0.8 + k * 0.32, 3.6, 3, 0.22, "px")
     d.label(2.8, 2.5, 2.1, "telemetry", "100M rows")
     d.box(6, 1, 0.8, 3.6, 3, 1.6, "px2", "video", "frames → rows")
-    d.box(10.4, 1, 0.8, 2.8, 3, 1.2, "px3", "model", "next")
+    d.box(10.4, 1, 0.8, 2.8, 3, 1.2, "px3", "model", "yours")
     d.box(1.6, 5.4, 0.8, 3.4, 2.6, 0.9, "px2", "chart")
     d.box(7.2, 5.4, 0.8, 3.4, 2.6, 0.6, "px3", "map")
     for a, b in [((4.6, 2.5, 1.4), (6.0, 2.5, 1.4)), ((9.6, 2.5, 1.4), (10.4, 2.5, 1.4)), ((2.8, 4.0, 1.0), (3.2, 5.4, 1.0)), ((7.8, 4.0, 1.0), (8.6, 5.4, 1.0))]:
@@ -164,12 +163,12 @@ DIAGRAMS = {"gpu-today": gpu_today, "gpu-ours": gpu_ours, "agent-today": agent_t
             "multi-today": multi_today, "multi-ours": multi_ours}
 
 if __name__ == "__main__":
-    page = pathlib.Path(__file__).resolve().parent.parent / "index.html"
+    page = pathlib.Path(__file__).resolve().parent.parent / "how.html"
     s = page.read_text()
     for name, fn in DIAGRAMS.items():
         pat = re.compile(rf"<!-- iso:{name} -->.*?<!-- /iso:{name} -->", re.S)
         if not pat.search(s):
-            raise SystemExit(f"index.html has no <!-- iso:{name} --> marker")
-        s = pat.sub(lambda _: f"<!-- iso:{name} -->{fn()}<!-- /iso:{name} -->", s)
+            raise SystemExit(f"how.html has no <!-- iso:{name} --> marker")
+        s = pat.sub(lambda _: f"<!-- iso:{name} -->{fn()}<!-- /iso:{name} -->".replace("ah\"", f"ah-{name}\"").replace("#ah)", f"#ah-{name})"), s)
     page.write_text(s)
     print("drew", ", ".join(DIAGRAMS))

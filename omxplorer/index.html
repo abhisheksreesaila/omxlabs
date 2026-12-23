@@ -30,7 +30,7 @@
 <div class="prose"><p>The runs come from DROID, a public set of robot recordings. Each one has a video and a stream of sensor readings, 16.8 million rows of them in all. Usually the list, the video and the readings each open in a different program.</p>
 <p>Here they share one window and one clock. Pick a run and its video opens beside its sensors. Move through either one and the other follows.</p>
 <p>To find the runs worth picking, you ask about the sensors. When did the gripper close, let go, and close again? In my tests that query took <strong>about 40 milliseconds</strong> on one desktop with an RTX 3090, and it found 2,997 failed runs.</p>
-<p>You or your agent write a query like that once. After that you can bring it back by typing the question.</p>
+<p>You or your agent write a query like that once. After that you can bring it back by typing the same question.</p>
 <p>The sensors can’t settle everything. DROID records no force or touch, so I still watch the video to be sure something was dropped. And these readings alone didn’t predict failures from one lab to the next.</p>
 <p class="note"><a href="../#query">The question I started with, and the answer</a> · <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/goals/47-report.md">The full log</a></p></div></div></section>
 
@@ -45,7 +45,7 @@
 <figure><video src="../assets/img/clip-sentence-web.mp4" poster="../assets/img/omxplorer-sentence-web.jpg" width="1742" height="1100" muted controls playsinline preload="none" aria-label="Changing words in a chart's title changes the chart"></video><figcaption>One million rows of made-up orders. Each change is worked out again from all of them.</figcaption></figure></div></div></section>
 
 <section id="rows"><div class="wrap"><p class="label">Video</p><h2 style="margin-top:14px">What if a video <em>were a table?</em></h2>
-<div class="prose" style="margin-top:28px"><p>Then you could ask it things. omxplorer reads a video at about 400 frames a second and writes down what it sees, one row for each box, code or face in each frame. You can join those rows to a spreadsheet, and use them to cut a shorter video.</p><p>I tested this on footage I generated, because then I know what’s really in every frame. I haven’t tried it on real warehouse or drone footage.</p></div>
+<div class="prose" style="margin-top:28px"><p>Then you could ask it things. omxplorer reads a video at about 300 frames a second and writes down what it sees, one row for each box, code or face in each frame. You can join those rows to a spreadsheet, and use them to cut a shorter video.</p><p>I tested this on footage I generated, because then I know what’s really in every frame. I haven’t tried it on real warehouse or drone footage.</p></div>
 <div class="duo"><figure class="clipbox"><video src="../assets/img/clip-warehouse.mp4" poster="../assets/img/clip-warehouse.jpg" width="1440" height="900" muted controls playsinline preload="none" aria-label="A warehouse video becomes a table, then a short reel of damaged pallets"></video><figcaption><b>The damaged pallets</b>It lists every pallet, then cuts a reel of the damaged ones with the faces blurred.</figcaption></figure>
 <figure class="clipbox"><video src="../assets/img/clip-drone.mp4" poster="../assets/img/clip-drone.jpg" width="1440" height="1080" muted controls playsinline preload="none" aria-label="Two drone inspection flights compared on a map"></video><figcaption><b>The second flight</b>It compares two inspection flights and marks on a map which parts got worse.</figcaption></figure></div></div></section>
 
@@ -60,14 +60,14 @@
 <pre>choose-a-file  {"path": "orders_1m.csv"}
 create-table
 insert-chart
-ask  {"text": "revenue by product, largest first, top 5"}
+ask  {"text": "revenue by product, largest first, top 5", "submit": true}
 
 Now: chart0: 0.6 ms</pre>
 <p class="note"><a href="../omxcode/">How omxcode, the framework underneath, does this</a> · <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/agent.md">Connect your own agent</a></p></div></div></section>
 
 <section class="tint" id="limits"><div class="wrap essay"><div><p class="label">The limits</p><h2>What it <em>doesn’t do yet.</em></h2></div>
 <div class="prose"><p>I build and test it on Linux with an NVIDIA card. The Mac version runs on GitHub’s test machines. There’s no phone version.</p>
-<p>Reading documents works only on Linux with an NVIDIA card. Finding objects in video uses older vision methods; newer models such as SAM 2.1 run in the framework’s tests but aren’t in omxplorer.</p>
+<p>I’ve only tested reading documents on Linux. Scanned pages went through a model on an NVIDIA card there. You can add a model that finds or names objects in a picture. One that traces an object’s outline, such as SAM 2.1, runs in the framework’s tests but isn’t in omxplorer yet.</p>
 <p>A median over 100 million rows takes about 0.7 seconds. That’s quick, but you notice it.</p>
 <p>It can’t listen to audio or follow a robot live. Those are ideas, not features.</p></div></div></section>
 

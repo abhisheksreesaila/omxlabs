@@ -1,71 +1,31 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<script>document.documentElement.classList.add("js")</script>
-<link rel="canonical" href="https://omxlabs.tech/omxqua/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>if(location.hostname==="abhisheksreesaila.github.io")location.replace("https://omxlabs.tech"+location.pathname.replace(/^\/omxqua\/docs\//,"/omxqua/")+location.search+location.hash);</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>omxqua · the best of Apple and Google, and the taste to choose</title>
-<meta name="description" content="omxqua is a design language for the web and the phone: Google's texture, Apple's motion, and a few small joys of our own. Each one has a reason.">
-<link rel="icon" href="favicon-qua.svg" type="image/svg+xml">
-<link rel="stylesheet" href="src/fonts.css">
-<link rel="stylesheet" href="src/tokens.css">
-<link rel="stylesheet" href="src/components.css">
-<link rel="stylesheet" href="site.css">
+<title>omxqua · Why does a button feel good to press?</title>
+<meta name="description" content="omxqua is an open-source design language for web and phone apps. Try the parts, and see which choices come from research and which are taste.">
+<meta property="og:title" content="Why does a button feel good to press?">
+<meta property="og:description" content="A design language that tells you which choices come from research and which are taste.">
+<meta property="og:url" content="https://omxlabs.tech/omxqua/"><meta name="author" content="Abhishek Sreesaila"><meta name="theme-color" content="#faf9f4">
+<link rel="canonical" href="https://omxlabs.tech/omxqua/"><link rel="icon" href="favicon-qua.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/fonts.css"><link rel="stylesheet" href="src/tokens.css"><link rel="stylesheet" href="src/components.css">
+<link rel="stylesheet" href="paper.css">
 <script src="src/omxqua.js" defer></script>
 <style>
-/* the shared chrome (black, Geist, header, headings) is in site.css */
-/* hero: the belief on the left, the real app on the right */
-.hero { padding: 88px 0 0; display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; position: relative; }
-.hero::before { content: ""; position: absolute; inset: -40px 0 -20px; background: radial-gradient(50% 56% at 76% 48%, color-mix(in srgb, var(--qua) 13%, transparent), transparent 72%); pointer-events: none; z-index: 0; }
-.hero > * { position: relative; z-index: 1; }
-.lede { font: 500 clamp(22px, 2.5vw, 31px)/1.25 var(--sans); letter-spacing: -.018em; margin: 26px 0 0; max-width: 620px; }
-.lede b { font-weight: 600; }
-.ctas { display: flex; gap: 22px; align-items: center; margin-top: 34px; flex-wrap: wrap; }
-.hero-dev { display: flex; flex-direction: column; align-items: center; gap: 16px; justify-self: center; max-width: 100%; }
-.dev { width: 300px; height: 636px; border-radius: 52px; padding: 9px; background: #1a1a1c; --dev-glow: rgba(192,132,252,.14); box-shadow: inset 0 0 0 1px #2e2e33, 0 40px 120px var(--dev-glow); justify-self: center; position: relative; transition: box-shadow .4s var(--ease); }
-.dev .scr { width: 282px; height: 618px; border-radius: 44px; overflow: hidden; background: #0d0c12; }
-.dev iframe { width: 390px; height: 855px; border: 0; transform: scale(.7231); transform-origin: 0 0; display: block; }
-
-/* compact live switchers for the hero phone and desktop product frame */
-.swbar { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: var(--t1); box-shadow: inset 0 0 0 1px var(--line); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-.swbar::-webkit-scrollbar { display: none; }
-.swbar button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--ink2); font: 500 12.5px/1 var(--sans); cursor: pointer; white-space: nowrap; transition: color .18s var(--ease), background .18s var(--ease); }
-.swbar button:hover { color: var(--ink); }
-.swbar button.on { background: var(--t2); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-.swbar button i { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--sw, var(--qua)); }
-.swbar button:focus-visible { outline: 2px solid var(--qua); outline-offset: 2px; }
-
-/* the product frame: the whole app, live */
-.frame { margin: 112px auto 0; border-radius: 22px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line), 0 50px 140px rgba(0,0,0,.6); background: #f6f1e7; position: relative; }
-.frame .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; background: var(--t1); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-.frame .bar .swbar { background: #09090b; }
-.frame .clip { overflow: hidden; }
-.frame iframe { width: 1280px; height: 800px; border: 0; transform-origin: 0 0; display: block; }
-
-/* the belief: three columns */
-.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
-.col { background: var(--t1); border-radius: 28px; padding: 30px; box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; }
-.col .from { font: 600 12.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); display: flex; align-items: center; gap: 9px; }
-.col .from i { width: 9px; height: 9px; border-radius: 50%; }
-.col h3 { font: 750 30px/1.08 var(--sans); letter-spacing: -.035em; margin: 18px 0 0; }
-.col p { color: var(--ink2); font-size: 17px; margin: 14px 0 0; }
-.col ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 9px; font-size: 16px; }
-.col li { display: flex; gap: 10px; align-items: baseline; } .col li::before { content: "+"; font-family: var(--mono); color: var(--ink2); }
-.col li.no { color: var(--ink3); } .col li.no::before { content: "×"; }
-.col .foot { margin-top: auto; padding-top: 22px; font: 12.5px var(--mono); color: var(--ink3); }
-
-/* the little things: a bento of live parts, each with its reason */
-.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 56px; }
-.tile { grid-column: span 2; background: var(--t1); border-radius: 28px; box-shadow: inset 0 0 0 1px var(--line); padding: 14px 14px 24px; display: flex; flex-direction: column; }
-.tile.w3 { grid-column: span 3; } .tile.w4 { grid-column: span 4; } .tile.w6 { grid-column: span 6; }
-.tile h3 { font: 700 23px/1.15 var(--sans); letter-spacing: -.028em; margin: 20px 12px 0; }
-.tile p { margin: 8px 12px 0; color: var(--ink2); font-size: 16px; line-height: 1.5; }
-.why { margin: 16px 12px 0; display: grid; gap: 8px; font-size: 14px; line-height: 1.45; color: var(--ink2); }
-.why div { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: baseline; }
-.why .tag { text-align: center; }
-.why a { color: var(--ink2); text-decoration-color: var(--ink3); text-underline-offset: 3px; }
+/* the live phone and the live desktop app: the real showcase, scaled to its frame */
+.phonebox{display:grid;justify-items:center;gap:18px}
+.dev{width:300px;height:636px;border-radius:52px;padding:9px;background:#1a1a1c;box-shadow:0 26px 60px -28px rgb(32 37 31/.6)}
+.dev .scr{width:282px;height:618px;border-radius:44px;overflow:hidden;background:#f6f1e7}
+.dev iframe{width:390px;height:855px;border:0;transform:scale(.7231);transform-origin:0 0;display:block}
+.desk{overflow:hidden;border:1px solid var(--rule);border-radius:12px;margin-top:14px;background:#f6f1e7}.desk iframe{width:1280px;height:800px;border:0;transform-origin:0 0;display:block}
+.switches{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px}.seg{flex-wrap:wrap;border-radius:26px}
+/* the parts */
+.part:not(.wide) .stage{height:290px}
+.stage{--qua:#c9a2f5}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 5%;margin-top:52px}.part.wide{grid-column:1/-1}
+.part h3{font-size:30px;line-height:1.13;margin:22px 0 10px;letter-spacing:-.025em}.part>p{font-size:17.5px;max-width:36em}
+.because{margin-top:14px;max-width:42em;font-size:16px;line-height:1.5;color:var(--muted)}.because li{display:grid;grid-template-columns:82px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}.because b{font-weight:530;color:var(--accent)}
 /* a stage is a real omxqua root (Ledger · Night); inner radius 14px = outer 28px − 14px padding (concentric corners) */
 .stage { height: 230px; border-radius: 14px; overflow: hidden; position: relative; container-type: inline-size; contain: layout; display: grid; place-items: center; background: var(--oq-surface-0); box-shadow: inset 0 0 0 1px rgba(255,255,255,.045); font-family: var(--oq-font); color: var(--oq-ink); }
 .stage.tall { height: 300px; }
@@ -93,11 +53,11 @@
 /* the closing O: two equal arms draw the o of omxqua */
 .stage.orbit { height: 400px; display: block; cursor: pointer; }
 .orbit canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.orbit:focus-visible { outline: 2px solid var(--qua); outline-offset: 2px; }
+.orbit:focus-visible { outline: 2px solid #c9a2f5; outline-offset: 2px; }
 .orbit .ocap { position: absolute; left: 0; right: 0; top: 18px; text-align: center; font: 13px var(--oq-font-mono); color: var(--oq-ink-2); transition: opacity var(--oq-spring-dur) var(--oq-ease); }
-.orbit .ocap em { font-style: normal; color: var(--qua); }
+.orbit .ocap em { font-style: normal; color: #c9a2f5; }
 .orbit.done .ocap { opacity: .55; }
-.orbit .owm { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 560 clamp(56px, 9vw, 104px)/1 var(--sans); letter-spacing: -.045em; white-space: nowrap; pointer-events: none; color: var(--oq-ink); }
+.orbit .owm { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 560 clamp(56px, 9vw, 104px)/1 Geist,Arial,sans-serif; letter-spacing: -.045em; white-space: nowrap; pointer-events: none; color: var(--oq-ink); }
 .orbit .owm .slot { display: inline-block; width: .60em; height: .60em; margin-right: .035em; vertical-align: -.02em; }
 .orbit .owm .ch { display: inline-block; opacity: 0; transform: translateY(.18em) scale(.96); }
 .orbit.done .owm .ch { opacity: 1; transform: none; transition: opacity var(--oq-spring-fast-dur) var(--oq-ease) calc(var(--i) * 45ms), transform var(--oq-spring-dur) var(--oq-spring) calc(var(--i) * 45ms); }
@@ -107,277 +67,121 @@
 @container (max-width: 640px) { .orbit .oread { left: 0; right: 0; bottom: 34px; text-align: center; } .bc-ghost { grid-template-columns: 1fr; inset: 66px 18px 36px; } .bc-ghost .gcard:last-child { display: none; } }
 @media (max-width: 560px) { .stage.orbit { height: 340px; } }
 
-/* themes: the same app, four personalities */
-.themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 56px; }
-.th { text-align: center; }
-.th .dev { width: 100%; max-width: 250px; height: auto; aspect-ratio: 300 / 636; padding: 8px; border-radius: 44px; box-shadow: inset 0 0 0 1px #2e2e33; }
-.th .dev .scr { width: 100%; height: 100%; border-radius: 37px; position: relative; }
-.th .dev iframe { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-.th b { display: block; margin-top: 18px; font: 700 19px var(--sans); letter-spacing: -.02em; }
-.th span { display: block; font: 12.5px var(--mono); color: var(--ink2); margin-top: 4px; }
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 44px; }
-.split .col p { font-size: 16.5px; }
-.next { margin-top: 18px; font: 13px var(--mono); color: var(--ink2); text-align: center; }
 
-/* leads into the showcase */
-.doors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 56px; }
-.door { background: var(--t1); border-radius: 28px; box-shadow: inset 0 0 0 1px var(--line); padding: 28px 30px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; min-height: 210px; transition: background .2s var(--ease), box-shadow .2s var(--ease); }
-.door:hover { background: var(--t2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--qua) 42%, var(--line)); }
-.door .dk { font: 600 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); }
-.door b { font: 700 26px/1.1 var(--sans); letter-spacing: -.03em; margin-top: 2px; } .door span { color: var(--ink2); font-size: 16.5px; }
-.door em { margin-top: auto; padding-top: 12px; font: 500 15px var(--sans); font-style: normal; color: var(--ink); transition: color .2s var(--ease); } .door em::after { content: " ›"; }
-.door:hover em { color: var(--qua); }
-.install { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 8px 8px 8px 22px; border-radius: 999px; background: var(--t1); box-shadow: inset 0 0 0 1px var(--line); font: 14.5px var(--mono); color: #e4e4e7; max-width: 100%; }
-.install span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.install button { height: 38px; padding: 0 16px; border-radius: 999px; border: 0; background: #232326; font: 600 13px var(--sans); cursor: pointer; transition: background .18s var(--ease); }
-.install button:hover { background: #2e2e33; }
-.end { text-align: center; padding-bottom: 40px; position: relative; }
-.end::before { content: ""; position: absolute; inset: 20px 0 -40px; background: radial-gradient(48% 58% at 50% 44%, color-mix(in srgb, var(--qua) 11%, transparent), transparent 72%); pointer-events: none; z-index: 0; }
-.end > * { position: relative; z-index: 1; }
-.end h2 { margin-left: auto; margin-right: auto; } .end .sub { margin-left: auto; margin-right: auto; }
-@media (max-width: 980px) {
-  .hero { grid-template-columns: 1fr; padding-top: 56px; } .hero-dev { margin-top: 12px; }
-  .three, .doors, .split { grid-template-columns: 1fr; } .themes { grid-template-columns: 1fr 1fr; }
-  .bento { grid-template-columns: 1fr; } .tile, .tile.w3, .tile.w4, .tile.w6 { grid-column: auto; }
-  .frame { margin-top: 80px; }
-}
-@media (max-width: 560px) { .install button { height: 44px; } .themes { gap: 12px; } .tiers .card { width: 100%; } .swbar button { height: 34px; padding: 0 10px; font-size: 12px; } }
+/* four themes */
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4%;margin-top:52px}.four h3{font-size:26px;margin:20px 0 8px}.four p{font-size:16.5px;color:var(--muted)}
+.mini{position:relative;aspect-ratio:300/600;border-radius:32px;overflow:hidden;border:6px solid #1a1a1c;background:#1a1a1c}.mini iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+.copy{display:flex;align-items:center;justify-content:space-between;gap:14px}.copy pre{flex:1;min-width:0}.copy button{min-height:48px;padding:0 6px;font-size:16px;font-weight:510;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:820px){.parts{grid-template-columns:minmax(0,1fr);gap:48px}.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 6%}.phonebox{margin-top:8px}}
 </style>
 </head>
-<body>
-
-<div class="ox-bar" role="navigation" aria-label="omxlabs suite">
-  <a class="ox-bar-brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>omxlabs</a>
-  <div class="ox-bar-links">
-    <a href="/" style="--ox:#3ccf6e"><i></i>omxplorer</a>
-    <span class="ox-bar-sep" aria-hidden="true"></span>
-    <a href="/omxcore/" style="--ox:#4aa8ff"><i></i>omxcore<em>Engine</em></a>
-    <a href="/omxcode/" style="--ox:#ff5d6c"><i></i>omxcode<em>Framework</em></a>
-    <a href="./" style="--ox:#c084fc" class="on" aria-current="page"><i></i>omxqua<em>Design</em></a>
-    <span class="ox-bar-sep" aria-hidden="true"></span>
-    <a href="/omxcode/gallery/" style="--ox:#ff9f40"><i></i>Gallery</a>
-  </div>
-  <a class="ox-bar-gh" href="https://github.com/abhisheksreesaila/omxqua">GitHub ↗</a>
+<body class="px-qua">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast"><a class="brand" href="./">omxqua</a><nav><a href="#feel">The parts</a><a href="#themes">Themes</a><a href="/">omxlabs</a></nav><a class="solid" href="#get">Use it</a></header>
+<main id="main">
+<div class="wrap hero"><div>
+<p class="label">omxqua, a design language</p>
+<h1>Why does a button <em>feel good to press?</em></h1>
+<p class="lede">Some of the answer is research. Some of it is taste. omxqua is the set of parts and rules I use in my own apps, and for each one it tells you which it is.</p>
+<div class="links"><a class="solid" href="#feel">Press something</a><a href="https://github.com/abhisheksreesaila/omxqua">See it on GitHub</a></div>
+<p class="by">Designed and built by <a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a> in San Francisco.</p>
 </div>
-<header class="top">
-  <a class="brand" href="#"><span class="mark"><svg class="lm lm-qua" viewBox="0 0 24 24" aria-hidden="true"><rect class="f shad" x="6.5" y="7.5" width="13" height="13" rx="3.5"/><rect class="f front" x="4.5" y="4.5" width="13" height="13" rx="3.5"/><circle class="gl" cx="8" cy="8" r="1.3"/></svg></span>omxqua</a>
-  <nav class="pill" id="pill"><i></i><a href="#belief">Belief</a><a href="#feel">The little things</a><a href="#themes">Themes</a><a href="#see">See it</a></nav>
-  <a class="cta sm get quiet" id="topcta" href="#get">Get omxqua</a>
-</header>
+<figure class="phonebox"><div class="dev"><div class="scr"><iframe id="herophone" src="showcase.html?bare=1&amp;size=phone&amp;screen=home&amp;theme=azulejo&amp;mode=light" title="A made-up trip planner, live on a phone"></iframe></div></div>
+<div class="seg" role="group" aria-label="Theme of the phone" data-phone><button aria-pressed="true" data-v="azulejo light">Azulejo</button><button aria-pressed="false" data-v="ledger night">Ledger</button><button aria-pressed="false" data-v="graphite night">Graphite</button><button aria-pressed="false" data-v="playground night">Playground</button></div>
+<figcaption class="cap" style="margin:0">A working app, not a picture. Try its tabs.</figcaption></figure></div>
 
-<main class="wrap">
-  <div class="hero" id="hero">
-    <div>
-      <div class="eyebrow rv in">omxlabs · Design language · open source</div>
-      <h1 class="rise"><span>omxqua</span></h1>
-      <p class="lede rise"><span style="animation-delay:.15s"><b>The design language behind omxplorer, omxcode, and omxcore.</b> <span class="two">Google's texture. Apple's motion. A few small joys of our own, each one with a reason.</span></span></p>
-      <div class="ctas rise"><span style="animation-delay:.3s"><a class="cta" href="#get">Get omxqua</a></span><span style="animation-delay:.36s"><a class="more" href="#feel">Feel the little things</a></span></div>
-    </div>
-    <div class="hero-dev rv in">
-      <div class="dev" id="herodev"><div class="scr" id="heroscr"><iframe id="herophone" src="showcase.html?bare=1&size=phone&screen=home&theme=ledger&mode=night" title="Contoso, a made-up trip planner, live on a phone" loading="eager"></iframe></div></div>
-      <div class="swbar" role="group" aria-label="Try a theme on the live phone" data-hero-sw>
-        <button class="on" aria-pressed="true" data-theme="ledger" data-mode="night" data-bg="#0d0c12" data-glow="rgba(192,132,252,.14)" style="--sw:#b8aaff"><i></i>Ledger</button>
-        <button aria-pressed="false" data-theme="azulejo" data-mode="light" data-bg="#f6f1e7" data-glow="rgba(143,180,234,.14)" style="--sw:#1f4f8f"><i></i>Azulejo</button>
-        <button aria-pressed="false" data-theme="graphite" data-mode="night" data-bg="#0b0b0d" data-glow="rgba(237,237,239,.09)" style="--sw:#ededef"><i></i>Graphite</button>
-        <button aria-pressed="false" data-theme="playground" data-mode="night" data-bg="#171221" data-glow="rgba(255,173,102,.12)" style="--sw:#ffad66"><i></i>Playground</button>
-      </div>
-    </div>
-  </div>
+<section class="tint" id="belief"><div class="wrap essay"><div><p class="label">Where it comes from</p><h2>What do Google and Apple <em>each get right?</em></h2></div>
+<div class="prose"><p>Google is good at surfaces. In Material, its design system, you can tell what sits on the page and what floats above it. I kept the solid colours and the single soft shadow, and left out the ripples.</p>
+<p>Apple is good at movement. Things give a little when you touch them, and settle the way real objects do. I kept the springs. I left out most of the glass, because words over a busy background are harder to read.</p>
+<p>Then I added a few things of my own, and one rule to keep them calm: <strong>the more often something happens, the less it moves.</strong></p></div></div></section>
 
-  <div class="frame rv" id="frame">
-    <div class="bar">
-      <div class="swbar" role="group" aria-label="Switch live web screen" data-web-screen>
-        <button class="on" aria-pressed="true" data-screen="home" data-label="Home">Home</button>
-        <button aria-pressed="false" data-screen="trip" data-label="Trip detail">Trip detail</button>
-        <button aria-pressed="false" data-screen="assistant" data-label="Assistant">Assistant</button>
-        <button aria-pressed="false" data-screen="sky" data-label="Sky &amp; glass">Sky &amp; glass</button>
-      </div>
-      <div class="swbar" role="group" aria-label="Switch live web theme" data-web-theme>
-        <button class="on" aria-pressed="true" data-theme="azulejo" data-mode="light" data-bg="#f6f1e7" data-label="Azulejo · light" style="--sw:#1f4f8f"><i></i>Azulejo</button>
-        <button aria-pressed="false" data-theme="ledger" data-mode="night" data-bg="#0d0c12" data-label="Ledger · night" style="--sw:#b8aaff"><i></i>Ledger</button>
-        <button aria-pressed="false" data-theme="graphite" data-mode="night" data-bg="#0b0b0d" data-label="Graphite · night" style="--sw:#ededef"><i></i>Graphite</button>
-        <button aria-pressed="false" data-theme="playground" data-mode="night" data-bg="#171221" data-label="Playground · night" style="--sw:#ffad66"><i></i>Playground</button>
-      </div>
-    </div>
-    <div class="clip" id="clip"><iframe id="webapp" src="showcase.html?bare=1&size=desk&screen=home&theme=azulejo&mode=light" title="Contoso on the web, live" loading="lazy"></iframe></div>
-  </div>
-  <p class="cap rv" id="webcap">Contoso, a made-up trip planner · Home · Azulejo · light · the real app, not a screenshot</p>
-
-  <!-- the belief -->
-  <section id="belief">
-    <div class="eyebrow rv">The belief</div>
-    <h2 class="rv">Two schools.<br><span class="two">One taste.</span></h2>
-    <p class="sub rv">Google gets texture right. Apple gets motion right. <b>We take what each does best, say no to the rest, and add what we think is missing.</b></p>
-    <div class="three">
-      <div class="col rv"><span class="from"><i style="background:#8ab4ff"></i>From Google</span><h3>Texture you can trust.</h3><p>Material's surfaces: solid, tonal, one soft shadow. You always know what floats and what sits.</p>
-        <ul><li>Solid surfaces, one shadow scale</li><li>State tints on hover and press</li><li>The label that floats into the border</li><li class="no">Ripples and halos</li><li class="no">Filled and underlined fields</li></ul><span class="foot">material 3</span></div>
-      <div class="col rv"><span class="from"><i style="background:#f5f5f7"></i>From Apple</span><h3>Motion with weight.</h3><p>Springs instead of curves. Things squash under your finger and settle like objects do.</p>
-        <ul><li>Real springs, not ease-in-out</li><li>A squash on every press</li><li>A switch that leans as you hold it</li><li class="no">Glass on everything</li><li class="no">Their fonts, icons and names</li></ul><span class="foot">human interface guidelines</span></div>
-      <div class="col rv"><span class="from"><i style="background:#ffad66"></i>Ours</span><h3>The taste to choose.</h3><p>The parts neither school has, and one rule that keeps the rest calm.</p>
-        <ul><li>The Beacon: what's live, up top</li><li>A tab highlight that moves like liquid</li><li>A logo that writes itself</li><li>The more often it happens, the less it moves</li></ul><span class="foot">omxqua</span></div>
-    </div>
-  </section>
-
-  <!-- the little things -->
-  <section id="feel">
-    <div class="eyebrow rv">The little things</div>
-    <h2 class="rv">Every touch, a tiny joy. <span class="two">Each one has a reason.</span></h2>
-    <p class="sub rv">These are the real parts, live. Press them. <b>Under each, why it works:</b> <span class="tag r">research</span> when a study backs it, <span class="tag t">taste</span> when it's simply what we think feels right.</p>
-
-    <div class="bento">
-      <div class="tile w4 rv">
-        <div class="stage oq-root oq-night oq-family-money"><div class="row"><button class="btn tonal icon" aria-label="Like"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="btn fill">Save trip</button><button class="tbig">Lisbon<br>3 days</button></div><span class="hint">press and hold each one</span></div>
-        <h3>Everything presses back.</h3><p>Every button, chip, tile and logo squashes under your finger and springs home. Small things squash more, big things less, so it feels the same at every size.</p>
-        <div class="why"><div><span class="tag r">research</span><span>An answer within 100 ms feels instant, so the squash starts on touch, before the click. <a href="https://www.nngroup.com/articles/response-times-3-important-limits/">Nielsen; Miller 1968</a></span></div><div><span class="tag t">taste</span><span>The squash itself, and how much it scales with size.</span></div></div>
-      </div>
-      <div class="tile rv">
-        <div class="stage oq-root oq-night oq-family-money"><button class="switch xl on" aria-label="Remind me" aria-pressed="true"></button><span class="hint">hold it, then let go</span></div>
-        <h3>The switch leans.</h3><p>Hold it and the knob stretches toward where it's going, then settles.</p>
-        <div class="why"><div><span class="tag t">taste</span><span>From Apple. No halo, no ripple.</span></div></div>
-      </div>
-
-      <div class="tile w3 rv">
-        <div class="stage tall oq-root oq-night oq-family-money"><div class="phone oq-root oq-night oq-family-money oq-top"><nav class="tabbar"><i class="tb-thumb"></i>
+<section id="feel"><div class="wrap"><p class="label">The parts</p><h2 style="margin-top:14px">Go on, <em>press them.</em></h2>
+<p class="lede" style="margin-top:22px">These are the real parts. Under each one, I say what a study supports and what is only my taste.</p>
+<div class="parts">
+<article class="part wide"><div class="stage oq-root oq-night oq-family-money"><div class="row"><button class="btn tonal icon" aria-label="Like"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="btn fill">Save trip</button><button class="tbig">Lisbon<br>3 days</button></div><span class="hint">press and hold each one</span></div>
+<h3>Everything presses back</h3><p>Every button gives a little under your finger, then springs home. Small things squash more than big ones, so they feel alike.</p><ul class="because"><li><b>Research</b><span>An answer within a tenth of a second feels instant, so the squash starts on the touch, not the click. <a href="https://www.nngroup.com/articles/response-times-3-important-limits/">Nielsen; Miller 1968</a></span></li><li><b>Taste</b><span>The squash itself, and how much.</span></li></ul></article>
+<article class="part"><div class="stage oq-root oq-night oq-family-money"><button class="switch xl on" aria-label="Remind me" aria-pressed="true"></button><span class="hint">hold it, then let go</span></div>
+<h3>The switch leans</h3><p>Hold it, and the knob stretches toward where it’s going.</p><ul class="because"><li><b>Taste</b><span>I took the idea from Apple.</span></li></ul></article>
+<article class="part"><div class="stage tall oq-root oq-night oq-family-money"><div class="phone oq-root oq-night oq-family-money oq-top"><nav class="tabbar"><i class="tb-thumb"></i>
           <button class="on" aria-label="Home"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
           <button aria-label="Trips"><svg class="ico" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Trips</button>
           <button aria-label="Assistant"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Ask</button>
           <button aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Me</button></nav>
           <span class="hint" style="top:40%;bottom:auto">hold the bar and slide along it</span></div></div>
-        <h3>The highlight is liquid.</h3><p>Tap a tab and the highlight stretches on its way there. Hold the bar and slide: it lifts, follows your thumb and drops where you let go.</p>
-        <div class="why"><div><span class="tag r">research</span><span>Labels stay on the tabs: icons alone get misread. They only shrink to icons while you scroll down. <a href="https://www.nngroup.com/articles/icon-usability/">NN/g</a></span></div><div><span class="tag r">research</span><span>At the bottom, where the thumb already is. <a href="https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php">Hoober 2013</a></span></div><div><span class="tag t">taste</span><span>The stretch and the drag are ours.</span></div></div>
-      </div>
-      <div class="tile w3 rv">
-        <div class="stage tall oq-root oq-night oq-family-money"><div style="width:min(300px,86%);display:grid;gap:14px"><label class="mo" style="max-width:none"><input placeholder=" "><span class="fl">Where to?</span></label><label class="mo" style="max-width:none"><input placeholder=" " value="Lisbon, Portugal"><span class="fl">From</span></label></div><span class="hint">click into the empty one</span></div>
-        <h3>The label never leaves.</h3><p>It sits inside the field, then floats up into the border as you type, so you never forget what the box was for.</p>
-        <div class="why"><div><span class="tag r">research</span><span>Placeholder-only labels vanish as you type and strain memory; a label should stay visible. <a href="https://www.nngroup.com/articles/form-design-placeholders/">NN/g</a></span></div><div><span class="tag t">taste</span><span>Floating it into the border is Google's way, which we like, with rounder corners and a real outline.</span></div></div>
-      </div>
-
-      <div class="tile w4 rv">
-        <div class="stage tall oq-root oq-night oq-family-money"><div class="phone oq-root oq-night oq-family-money oq-top" style="width:min(600px,100%)"><div class="beacon" id="bc"><div class="bc-compact"><span class="live"></span><svg class="ico" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>TAP 1352<span class="mono" data-left>boards 42 min</span></div>
+<h3>The highlight is liquid</h3><p>Tap a tab and the highlight stretches on its way there. Or hold the bar and slide it with your thumb.</p><ul class="because"><li><b>Research</b><span>Tabs keep their words, because icons alone get misread. <a href="https://www.nngroup.com/articles/icon-usability/">NN/g</a></span></li><li><b>Taste</b><span>The stretch.</span></li></ul></article>
+<article class="part"><div class="stage tall oq-root oq-night oq-family-money"><div style="width:min(300px,86%);display:grid;gap:14px"><label class="mo" style="max-width:none"><input placeholder=" "><span class="fl">Where to?</span></label><label class="mo" style="max-width:none"><input placeholder=" " value="Lisbon, Portugal"><span class="fl">From</span></label></div><span class="hint">click into the empty one</span></div>
+<h3>The label never leaves</h3><p>It starts inside the field, then moves up to the border as you type, so you can always see what the box was for.</p><ul class="because"><li><b>Research</b><span>A label that disappears makes people rely on memory. <a href="https://www.nngroup.com/articles/form-design-placeholders/">NN/g</a></span></li><li><b>Taste</b><span>Moving it into the border, as Google does.</span></li></ul></article>
+<article class="part"><div class="stage tall oq-root oq-night oq-family-money"><span class="mark bigmark">co</span><span class="hint">tap it</span></div>
+<h3>A logo that writes itself</h3><p>When the page loads, and each time you press it.</p><ul class="because"><li><b>Taste</b><span>It makes me smile. No study needed.</span></li></ul></article>
+<article class="part wide"><div class="stage tall oq-root oq-night oq-family-money"><div class="phone oq-root oq-night oq-family-money oq-top" style="width:min(600px,100%)"><div class="beacon" id="bc"><div class="bc-compact"><span class="live"></span><svg class="ico" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>TAP 1352<span class="mono" data-left>boards 42 min</span></div>
           <div class="bc-open"><button class="x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4><svg class="ico" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>JFK → LIS · TAP 1352</h4><div class="sub2">Gate B12 · Seat 14C</div><div class="big" data-big>42 min</div><div class="bar2"><i style="width:30%"></i></div><div class="bacts"><button class="bbtn pri">Boarding pass</button><button class="bbtn">Directions to gate</button></div></div></div>
           <div class="bc-ghost" aria-hidden="true"><div class="gcard"><i class="h"></i><i class="m"></i><i class="s"></i><i class="m" style="margin-top:auto"></i></div><div class="gcard"><i class="h" style="width:60%"></i><i class="s"></i><i class="m"></i></div></div>
           <span class="hint">tap the pill</span></div></div>
-        <h3>What's live, lives up top.</h3><p>The Beacon is one black pill for the one thing happening now: a flight, a build, an agent at work. Tap it and it grows into a card; tap away and it folds back.</p>
-        <div class="why"><div><span class="tag r">research</span><span>Show the status of what's going on, always, in the same place. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Nielsen's first heuristic</a></span></div><div><span class="tag t">taste</span><span>The morph, and the rule that nothing in it bounces.</span></div></div>
-      </div>
-      <div class="tile rv">
-        <div class="stage tall oq-root oq-night oq-family-money"><span class="mark bigmark">co</span><span class="hint">tap it</span></div>
-        <h3>A logo that writes itself.</h3><p>On load, and every time you press it.</p>
-        <div class="why"><div><span class="tag t">taste</span><span>Pure joy. No study needed.</span></div></div>
-      </div>
-
-      <div class="tile w3 rv">
-        <div class="stage oq-root oq-night oq-family-money"><div class="targets"><span><button style="height:34px">Tech</button>34 px</span><span><button style="height:40px">Travel</button>40 px</span><span><button style="height:48px">Kids</button>48 px</span></div><span class="hint">press each size</span></div>
-        <h3>Big enough for a thumb.</h3><p>Buttons and tabs are at least 44 px on a phone; kids get 48. Dense desktop tools may go down to 34.</p>
-        <div class="why"><div><span class="tag r">research</span><span>The smaller and further a target, the slower and more error-prone it is to hit. <a href="https://doi.org/10.1037/h0055392">Fitts 1954</a>; <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html">WCAG 2.5.5</a></span></div></div>
-      </div>
-      <div class="tile w3 rv">
-        <div class="stage oq-root oq-night oq-family-money"><div class="tiers"><button class="card" data-tier="settle"><b>A panel</b><span>Settle: rises 12 px, 280 ms</span></button><button class="card" data-tier="gentle"><b>A menu or toast</b><span>Gentle: 220 ms, no bounce</span></button></div><div class="toast cover" hidden><span></span></div><span class="hint">tap either card to feel the tier</span></div>
-        <h3>The more often it happens, the less it moves.</h3><p>Panels settle, menus ease in, and anything you do many times a minute doesn't move at all.</p>
-        <div class="why"><div><span class="tag r">research</span><span>Large or constant motion makes some people dizzy; with "reduce motion" on, everything becomes a short fade. <a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">WCAG 2.3.3</a></span></div><div><span class="tag t">taste</span><span>The three tiers and their timings.</span></div></div>
-      </div>
-      <div class="tile w6 rv">
-        <div class="stage orbit oq-root oq-night oq-family-money" id="orbit" data-nopress tabindex="0" role="button" aria-label="Draw the O again: two arms of equal length draw a rosette that closes into the o of omxqua">
+<h3>What’s live is at the top</h3><p>A flight, a build, an agent at work: one black pill shows the thing that’s happening now. Tap it for more.</p><ul class="because"><li><b>Research</b><span>People should always be able to see what’s going on. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Nielsen</a></span></li><li><b>Taste</b><span>The pill, and the way it opens.</span></li></ul></article>
+<article class="part"><div class="stage oq-root oq-night oq-family-money"><div class="targets"><span><button style="height:34px">Tech</button>34 px</span><span><button style="height:40px">Travel</button>40 px</span><span><button style="height:48px">Kids</button>48 px</span></div><span class="hint">press each size</span></div>
+<h3>Big enough for a thumb</h3><p>At least 44 pixels on a phone, and 48 in apps for children. Dense desktop tools can go down to 34.</p><ul class="because"><li><b>Research</b><span>Small targets are slower to hit and easier to miss. <a href="https://doi.org/10.1037/h0055392">Fitts 1954</a>, <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html">WCAG 2.5.5</a></span></li></ul></article>
+<article class="part"><div class="stage oq-root oq-night oq-family-money"><div class="tiers"><button class="card" data-tier="settle"><b>A panel</b><span>Settle: rises 12 px, 280 ms</span></button><button class="card" data-tier="gentle"><b>A menu or toast</b><span>Gentle: 220 ms, no bounce</span></button></div><div class="toast cover" hidden><span></span></div><span class="hint">tap either card to feel the tier</span></div>
+<h3>Often means still</h3><p>A panel can rise into place. A menu only fades in. Something you do many times a minute shouldn’t move at all.</p><ul class="because"><li><b>Research</b><span>Large or constant motion makes some people dizzy. If you ask your device for less motion, you get a short fade. <a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">WCAG 2.3.3</a></span></li><li><b>Taste</b><span>The exact timings.</span></li></ul></article>
+<article class="part wide"><div class="stage orbit oq-root oq-night oq-family-money" id="orbit" data-nopress tabindex="0" role="button" aria-label="Draw the O again: two arms of equal length draw a rosette that closes into the o of omxqua">
           <canvas></canvas>
           <div class="ocap">If π were <em>22/7</em>, we'd meet again.</div>
           <div class="owm" aria-hidden="true"><span class="slot"></span><span class="ch" style="--i:0">m</span><span class="ch" style="--i:1">x</span><span class="ch" style="--i:2">q</span><span class="ch" style="--i:3">u</span><span class="ch" style="--i:4">a</span></div>
           <div class="oread">22 : 7 · 15 loops · turn <b data-turn>0 / 7</b></div>
           <span class="hint">tap to draw it again</span>
         </div>
-        <h3>Even the O comes home.</h3><p>Two arms of the same length turn around one pin, one 22 times for every 7 of the other. Because they match, the pen keeps passing back through the centre, and because 22/7 is a π that ends, the line closes: fifteen loops, one O.</p>
-        <div class="why"><div><span class="tag t">taste</span><span>Real π never closes; the O has to. So we cheat by 0.04 %, and it lands where it began.</span></div><div><span class="tag c">credit</span><span>Inspired by a two-arm π animation from Odd Theorems.</span></div></div>
-      </div>
-    </div>
-    <p class="cap rv" style="margin-top:28px"><a href="craft.html" style="color:var(--ink)">Every component, in detail ›</a> &nbsp;·&nbsp; <a href="research.html" style="color:var(--ink)">Every rule, its source, and which parts are only taste ›</a></p>
-  </section>
+<h3>Even the O comes home</h3><p>Two arms turn around one pin, one of them 22 times for every 7 of the other. The line closes after fifteen loops and becomes the O in omxqua.</p><ul class="because"><li><b>Taste</b><span>Real π would never close. 22/7 is close enough to cheat with. Inspired by an animation from Odd Theorems.</span></li></ul></article>
+</div></div></section>
 
-  <!-- themes -->
-  <section id="themes">
-    <div class="eyebrow rv">Themes</div>
-    <h2 class="rv">One base.<br><span class="two">Any personality.</span></h2>
-    <p class="sub rv">A theme is the topping, picked to suit the app: <b>colour, type, corners, size and texture.</b> Underneath, every theme is the same language.</p>
-    <div class="themes">
-      <div class="th rv"><div class="dev"><div class="scr"><iframe data-fit src="showcase.html?bare=1&size=phone&screen=home&theme=graphite&mode=night" title="Contoso in the Tech theme" loading="lazy"></iframe></div></div><b>Tech</b><span>Graphite · night · 34 px</span></div>
-      <div class="th rv"><div class="dev"><div class="scr"><iframe data-fit src="showcase.html?bare=1&size=phone&screen=home&theme=azulejo&mode=light" title="Contoso in the Travel theme" loading="lazy"></iframe></div></div><b>Travel</b><span>Azulejo · light, Fraunces · 40 px</span></div>
-      <div class="th rv"><div class="dev"><div class="scr"><iframe data-fit src="showcase.html?bare=1&size=phone&screen=home&theme=ledger&mode=night" title="Contoso in the Money theme" loading="lazy"></iframe></div></div><b>Money</b><span>Ledger · night, tabular · 40 px</span></div>
-      <div class="th rv"><div class="dev"><div class="scr"><iframe data-fit src="showcase.html?bare=1&size=phone&screen=home&theme=playground&mode=light" title="Contoso in the Kids theme" loading="lazy"></iframe></div></div><b>Kids</b><span>Playground · light, roomy · 48 px</span></div>
-    </div>
-    <div class="split">
-      <div class="col rv"><span class="from"><i style="background:#ffad66"></i>A theme changes</span><p>Colours and the one accent, the type face, how round the corners are, how big things are to tap, how tight the spacing is, and the texture of the surfaces.</p></div>
-      <div class="col rv"><span class="from"><i style="background:#f5f5f7"></i>A theme never changes</span><p>How each part is built, how it presses and moves, the motion budget, and the reading rules: 4.5 to 1 for text, 3 to 1 for icons, never colour alone.</p></div>
-    </div>
-    <p class="next rv">Used across developer tools (omxplorer, omxcore, omxcode) and consumer apps alike — a new product gets a new theme; the language stays the same.</p>
-  </section>
+<section class="tint" id="themes"><div class="wrap"><div class="essay"><div><p class="label">Themes</p><h2>One app, <em>four personalities.</em></h2></div>
+<div class="prose"><p>A tool for engineers and a game for children shouldn’t look the same. So a theme can change the colours, the typeface, the corners, the spacing and the size of the buttons.</p><p>It can’t change how a part is built, how it moves, or how readable the text must be.</p></div></div>
+<ul class="four">
+<li><div class="mini"><iframe data-fit src="showcase.html?bare=1&amp;size=phone&amp;screen=home&amp;theme=graphite&amp;mode=night" title="The trip planner in the Tech theme" loading="lazy" tabindex="-1"></iframe></div><h3>Tech</h3><p>Quiet and dense, for people who use it all day.</p></li>
+<li><div class="mini"><iframe data-fit src="showcase.html?bare=1&amp;size=phone&amp;screen=home&amp;theme=azulejo&amp;mode=light" title="The trip planner in the Travel theme" loading="lazy" tabindex="-1"></iframe></div><h3>Travel</h3><p>A serif, warm paper and one strong blue.</p></li>
+<li><div class="mini"><iframe data-fit src="showcase.html?bare=1&amp;size=phone&amp;screen=home&amp;theme=ledger&amp;mode=night" title="The trip planner in the Money theme" loading="lazy" tabindex="-1"></iframe></div><h3>Money</h3><p>Numbers that line up and don’t jump.</p></li>
+<li><div class="mini"><iframe data-fit src="showcase.html?bare=1&amp;size=phone&amp;screen=home&amp;theme=playground&amp;mode=light" title="The trip planner in the Children theme" loading="lazy" tabindex="-1"></iframe></div><h3>Children</h3><p>Round, roomy, and easy to hit.</p></li>
+</ul></div></section>
 
-  <!-- see it -->
-  <section id="see">
-    <div class="eyebrow rv">See it</div>
-    <h2 class="rv">Every part.<br><span class="two">Web and phone, side&nbsp;by&nbsp;side.</span></h2>
-    <div class="doors">
-      <a class="door rv" href="showcase.html"><span class="dk">01 · Live app</span><b>The showcase</b><span>Contoso, screen by screen, web and phone together. Starts in Playground · Night; switch themes up top.</span><em>Open it</em></a>
-      <a class="door rv" href="showcase.html?opt=t"><span class="dk">02 · Matrix</span><b>Every component</b><span>A table: the part, how it looks on the web, how it looks on a phone.</span><em>See the table</em></a>
-      <a class="door rv" href="craft.html"><span class="dk">03 · 17 parts</span><b>The details</b><span>All seventeen parts, live, with the numbers behind each one and why. Try slow motion.</span><em>See the details</em></a>
-      <a class="door rv" href="research.html"><span class="dk">04 · Citations</span><b>The research</b><span>Each rule, the study or guideline behind it, and what's only taste.</span><em>Read it</em></a>
-    </div>
-  </section>
+<section id="see"><div class="wrap"><p class="label">On a bigger screen</p><h2 style="margin-top:14px">The same app, <em>on a desktop.</em></h2>
+<div class="switches"><div class="seg" role="group" aria-label="Screen" data-screen><button aria-pressed="true" data-v="home">Home</button><button aria-pressed="false" data-v="trip">A trip</button><button aria-pressed="false" data-v="assistant">Assistant</button><button aria-pressed="false" data-v="sky">Sky and glass</button></div>
+<div class="seg" role="group" aria-label="Theme of the desktop app" data-desk><button aria-pressed="true" data-v="azulejo light">Azulejo</button><button aria-pressed="false" data-v="ledger night">Ledger</button><button aria-pressed="false" data-v="graphite night">Graphite</button><button aria-pressed="false" data-v="playground night">Playground</button></div></div>
+<div class="desk" id="clip"><iframe id="webapp" src="showcase.html?bare=1&amp;size=desk&amp;screen=home&amp;theme=azulejo&amp;mode=light" title="The same trip planner on a desktop" loading="lazy"></iframe></div>
+<p class="cap">The trip planner is made up. <a href="showcase.html">Open it full size</a></p></div></section>
 
-  <section id="get" class="end">
-    <div class="eyebrow rv">Get it</div>
-    <h2 class="rv">It's just taste.<br><span class="two">Take it.</span></h2>
-    <p class="sub rv">Four small files and open fonts. No framework, no build step. MIT licensed. <b>One line gives Claude Code the skill</b>; any other agent can copy <code style="font:0.9em var(--mono)">skills/omxqua</code>.</p>
-    <div class="rv"><div class="install"><span>/plugin install omxqua --marketplace abhisheksreesaila/omxqua</span><button data-copy="/plugin install omxqua --marketplace abhisheksreesaila/omxqua">Copy</button></div></div>
-    <div class="ctas rv" style="justify-content:center"><a class="cta" href="https://github.com/abhisheksreesaila/omxqua">Get it on GitHub</a><a class="more" href="https://github.com/abhisheksreesaila/omxqua/releases/latest">What's new in the latest release</a></div>
-  </section>
+<section class="tint" id="get"><div class="wrap essay"><div><p class="label">Use it</p><h2>It’s taste. <em>Take what you like.</em></h2></div>
+<div class="prose"><p>omxqua is plain CSS and JavaScript with open fonts. There’s no framework and nothing to build. It’s free under the MIT licence, and omxplorer and the apps I make with omxcode use it.</p>
+<p>This gives Claude Code the rules, so it can design with them:</p>
+<pre>/plugin install omxqua --marketplace abhisheksreesaila/omxqua</pre>
+<div class="links" style="margin-top:14px"><button type="button" class="solid" data-copy="/plugin install omxqua --marketplace abhisheksreesaila/omxqua">Copy the command</button><a href="https://github.com/abhisheksreesaila/omxqua/releases/latest">The latest release</a></div>
+<div class="index small"><a href="craft.html"><h3>The details</h3><p>Seventeen parts, with the numbers and the reasons. You can slow them down.</p><span class="arrow">→</span></a>
+<a href="research.html"><h3>The research</h3><p>Every rule, and the study behind it if there is one.</p><span class="arrow">→</span></a>
+<a href="showcase.html?opt=t"><h3>Every component</h3><p>How each part looks on the web and on a phone.</p><span class="arrow">→</span></a></div></div></div></section>
 </main>
-<footer>omxqua · MIT · fonts SIL OFL · <a href="showcase.html">showcase</a> · <a href="craft.html">details</a> · <a href="research.html">research</a></footer>
-
+<footer class="wrap"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="/">omxlabs</a><a href="showcase.html">Showcase</a><a href="https://github.com/abhisheksreesaila/omxqua">GitHub</a></div><p>omxqua is open source under the MIT licence. The fonts use the SIL Open Font License. omxqua is independent and not affiliated with Apple or Google.</p></footer>
 <script>
 addEventListener("DOMContentLoaded", () => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const O = window.Omxqua, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const thumbs = () => $$(".tabbar").forEach(O.placeThumb);
+  thumbs(); document.fonts && document.fonts.ready.then(thumbs);
 
-  /* centre the active suite pill on narrow screens without scrolling the page */
-  const oxBar = $(".ox-bar-links"), oxOn = $(".ox-bar-links a.on");
-  if (oxBar && oxOn) oxBar.scrollLeft = Math.max(0, oxOn.offsetLeft - (oxBar.clientWidth - oxOn.offsetWidth) / 2);
-
-  /* thumbs: header pill and the tab bar */
-  const pillThumb = () => { const on = $("#pill a.on"), t = $("#pill i"); if (!on) { t.style.width = 0; return; } t.style.left = on.offsetLeft + "px"; t.style.width = on.offsetWidth + "px"; };
-  const thumbs = () => { $$(".tabbar").forEach(O.placeThumb); pillThumb(); };
-  thumbs(); document.fonts && document.fonts.ready.then(thumbs); addEventListener("resize", () => { thumbs(); fit(); });
-
-  /* the header pill follows the section you're reading; header CTA stays quiet whenever another primary CTA is on screen */
-  const secs = ["belief", "feel", "themes", "see"].map(id => document.getElementById(id));
-  const topCta = $("#topcta"), heroEl = $("#hero"), getEl = $("#get");
-  const spy = () => {
-    const cur = secs.filter(s => s.getBoundingClientRect().top < innerHeight * .45).pop();
-    $$("#pill a").forEach(a => a.classList.toggle("on", !!cur && a.getAttribute("href") === "#" + cur.id));
-    pillThumb();
-    if (topCta && heroEl && getEl) {
-      const heroOn = heroEl.getBoundingClientRect().bottom > 180;
-      const getOn = getEl.getBoundingClientRect().top < innerHeight * .78;
-      topCta.classList.toggle("quiet", heroOn || getOn);
-    }
-  };
-  spy();
-  addEventListener("scroll", spy, { passive: true });
-
-  /* iframes scale to their frames */
-  function fit() {
+  /* the live apps scale to their frames, and scroll without a bar of their own */
+  const fit = () => {
     const clip = $("#clip"), s = clip.clientWidth / 1280; $("#webapp").style.transform = `scale(${s})`; clip.style.height = 800 * s + "px";
-    $$("iframe[data-fit]").forEach(f => { const w = f.parentElement.clientWidth, s2 = w / 390; f.style.width = "390px"; f.style.height = f.parentElement.clientHeight / s2 + "px"; f.style.transform = `scale(${s2})`; });
-  }
-  fit();
-  /* the framed apps scroll inside, without a scrollbar of their own */
+    $$("iframe[data-fit]").forEach(f => { const w = f.parentElement.clientWidth, k = w / 390; f.style.width = "390px"; f.style.height = f.parentElement.clientHeight / k + "px"; f.style.transform = `scale(${k})`; });
+  };
+  fit(); addEventListener("resize", () => { thumbs(); fit(); });
   const noBar = f => { try { const d = f.contentDocument; if (!d || !d.head || d.getElementById("nobar")) return; const st = d.createElement("style"); st.id = "nobar"; st.textContent = "html{scrollbar-width:none}::-webkit-scrollbar{display:none}"; d.head.append(st); } catch (e) {} };
   $$("iframe").forEach(f => { f.addEventListener("load", () => noBar(f)); if (f.contentDocument && f.contentDocument.readyState === "complete") noBar(f); });
 
-  /* live switchers: hero phone theme + desktop web app screen & theme */
-  const webState = { screen: "home", screenLabel: "Home", theme: "azulejo", mode: "light", themeLabel: "Azulejo · light" };
-  const updateWeb = () => {
-    const wf = $("#webapp");
-    wf.src = `showcase.html?bare=1&size=desk&screen=${webState.screen}&theme=${webState.theme}&mode=${webState.mode}`;
-    $("#webcap").textContent = `Contoso, a made-up trip planner · ${webState.screenLabel} · ${webState.themeLabel} · the real app, not a screenshot`;
-  };
+  /* pick a theme or a screen */
+  const picked = g => $(`[${g}] [aria-pressed=true]`).dataset.v;
+  const show = (frame, size, screen, look) => { const [theme, mode] = look.split(" "); $(frame).src = `showcase.html?bare=1&size=${size}&screen=${screen}&theme=${theme}&mode=${mode}`; };
+  $$(".seg").forEach(g => g.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $$("button", g).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    if (g.hasAttribute("data-phone")) show("#herophone", "phone", "home", b.dataset.v);
+    else show("#webapp", "desk", picked("data-screen"), picked("data-desk"));
+  }));
 
   /* the live parts */
   const bc = $("#bc"); requestAnimationFrame(() => O.sizeBeacon(bc, false)); document.fonts && document.fonts.ready.then(() => O.sizeBeacon(bc, false));
@@ -385,39 +189,17 @@ addEventListener("DOMContentLoaded", () => {
   setInterval(() => { left = left > 60 ? left - 1 : 42 * 60; const m = Math.ceil(left / 60); $("[data-left]").textContent = `boards ${m} min`; $("[data-big]").textContent = `${m} min`; }, 1000);
   document.addEventListener("click", e => {
     const t = e.target;
-    const hbtn = t.closest("[data-hero-sw] button");
-    if (hbtn) {
-      $$("[data-hero-sw] button").forEach(b => { const on = b === hbtn; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
-      $("#herophone").src = `showcase.html?bare=1&size=phone&screen=home&theme=${hbtn.dataset.theme}&mode=${hbtn.dataset.mode}`;
-      $("#heroscr").style.background = hbtn.dataset.bg;
-      $("#herodev").style.setProperty("--dev-glow", hbtn.dataset.glow);
-      return;
-    }
-    const wsbtn = t.closest("[data-web-screen] button");
-    if (wsbtn) {
-      $$("[data-web-screen] button").forEach(b => { const on = b === wsbtn; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
-      webState.screen = wsbtn.dataset.screen; webState.screenLabel = wsbtn.dataset.label;
-      updateWeb(); return;
-    }
-    const wtbtn = t.closest("[data-web-theme] button");
-    if (wtbtn) {
-      $$("[data-web-theme] button").forEach(b => { const on = b === wtbtn; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
-      webState.theme = wtbtn.dataset.theme; webState.mode = wtbtn.dataset.mode; webState.themeLabel = wtbtn.dataset.label;
-      $("#frame").style.background = wtbtn.dataset.bg;
-      updateWeb(); return;
-    }
     const tb = t.closest(".tabbar button"); if (tb) { $$("button", tb.parentElement).forEach(b => b.classList.toggle("on", b === tb)); O.placeThumb(tb.parentElement); }
     const sw = t.closest(".stage .switch"); if (sw) { sw.classList.toggle("on"); sw.setAttribute("aria-pressed", sw.classList.contains("on")); }
     if (t.closest("#bc .x")) { bc.classList.remove("open"); O.sizeBeacon(bc, true); }
     else if (t.closest("#bc")) { if (!bc.classList.contains("open")) { bc.classList.add("open"); O.sizeBeacon(bc, true); } }
     else if (bc.classList.contains("open")) { bc.classList.remove("open"); O.sizeBeacon(bc, true); }
     const tier = t.closest("[data-tier]");
-    if (tier) { const stage = tier.closest(".stage");
-      if (tier.dataset.tier === "settle") O.settle(tier); else O.toast($(".toast", stage), "Saved to Lisbon, 3 days");
-    }
-    const cp = t.closest("[data-copy]"); if (cp) { navigator.clipboard && navigator.clipboard.writeText(cp.dataset.copy).catch(() => {}); cp.textContent = "Copied"; setTimeout(() => cp.textContent = "Copy", 1400); }
+    if (tier) { if (tier.dataset.tier === "settle") O.settle(tier); else O.toast($(".toast", tier.closest(".stage")), "Saved to Lisbon, 3 days"); }
+    const cp = t.closest("[data-copy]");
+    if (cp) { const was = "Copy the command", say = s => { cp.textContent = s; setTimeout(() => cp.textContent = was, 1600); };
+      (navigator.clipboard ? navigator.clipboard.writeText(cp.dataset.copy) : Promise.reject()).then(() => say("Copied"), () => say("Select the text above")); }
   });
-  $$("#pill a, a[href^='#']").forEach(a => a.addEventListener("click", e => { const id = a.getAttribute("href"); if (id.length < 2) return; e.preventDefault(); document.querySelector(id).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }));
 
   /* the closing O: z(t) = r·e^{i7t} − r·e^{i22t}; equal arms, so |z| = 2r·|sin(15t/2)| returns to the pin 15 times */
   (() => {
@@ -488,9 +270,6 @@ addEventListener("DOMContentLoaded", () => {
     else seen.observe(st);
   })();
 
-  /* sections rise once as they come in */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-  $$(".rv:not(.in)").forEach(el => io.observe(el));
 });
 </script>
 </body>

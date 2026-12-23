@@ -24,8 +24,8 @@ SITE_OWNED = {
         "deck.html",
         # on no page since the paper redesign (2026-12-22); kept so links people already have still work
         "img/android-gallery.png", "img/clip-claims.jpg", "img/clip-claims.mp4", "img/clip-drone.jpg", "img/clip-drone.mp4",
-        "img/clip-warehouse.jpg", "img/clip-warehouse.mp4", "img/clip-console.jpg", "img/clip-console.mp4", "img/console-https.jpg",
-        "img/console-jupyter.jpg", "img/console-port.jpg", "img/omx/clip-live.mp4", "img/omx/clip-map.mp4",
+        "img/clip-warehouse.jpg", "img/clip-warehouse.mp4", "img/console-https.jpg",
+        "img/console-jupyter.jpg", "img/omx/clip-live.mp4", "img/omx/clip-map.mp4",
         "img/omx/clip-pin.jpg", "img/omx/clip-pin.mp4", "img/omx/mac-heatpump.jpg", "img/clip-robots.jpg", "img/clip-robots.mp4",
         "img/omx/phone-dark.jpg", "img/omx/phone-home.jpg",
         "launch/iso/one-app.html", "launch/iso/smooth-tap.html",

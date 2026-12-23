@@ -46,4 +46,4 @@ Build `mx` from source with [pixi](https://pixi.sh): `pixi install && pixi run b
 
 ---
 
-<div align="center">Apache-2.0 · built in Mojo by <a href="https://omxlabs.tech">omxlabs</a></div>
+<div align="center">MIT licence · built in Mojo by <a href="https://omxlabs.tech">omxlabs</a></div>

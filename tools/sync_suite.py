@@ -72,6 +72,7 @@ for item in MXFRAME_SITE.iterdir():
     else:
         shutil.copy2(item, target)
 shutil.copytree(MXFRAME_BENCH, dst_core / "bench")
+shutil.copytree(MXFRAME_BENCH.parent.parent / "visualize", dst_core / "visualize")   # the footer's "Kernel visualizer"
 print(f"Synced omxcore/ ({dir_mb(dst_core):.2f} MB)")
 
 # 2. Sync omxqua (omxqua/docs public pages + omxqua/src + omxqua/fonts)
@@ -100,7 +101,7 @@ clean_dir(dst_code)
 public_top_files = [
     "index.html", "agents.html", "components.html", "how.html", "models.html",
     "omxconsole.html", "omxome.html", "omxplorer.html", "start.html", "tasks.html",
-    "why.html", "why-details.html", "site.css", "site.js", "paper.css", "paper-dark.css", "cover.js", "console.js", "tour.js", "projects.css", "projects.js", "llms.txt",
+    "why.html", "why-details.html", "site.css", "site.js", "paper.css", "paper-dark.css", "paper-skin.css", "cover.js", "console.js", "tour.js", "projects.css", "projects.js", "llms.txt",
 ]
 for fn in public_top_files:
     f = OMXCODE / fn

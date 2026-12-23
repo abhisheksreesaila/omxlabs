@@ -49,6 +49,8 @@ class DemoEvidence(unittest.TestCase):
         # omxqua src/paper.css is the master; only the font path differs
         self.assertEqual((SITE / "omxqua/src/paper.css").read_text(), (SITE / "assets/paper.css").read_text().replace("omxqua/fonts/", "../fonts/"))
         self.assertEqual((SITE / "omxqua/src/paper-dark.css").read_bytes(), (SITE / "omxcode/paper-dark.css").read_bytes())
+        for app in ["omxcore", "omxcode"]:
+            self.assertEqual((SITE / app / "paper-skin.css").read_text().replace("omxqua/fonts/", "../fonts/"), (SITE / "omxqua/src/paper-skin.css").read_text(), app)
         self.assertEqual((SITE / "omxcode/tour.js").read_bytes(), (SITE / "assets/tour.js").read_bytes())
 
     def test_every_paper_page_names_its_author(self):
@@ -56,6 +58,13 @@ class DemoEvidence(unittest.TestCase):
         self.assertGreaterEqual(len(pages), 2)
         for p in pages:
             self.assertIn('href="https://profile.omxlabs.tech/"', p.read_text(), p)
+
+    def test_every_page_people_read_is_on_paper(self):
+        """Light paper everywhere except omxome (the owner's choice: dark), the slides and the learning deck."""
+        dark = {"omxcode/omxome.html"}
+        left = [str(p.relative_to(SITE)) for p in SITE.rglob("*.html") if "oq-night" in p.read_text().split("<body", 1)[0]
+                and "deck" not in p.name and not {"learn", "launch", "build"} & set(p.relative_to(SITE).parts)]
+        self.assertEqual([p for p in left if p not in dark], [])
 
     def test_settings_tools(self):
         trace = json.loads((SITE / "omxcode/img/host/trace.json").read_text())

@@ -39,10 +39,13 @@ class Iso:
         P = self.p
         self.poly([P(x, y, z), P(x + w, y, z), P(x + w, y, z + h), P(x, y, z + h)], cls)
 
-    def label(self, x, y, z, text, sub=None, cls="lb", dy=0):
+    def label(self, x, y, z, text, sub=None, cls="lb", dy=0, end=False):
         sx, sy = self.p(x, y, z)
         sy += dy
-        self.out.append(f'<text class="{cls}" x="{sx:.1f}" y="{sy - (6 if sub else -4):.1f}">{html.escape(text)}</text>')
+        anchor = ' text-anchor="end"' if end else ''
+        if end:  # the words run left from their point, so the picture makes room for them
+            self.xs.append(sx - len(text) * 8)
+        self.out.append(f'<text class="{cls}"{anchor} x="{sx:.1f}" y="{sy - (6 if sub else -4):.1f}">{html.escape(text)}</text>')
         if sub:
             self.out.append(f'<text class="sb" x="{sx:.1f}" y="{sy + 12:.1f}">{html.escape(sub)}</text>')
 
@@ -87,13 +90,13 @@ def gpu_today():
 def gpu_ours():
     d = Iso()
     d.box(0, 0, 0, 13, 7, 0.8, "pxs", None)
-    d.label(0.4, 7, 0.0, "your GPU", cls="lb lp", dy=20)
+    d.label(0.4, 7, 0.0, "your GPU", cls="lb lp", dy=20, end=True)
     d.box(1, 1, 0.8, 11, 5, 0.25, "pxf")
-    d.label(1.3, 1.2, 1.05, "one Mojo process", cls="lb lp", dy=-6)
+    d.label(0, 3.2, 0.8, "one Mojo process", cls="lb lp", dy=-14, end=True)
     for i, (n, s) in enumerate([("data", "stays here"), ("kernels", "compute"), ("screen", "same process")]):
         d.box(1.8 + i * 3.6, 2.2, 1.05, 2.8, 3, 1.1, "px", n, s)
     d.plane_xz(8.4, -2.6, 3.6, 4.6, 2.8, "win")
-    d.label(10.7, -2.6, 6.4, "the window", cls="lb", dy=-24)
+    d.label(10.7, -2.6, 6.4, "the window", cls="lb", dy=-42)
     d.arrow((10.4, 2.6, 2.3), (10.6, -2.4, 3.7), cls="ar ok", text="only the answer", side=-1)
     d.chip(0.5, -1.5, 3.6, "Only results return to the screen", "bub good", w=270)
     return d.svg("omxplorer: the data and the kernels live on your GPU inside one Mojo process with the screen; only the answer travels to the window")
@@ -136,7 +139,7 @@ def multi_today():
         d.box(x, y, 0, 4, 3.2, 1.0, "grey", n, s)
     d.arrow((4.2, 1.4, 0.8), (6.8, 0.3, 0.8), text="export.csv", side=1, dashed=True)
     d.arrow((9, 2.4, 0.6), (9.8, 5.8, 0.6), text="re-import", side=-1, dashed=True)
-    d.arrow((7.8, 7.6, 0.6), (5.2, 8.6, 0.6), text="upload", side=1, dashed=True)
+    d.arrow((7.8, 7.6, 0.6), (5.2, 8.6, 0.6), dashed=True)
     d.arrow((2.6, 6.8, 0.6), (2.4, 3.4, 0.6), text="copy, paste", side=-1, dashed=True)
     d.chip(3.5, -3, 2.2, "😩 four apps, and copies between them", "bub", w=280)
     return d.svg("Today: a sheet in Excel, charts in Spotfire, footage in a video editor, a model in a notebook, with exports between them")
@@ -145,7 +148,7 @@ def multi_today():
 def multi_ours():
     d = Iso()
     d.box(0, 0, 0, 14, 9, 0.8, "pxs")
-    d.label(1.4, 9, 0.0, "omxplorer · one GPU", cls="lb lp", dy=44)
+    d.label(1.4, 9, 0.0, "omxplorer · one GPU", cls="lb lp", dy=20, end=True)
     for k in range(4):
         d.box(1, 1, 0.8 + k * 0.32, 3.6, 3, 0.22, "px")
     d.label(2.8, 2.5, 2.1, "telemetry", "100M rows")

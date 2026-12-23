@@ -51,7 +51,7 @@ class DemoEvidence(unittest.TestCase):
         self.assertEqual((SITE / "omxcode/tour.js").read_bytes(), (SITE / "assets/tour.js").read_bytes())
 
     def test_every_paper_page_names_its_author(self):
-        pages = [p for p in SITE.rglob("*.html") if 'paper.css"' in p.read_text()]
+        pages = [p for p in SITE.rglob("*.html") if 'paper.css"' in p.read_text()] + [SITE / "omxqua/craft.html", SITE / "omxqua/research.html"]
         self.assertGreaterEqual(len(pages), 2)
         for p in pages:
             self.assertIn('href="https://profile.omxlabs.tech/"', p.read_text(), p)

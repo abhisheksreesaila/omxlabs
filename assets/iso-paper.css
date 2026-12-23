@@ -9,9 +9,9 @@
 .iso .pxf polygon{fill:color-mix(in srgb,var(--px) 8%,transparent);stroke:color-mix(in srgb,var(--px) 55%,transparent);stroke-dasharray:4 4}
 .iso .screen{fill:#fff;stroke:var(--ring)}.iso .win{fill:#fff;stroke:var(--px);stroke-width:1.4}
 .iso .btn{fill:#c5c3b8}.iso .btn.on{fill:var(--px)}.iso .btn.off{fill:transparent;stroke:var(--ring);stroke-dasharray:3 3}
-.iso .al[text-anchor=start]{text-anchor:start}.iso .al[text-anchor=end]{text-anchor:end}
+.iso .al[text-anchor=start]{text-anchor:start}.iso text[text-anchor=end]{text-anchor:end}
 .iso text:not([text-anchor]){text-anchor:middle}.iso text{fill:var(--fg)}
-.iso .lb{font-weight:600;font-size:14px}.iso .lp{fill:var(--px);text-anchor:start}.iso .sb,.iso .al{fill:var(--fg);font:12px var(--mono)}
+.iso .lb{font-weight:600;font-size:14px}.iso .lp{fill:var(--px)}.iso .sb,.iso .al{fill:var(--fg);font:12px var(--mono)}
 .iso .ahp{fill:var(--muted)}.iso .ar{stroke:var(--muted);stroke-width:1.5}.iso .ar.ok{stroke:var(--px)}.iso .da{stroke-dasharray:5 5}
 .iso .bub rect{fill:var(--bg);stroke:var(--ring)}.iso .bub.good rect{stroke:var(--px)}.iso .bub text{font-weight:550;font-size:13.5px}
 .iso .cross :is(circle,line){fill:none;stroke:#b0353d;stroke-width:2}.iso .emo{font-size:38px}

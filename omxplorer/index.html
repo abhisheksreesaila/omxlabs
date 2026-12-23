@@ -52,7 +52,7 @@
 <section class="tint" id="claims"><div class="wrap essay"><div><p class="label">Documents</p><h2>One question, <em>three kinds of evidence.</em></h2></div>
 <div class="prose"><p>Which damaged pallets does the carrier have to pay for? The answer is spread over a camera, a spreadsheet and a folder of signed delivery papers.</p>
 <p>omxplorer reads the papers into a table and links all three. Pick a pallet, and the video jumps to the damage while the paper shows what the driver signed: “Exceptions: None.”</p>
-<figure><video src="../assets/img/clip-claims.mp4" poster="../assets/img/clip-claims.jpg" width="1440" height="900" muted controls playsinline preload="none" aria-label="A warehouse video, a shipment list and delivery papers answer one question together"></video><figcaption>Generated data again: a made-up dock, shipments and 17 clean PDFs. I don’t support scanned or handwritten papers yet.</figcaption></figure></div></div></section>
+<figure><video src="../assets/img/clip-claims.mp4" poster="../assets/img/clip-claims.jpg" width="1440" height="900" muted controls playsinline preload="none" aria-label="A warehouse video, a shipment list and delivery papers answer one question together"></video><figcaption>Generated data again: a made-up dock, shipments and 17 clean PDFs. I haven’t tried it on real scanned or handwritten delivery papers.</figcaption></figure></div></div></section>
 
 <section id="agents"><div class="wrap essay"><div><p class="label">With an agent</p><h2>Claude can use it <em>the way you do.</em></h2></div>
 <div class="prose"><p>The buttons in omxplorer are also tools an AI agent can call by name. If a button is disabled for you, the agent doesn’t get it either.</p>
@@ -67,7 +67,7 @@ Now: chart0: 0.6 ms</pre>
 
 <section class="tint" id="limits"><div class="wrap essay"><div><p class="label">The limits</p><h2>What it <em>doesn’t do yet.</em></h2></div>
 <div class="prose"><p>I build and test it on Linux with an NVIDIA card. The Mac version runs on GitHub’s test machines. There’s no phone version.</p>
-<p>I’ve only tested reading documents on Linux. Scanned pages went through a model on an NVIDIA card there. You can add a model that finds or names objects in a picture. One that traces an object’s outline, such as SAM 2.1, runs in the framework’s tests but isn’t in omxplorer yet.</p>
+<p>I’ve only tested reading documents on Linux, with clean PDFs and a public set of scanned forms. Reading a scan uses a model, and I ran it on an NVIDIA card. You can add a model that finds or names objects in a picture. One that traces an object’s outline, such as SAM 2.1, runs in the framework’s tests but isn’t in omxplorer yet.</p>
 <p>A median over 100 million rows takes about 0.7 seconds. That’s quick, but you notice it.</p>
 <p>It can’t listen to audio or follow a robot live. Those are ideas, not features.</p></div></div></section>
 

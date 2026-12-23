@@ -21,7 +21,7 @@
 /* controls: theme, mode, slow motion; they follow you down the page */
 .ctl { position: sticky; top: 70px; z-index: 50; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 40px 0 0; padding: 12px 0; background: var(--bg); }
 .seg { display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px; background: var(--t1); box-shadow: inset 0 0 0 1px var(--line); }
-.seg button { border: 0; background: none; color: var(--ink2); font: 500 14px var(--sans); padding: 8px 14px; border-radius: 999px; cursor: pointer; min-height: 36px; }
+.seg button { border: 0; background: none; color: var(--ink2); font: 500 14px var(--sans); padding: 8px 14px; border-radius: 999px; cursor: pointer; min-height: 44px; }
 .seg button.on { background: var(--ink); color: var(--bg); }
 .slow { border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--t1); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink2); font: 500 14px var(--sans); }
 .slow i { width: 9px; height: 9px; border-radius: 50%; background: var(--dim); transition: background .2s; }
@@ -33,7 +33,7 @@
 .chap > h2 { max-width: 18ch; }
 .dt { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; margin-top: 84px; }
 .dt:nth-of-type(even) .stage { order: 2; }
-.num { font: 500 12.5px var(--mono); letter-spacing: .06em; color: var(--qua); }
+.copy .num { font: 500 12.5px var(--mono); letter-spacing: .06em; color: var(--qua); }
 .dt .copy h3 { font: 425 clamp(30px, 3.2vw, 42px)/1.1 var(--serif); letter-spacing: -.03em; margin: 12px 0 0; text-wrap: balance; }
 .dt .copy h3 .two { color: var(--ink3); }
 .dt .copy p { color: var(--ink2); font-size: 18px; margin: 18px 0 0; text-wrap: pretty; }
@@ -82,10 +82,11 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top"><div class="wrap"><a class="brand" href="index.html">omxqua</a><nav class="pill" id="pill"><i></i><a href="#touch">Touch</a><a href="#move">Move</a><a href="#read">Read</a><a href="#popup">Pop up</a><a href="#live">Live</a><a href="#everyone">Everyone</a></nav><a class="cta" href="index.html#get">Use it</a></div></header>
 
-<main class="wrap">
+<main class="wrap" id="main">
   <div class="hero">
     <div class="eyebrow">The details</div>
     <h1>What makes a part feel <em>finished?</em></h1>
@@ -144,7 +145,7 @@ const CH = [
     stage: `<div class="col"><label class="mo"><input placeholder=" "><span class="fl">Where to?</span></label><label class="mo"><input placeholder=" " value="Lisbon, Portugal"><span class="fl">From</span></label><div><label class="mo err"><input placeholder=" " value="maya@example"><span class="fl">Email</span></label><div class="mf-help err">That email is missing its ending, like maya@example.com</div></div></div><span class="hint">click into the empty one</span>`,
     p: `The label sits inside the field like a hint, then <b>floats up into a gap in the border</b>, shrinking to 75%, so you never forget what the box was for. Focus thickens the border from 1 to 2 px in the accent. A mistake turns the border red and says, in a whole sentence, how to fix it. On a phone the text is 16 px, so the page never zooms when you tap in.`,
     specs: [S("75", "%", "label size, floated"), S("200", "ms", "float, slowing as it lands"), S("1→2", "px", "border on focus"), S("16", "px", "text on a phone")],
-    why: [R("Labels that vanish as you type strain memory.", "https://www.nngroup.com/articles/form-design-placeholders/", "NN/g"), T("Floating into the border is Google's; the round corners are ours.")] },
+    why: [R("Labels that vanish as you type strain memory.", "https://www.nngroup.com/articles/form-design-placeholders/", "NN/g"), T("Floating into the border is Google's; the round corners are mine.")] },
   { n: "Slider", h: `Hold it, it grows. <span class="two">So your thumb never hides it.</span>`,
     stage: `<div class="col"><input type="range" class="slider" value="62" style="--v:62%" aria-label="Budget" data-slider><div class="line" style="justify-content:space-between;font:12px var(--oq-font-mono);color:var(--oq-ink-2)"><span>€0</span><span data-sv>€1,240</span><span>€2,000</span></div></div><span class="hint">drag it</span>`,
     p: `The knob is 20 px and <b>grows 15% while you hold it</b>, so you can see it around your finger. The track fills solid to the value with a hard edge; besides the loading shimmer, it's the only gradient omxqua allows. The number beside it uses tabular figures, so it doesn't wobble as it changes.`,

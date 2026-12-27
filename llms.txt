@@ -4,8 +4,8 @@
 > This file is for AI agents. Pick the tool that fits the task, then read its own file.
 
 ## I have data to query (CSV, Parquet, Arrow, or robot recordings)
-omxcore: a SQL engine for the CPU and the GPU, as a Python package. `pip install omxcore -f https://omxlabs.tech/omxcore/wheels/`, or
-`pip install "omxcore[robot]" -f https://omxlabs.tech/omxcore/wheels/` for
+omxcore: a SQL engine for the CPU and the GPU, as a Python package. `pip install omxcore`, or
+`pip install "omxcore[robot]"` for
 LeRobot v3 datasets, Hugging Face datasets and ROS 2 .mcap bags (sensor readings; the pictures in a bag are not read).
 - Read this before writing code: https://omxlabs.tech/omxcore/llms.txt
 

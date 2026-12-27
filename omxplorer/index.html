@@ -13,7 +13,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap mast"><a class="brand" href="../">omxlabs</a><nav><a href="#robots">Robot runs</a><a href="#rows">Video</a><a href="#limits">The limits</a></nav><a class="solid" href="https://app.omxlabs.tech/">Try it</a></header>
+<header class="wrap mast"><a class="brand" href="../">omxlabs</a><nav><a href="#robots">Robot runs</a><a href="#limits">The limits</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></nav><a class="solid" href="#start">Get started</a></header>
 <main id="main">
 <div class="wrap hero"><div>
 <p class="label">omxplorer</p>
@@ -65,13 +65,25 @@ ask  {"text": "revenue by product, largest first, top 5", "submit": true}
 Now: chart0: 0.6 ms</pre>
 <p class="note"><a href="../omxcode/">How omxcode, the framework underneath, does this</a> · <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/agent.md">Connect your own agent</a></p></div></div></section>
 
-<section class="tint" id="limits"><div class="wrap essay"><div><p class="label">The limits</p><h2>What it <em>doesn’t do yet.</em></h2></div>
+<section class="tint" id="start"><div class="wrap essay"><div><p class="label">Get started</p><h2>Open <em>your own runs.</em></h2></div>
+<div class="prose"><p>omxplorer is free and open source. The download is for Linux with GTK 4, about as new as Ubuntu 24.04 or Fedora 40. An NVIDIA card is optional: without one, queries run on the processor.</p>
+<pre>tar xzf omxplorer-linux-x86_64.tar.gz
+cd omxplorer*/ &amp;&amp; ./omxplorer</pre>
+<p>On the start screen, pick <strong>Open robot bags…</strong> and choose a folder of ROS 2 recordings. MCAP and the older sqlite3 kind both work. CSV, Parquet, video and PDF files open too.</p>
+<h3>Connect your agent</h3>
+<p>This part needs the source code and <a href="https://pixi.sh">pixi</a>. The last command prints one line for you to run, and then Claude Code can use the app.</p>
+<pre>git clone https://github.com/abhisheksreesaila/omxcode
+cd omxcode &amp;&amp; pixi install
+scripts/agent.sh omxplorer</pre>
+<div class="links"><a class="solid" href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download for Linux</a><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/wiki/Home.md">Read the guides</a><a href="../omxcore/start.html#robot">Prefer Python?</a></div></div></div></section>
+
+<section id="limits"><div class="wrap essay"><div><p class="label">The limits</p><h2>What it <em>doesn’t do yet.</em></h2></div>
 <div class="prose"><p>I build and test it on Linux with an NVIDIA card. The Mac version runs on GitHub’s test machines. There’s no phone version.</p>
 <p>I’ve only tested reading documents on Linux, with clean PDFs and a public set of scanned forms. Reading a scan uses a model, and I ran it on an NVIDIA card. You can add a model that finds or names objects in a picture. One that traces an object’s outline, such as SAM 2.1, runs in the framework’s tests but isn’t in omxplorer yet.</p>
 <p>A median over 100 million rows takes about 0.7 seconds. That’s quick, but you notice it.</p>
 <p>It can’t listen to audio or follow a robot live. Those are ideas, not features.</p></div></div></section>
 
-<section id="slides"><div class="wrap"><h2>Read more</h2><div class="index small"><a href="deck.html"><h3>The slides</h3><p>The robot investigation in eleven slides, and what comes next.</p><span class="arrow">→</span></a>
+<section class="tint" id="slides"><div class="wrap"><h2>Read more</h2><div class="index small"><a href="deck.html"><h3>The slides</h3><p>The robot investigation in eleven slides, and what comes next.</p><span class="arrow">→</span></a>
 <a href="../how.html"><h3>How it works</h3><p>Why the data stays on the graphics card, drawn step by step.</p><span class="arrow">→</span></a>
 <a href="technical-deck.html"><h3>The technical slides</h3><p>A longer version, for engineers.</p><span class="arrow">→</span></a>
 <a href="../omxcore/"><h3>omxcore</h3><p>The database engine that answers the queries.</p><span class="arrow">→</span></a></div></div></section>

@@ -20,8 +20,8 @@
 <div class="screen">
 <!-- shell:head (scripts/site_shell.py) -->
 <a class="pskip" href="#main">Skip to content</a>
-<header class="pmast"><a class="pbrand" href="https://omxlabs.tech/">omxlabs</a><nav aria-label="omxcore"><a href="index.html">omxcore</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></nav><button type="button" id="theme-btn" aria-label="Night colours" aria-pressed="false" hidden>Night</button><a class="pcta" href="index.html#try">Try it</a></header>
-<nav class="ppages" aria-label="omxcore docs"><a href="story.html">The story</a><a href="engine.html">Engine</a><a href="gpu-jit.html">GPU JIT</a><a href="robotics.html" aria-current="page">Robotics</a><a href="benchmarks.html">Benchmarks</a><a href="auto-mode.html">CPU or GPU</a><a href="internals.html">Internals</a><a href="how-it-got-fast.html">How it got fast</a></nav>
+<header class="pmast"><a class="pbrand" href="https://omxlabs.tech/">omxlabs</a><nav aria-label="omxcore"><a href="index.html">omxcore</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></nav><button type="button" id="theme-btn" aria-label="Night colours" aria-pressed="false" hidden>Night</button><a class="pcta" href="start.html">Get started</a></header>
+<nav class="ppages" aria-label="omxcore docs"><a href="start.html">Get started</a><a href="story.html">The story</a><a href="engine.html">Engine</a><a href="gpu-jit.html">GPU JIT</a><a href="robotics.html" aria-current="page">Robotics</a><a href="benchmarks.html">Benchmarks</a><a href="auto-mode.html">CPU or GPU</a><a href="internals.html">Internals</a><a href="how-it-got-fast.html">How it got fast</a></nav>
 <!-- /shell:head -->
 <main class="main" id="main">
 
@@ -210,6 +210,10 @@ omx_status  omx_result_float64(const omx_result *r, int64_t c, double *dst, int6
 omx_status  omx_result_vectors(const omx_result *r, int64_t c, float *dst, int64_t n);
 int64_t     omx_result_word_count(const omx_result *r, int64_t c);
 const char *omx_result_word(omx_result *r, int64_t c, int64_t code);
+<span class="c">/* The engine's own storage of column c, valid until the result is freed: 8-byte slots (int64, or a FLOAT's double), or a VECTOR's
+ * float32 rows. NULL for a column with no rows, on an error, and for a column the engine keeps in narrower values
+ * (OMX_E_UNSUPPORTED; common in results read from Parquet): use omx_result_int64 or omx_result_arrow for those. NULL with
+ * OMX_E_UNSUPPORTED also for a 128-bit wide column: use omx_result_wide_int128 or omx_result_arrow. */</span>
 const void *omx_result_column_data(const omx_result *r, int64_t c);
 </pre>
 <span class="anchor" id="omx_result_arrow"></span><span class="anchor" id="omx_result_arrow_stream"></span><span class="anchor" id="omx_result_from_arrow_stream"></span>
@@ -323,7 +327,7 @@ int32_t omx_nvdec_available(void);       <span class="c">/* 1 when NVDEC video d
 void       omx_vec_free(omx_vec *h);
 </pre>
 <span class="anchor" id="omx_vec_add_rows"></span>
-<div class="hprose"><p>Append n rows: `vectors` is n * dim float32, row-major; `groups` is n int64 group ids (0 .. 2^31 - 1), or NULL when the index has no groups. Every row has a group id or none does. Both arrays are copied. Group ids need not be dense: an id with no rows is simply never an answer. If the index records a normalised embedder (omx_vec_set_embedder), a row whose squared length is off 1 by more than 2e-3 is refused (<code>OMX_E_ARG</code>) and nothing is added. Without a normalised embedder the values are not checked: a row holding a NaN or an infinity is accepted, its scores are NaN and it is never an answer (nor is a group whose mean it makes NaN). Adding rows unbuilds the index: call omx_vec_build again before searching.</p></div>
+<div class="hprose"><p>Append n rows: `vectors` is n * dim float32, row-major; `groups` is n int64 group ids (0 .. 2^31 - 1), or NULL when the index has no groups. Every row has a group id or none does. Both arrays are copied. Group ids need not be dense: an id with no rows is simply never an answer. If the index records a normalised embedder (omx_vec_set_embedder), a row whose squared length is off 1 by more than 2e-3 is refused (<code>OMX_E_ARG</code>) and nothing is added. Without a normalised embedder the values are not checked: a row holding a NaN or an infinity is accepted. A score of NaN or -infinity is never an answer, +infinity ranks first (as in SQL); the other rows of its group still answer, but the group has no mean and never answers by <code>OMX_VEC_GROUP_MEAN</code>. Adding rows unbuilds the index: call omx_vec_build again before searching.</p></div>
 <pre class="decl" data-header>omx_status omx_vec_add_rows(omx_vec *h, const float *vectors, int64_t n, const int64_t *groups);
 </pre>
 <span class="anchor" id="omx_vec_add_rows_device"></span>
@@ -346,7 +350,7 @@ int32_t omx_vec_on_gpu(const omx_vec *h);   <span class="c">/* 1 when the last b
 <pre class="decl" data-header>omx_status omx_vec_group_vector(omx_vec *h, const int64_t *groups, int64_t n, float *out_q);
 </pre>
 <span class="anchor" id="omx_vec_search"></span>
-<div class="hprose"><p>The exact top k (1 .. <code>OMX_VEC_MAX_K</code>), best first; ties go to the lower id, a NaN score or a group without usable rows is never an answer.</p>
+<div class="hprose"><p>The exact top k (1 .. <code>OMX_VEC_MAX_K</code>), best first; ties go to the lower id. A score of NaN or -infinity, a group with no rows, and by <code>OMX_VEC_GROUP_MEAN</code> a group with a broken row are never answers.</p>
 <pre class="hdoc">  q, q_len     the query, q_len must equal the index's dim (cosine similarity when rows and q are unit length)
   unit         OMX_VEC_ROWS / OMX_VEC_GROUP_MAX / OMX_VEC_GROUP_MEAN (the group units need group ids)
   keep         optional filter bitmap (NULL: everything), Arrow layout: id i is kept when bit (i % 8) of byte
@@ -472,7 +476,7 @@ omx_status omx_asof_windows(const omx_result *source, const omx_result *anchors,
                             double tolerance_sec, int64_t direction, int64_t device, omx_result **out);
 </pre>
 <span class="anchor" id="omx_dataset_frames"></span><span class="anchor" id="omx_dataset_frames_device"></span><span class="anchor" id="omx_dataset_frame_size"></span>
-<div class="hprose"><p>Frames for n (episode, seconds) rows (1 &lt;= n &lt;= 1,048,576) from `camera`: seconds from the episode's start, clamped into the episode as omxcore.robot.frames does ([0, to - from - 1 ms]); each row's file and time come from the episodes table. uint8 planar RGB (n, 3, height, width) in your order, copied into `dst` of dst_bytes &gt;= n * 3 * height * width (height and width: omx_dataset_frame_size, or info.json's video.height / video.width; every file of one call must have one size, else <code>OMX_E_FORMAT</code>). Decoded per file by the dataset's decoder (omx_dataset_set_decoder; "auto": NVDEC on the GPU, else a CPU decoder plugin), the decoders kept with the dataset (at most 16). Checked before any file is opened or anything allocated: the camera, every episode, NaN times (<code>OMX_E_ARG</code>), each file's folder inside the dataset's folder with links resolved (<code>OMX_E_FORMAT</code>; the file itself may be a link), the files readable (<code>OMX_E_IO</code>), a decoder that can run (<code>OMX_E_NO_GPU</code>: neither NVDEC nor a CPU decoder plugin), dst_bytes, and the device memory the call holds at its peak (the output, plus the largest file's batch when the rows span several files; sized from info.json, or the first file when it states no size) against 90% of the GPU's free memory, as omx_video_frames does (<code>OMX_E_BUDGET</code>: ask for fewer frames a call). An episode or camera the dataset does not have is <code>OMX_E_ARG</code>; an episode row that names no video file for the camera <code>OMX_E_FORMAT</code>.</p></div>
+<div class="hprose"><p>Frames for n (episode, seconds) rows (1 &lt;= n &lt;= 1,048,576) from `camera`: seconds from the episode's start, clamped into the episode as omxcore.robot.frames does ([0, to - from - 1 ms]); each row's file and time come from the episodes table. uint8 planar RGB (n, 3, height, width) in your order, copied into `dst` of dst_bytes &gt;= n * 3 * height * width (height and width: omx_dataset_frame_size, or info.json's video.height / video.width; every file of one call must have one size, else <code>OMX_E_FORMAT</code>). Decoded per file by the dataset's decoder (omx_dataset_set_decoder; "auto": NVDEC on the GPU, else a CPU decoder plugin), the decoders kept with the dataset (at most 16). Checked before any file is opened or anything allocated: the camera, every episode, NaN times (<code>OMX_E_ARG</code>), each file's folder inside the dataset's folder with links resolved (<code>OMX_E_FORMAT</code>; the file itself may be a link), the files readable (<code>OMX_E_IO</code>), a decoder that can run (<code>OMX_E_NO_GPU</code>: neither NVDEC nor a CPU decoder plugin), dst_bytes, and the device memory the call holds at its peak (the output, plus the largest file's batch when the rows span several files; sized from info.json, or the first file when it states no size) against 90% of the GPU's free memory, as omx_video_frames does (<code>OMX_E_BUDGET</code>: ask for fewer frames a call; a Mac and a process without a GPU decode straight into `dst` and need none). After an error `dst` holds anything. An episode or camera the dataset does not have is <code>OMX_E_ARG</code>; an episode row that names no video file for the camera <code>OMX_E_FORMAT</code>.</p></div>
 <pre class="decl" data-header>omx_status omx_dataset_frames(omx_dataset *d, const char *camera, const int64_t *episodes, const double *times, int64_t n,
                               uint8_t *dst, int64_t dst_bytes);
 <span class="c">/* As omx_dataset_frames, the frames left in device memory: an omx_frames handle (the rules of omx_video_frames_device). */</span>
@@ -814,7 +818,7 @@ omx_status omx_plugin_call_end(void *token);
 typedef struct omx_batch  omx_batch;
 </pre>
 
-<pre class="decl" data-header>#define OMX_LOADER_DEVICE_AUTO 0   <span class="c">/* 0 so memset(&amp;opts, 0, sizeof(opts)) selects GPU when usable, else CPU */</span>
+<pre class="decl" data-header>#define OMX_LOADER_DEVICE_AUTO 0   <span class="c">/* 0 so memset(&amp;opts, 0, sizeof(opts)) selects the GPU when usable (the CPU on a Mac: faster there), else the CPU */</span>
 #define OMX_LOADER_DEVICE_CPU  1
 #define OMX_LOADER_DEVICE_GPU  2
 </pre>
@@ -912,7 +916,7 @@ omx_status  omx_batch_tensor_copy_to_host(const omx_batch *b, int64_t i, void *d
 </main>
 
 <!-- shell:foot (scripts/site_shell.py) -->
-<footer class="pfoot"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="index.html">omxcore</a><a href="story.html">The story</a><a href="visualize/omxcore_pipeline.html">Kernel visualizer</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/reference.md">API</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/omxcore-mojo-api.md">Mojo API</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></div><p>omxcore is open source under the MIT licence. Mojo is a trademark of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
+<footer class="pfoot"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="index.html">omxcore</a><a href="story.html">The story</a><a href="visualize/omxcore_pipeline.html">Kernel visualizer</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/reference.md">Python API</a><a href="llms.txt">For agents</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/omxcore-mojo-api.md">Mojo API</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></div><p>omxcore is open source under the MIT licence. Mojo is a trademark of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
 <!-- /shell:foot --></div>
 </body>
 </html>

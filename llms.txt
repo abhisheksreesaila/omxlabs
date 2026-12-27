@@ -1,0 +1,19 @@
+# omxlabs
+
+> Open-source tools for robot data and for apps that people and AI agents share, by Abhishek Sreesaila. MIT licence.
+> This file is for AI agents. Pick the tool that fits the task, then read its own file.
+
+## I have data to query (CSV, Parquet, Arrow, or robot recordings)
+omxcore: a SQL engine for the CPU and the GPU, as a Python package. `pip install omxcore`, or `pip install "omxcore[robot]"` for
+LeRobot v3 datasets, Hugging Face datasets and ROS 2 .mcap bags (sensor readings; the pictures in a bag are not read).
+- Read this before writing code: https://omxlabs.tech/omxcore/llms.txt
+
+## I want to build an app that people and agents can both use
+omxcode: a framework for native apps in Mojo. One file gives a Linux app and a web app, and every button is also a tool.
+- https://omxlabs.tech/omxcode/llms.txt
+- Give a running app to an agent over MCP: https://github.com/abhisheksreesaila/omxcode/blob/main/docs/agent.md
+
+## I want to look at robot runs in an app
+omxplorer: video, sensors and tables on one clock, for Linux. It opens folders of ROS 2 bags.
+- Download: https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app
+- Guides: https://github.com/abhisheksreesaila/omxcode/blob/main/docs/wiki/Home.md

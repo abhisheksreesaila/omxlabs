@@ -13,7 +13,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap mast"><a class="brand" href="./">omxlabs</a><nav><a href="#query">The investigation</a><a href="#work">The work</a><a href="#me">About me</a></nav><a class="solid" href="https://app.omxlabs.tech/">Try it</a></header>
+<header class="wrap mast"><a class="brand" href="./">omxlabs</a><nav><a href="#work">The work</a><a href="#me">About me</a><a href="https://github.com/abhisheksreesaila">GitHub</a></nav><a class="solid" href="#yours">Get started</a></header>
 <main id="main">
 <div class="wrap hero"><div>
 <p class="label">omxplorer, a robotics workbench</p>
@@ -50,22 +50,49 @@ FROM (SELECT fleet.episode, fleet.outcome AS outcome,
 GROUP BY CASE WHEN h &gt; 0.6 THEN 'above 60 cm'
               ELSE '60 cm or below' END</pre></details></div></div></section>
 
-<section><div class="wrap"><h2>One window, <em>from the video to the fleet.</em></h2>
+<section id="yours"><div class="wrap essay"><div><p class="label">Your turn</p><h2>Use it on <em>your own robot data.</em></h2></div>
+<div class="prose"><p>Your recordings stay where they are, and nothing you open is changed. There are three ways in.</p>
+<h3>In Python</h3>
+<pre>pip install "omxcore[robot]"</pre>
+<pre>import omxcore.robot as robot
+
+ds = robot.open("lerobot/svla_so100_pickplace")
+print(ds)
+longest = ds.sql("""SELECT episode_index, length
+                    FROM episodes
+                    ORDER BY length DESC LIMIT 3""")
+print(longest.to_pylist())
+ds.export("picked", episodes=longest)</pre>
+<pre class="soft">&lt;Dataset lerobot/svla_so100_pickplace: so100, 30 fps, 50 episodes, 19631 frames, cameras observation.images.top, observation.images.wrist&gt;
+[{'episode_index': 31, 'length': 575}, {'episode_index': 41, 'length': 475}, {'episode_index': 40, 'length': 473}]</pre>
+<p>Give it a LeRobot v3 folder or a ROS 2 <code>.mcap</code> bag instead of that name. The last line writes a new LeRobot dataset. From a bag you get the sensor readings, not the pictures yet. <a href="omxcore/start.html#robot">More, with video frames and search</a></p>
+<h3>In the app</h3>
+<p>omxplorer opens a folder of ROS 2 bags, MCAP or the older sqlite3 kind, with a row for each run and the video beside its sensors. <a href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download it for Linux</a>, or <a href="https://app.omxlabs.tech/">look around in your browser</a> first.</p>
+<h3>With your agent</h3>
+<p>Give this to Claude Code, Codex or Cursor, and change the question to yours:</p>
+<pre class="soft">Read https://omxlabs.tech/llms.txt and install omxcore here.
+Open the robot dataset in ./data and tell me which five episodes are longest.
+Export them to ./longest.</pre>
+<h3>What it needs</h3>
+<p>Opening, querying and exporting work on Linux and on a Mac with an M-series chip, without a graphics card. Decoding video and searching by example need Linux and an NVIDIA card, RTX 30 series or newer. The app runs on Linux.</p>
+<div class="links"><a class="solid" href="omxcore/start.html">Get started</a><a href="https://github.com/abhisheksreesaila/omxcore">omxcore on GitHub</a><a href="https://github.com/abhisheksreesaila/omxcode">omxplorer on GitHub</a></div></div></div></section>
+
+<section class="tint"><div class="wrap"><h2>One window, <em>from the video to the fleet.</em></h2>
 <ol class="three"><li><h3>Everything on one timeline</h3><p>Video, sensor readings and tables sit side by side. Stop on a frame and you can read every sensor at that instant.</p></li>
 <li><h3>The data stays on the GPU</h3><p>Rows are loaded onto the graphics card once. The calculations run there, and only the chart’s values come back to be drawn.</p></li>
 <li><h3>Your agent gets the same buttons</h3><p>An enabled button can also be a tool that an AI agent calls by name. If a button is disabled for you, the agent can’t use it either.</p></li></ol>
 <figure class="plate" style="margin-top:60px"><img src="assets/img/drop-timeline.jpg" width="1368" height="398" loading="lazy" alt="omxplorer showing the falling shirt beside the robot's sensor readings at the same instant"><figcaption>The same run in omxplorer, with the camera beside 16 sensor channels. Streamed from disk, a file of 100 million rows opens in 0.2 seconds on one RTX 3090. <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/wiki/Any-table.md">More about big tables</a></figcaption></figure></div></section>
 
-<section class="tint"><figure class="wrap quote"><blockquote>“This is really cool, I’d love for you to share more about the UI framework - your plans and roadmap. I bet there are a ton of people who might be interested in collaborating on that.”</blockquote>
+<section><figure class="wrap quote"><blockquote>“This is really cool, I’d love for you to share more about the UI framework - your plans and roadmap. I bet there are a ton of people who might be interested in collaborating on that.”</blockquote>
 <figcaption><b>Chris Lattner</b>, creator of LLVM and Swift, co-founder and CEO of Modular<br><a href="https://forum.modular.com/t/omxconsole-a-desktop-app-for-running-models-on-your-own-gpu-with-max-written-in-mojo/3649/5">Replying to my omxconsole post</a>. The framework he means is omxcode.</figcaption></figure></section>
 
-<section id="work"><div class="wrap"><p class="label">The work</p><h2 style="margin-top:14px">Four more questions, <em>four more things built.</em></h2>
+<section class="tint" id="work"><div class="wrap"><p class="label">The work</p><h2 style="margin-top:14px">Four more questions, <em>four more things built.</em></h2>
 <div class="index"><a href="omxcore/"><h3>omxcore</h3><p><b>What if the database chose the right chip for every question?</b> A SQL engine for the CPU and the GPU. On an M4 laptop and an RTX 3090 desktop it beat DuckDB on all 22 TPC-H questions, with 60 million rows already loaded.</p><span class="arrow">→</span></a>
 <a href="omxcode/"><h3>omxcode</h3><p><b>What if your AI agent could use the same app you do?</b> A framework for native apps, written once in Mojo.</p><span class="arrow">→</span></a>
 <a href="omxcode/omxconsole.html"><h3>omxconsole</h3><p><b>Which AI models can I run on my computer?</b> A desktop app that finds one that fits, and runs it.</p><span class="arrow">→</span></a>
 <a href="omxcode/omxome.html"><h3>omxome</h3><p><b>What should a shared screen remember about you?</b> A home assistant prototype that lives on our kitchen counter.</p><span class="arrow">→</span></a></div></div></section>
 
-<section class="tint" id="me"><div class="wrap me"><div><p class="label">About me</p><h2 style="margin-top:14px">Abhishek Sreesaila</h2></div><div class="prose"><p>I’m a principal platform architect at EY, where I’ve spent more than 15 years. I lead over 20 engineers and data scientists on a tax platform used by more than 400 enterprise clients.</p><p>omxlabs is my independent research. I started it in April 2026 to find out what an application looks like when people and AI agents share it, and I test each idea by building something that has to work.</p><div class="links" style="margin-top:26px"><a class="solid" href="https://profile.omxlabs.tech/">Read my profile</a><a href="https://github.com/abhisheksreesaila">GitHub</a><a href="https://www.linkedin.com/in/abhisheksreesaila">LinkedIn</a></div></div></div></section>
+<section id="me"><div class="wrap me"><div><p class="label">About me</p><h2 style="margin-top:14px">Abhishek Sreesaila</h2></div><div class="prose"><p>I’m a principal platform architect at EY, where I’ve spent more than 15 years. I lead over 20 engineers and data scientists on a tax platform used by more than 400 enterprise clients.</p><p>omxlabs is my independent research. I started it in April 2026 to find out what an application looks like when people and AI agents share it, and I test each idea by building something that has to work.</p><div class="links" style="margin-top:26px"><a class="solid" href="https://profile.omxlabs.tech/">Read my profile</a><a href="https://github.com/abhisheksreesaila">GitHub</a><a href="https://www.linkedin.com/in/abhisheksreesaila">LinkedIn</a></div></div></div></section>
 </main>
 <footer class="wrap"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="omxplorer/">More about omxplorer</a><a href="omxplorer/deck.html">Slides</a><a href="how.html">How it works</a><a href="omxqua/">Design language</a><a href="omxcode/gallery/">Gallery</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></div><p>Video and readings from <a href="https://arxiv.org/abs/2403.12945">DROID, Khazatsky et al. (2024)</a>, CC BY 4.0. Mojo and MAX are trademarks of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
 </body>

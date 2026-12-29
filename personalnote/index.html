@@ -1,102 +1,13 @@
 <!doctype html>
-<html lang="en" class="p-pnote" data-root=".." data-page="pnote" data-cta-label="Build from source" data-cta-href="#pnote-get">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Personal Note · A page that grows when you write past its edge</title>
-<meta name="description" content="Notes, ink, and built-in radial mind maps in one native app for Linux and Mac. Draw past the edge and a new page unfolds; undo folds it back.">
-<link rel="canonical" href="https://omxlabs.tech/personalnote/">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/omxqua/src/fonts.css">
-<link rel="stylesheet" href="../assets/v4.css">
-<script src="../assets/v4.js" defer></script>
+<title>Personal Note has moved to personalnote.app</title>
+<link rel="canonical" href="https://personalnote.app/">
+<meta http-equiv="refresh" content="0; url=https://personalnote.app/">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site"></header>
-<main id="main">
-  <div class="wrap">
-    <div class="hero">
-      <div>
-        <p class="eyebrow"><i></i>Personal Note · Apps</p>
-        <h1>A page that grows when you write past its edge.</h1>
-        <p class="lead">Notes, ink, and mind maps inside one native app for Linux and Mac. Draw past the edge and a new page unfolds; undo folds it right back. Markdown as you type, built-in radial mind maps, and your agent reads and writes notes over MCP.</p>
-        <div class="actions">
-          <a class="btn pri" href="#pnote-get">Build from source</a>
-          <a class="btn" href="#pnote-does">See how it works</a>
-        </div>
-        <div class="meta-line"><span>Linux &amp; macOS native</span><span>·</span><span>Imports Obsidian &amp; JSON Canvas</span><span>·</span><span>MIT</span></div>
-      </div>
-      <figure class="stage">
-        <img class="wide" id="pnote-img" src="../assets/v4-media/pnote.jpg" alt="Personal Note native app showing a breathing paper canvas expanding from Page 1 into Page 2 as a red line crosses the edge">
-        <video id="pnote-vid" src="../assets/v4-media/cover-pnote.mp4" poster="../assets/v4-media/pnote.jpg" muted loop playsinline controls style="display:none"></video>
-        <div class="bar">
-          <span><b>Fig. 1</b>Breathing paper: start on a calm sheet; Page 2 unfolds only when your thought crosses the edge.</span>
-          <div class="controls"><button type="button" class="mini" data-swap-img="pnote-img" data-swap-vid="pnote-vid" data-label="Play 18 s demo" data-alt="Show canvas">Play 18 s demo</button></div>
-        </div>
-      </figure>
-    </div>
-
-    <div class="sec">
-      <header><span class="num">01</span><h2>Why we built it</h2><p>Room to breathe without infinite-canvas sprawl or browser bloat.</p></header>
-      <div>
-        <div class="story">
-          <p>Infinite whiteboards lose your sense of place; plain text editors leave nowhere to sketch. <strong>Personal Note</strong> starts on a single calm sheet of paper. When you write or draw past the edge, the sheet expands with you — and when you clear or undo, it folds quietly back to one page.</p>
-          <p>Markdown formatting stays quiet until you need it. Real radial mind maps ship built right into the box — not bolted on as extensions — alongside Mac Shortcuts, Siri, Spotlight, and 13 MCP tools for your coding agent.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="sec" id="pnote-does">
-      <header><span class="num">02</span><h2>See it work</h2><p>Native Linux build — ink, expanding paper, and built-in mind maps.</p></header>
-      <div>
-        <div class="shots-2">
-          <figure><video src="../assets/v4-media/pnote-canvas.mp4" autoplay muted loop playsinline></video><figcaption><b>Fig. 2</b>Drawing past the edge unfolds Page 2 automatically.</figcaption></figure>
-          <figure><video src="../assets/v4-media/pnote-map.mp4" autoplay muted loop playsinline></video><figcaption><b>Fig. 3</b>Built-in radial mind maps expand inside the note.</figcaption></figure>
-        </div>
-        <div class="tscroll" style="margin-top:18px"><table class="stack">
-          <thead><tr><th>Area</th><th>Today</th></tr></thead>
-          <tbody>
-            <tr><td><b>Writing</b></td><td>Markdown pages, focus mode, dictation</td></tr>
-            <tr><td><b>Drawing</b></td><td>Ink on breathing paper that expands and folds back</td></tr>
-            <tr><td><b>Mind maps</b></td><td>Built-in radial mind maps, shipped in the box</td></tr>
-            <tr><td><b>Imports</b></td><td>Obsidian vaults, JSON Canvas, web backups</td></tr>
-            <tr><td><b>On Mac</b></td><td>16 Shortcuts actions, Siri, Spotlight, OCR, Translate</td></tr>
-            <tr><td><b>Agents</b></td><td><code>pnote --mcp</code>: 13 tools for Claude Code &amp; Desktop</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-    </div>
-
-    <div class="sec">
-      <header><span class="num">03</span><h2>Architecture &amp; Native vs Web</h2><p>One SQLite schema, three-way merge, and measured native footprint.</p></header>
-      <div>
-        <div class="tscroll"><table>
-          <thead><tr><th>Measure (same notes, same machine)</th><th class="n">Native</th><th class="n">Web app</th></tr></thead>
-          <tbody>
-            <tr><td>Cold start, Linux</td><td class="n">270 ms</td><td class="n">736 ms</td></tr>
-            <tr><td>Memory, Linux</td><td class="n">202 MB</td><td class="n">814 MB</td></tr>
-            <tr><td>Key to frame in 20k-char paragraph, Mac (p95)</td><td class="n">2.6 ms</td><td class="n">13.5 ms</td></tr>
-          </tbody>
-        </table></div>
-        <p class="losses"><b>Methodology caveat:</b> The web column measures frame gaps while the native column measures per-frame work — close, not identical. Re-measure both with the same harness before quoting externally.</p>
-      </div>
-    </div>
-
-    <div class="sec last" id="pnote-get">
-      <header><span class="num">04</span><h2>Get it</h2><p>Build from source on Linux or Apple Silicon Mac.</p></header>
-      <div>
-<pre><code>git clone https://github.com/abhisheksreesaila/omxcode
-cd omxcode &amp;&amp; pixi install
-scripts/build.sh pnote linux        # or mac</code></pre>
-        <div class="slots even">
-          <div class="slot planned"><div><span class="stag"><i></i>Installer · Next</span><h4>Direct Linux &amp; Mac Downloads</h4><p>Pre-built Linux tarball and Mac App Store release.</p></div><div class="sfoot"><span>Downloads</span><span>Upcoming</span></div></div>
-          <div class="slot planned"><div><span class="stag"><i></i>2-Min Video · Next</span><h4>Obsidian Vault In, Mind Map Out</h4><p>Import a real folder of notes, sketch past Page 1, and query via <code>pnote --mcp</code>.</p></div><div class="sfoot"><span>Walkthrough</span><span>Upcoming</span></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</main>
-<footer data-v4-footer></footer>
+<p>Personal Note has its own site: <a href="https://personalnote.app/">personalnote.app</a></p>
 </body>
 </html>

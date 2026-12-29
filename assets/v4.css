@@ -6,7 +6,7 @@
   --mono:"Geist Mono",ui-monospace,SFMono-Regular,monospace;
   /* Product indicator dots */
   --plorer-dot:#3ccf6e;--core-dot:#4aa8ff;--code-dot:#ff5d6c;--qua-dot:#c084fc;--console-dot:#ff9f40;
-  --pnote-dot:#4d82b8;--play-dot:#0ea5a4;--ome-dot:#d99438;--film-dot:#e04f90;
+  --play-dot:#0ea5a4;--ome-dot:#d99438;--film-dot:#e04f90;
   /* Editorial Paper default palette */
   --bg:light-dark(#faf9f5,#121413);
   --surface:light-dark(#f1f0ea,#1b1e1c);
@@ -29,7 +29,6 @@
 .p-plorer{--accent:light-dark(#15803d,#5fd08a);--accent-soft:light-dark(#f0fdf4,#12291c)}
 .p-console{--accent:light-dark(#b45309,#f6ad55);--accent-soft:light-dark(#fffbeb,#2c1e0c)}
 .p-qua{--accent:light-dark(#6d28d9,#c4a5ff);--accent-soft:light-dark(#f5f3ff,#201738)}
-.p-pnote{--accent:light-dark(#2c5d8f,#8cb8e6);--accent-soft:light-dark(#f0f6fc,#132232)}
 .p-ome{--accent:light-dark(#975a1c,#f0b46e);--accent-soft:light-dark(#fdf6ec,#291d10)}
 .p-film{--accent:light-dark(#b0246a,#ff86bd);--accent-soft:light-dark(#fdf2f7,#2b1422)}
 

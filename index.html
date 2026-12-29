@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="assets/omxqua/src/fonts.css">
 <link rel="stylesheet" href="assets/v4.css">
 <script src="assets/v4.js" defer></script>
+<style>.hero{border-bottom:2px solid var(--rule-strong)}.personas{border-top:0;padding:34px 0}@media(min-width:641px){.questions td{vertical-align:top;padding-block:14px;line-height:1.55}.questions td:first-child{width:25%;font-family:var(--serif);font-size:18px;line-height:1.3}.questions td:first-child b{font-weight:400}.questions td:last-child{width:31%;color:var(--muted)}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,9 +28,8 @@
         <h1>GPU-native software, from the kernel to the pixels.</h1>
         <p class="lead">Modern hardware puts a supercomputer on your desk, then forces every query, sensor stream, and interface through a CPU bottleneck. We build <strong>one compiled engine</strong> and <strong>one native app framework</strong> where data stays on the GPU — and every speed claim is raced against a named rival, losses included.</p>
         <div class="actions">
-          <a class="btn pri" href="omxcore/">Explore omxcore</a>
+          <a class="btn pri" href="#questions">See what we’ve found</a>
           <a class="btn" href="https://app.omxlabs.tech" target="_blank" rel="noopener">Try omxplorer live</a>
-          <a class="btn ghost" href="#thesis">Architecture ↓</a>
         </div>
         <div class="meta-line"><span>MIT Licensed</span><span>·</span><span>Linux · Apple Silicon · Web</span><span>·</span><span>San Francisco</span></div>
       </div>
@@ -37,49 +37,10 @@
         <img class="wide" id="home-img" src="assets/v4-media/cover-home.jpg" alt="Franka robot arm over a cardboard box holding a shirt in a real DROID recording">
         <video id="home-vid" src="assets/v4-media/cover-home.mp4" poster="assets/v4-media/cover-home.jpg" muted loop playsinline controls style="display:none"></video>
         <div class="bar">
-          <span><b>Fig. 1</b>The lab in 19 s: robot failure forensics, GPU SQL, and native desktop tools.</span>
+          <span><b>Fig. 1</b>The lab in 19 s, starting from one failed robot run: forensics, GPU SQL, and native desktop tools.</span>
           <div class="controls"><button type="button" class="mini" data-swap-img="home-img" data-swap-vid="home-vid" data-label="Play 19 s film" data-alt="Show frame">Play 19 s film</button></div>
         </div>
       </figure>
-    </div>
-
-    <div class="personas" aria-label="Choose where to start">
-      <article class="persona" style="--c:#1d4ed8">
-        <div>
-          <span class="who">For Data Engineers</span>
-          <h3>omxcore</h3>
-          <p>SQL and DataFrames that compile straight to PTX and Metal kernels. Faster than DuckDB on 22 of 22 TPC-H queries — callable from Python or C with zero rewrite.</p>
-        </div>
-        <div class="p-acts">
-          <a class="chip go" href="omxcore/#core-try">Try in Python</a>
-          <a class="chip" href="omxcore/wiki/"><code>pip install omxcore</code></a>
-          <a class="more" href="omxcore/">Read why →</a>
-        </div>
-      </article>
-      <article class="persona" style="--c:#15803d">
-        <div>
-          <span class="who">For Robotics Engineers</span>
-          <h3>omxplorer</h3>
-          <p>Scrub robot video beside 16 telemetry channels on one clock, then query 63,344 DROID runs in 40 ms on the GPU. Opens ROS 2 bags and LeRobot v3 directly.</p>
-        </div>
-        <div class="p-acts">
-          <a class="chip go" href="https://github.com/abhisheksreesaila/omxcode/releases/download/linux-app/omxplorer-linux-x86_64.tar.gz">Download Linux</a>
-          <a class="chip" href="https://app.omxlabs.tech" target="_blank" rel="noopener">Browser demo</a>
-          <a class="more" href="omxplorer/">Case study →</a>
-        </div>
-      </article>
-      <article class="persona" style="--c:#b45309">
-        <div>
-          <span class="who">For Data Scientists &amp; AI Builders</span>
-          <h3>omxconsole</h3>
-          <p>Search Hugging Face and see whether a model fits your GPU before downloading. Serves locally behind one OpenAI endpoint and auto-ports unsupported models.</p>
-        </div>
-        <div class="p-acts">
-          <a class="chip go" href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip">Download Mac</a>
-          <a class="chip" href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz">Linux</a>
-          <a class="more" href="omxconsole/">Details →</a>
-        </div>
-      </article>
     </div>
 
     <div class="sec" id="thesis">
@@ -91,7 +52,7 @@
       <div>
         <div class="story">
           <p>Most data and AI tools are built as relay races. A database reads Parquet into RAM, ships columns across PCIe to a GPU, pulls the result back to a Python server, serializes it to JSON, and hands it to a browser to paint — while a separate MCP server guesses what buttons are on screen.</p>
-          <p>Everything at omxlabs shares one architectural condition: <em>keep the data resident on the GPU, compile the query and the drawing into the same native process, and expose every visible control as an agent tool automatically.</em> No server in the middle, no JSON boundary, no browser tax.</p>
+          <p>Everything at omxlabs shares one architectural condition: <em>keep the data resident on the GPU, compile the query and the drawing into the same native process, and expose every visible control as an agent tool automatically.</em> No server in the middle and no JSON boundary; the native apps skip the browser too.</p>
         </div>
         <div class="diagram-box" style="margin-top:22px">
           <svg viewBox="0 0 820 218" role="img" aria-label="Conventional multi-hop stack compared to omxlabs zero-copy GPU-native stack">
@@ -133,7 +94,7 @@
               <rect x="476" y="0" width="328" height="62" rx="7" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="1.3"/>
               <text x="640" y="23" text-anchor="middle" fill="var(--fg)" font-weight="600">omxcode · Native GPU UI + Agent Surface</text>
               <text x="640" y="40" text-anchor="middle" fill="var(--muted)" font-size="11">GTK 4 · AppKit · Web · Android · UIKit (instanced batches)</text>
-              <text x="640" y="54" text-anchor="middle" fill="var(--ok)" font-family="Geist Mono, monospace" font-size="10.5">every enabled button = live MCP tool (60–650 tokens)</text>
+              <text x="640" y="54" text-anchor="middle" fill="var(--ok)" font-family="Geist Mono, monospace" font-size="10.5">every enabled button = a live MCP tool</text>
             </g>
           </svg>
           <div class="diagram-cap"><span><b>Fig. 2</b>Data loads onto the GPU once; only pixels and live tool state leave the engine.</span><span>Single compiled codebase (implemented in Mojo &amp; MAX)</span></div>
@@ -141,10 +102,67 @@
       </div>
     </div>
 
-    <div class="sec">
+    <div class="sec" id="questions">
       <header>
         <span class="num">02</span>
-        <h2>Stack, Apps &amp; Research</h2>
+        <h2>Three open questions</h2>
+        <p>What we’ve found so far, and where it still loses.</p>
+      </header>
+      <div>
+        <table class="stack questions">
+          <thead><tr><th>Question</th><th>Found so far</th><th>Where it loses</th></tr></thead>
+          <tbody>
+            <tr><td><a href="research/#r-data"><b>Where should data move?</b></a></td><td>Keep it on the GPU, and use the GPU only when it wins. 22 of 22 TPC-H queries faster than DuckDB at 600M rows on an RTX PRO 6000 (5.81 s vs 53.94 s).</td><td>On an H100 at 600M rows, DuckDB still wins 2 of the 22. Tables that start cold often lose to the CPU.</td></tr>
+            <tr><td><a href="research/#r-intel"><b>Can a model adapt to one person?</b></a></td><td>Keep the experts your own chats use on the GPU. 30% of experts cover 79% of picks in new chats; decoding runs at 1.6–1.7× stock llama.cpp on 2× RTX 3090.</td><td>Tested on one machine and one user. Text unlike your own can fall below stock speed.</td></tr>
+            <tr><td><a href="research/#r-inter"><b>Can people and agents share controls?</b></a></td><td>Write a button once and it is also an agent tool. A call costs about 60 to 650 tokens, against about 1,600 for a screenshot.</td><td>The full tool list (about 4,400 tokens) costs more than one screenshot.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="personas" aria-label="Choose where to start">
+      <article class="persona" style="--c:#1d4ed8">
+        <div>
+          <span class="who">For Data Engineers</span>
+          <h3>omxcore</h3>
+          <p>SQL and DataFrames that compile straight to PTX and Metal kernels. Faster than DuckDB on 22 of 22 TPC-H queries — callable from Python or C with zero rewrite.</p>
+        </div>
+        <div class="p-acts">
+          <a class="chip go" href="omxcore/#core-try">Try in Python</a>
+          <a class="chip" href="omxcore/wiki/"><code>pip install omxcore</code></a>
+          <a class="more" href="omxcore/">Read why →</a>
+        </div>
+      </article>
+      <article class="persona" style="--c:#15803d">
+        <div>
+          <span class="who">For Robotics Engineers</span>
+          <h3>omxplorer</h3>
+          <p>Scrub robot video beside 16 telemetry channels on one clock, then query 63,344 DROID runs in 40 ms on the GPU. Opens ROS 2 bags and LeRobot v3 directly.</p>
+        </div>
+        <div class="p-acts">
+          <a class="chip go" href="https://github.com/abhisheksreesaila/omxcode/releases/download/linux-app/omxplorer-linux-x86_64.tar.gz">Download Linux</a>
+          <a class="chip" href="https://app.omxlabs.tech" target="_blank" rel="noopener">Browser demo</a>
+          <a class="more" href="omxplorer/">Case study →</a>
+        </div>
+      </article>
+      <article class="persona" style="--c:#b45309">
+        <div>
+          <span class="who">For Data Scientists &amp; AI Builders</span>
+          <h3>omxconsole</h3>
+          <p>Search Hugging Face and see whether a model fits your GPU before downloading. Serves locally behind one OpenAI endpoint and auto-ports unsupported models.</p>
+        </div>
+        <div class="p-acts">
+          <a class="chip go" href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip">Download Mac</a>
+          <a class="chip" href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz">Linux</a>
+          <a class="more" href="omxconsole/">Details →</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="sec">
+      <header>
+        <span class="num">03</span>
+        <h2>Stack &amp; Apps</h2>
         <p>Every project is open, benchmarked against named rivals, and organized by layer.</p>
       </header>
       <div>
@@ -159,15 +177,10 @@
             <tr class="grp"><td colspan="3">Apps · built on the stack</td></tr>
             <tr><td><a href="omxplorer/"><span class="dot" style="--c:var(--plorer-dot)"></span><b>omxplorer</b></a></td><td>Robotics workbench: video, telemetry &amp; fleet SQL on one clock</td><td><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/linux-app/omxplorer-linux-x86_64.tar.gz">Linux</a> · <a href="https://app.omxlabs.tech" target="_blank" rel="noopener">Browser</a></td></tr>
             <tr><td><a href="omxconsole/"><span class="dot" style="--c:var(--console-dot)"></span><b>omxconsole</b></a></td><td>Local AI console: VRAM fit check, OpenAI endpoint, auto-porting</td><td><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip">Mac</a> · <a href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz">Linux</a></td></tr>
-            <tr><td><a href="personalnote/"><span class="dot" style="--c:var(--pnote-dot)"></span><b>Personal Note</b></a></td><td>Notes, ink &amp; mind maps on a page that grows past its edge</td><td><a href="personalnote/#pnote-get">Source</a></td></tr>
             <tr><td><a href="omxplay/"><span class="dot" style="--c:var(--play-dot)"></span><b>omxplay</b></a></td><td>Local browser agent with an approval airlock</td><td><a href="omxplay/">Overview</a></td></tr>
             <tr><td><a href="omxome/"><span class="dot" style="--c:var(--ome-dot)"></span><b>omxome</b></a></td><td>Shared-tablet home assistant with local 27B voice model</td><td><a href="omxome/#ome-build">Source</a></td></tr>
             <tr><td><a href="omxfilm/"><span class="dot" style="--c:var(--film-dot)"></span><b>omxfilm</b></a></td><td>Videos authored as plain text; 2.5× faster than HyperFrames</td><td><a href="omxfilm/#film-text">See script</a></td></tr>
 
-            <tr class="grp"><td colspan="3">Research · the open questions behind them</td></tr>
-            <tr><td><a href="research/#r-data"><b>01 · Data</b></a></td><td>Where should data move? (22/22 TPC-H, 23,294 fps decode)</td><td><a href="research/#r-data">Write-up</a></td></tr>
-            <tr><td><a href="research/#r-intel"><b>02 · Intelligence</b></a></td><td>Can MoE models adapt to one user? (1.6–1.7× llama.cpp)</td><td><a href="research/#r-intel">Write-up</a></td></tr>
-            <tr><td><a href="research/#r-inter"><b>03 · Interaction</b></a></td><td>Can people and agents share controls? (17 → 24 live MCP tools)</td><td><a href="research/#r-inter">Write-up</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -180,7 +193,7 @@
 
     <div class="sec">
       <header>
-        <span class="num">03</span>
+        <span class="num">04</span>
         <h2>Research log</h2>
         <p>Dated results, kept honest.</p>
       </header>
@@ -197,7 +210,7 @@
     </div>
 
     <div class="sec last">
-      <header><span class="num">04</span><h2>About</h2></header>
+      <header><span class="num">05</span><h2>About</h2></header>
       <div>
         <p class="story"><b>Abhishek Sreesaila.</b> Principal platform architect at EY since 2010, building tax infrastructure for 400+ enterprise clients. IEEE Senior Member. omxlabs is an independent systems research lab started in April 2026. <a href="https://github.com/abhisheksreesaila">GitHub</a> · <a href="research/">Research</a> · <a href="how.html">How it works</a></p>
       </div>

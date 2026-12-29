@@ -20,7 +20,6 @@
     ["Apps", [
       ["omxplorer", "Robotics workbench · video, sensors, fleet SQL", "var(--plorer-dot)", `${root}/omxplorer/`, "flagship"],
       ["omxconsole", "Local AI console · VRAM fit & serving", "var(--console-dot)", `${root}/omxconsole/`],
-      ["Personal Note", "Notes, ink & mind maps on breathing paper", "var(--pnote-dot)", `${root}/personalnote/`],
       ["omxplay", "Local browser agent with an airlock", "var(--play-dot)", `${root}/omxplay/`],
       ["omxome", "Shared-tablet home assistant", "var(--ome-dot)", `${root}/omxome/`],
       ["omxfilm", "Videos written as plain text", "var(--film-dot)", `${root}/omxfilm/`]
@@ -64,7 +63,7 @@
   if (foot) {
     foot.innerHTML = `<div class="wrap">
       <div><b>Stack</b><a href="${root}/omxcore/">omxcore</a><a href="${root}/omxcode/">omxcode</a><a href="${root}/omxqua/">omxqua</a></div>
-      <div><b>Apps</b><a href="${root}/omxplorer/">omxplorer</a><a href="${root}/omxconsole/">omxconsole</a><a href="${root}/personalnote/">Personal Note</a><a href="${root}/omxplay/">omxplay</a><a href="${root}/omxome/">omxome</a><a href="${root}/omxfilm/">omxfilm</a></div>
+      <div><b>Apps</b><a href="${root}/omxplorer/">omxplorer</a><a href="${root}/omxconsole/">omxconsole</a><a href="${root}/omxplay/">omxplay</a><a href="${root}/omxome/">omxome</a><a href="${root}/omxfilm/">omxfilm</a></div>
       <div><b>Research</b><a href="${root}/research/#r-data">Data</a><a href="${root}/research/#r-intel">Intelligence</a><a href="${root}/research/#r-inter">Interaction</a><a href="${root}/research/#research-log">Research log</a></div>
       <div><b>Docs</b><a href="${root}/omxcore/wiki/">omxcore wiki</a><a href="${root}/omxcode/wiki/">omxcode wiki</a><a href="${root}/omxplorer/wiki/">omxplorer wiki</a><a href="https://github.com/abhisheksreesaila">GitHub</a></div>
       <p class="legal">omxlabs is an independent research lab in San Francisco. Mojo and MAX are trademarks of Modular Inc. Robot footage: DROID (Khazatsky et al., 2024), CC BY 4.0.</p>

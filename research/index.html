@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-root=".." data-page="research" data-cta-label="Research log" data-cta-href="#research-log">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · omxlabs</title>
+<meta name="description" content="Three research questions studied by building runnable software: Data (omxcore), Intelligence (omxpert), and Interaction (omxcode).">
+<link rel="canonical" href="https://omxlabs.tech/research/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/omxqua/src/fonts.css">
+<link rel="stylesheet" href="../assets/v4.css">
+<script src="../assets/v4.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow"><i></i>Research · omxlabs</p>
+        <h1>Three questions, each studied by building runnable software.</h1>
+        <p class="lead">Data, intelligence, and interaction. Each question ships an executable artifact, races a named rival on the same hardware, and publishes its losses beside its wins.</p>
+        <div class="actions">
+          <a class="btn pri" href="#research-log">Research log</a>
+          <a class="btn" href="../omxcore/">omxcore</a>
+          <a class="btn" href="../omxcode/">omxcode</a>
+        </div>
+        <div class="meta-line"><span>3 questions</span><span>·</span><span>12 dated results</span><span>·</span><span>rivals named</span><span>·</span><span>losses kept</span></div>
+      </div>
+      <div class="pillars" aria-label="The three research questions">
+        <a href="#r-data" style="--c:var(--core-dot)"><small>01 · DATA</small><b>Where should data move?</b><span>omxcore · 22/22 TPC-H at 600M rows (9.3×) · 23,294 fps decode</span></a>
+        <a href="#r-intel" style="--c:var(--qua-dot)"><small>02 · INTELLIGENCE</small><b>Can a model adapt to one person?</b><span>omxpert · 1.6–1.7× stock llama.cpp on 2× RTX 3090</span></a>
+        <a href="#r-inter" style="--c:var(--code-dot)"><small>03 · INTERACTION</small><b>Can people and agents share controls?</b><span>omxcode · 17 → 24 → 17 live MCP tools, zero screenshots</span></a>
+      </div>
+    </div>
+
+    <div class="sec" id="r-data">
+      <header><span class="num">01 · DATA</span><h2>Where should data move?</h2><p>Move data to the compute, or move compute to the data?</p></header>
+      <div>
+        <p class="story"><strong>Method.</strong> One SQL and video engine that picks GPU or CPU per query: GPU only when tables are large, reachable, and supported. Every answer checked against DuckDB; medians of 3 runs.</p>
+        <div class="tscroll" style="margin-top:14px"><table class="stack">
+          <thead><tr><th>Result</th><th>Figure</th><th>Rival</th></tr></thead>
+          <tbody>
+            <tr><td>TPC-H, 600M rows, RTX PRO 6000</td><td>22/22 faster · 5.81 s vs 53.94 s</td><td>DuckDB, 48 cores</td></tr>
+            <tr><td>TPC-H, 60M rows, M4 laptop</td><td>1.57 s vs 7.01 s (4.5×)</td><td>DuckDB</td></tr>
+            <tr><td>TPC-H, 60M rows, RTX 3090</td><td>1.31 s vs 3.18 s (2.4×)</td><td>DuckDB</td></tr>
+            <tr><td>Video decode, Colab L4</td><td>23,294 fps (72% of ceiling)</td><td>PyNvVideoCodec 8,002 · torchcodec 3,078 · DALI 1,914</td></tr>
+          </tbody>
+        </table></div>
+        <div class="losses"><b>Losses &amp; stop rules:</b> H100 at 600M rows: 20/22. Cold tables often lose to CPU. Laptop <code>auto</code> is slower than forced all-GPU (1.57 s vs 1.44 s, half from Q13). Next: race Sirius, cuDF, Polars GPU (stop if &gt;25% behind Sirius); test VideoToolbox decode on Mac.</div>
+      </div>
+    </div>
+
+    <div class="sec" id="r-intel">
+      <header><span class="num">02 · INTELLIGENCE</span><h2>Can a model adapt to one person?</h2><p>omxpert keeps the experts your own chats use resident on the GPU.</p></header>
+      <div>
+        <div class="diagram-box" style="margin-bottom:16px">
+          <svg viewBox="0 0 820 176" role="img" aria-label="omxpert split execution keeping hot experts on dual RTX 3090 GPUs and cold experts on 12 CPU threads">
+            <g font-family="Inter, sans-serif" font-size="12">
+              <rect x="8" y="34" width="186" height="106" rx="7" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="101" y="64" text-anchor="middle" fill="var(--fg)" font-weight="600">llama.cpp keeps</text>
+              <text x="101" y="84" text-anchor="middle" fill="var(--muted)" font-size="11">Attention · Sampling</text>
+              <text x="101" y="102" text-anchor="middle" fill="var(--muted)" font-size="11">HTTP server · n-gram</text>
+              <text x="101" y="122" text-anchor="middle" fill="var(--muted)" font-size="10">125B MoE · 111 GB 4-bit</text>
+              <path d="M198 87 L240 87" stroke="var(--qua-dot)" stroke-width="2"/><polygon points="240,83 248,87 240,91" fill="var(--qua-dot)"/>
+              <rect x="252" y="16" width="290" height="64" rx="7" fill="var(--accent-soft)" stroke="var(--qua-dot)" stroke-width="1.5"/>
+              <text x="397" y="40" text-anchor="middle" fill="var(--fg)" font-weight="600">Hot Experts · 2× RTX 3090 (48 GB)</text>
+              <text x="397" y="59" text-anchor="middle" fill="var(--muted)" font-size="10.5">Router + CUDA graphs · 30% experts = 79% picks</text>
+              <rect x="252" y="96" width="290" height="64" rx="7" fill="var(--surface-2)" stroke="var(--rule)"/>
+              <text x="397" y="120" text-anchor="middle" fill="var(--fg)" font-weight="600">Cold Experts · 12 CPU Threads</text>
+              <text x="397" y="139" text-anchor="middle" fill="var(--muted)" font-size="10.5">64 GB DDR4 · pinned-memory mailbox (~16 GB/s)</text>
+              <path d="M546 48 L586 76" stroke="var(--qua-dot)" stroke-width="1.6"/>
+              <path d="M546 128 L586 100" stroke="var(--muted)" stroke-width="1.5"/>
+              <rect x="590" y="48" width="220" height="78" rx="7" fill="var(--surface)" stroke="var(--fg)"/>
+              <text x="700" y="76" text-anchor="middle" fill="var(--fg)" font-weight="600">Usage Profile</text>
+              <text x="700" y="95" text-anchor="middle" fill="var(--muted)" font-size="10.5">Your chat history picks GPU set</text>
+              <text x="700" y="112" text-anchor="middle" fill="var(--ok)" font-family="Geist Mono, monospace" font-size="10.5">39.2 vs 23.1 tok/s stock</text>
+            </g>
+          </svg>
+          <div class="diagram-cap"><span><b>Fig. 1</b>~2,700-line expert layer handles hot/cold routing while llama.cpp retains attention and serving.</span><span>Prior art: ProMoE, MoE-Infinity, PowerInfer, KTransformers</span></div>
+        </div>
+        <div class="tscroll"><table class="stack">
+          <thead><tr><th>Result</th><th>Figure</th></tr></thead>
+          <tbody>
+            <tr><td>Decode speed (day 11)</td><td>39.2 &amp; 37.7 tok/s vs stock llama.cpp 23.1 (5 alternating runs; task score 60/62 both)</td></tr>
+            <tr><td>Expert reuse</td><td>30% of experts cover 79% of picks in new chats; another person’s profile covers 44%</td></tr>
+            <tr><td>A LoRA per person</td><td>88.9% vs 82.2% prompting (0.94 s per LoRA)</td></tr>
+          </tbody>
+        </table></div>
+        <div class="losses"><b>Losses:</b> One box, one user; unlike text can fall below stock. Run variance 13–29%. Speculative decoding lost (5 tokens need 3.6× cold experts). Day-2 claim retracted.</div>
+      </div>
+    </div>
+
+    <div class="sec" id="r-inter">
+      <header><span class="num">03 · INTERACTION</span><h2>Can people and agents share controls?</h2><p>A button written once is both UI chrome and a live MCP tool.</p></header>
+      <div>
+        <div class="shots-2">
+          <figure><img class="light" src="../assets/v4-media/tools-0.jpg" alt="omxplorer main screen with 17 tools"><figcaption><b>Fig. 2</b>17 tools on the main screen.</figcaption></figure>
+          <figure><img class="light" src="../assets/v4-media/tools-1.jpg" alt="omxplorer Settings dialog open with 24 tools"><figcaption><b>Fig. 3</b>24 tools with Settings open; stale <code>settings-done</code> refused.</figcaption></figure>
+        </div>
+        <div class="tscroll" style="margin-top:16px"><table class="stack">
+          <thead><tr><th>Result</th><th>Figure</th></tr></thead>
+          <tbody>
+            <tr><td>Token cost per call</td><td>ask ~60 · read ~230 · create-table ~650 (vs ~1,600 screenshot)</td></tr>
+            <tr><td>Frame gap during 1.5 s job</td><td>≤17 ms over 100M-row median</td></tr>
+            <tr><td>Dashboard race vs Rust + Polars</td><td>30 / 49 ms vs 37 / 131 ms (uses more memory)</td></tr>
+            <tr><td>Local model screen generation</td><td>Qwen3.8-27B: 20/20 valid across 1,000 components (16/20 exact intent)</td></tr>
+          </tbody>
+        </table></div>
+        <div class="losses"><b>Losses:</b> Full screen description (~2,800 tokens) and tool list (~4,400 tokens) cost more than one screenshot. A tool list is not access control.</div>
+      </div>
+    </div>
+
+    <div class="sec last" id="research-log">
+      <header><span class="num">04</span><h2>How we work &amp; Log</h2><p>Named rivals, repeated runs, published losses, reproducible data.</p></header>
+      <div>
+        <ul class="log">
+          <li><time>2026-12-27</time><div><b>omxcore 1.0.0 on PyPI.</b></div></li>
+          <li><time>2026-12-23</time><div><b>Decode race on Colab L4:</b> 23,294 fps, ahead of PyNvVideoCodec, torchcodec, and DALI.</div></li>
+          <li><time>2026-12-22</time><div><b>Framework overhead:</b> web rebuild 10.04 ms → 0.074 ms.</div></li>
+          <li><time>2026-12-15</time><div><b>TPC-H at 600M rows:</b> 22/22 on RTX PRO 6000 (9.29×); 22/22 at 60M on M4 &amp; 3090.</div></li>
+          <li><time>2026-12-11</time><div><b>17 → 24 tools</b> traced on omxplorer’s web build.</div></li>
+          <li><time>2026-12-08</time><div><b>A LoRA per person:</b> 88.9% vs 82.2% prompting.</div></li>
+          <li><time>2026-11-25</time><div><b>omxpert day 11:</b> 1.6–1.7× stock llama.cpp across five alternating runs.</div></li>
+          <li><time>2026-11-16</time><div><b>Compiled expert layer:</b> 49–54 tok/s vs 31.9 pinned, short chats.</div></li>
+          <li><time>2026-11-13</time><div><b>AV1 decode:</b> 2,230 frames/s on RTX 3090.</div></li>
+          <li><time>2026-11-03</time><div><b>omxpert day 1:</b> expert steering lifted hits from 69% to 94%.</div></li>
+          <li><time>2026-10-22</time><div><b>Token cost</b> per tool call measured: 60–650 vs ~1,600 screenshot.</div></li>
+          <li><time>2026-10-17</time><div><b>MCP agent host:</b> dialog tools exist only while dialog is open.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+<footer data-v4-footer></footer>
+</body>
+</html>

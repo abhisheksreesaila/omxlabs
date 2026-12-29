@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="p-plorer" data-root="../.." data-page="plorer-wiki" data-cta-label="Download Linux" data-cta-href="https://github.com/abhisheksreesaila/omxcode/releases/download/linux-app/omxplorer-linux-x86_64.tar.gz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omxplorer wiki · Quick start</title>
+<meta name="description" content="Download omxplorer, open a ROS 2 bag or LeRobot v3 dataset, ask the fleet, and connect Claude Code or Python.">
+<link rel="canonical" href="https://omxlabs.tech/omxplorer/wiki/">
+<link rel="icon" href="../../assets/favicon-plorer.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/omxqua/src/fonts.css">
+<link rel="stylesheet" href="../../assets/v4.css">
+<script src="../../assets/v4.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<main id="main">
+  <div class="wrap wiki-shell">
+    <details class="toc"><summary>omxplorer wiki pages</summary><nav class="wiki-nav" aria-label="omxplorer wiki">
+      <p>Get started</p>
+      <a class="on" href="./">Quick start</a>
+      <a href="#pw-dl">Install on Linux</a>
+      <a href="https://app.omxlabs.tech" target="_blank" rel="noopener">Try in browser</a>
+      <p>Using it</p>
+      <a href="#pw-open">Open robot bags</a>
+      <a href="#pw-ask">Fleet questions</a>
+      <a href="../deck.html">2-minute deck</a>
+      <a href="../technical-deck.html">Technical deck</a>
+      <p>Agents &amp; Python</p>
+      <a href="#pw-py">omxcore[robot] &amp; MCP</a>
+      <a href="../../omxcore/robotics.html">Robotics docs</a>
+      <a href="../../omxcore/robotics-c-api.html">C API</a>
+      <p>Reference</p>
+      <a href="#pw-req">Requirements</a>
+    </nav></details>
+    <article class="wiki-article">
+      <p class="eyebrow" style="margin-bottom:8px"><a href="../" style="text-decoration:none">omxplorer</a> / wiki / get started</p>
+      <h1>Quick start</h1>
+      <p>Download, open a robot recording, scrub one run, then ask the whole fleet. Linux with GTK 4; NVIDIA RTX 30+ makes queries millisecond-fast, and without one every query runs on CPU.</p>
+      <div class="step-row" id="pw-dl"><b>1</b><div><h3>Download and run</h3>
+<pre><code>curl -LO https://github.com/abhisheksreesaila/omxcode/releases/download/linux-app/omxplorer-linux-x86_64.tar.gz
+tar xzf omxplorer-linux-x86_64.tar.gz &amp;&amp; cd omxplorer*/
+./omxplorer          # ./install.sh adds it to your app launcher</code></pre></div></div>
+      <div class="step-row" id="pw-open"><b>2</b><div><h3>Open a recording</h3><p>Pick <b>Open robot bags…</b> and choose a ROS 2 bag folder (MCAP or sqlite3) or a LeRobot v3 dataset. Every run becomes a row on the fleet bar.</p></div></div>
+      <div class="step-row" id="pw-ask"><b>3</b><div><h3>Ask the fleet</h3><p>Insert a chart and type <code>median gripper force by lab</code>. Tap any word in the chart’s title to change grouping, metric, or filter without reopening a query dialog.</p></div></div>
+      <div class="step-row" id="pw-py"><b>4</b><div><h3>Or drive it from Python / Claude Code</h3>
+<pre><code>pip install "omxcore[robot]"
+
+from omxcore import robot
+ds = robot.open("lerobot/svla_so100_pickplace")</code></pre>
+<pre style="margin-top:10px"><code>git clone https://github.com/abhisheksreesaila/omxcode
+cd omxcode &amp;&amp; pixi install &amp;&amp; scripts/agent.sh omxplorer</code></pre></div></div>
+      <h2 id="pw-req">Requirements</h2>
+      <div class="tscroll"><table><thead><tr><th>Part</th><th>Needs</th></tr></thead><tbody>
+        <tr><td>System</td><td>Linux x86-64, GTK 4, libadwaita, WebKitGTK 6 (Ubuntu 24.04 / Fedora 40)</td></tr>
+        <tr><td>GPU</td><td>Optional: NVIDIA RTX 30 or newer</td></tr>
+        <tr><td>Download</td><td>8.6 MB tarball</td></tr>
+        <tr><td>No install</td><td><a href="https://app.omxlabs.tech" target="_blank" rel="noopener">app.omxlabs.tech</a> (CPU host, 63,344 DROID runs)</td></tr>
+      </tbody></table></div>
+    </article>
+    <aside class="on-page"><b>On this page</b><a href="#pw-dl">1. Download</a><a href="#pw-open">2. Open bags</a><a href="#pw-ask">3. Ask the fleet</a><a href="#pw-py">4. Python &amp; MCP</a><a href="#pw-req">Requirements</a></aside>
+  </div>
+</main>
+<footer data-v4-footer></footer>
+</body>
+</html>

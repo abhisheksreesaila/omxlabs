@@ -1,1 +1,146 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>omxconsole</title><meta http-equiv="refresh" content="0; url=/omxcode/omxconsole.html"><link rel="canonical" href="https://omxlabs.tech/omxcode/omxconsole.html"></head><body style="background:#000;color:#ededef;font:16px system-ui;padding:40px">Redirecting to <a style="color:#ededef" href="/omxcode/omxconsole.html">omxconsole</a>…</body></html>
+<!doctype html>
+<html lang="en" class="p-console" data-root=".." data-page="console" data-cta-label="Download Mac" data-cta-href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omxconsole · Know if a model fits your GPU before you download</title>
+<meta name="description" content="Search Hugging Face with live VRAM estimates, serve models behind one local OpenAI-compatible address, and auto-port unsupported architectures.">
+<link rel="canonical" href="https://omxlabs.tech/omxconsole/">
+<link rel="icon" href="../assets/favicon-console.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/omxqua/src/fonts.css">
+<link rel="stylesheet" href="../assets/v4.css">
+<script src="../assets/v4.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow"><i></i>omxconsole · Local AI Console</p>
+        <h1>Know if a model fits your GPU before you download.</h1>
+        <p class="lead">Search Hugging Face with live VRAM estimates, serve models behind one local OpenAI-compatible address, and let a sandboxed agent <strong>port unsupported architectures</strong> automatically.</p>
+        <div class="actions">
+          <a class="btn pri" href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip">Download Mac (8.5 MB)</a>
+          <a class="btn" href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz">Download Linux (18 MB)</a>
+        </div>
+        <div class="meta-line"><span>OpenAI API · 127.0.0.1:11435/v1</span><span>·</span><span>5-min idle unload</span><span>·</span><span>7 of 10 auto-ports pass</span><span>·</span><span>MIT</span></div>
+      </div>
+      <figure class="stage">
+        <img id="console-img" src="../assets/v4-media/console-find.jpg" alt="omxconsole searching Hugging Face for qwen2.5 with fits, tight fit, and too big VRAM badges">
+        <video id="console-vid" src="../assets/v4-media/cover-console.mp4" poster="../assets/v4-media/console-find.jpg" muted loop playsinline controls style="display:none"></video>
+        <div class="bar">
+          <span><b>Fig. 1</b>Search Hugging Face: every model graded fits, tight fit, or too big for your exact GPU.</span>
+          <div class="controls"><button type="button" class="mini" data-swap-img="console-img" data-swap-vid="console-vid" data-label="Play 19 s demo" data-alt="Show screenshot">Play 19 s demo</button></div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="sec">
+      <header><span class="num">01</span><h2>Why we built it</h2><p>Local inference shouldn’t require a spreadsheet of quant sizes and five terminal tabs.</p></header>
+      <div>
+        <div class="story">
+          <p>Data scientists running models locally hit the same three walls: downloading a 30 GB checkpoint only to OOM at load time, leaving forgotten servers hogging VRAM in the background, and waiting months when a brand-new architecture isn’t supported yet.</p>
+          <p><strong>omxconsole</strong> pairs a native window with a local daemon (<code>consoled</code>) that checks fit before download, wakes models on first API call, frees VRAM after 5 idle minutes, and runs a sandboxed agent loop when a model needs porting.</p>
+        </div>
+        <div class="kpis" style="margin-top:22px">
+          <div><b>333 tok/s</b><span>through console vs 335 tok/s direct (Qwen2.5-0.5B, RTX 3090)</span></div>
+          <div><b>7 of 10</b><span>unsupported models ported &amp; verified against Hugging Face</span></div>
+          <div><b>5 min</b><span>idle timeout before freeing GPU memory</span></div>
+          <div><b>8.5 MB</b><span>native Mac download (18 MB on Linux)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <header><span class="num">02</span><h2>Architectural conditions</h2><p>Lazy lifecycle management plus a 3-check sandboxed porting loop.</p></header>
+      <div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 176" role="img" aria-label="omxconsole architecture from OpenAI SDK to consoled to max serve and sandboxed porting loop">
+            <g font-family="Inter, sans-serif" font-size="12">
+              <rect x="8" y="48" width="154" height="78" rx="7" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="85" y="76" text-anchor="middle" fill="var(--fg)" font-weight="600">Any OpenAI Client</text>
+              <text x="85" y="95" text-anchor="middle" fill="var(--muted)" font-size="10.5">127.0.0.1:11435/v1</text>
+              <text x="85" y="111" text-anchor="middle" fill="var(--muted)" font-size="10.5">per-app keys</text>
+              <path d="M166 87 L206 87" stroke="var(--accent)" stroke-width="1.8"/><polygon points="206,83 214,87 206,91" fill="var(--accent)"/>
+              <rect x="218" y="34" width="232" height="106" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="334" y="60" text-anchor="middle" fill="var(--fg)" font-weight="600">consoled Daemon</text>
+              <text x="334" y="80" text-anchor="middle" fill="var(--muted)" font-size="11">Hub search + VRAM estimator</text>
+              <text x="334" y="97" text-anchor="middle" fill="var(--muted)" font-size="11">Resumable sha256 downloads</text>
+              <text x="334" y="114" text-anchor="middle" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="10.5">auto-start · 5-min idle unload</text>
+              <path d="M454 68 L498 48" stroke="var(--fg)" stroke-width="1.5"/><polygon points="495,44 504,45 498,52" fill="var(--fg)"/>
+              <path d="M454 106 L498 126" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/><polygon points="498,122 504,129 495,130" fill="var(--muted)"/>
+              <rect x="508" y="16" width="302" height="62" rx="7" fill="var(--surface-2)" stroke="var(--fg)"/>
+              <text x="659" y="40" text-anchor="middle" fill="var(--fg)" font-weight="600">max serve (Installed Locally)</text>
+              <text x="659" y="58" text-anchor="middle" fill="var(--muted)" font-size="10.5">Direct serving · ~0.6% proxy overhead (333 vs 335 tok/s)</text>
+              <rect x="508" y="98" width="302" height="62" rx="7" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="659" y="122" text-anchor="middle" fill="var(--fg)" font-weight="600">Port It · Sandboxed Agent</text>
+              <text x="659" y="140" text-anchor="middle" fill="var(--muted)" font-size="10.5">Ports missing models · 3 checks vs Hugging Face</text>
+            </g>
+          </svg>
+          <div class="diagram-cap"><span><b>Fig. 2</b>Requests start models on demand and return GPU memory automatically after 5 idle minutes.</span><span>Native desktop window built on omxcode</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <header><span class="num">03</span><h2>Drop-in API &amp; Porting results</h2><p>Point any existing OpenAI script at localhost; honest scoreboard of agent-ported models.</p></header>
+      <div>
+        <div class="try-grid">
+          <div>
+<pre><code>from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://127.0.0.1:11435/v1",
+    api_key=APP_KEY,
+)
+r = client.chat.completions.create(
+    model="qwen2.5-0.5b",
+    messages=[{"role": "user", "content": "Explain KV cache in one line."}],
+)
+print(r.choices[0].message.content)</code></pre>
+            <figure class="stage" style="margin-top:14px">
+              <video src="../assets/v4-media/console.mp4" poster="../assets/v4-media/console.jpg" muted loop playsinline controls preload="metadata"></video>
+              <div class="bar"><span><b>Fig. 3</b>Pull from Hugging Face, compile for this GPU, serve behind localhost.</span></div>
+            </figure>
+          </div>
+          <div>
+            <div class="tscroll"><table class="stack">
+              <thead><tr><th>Architecture</th><th>Outcome</th><th>Tries</th></tr></thead>
+              <tbody>
+                <tr><td>GPT-2, Pythia 1.4B, Phi-2</td><td class="win">passed</td><td>1st try</td></tr>
+                <tr><td>StarCoder2 3B, OLMoE 1B-7B</td><td class="win">passed</td><td>2nd try</td></tr>
+                <tr><td>Granite 3.1 1B</td><td class="win">passed</td><td>3rd try</td></tr>
+                <tr><td>SmolLM3 3B</td><td class="win">passed</td><td>missing file added</td></tr>
+                <tr><td>StableLM 2 1.6B</td><td class="win">passed</td><td>text check fixed</td></tr>
+                <tr><td>BLOOMZ 560M</td><td class="lose">blocked</td><td>output diverged</td></tr>
+                <tr><td>EXAONE 3.5 2.4B</td><td class="lose">blocked</td><td>custom remote code</td></tr>
+              </tbody>
+            </table></div>
+            <p class="losses" style="margin-top:12px"><b>Honest note:</b> 7 of 10 ran 2026-10-13 on the CLI version; in today’s desktop GUI only GPT-2 has been ported end-to-end. Serving is verified on Linux RTX 3090.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec last" id="console-start">
+      <header><span class="num">04</span><h2>Get started &amp; Feature videos</h2><p>Three steps to serve locally, plus planned 2-minute walkthroughs.</p></header>
+      <div>
+        <div class="step-row"><b>1</b><div><h3>Install MAX</h3><p>omxconsole uses <code>max serve</code> under the hood to run compiled models.</p></div></div>
+        <div class="step-row"><b>2</b><div><h3>Download and launch</h3>
+<pre><code>curl -LO https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz
+tar xzf omxconsole-linux-x86_64.tar.gz &amp;&amp; cd omxconsole-linux-x86_64 &amp;&amp; ./omxconsole</code></pre></div></div>
+        <div class="step-row"><b>3</b><div><h3>Pick a model marked “fits”</h3><p>Search, filter by green VRAM fit badge, download with sha256 verification, copy your per-app key.</p></div></div>
+        <div class="slots">
+          <div class="slot planned"><div><span class="stag"><i></i>2-Min Video · Next</span><h4>Live VRAM Fit Check Before Download</h4><p>Filtering Hugging Face results into fits, tight fit, and too big on a 24 GB card.</p></div><div class="sfoot"><span>Walkthrough</span><span>Upcoming</span></div></div>
+          <div class="slot planned"><div><span class="stag"><i></i>2-Min Video · Next</span><h4>Watching an Agent Port a Missing Model</h4><p>Sandboxed loop writing, testing, and verifying weights against Hugging Face.</p></div><div class="sfoot"><span>Walkthrough</span><span>Upcoming</span></div></div>
+          <div class="slot planned"><div><span class="stag"><i></i>2-Min Video · Next</span><h4>5-Min Idle Unload &amp; Per-App Keys</h4><p>Sharing one GPU cleanly between coding tools and local notebooks.</p></div><div class="sfoot"><span>Walkthrough</span><span>Upcoming</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer data-v4-footer></footer>
+</body>
+</html>

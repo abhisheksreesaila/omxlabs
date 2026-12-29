@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" class="p-code" data-root="../.." data-page="code-wiki" data-cta-label="omxcode overview" data-cta-href="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omxcode wiki · Quick start</title>
+<meta name="description" content="Build and run hello with omxcode, connect Claude Code over MCP, or let an agent write the app from llms.txt.">
+<link rel="canonical" href="https://omxlabs.tech/omxcode/wiki/">
+<link rel="icon" href="../../assets/favicon-code.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/omxqua/src/fonts.css">
+<link rel="stylesheet" href="../../assets/v4.css">
+<script src="../../assets/v4.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<main id="main">
+  <div class="wrap wiki-shell">
+    <details class="toc"><summary>omxcode wiki pages</summary><nav class="wiki-nav" aria-label="omxcode wiki">
+      <p>Get started</p>
+      <a class="on" href="./">Quick start</a>
+      <a href="../start.html">Full start guide</a>
+      <a href="../llms.txt">Build via llms.txt</a>
+      <p>Concepts</p>
+      <a href="../how.html">How it works</a>
+      <a href="../why.html">Why omxcode</a>
+      <a href="../agents.html">Agents &amp; MCP</a>
+      <a href="../models.html">Models &amp; AG-UI</a>
+      <p>Explore</p>
+      <a href="../components.html">Components (192)</a>
+      <a href="../gallery/">Gallery</a>
+      <a href="../learn/">Learn in slides</a>
+      <a href="../tasks.html">Tasks &amp; benchmarks</a>
+    </nav></details>
+    <article class="wiki-article">
+      <p class="eyebrow" style="margin-bottom:8px"><a href="../" style="text-decoration:none">omxcode</a> / wiki / get started</p>
+      <h1>Quick start</h1>
+      <p>Build and run the smallest app, then let Claude Code operate its buttons over MCP. Linux is the fastest start (GTK 4, libadwaita 1.7+, pixi); an NVIDIA GPU is optional.</p>
+      <h2 id="dw-1">1. Get the code &amp; build hello</h2>
+<pre><code>git clone https://github.com/abhisheksreesaila/omxcode
+cd omxcode &amp;&amp; pixi install
+scripts/build.sh hello linux
+build/hello/linux/hello</code></pre>
+      <h2 id="dw-2">2. Attach your coding agent</h2>
+<pre><code>scripts/agent.sh hello      # prints one `claude mcp add …` line</code></pre>
+      <p>Now Claude Code can inspect enabled controls and press them directly by name.</p>
+      <h2 id="dw-3">3. Or let an agent write the app</h2>
+<pre><code>Read https://omxlabs.tech/omxcode/llms.txt.
+Then build me an omxcode app that ...</code></pre>
+      <h2 id="dw-4">Other platforms</h2>
+      <div class="tscroll"><table><thead><tr><th>Target</th><th>Command</th><th>Needs</th></tr></thead><tbody>
+        <tr><td>Mac</td><td><code>scripts/build.sh hello mac</code></td><td>Apple Silicon Mac</td></tr>
+        <tr><td>Web</td><td><code>scripts/build.sh hello web</code></td><td>Any modern browser</td></tr>
+        <tr><td>Android</td><td><code>scripts/build.sh hello android</code></td><td>Android SDK / emulator</td></tr>
+        <tr><td>iPhone</td><td><code>scripts/build.sh hello ios</code></td><td>Xcode SDK</td></tr>
+      </tbody></table></div>
+    </article>
+    <aside class="on-page"><b>On this page</b><a href="#dw-1">1. Build hello</a><a href="#dw-2">2. Attach agent</a><a href="#dw-3">3. llms.txt</a><a href="#dw-4">Other platforms</a></aside>
+  </div>
+</main>
+<footer data-v4-footer></footer>
+</body>
+</html>

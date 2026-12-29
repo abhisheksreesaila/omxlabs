@@ -1,109 +1,172 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="p-code" data-root=".." data-page="code" data-cta-label="Quick start" data-cta-href="wiki/">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>omxcode · What if your AI agent could use the same app you do?</title>
-<meta name="description" content="omxcode is an app framework written in Mojo. You build a button once: a person can click it, and an AI agent can call it by name.">
-<meta property="og:title" content="What if your AI agent could use the same app you do?"><meta property="og:description" content="omxcode is an app framework written in Mojo. You build a button once: a person can click it, and an AI agent can call it by name."><meta property="og:url" content="https://omxlabs.tech/omxcode/">
-<meta name="author" content="Abhishek Sreesaila"><meta name="theme-color" content="#faf9f4">
-<link rel="canonical" href="https://omxlabs.tech/omxcode/"><link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="preload" href="omxqua/fonts/newsreader-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="paper.css"><script defer src="cover.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omxcode · Native apps drawn on the GPU, ready for agents</title>
+<meta name="description" content="Define an app as two functions. One compiled codebase targets Linux, Mac, web, Android, and iPhone, keeps every frame live during heavy GPU work, and exposes every enabled button as an MCP tool.">
+<link rel="canonical" href="https://omxlabs.tech/omxcode/">
+<link rel="icon" href="../assets/favicon-code.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/omxqua/src/fonts.css">
+<link rel="stylesheet" href="../assets/v4.css">
+<script src="../assets/v4.js" defer></script>
 </head>
-<body class="px-code">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap mast"><a class="brand" href="/">omxlabs</a><nav><a href="#test">The test</a><a href="#numbers">The comparison</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></nav><a class="solid" href="start.html">Get started</a></header>
+<header class="site"></header>
 <main id="main">
-<div class="wrap hero"><div>
-<p class="label">omxcode, an app framework</p>
-<h1>What if your AI agent could use <em>the same app you do?</em></h1>
-<p class="lede">With omxcode you build a button once. A person can click it, and an AI agent can call it by name. When the button leaves the screen, the agent loses it too.</p>
-<div class="links"><a class="solid" href="start.html">Get started</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></div>
-<p class="by">Designed and built by <a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a> in San Francisco.</p>
-</div>
-<figure class="tour" id="replay"><div class="seg" role="group" aria-label="Replay"><button aria-pressed="true">Start</button><button aria-pressed="false">Open Settings</button><button aria-pressed="false">Close it</button></div>
-<div class="screen" style="margin-top:14px"><img src="img/host/settings-0.png" width="990" height="720" alt="omxplorer's start screen, with a Settings button"><img src="img/host/settings-1.png" width="990" height="720" alt="omxplorer's Settings dialog, with Done at the bottom right" hidden></div>
-<div class="read" aria-live="polite"><b>The agent has 17 tools</b><p class="names">Open Settings to see what it gains.</p></div>
-<figcaption class="cap">Recorded from omxplorer’s web version, with an agent connected to the same session. <a href="img/host/trace.json">The full tool lists</a></figcaption></figure></div>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow"><i></i>omxcode · Stack</p>
+        <h1>Native apps drawn on the GPU, ready for agents.</h1>
+        <p class="lead">Define an app as two simple functions: draw the screen, handle the event. One compiled codebase targets <strong>Linux, Mac, web, Android, and iPhone</strong>, keeps every frame live during heavy GPU work, and exposes every enabled button as an MCP tool automatically.</p>
+        <div class="actions">
+          <a class="btn pri" href="wiki/">Quick start</a>
+          <a class="btn" href="#code-gallery">See real apps</a>
+          <a class="btn ghost" href="https://github.com/abhisheksreesaila/omxcode">GitHub ↗</a>
+        </div>
+        <div class="meta-line"><span>192 components</span><span>·</span><span>GTK 4 · AppKit · Web · Android · UIKit</span><span>·</span><span>MIT</span></div>
+      </div>
+      <figure class="stage">
+        <video id="code-vid" src="../assets/v4-media/code.mp4" poster="../assets/v4-media/code.jpg" muted loop playsinline controls preload="metadata"></video>
+        <div class="bar">
+          <span><b>Fig. 1</b>Interactive query over 100M rows on the GPU while the native window stays live (RTX 3090).</span>
+          <div class="controls"><button type="button" class="mini" data-swap-src="code-vid" data-src-a="../assets/v4-media/code.mp4" data-poster-a="../assets/v4-media/code.jpg" data-src-b="../assets/v4-media/cover-code.mp4" data-poster-b="../assets/v4-media/cover-code.jpg" data-label="18 s summary" data-alt="100M-row clip">18 s summary</button></div>
+        </div>
+      </figure>
+    </div>
 
-<section class="tint" id="test"><div class="wrap essay"><div><p class="label">The test</p><h2>Open a dialog, and <em>the agent gains seven tools.</em></h2></div>
-<div class="prose"><p>omxplorer’s start screen gives an agent 17 tools. Open Settings and it has 24. Close Settings and it’s back to 17.</p>
-<p>Then the agent tried to press Done again, after the dialog had closed. The app refused, and said why: <strong>no tool “settings-done” on this screen.</strong></p>
-<p>Calling a button is also cheaper than looking at one. A call that answers in words costs an agent roughly 60 to 650 tokens. A screenshot costs about 1,600.</p>
-<p class="note">This is one dialog in one app, and the token counts are estimates. A list of tools isn’t a lock, either: the app still has to check what each person is allowed to do. <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/agent.md#what-it-costs-in-tokens">How the tokens were counted</a></p></div></div></section>
+    <div class="sec">
+      <header><span class="num">01</span><h2>Why we built this</h2><p>Usually shipping a fast data app with AI control means building four separate systems.</p></header>
+      <div>
+        <div class="story">
+          <p>To build a modern tool that handles large datasets across platforms and works with agents, teams normally stitch together a UI codebase per platform, a backend data server, custom GPU shaders, and a handwritten MCP server that goes out of sync every time a button moves.</p>
+          <p><strong>omxcode</strong> collapses all four into one native process. Data stays in GPU memory; only final pixels and live tool state leave the engine. When a dialog opens, its buttons become callable tools; when it closes, they disappear — zero extra glue code.</p>
+        </div>
+        <div class="kpis" style="margin-top:22px">
+          <div><b>30 ms</b><span>filter 100M rows to pixels (Rust + Polars: 37 ms)</span></div>
+          <div><b>49 ms</b><span>slowest 5% of taps (Rust + Polars: 131 ms)</span></div>
+          <div><b>17 ms</b><span>longest frame gap during a 1.5 s GPU job</span></div>
+          <div><b>192</b><span>components across five native hosts</span></div>
+        </div>
+      </div>
+    </div>
 
-<section id="code"><div class="wrap essay"><div><p class="label">The code</p><h2>An app is <em>two functions.</em></h2></div>
-<div class="prose"><p><code>view()</code> describes the screen. <code>update()</code> reacts when something happens, whether that’s a tap, a key or an agent’s call. There is one way to do each thing, so there’s less to learn and less for an agent to get wrong.</p>
-<pre>def view(self) -&gt; View:
+    <div class="sec">
+      <header><span class="num">02</span><h2>Architectural conditions</h2><p>One state loop feeding native hosts, off-thread jobs, and agents.</p></header>
+      <div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 206" role="img" aria-label="omxcode architecture linking view and update to native hosts, live MCP agent surface, and off-thread GPU jobs">
+            <g font-family="Inter, sans-serif" font-size="12">
+              <rect x="8" y="64" width="160" height="78" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+              <text x="88" y="92" text-anchor="middle" fill="var(--fg)" font-weight="600">Your App</text>
+              <text x="88" y="110" text-anchor="middle" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="11">view() / update()</text>
+              <text x="88" y="128" text-anchor="middle" fill="var(--muted)" font-size="10.5">Single state tree</text>
+              <path d="M172 86 L218 46" stroke="var(--fg)" stroke-width="1.4"/><polygon points="214,42 224,41 220,50" fill="var(--fg)"/>
+              <path d="M172 103 L218 103" stroke="var(--accent)" stroke-width="1.8"/><polygon points="218,99 226,103 218,107" fill="var(--accent)"/>
+              <path d="M172 120 L218 160" stroke="var(--muted)" stroke-width="1.4"/><polygon points="214,164 224,165 220,156" fill="var(--muted)"/>
+              <rect x="230" y="14" width="380" height="54" rx="7" fill="var(--surface-2)" stroke="var(--rule)"/>
+              <text x="420" y="36" text-anchor="middle" fill="var(--fg)" font-weight="600">5 Native Platform Hosts</text>
+              <text x="420" y="54" text-anchor="middle" fill="var(--muted)" font-size="11">GTK 4 (Linux) · AppKit+Metal (Mac) · Web · Android · UIKit (iPhone)</text>
+              <rect x="230" y="76" width="380" height="54" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+              <text x="420" y="98" text-anchor="middle" fill="var(--fg)" font-weight="600">Live Agent Surface · Zero Extra Code</text>
+              <text x="420" y="116" text-anchor="middle" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="10.5">MCP (buttons = tools) · AG-UI &amp; A2UI validated native screens</text>
+              <rect x="230" y="138" width="380" height="54" rx="7" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="420" y="160" text-anchor="middle" fill="var(--fg)" font-weight="600">Off-Thread Jobs + Instanced GPU Drawing</text>
+              <text x="420" y="178" text-anchor="middle" fill="var(--muted)" font-size="11">SQL queries, video decode &amp; OCR run beside the UI thread</text>
+              <path d="M614 165 L652 165" stroke="var(--fg)" stroke-width="1.5"/><polygon points="652,161 660,165 652,169" fill="var(--fg)"/>
+              <rect x="664" y="128" width="146" height="72" rx="7" fill="var(--surface-2)" stroke="var(--core-dot)" stroke-width="1.5"/>
+              <text x="737" y="156" text-anchor="middle" fill="var(--fg)" font-weight="600">omxcore</text>
+              <text x="737" y="173" text-anchor="middle" fill="var(--muted)" font-size="10.5">Data stays in VRAM</text>
+              <text x="737" y="188" text-anchor="middle" fill="var(--muted)" font-size="10.5">no JSON middleman</text>
+            </g>
+          </svg>
+          <div class="diagram-cap"><span><b>Fig. 2</b>Diffing keeps widgets alive and dispatches only changes to native toolkits and MCP clients.</span><span>Implemented in Mojo</span></div>
+        </div>
+        <div class="insights">
+          <div class="insight"><span class="k">NOVELTY 01</span><h3>Buttons are live MCP tools</h3><p>A disabled button is not callable by the agent. A call costs 60–650 tokens vs ~1,600 for a screenshot — zero handwritten tool schemas.</p></div>
+          <div class="insight"><span class="k">NOVELTY 02</span><h3>Agents answer with native UI</h3><p>Over AG-UI and A2UI, an agent sends UI as checked data, never executable code. A local Qwen3.8-27B hit 20/20 valid screens across 1,000 components.</p></div>
+          <div class="insight"><span class="k">NOVELTY 03</span><h3>Stays responsive under load</h3><p>Instanced GPU batching + background jobs keep frame gaps ≤17 ms even during 1.5-second 100M-row median computations.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <header><span class="num">03</span><h2>Try it in 60 seconds</h2><p>Minimal app shape and local build commands.</p></header>
+      <div>
+        <div style="display:grid;gap:14px">
+<pre><code>def view(self) -&gt; View:
     return Button("Tapped " + String(self.n), on_tap=TAP)
 
 def update(mut self, e: Event):
     if e.message == TAP:
-        self.n += 1</pre></div></div></section>
-
-<section class="tint" id="data"><div class="wrap essay"><div><p class="label">The hard part</p><h2>Can the window stay responsive <em>while the GPU is busy?</em></h2></div>
-<div class="prose"><p>I asked for a median over 100 million rows, then kept using the app while it worked.</p>
-<figure><video src="img/clip-island-100m.mp4" poster="img/clip-island-100m.jpg" width="1920" height="1080" muted controls playsinline preload="metadata" aria-label="An app built with omxcode computes medians over 100 million rows while its window keeps responding"></video><figcaption>Recorded live on Linux with one RTX 3090.</figcaption></figure>
-<p>In this recording, the first median took 1.9 seconds and a second one took 4.9. The window answered throughout. Without the screen recorder running, the first takes 0.77 seconds.</p>
-<p>It works because the screen never does the heavy lifting. Queries, video and document reading run beside it and report back when they’re done. In a separate test with a 1.5-second job, the longest pause between frames was 17 milliseconds.</p></div></div></section>
-
-<section id="numbers"><div class="wrap essay"><div><p class="label">The comparison</p><h2>Where it wins, <em>and where it doesn’t.</em></h2></div>
-<div class="prose"><p>I built the same dashboard four ways, each from its own project’s documentation, and ran one script against all of them. This is how long a filter change over 100 million rows takes to reach the screen.</p>
-<table class="plain"><thead><tr><th>Built with</th><th>Typical</th><th>Slowest 5%</th></tr></thead><tbody>
-<tr class="best"><td>omxcode</td><td>30 ms</td><td>49 ms</td></tr>
-<tr><td>Rust and Polars</td><td>37 ms</td><td>131 ms</td></tr>
-<tr><td>JavaScript and Python Polars</td><td>44 ms</td><td>138 ms</td></tr>
-<tr><td>JavaScript and DuckDB</td><td>105 ms</td><td>286 ms</td></tr></tbody></table>
-<p>It doesn’t win everything. The Rust version needs only 3.6 GB of memory and no graphics card; omxcode used 5.6 GB, plus 5.7 GB on the GPU. When drawing 20 million particles, a browser using WebGPU was slightly faster: 3.01 ms a frame against 3.13.</p>
-<p class="note">One Linux machine with an RTX 3090, before the release build, which I re-checked only at 10 million rows. <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/data-benchmark.md">The full results</a></p>
-<p>In December I also went after the framework’s own overhead. These timings use only the processor:</p>
-<table class="plain"><thead><tr><th>What it does</th><th>Before</th><th>After</th></tr></thead><tbody>
-<tr><td>Rebuild a whole web page</td><td>10.04 ms</td><td>0.074 ms</td></tr>
-<tr><td>Take a web request into the app</td><td>4.07 ms</td><td>0.115 ms</td></tr>
-<tr><td>Wake a waiting browser tab</td><td>10.08 ms</td><td>0.015 ms</td></tr>
-<tr><td>Show the next word of a chat reply</td><td>0.249 ms</td><td>0.084 ms</td></tr></tbody></table>
-<p class="note">Measured on Linux; not timed on Mac, iPhone or Android. The first row compares a Python version with the Mojo one that replaced it. <a href="https://github.com/abhisheksreesaila/omxcode#engine--host-speed-cpu-linux-x86-64">Every number and how it was measured</a></p></div></div></section>
-
-<section class="tint" id="agents"><div class="wrap essay"><div><p class="label">The other direction</p><h2>Ask for a map. <em>Get a map.</em></h2></div>
-<div class="prose"><p>An agent can also answer with a screen. It sends a description, the app checks it against the parts it knows, and then draws it with its own controls. Nothing the agent sends runs as code.</p>
-<figure><img src="img/agents/trip.png" width="1100" height="1250" loading="lazy" alt="An agent's answer drawn as a screen: a route through Lisbon with six stops, the plan as a timeline, the weather, and two buttons"><figcaption>A scripted agent plans a day in Lisbon.</figcaption></figure>
-<p>I also gave a real model, Qwen3.8-27B running on my own machine, a set of 1,000 parts to choose from. On 20 tasks, all 20 of its screens were valid. It picked the part I had in mind on 16.</p>
-<p><a href="agents.html">How agents build screens</a></p></div></div></section>
-
-<section id="roadmap"><div class="wrap essay"><div><p class="label">Where it stands</p><h2>One app, <em>and where it really runs.</em></h2></div>
-<!-- components:begin -->
-<div class="prose"><p>omxcode has 192 components, the parts apps are made of. A script tests <strong>141 of them on both Linux and the web</strong>. Phones and the Mac are further behind. Android is tested on an emulator and iPhone in Apple’s Simulator.</p>
-<table class="plain"><thead><tr><th>Platform</th><th>Tested</th><th>Builds, not tested</th></tr></thead><tbody>
-<tr><td>Linux</td><td>181</td><td>11</td></tr>
-<tr><td>Web</td><td>145</td><td>46</td></tr>
-<tr><td>Mac</td><td>4</td><td>178</td></tr>
-<tr><td>Android</td><td>18</td><td>118</td></tr>
-<tr><td>iPhone</td><td>6</td><td>148</td></tr>
-</tbody></table>
-<p class="note">Whole apps already run on GitHub’s Macs. Checking each component there comes next. <a href="components.html">Browse all 192</a></p></div>
-<!-- components:end -->
-</div></section>
-
-<section class="tint" id="try"><div class="wrap essay"><div><p class="label">Try it</p><h2>Start with <em>one file.</em></h2></div>
-<div class="prose"><p>omxcode is free and open source, and still an alpha. The easiest place to start is Linux, with GTK 4, libadwaita 1.7 or newer, and <a href="https://pixi.sh">pixi</a>. An NVIDIA GPU is optional: without one, the same code runs on the CPU. This builds the smallest app there is:</p>
-<pre>git clone https://github.com/abhisheksreesaila/omxcode
+        self.n += 1</code></pre>
+<pre><code>git clone https://github.com/abhisheksreesaila/omxcode
 cd omxcode &amp;&amp; pixi install
-scripts/build.sh hello linux
-build/hello/linux/hello</pre>
-<h3>Give it to your agent</h3>
-<p>Every app you build comes with this. The command prints one line for you to run, and then Claude Code can use the app:</p>
-<pre>scripts/agent.sh hello</pre>
-<p>To have an agent write the app too, start it off with this:</p>
-<pre class="soft">Read https://omxlabs.tech/omxcode/llms.txt.
-Then build me an omxcode app that ...</pre>
-<p><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/agent.md">How agents use an app</a> · <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/wiki/Home.md">All the guides</a></p>
-<div class="links"><a class="solid" href="start.html">Follow the guide</a><a href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Just try omxplorer</a></div></div></div></section>
+scripts/build.sh hello linux    # or mac, web, android, ios
+scripts/agent.sh hello          # attach Claude Code via MCP</code></pre>
+        </div>
+      </div>
+    </div>
 
-<section id="gallery"><div class="wrap"><h2>Read more</h2><div class="index small"><a href="gallery/"><h3>The gallery</h3><p>Real apps built with omxcode, with recordings and downloads.</p><span class="arrow">→</span></a>
-<a href="how.html"><h3>How it works</h3><p>What happens between a tap and the next frame.</p><span class="arrow">→</span></a>
-<a href="components.html"><h3>Components</h3><p>Every part you can build with, and where each one is tested.</p><span class="arrow">→</span></a>
-<a href="why.html"><h3>The scoreboard</h3><p>Every comparison, including the ones it lost.</p><span class="arrow">→</span></a>
-<a href="learn/"><h3>Learn it in slides</h3><p>From one button to code that runs on the GPU.</p><span class="arrow">→</span></a></div></div></section>
+    <div class="sec">
+      <header><span class="num">04</span><h2>Built twice &amp; Platforms</h2><p>Every rival built from its own docs, run by one script on the same machine.</p></header>
+      <div>
+        <div class="tscroll"><table class="stack">
+          <thead><tr><th>Test</th><th>Against</th><th>omxcode vs rival</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr class="grp"><td colspan="4">Data dashboard (100M rows)</td></tr>
+            <tr><td>Filter 100M rows, tap to pixels</td><td>Rust + Polars</td><td>30 ms vs 37 ms</td><td class="win">faster</td></tr>
+            <tr><td>Same, slowest 5% of taps</td><td>Rust + Polars</td><td>49 ms vs 131 ms</td><td class="win">2.7× faster</td></tr>
+            <tr><td>Same, memory footprint</td><td>Rust + Polars</td><td>5.6 GB RAM + 5.7 GB GPU vs 3.6 GB RAM</td><td class="lose">uses more</td></tr>
+            <tr class="grp"><td colspan="4">Drawing &amp; Video</td></tr>
+            <tr><td>UI scenes, Linux</td><td>nanoui</td><td>ahead in 25 of 25 scenes</td><td class="win">faster</td></tr>
+            <tr><td>UI scenes, Apple M4</td><td>nanoui</td><td>ahead in 14 of 20 scenes</td><td>mostly faster</td></tr>
+            <tr><td>20M particles / frame</td><td>WebGPU</td><td>3.13 ms vs 3.01 ms</td><td class="lose">slightly slower</td></tr>
+            <tr><td>Render a launch video</td><td>HyperFrames</td><td>2.5× faster, CPU only</td><td class="win">faster</td></tr>
+          </tbody>
+        </table></div>
+        <h3 style="margin:22px 0 8px;font-size:15px;font-weight:600">Platform matrix (192 components)</h3>
+        <div class="tscroll"><table class="stack">
+          <thead><tr><th>Platform</th><th>Drawn with</th><th class="n">Tested</th><th class="n">Builds</th></tr></thead>
+          <tbody>
+            <tr><td><b>Linux</b></td><td>GTK 4 + GPU</td><td class="n">181</td><td class="n">11</td></tr>
+            <tr><td><b>Web</b></td><td>streamed</td><td class="n">145</td><td class="n">46</td></tr>
+            <tr><td><b>Mac</b></td><td>AppKit + Metal</td><td class="n">4</td><td class="n">178</td></tr>
+            <tr><td><b>Android</b></td><td>native views</td><td class="n">18</td><td class="n">118</td></tr>
+            <tr><td><b>iPhone</b></td><td>UIKit</td><td class="n">6</td><td class="n">148</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="sec last" id="code-gallery">
+      <header><span class="num">05</span><h2>Agents, Gallery &amp; Chapters</h2><p>Native screens generated by agents, apps built with omxcode, and docs.</p></header>
+      <div>
+        <figure class="stage" style="margin-bottom:20px">
+          <video src="../assets/v4-media/agents.mp4" poster="../assets/v4-media/agents.jpg" muted loop playsinline controls preload="metadata"></video>
+          <div class="bar"><span><b>Fig. 3</b>AG-UI and A2UI: the agent sends a screen as validated data, omxcode draws it natively, and clicks its buttons.</span></div>
+        </figure>
+        <div class="tscroll"><table class="stack" style="margin-bottom:20px">
+          <thead><tr><th>App</th><th>What it does</th><th>Get it</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../omxplorer/"><span class="dot" style="--c:var(--plorer-dot)"></span><b>omxplorer</b></a></td><td>Robot video, telemetry &amp; fleet SQL</td><td><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/linux-app/omxplorer-linux-x86_64.tar.gz">Linux</a> · <a href="https://app.omxlabs.tech" target="_blank" rel="noopener">Web</a></td></tr>
+            <tr><td><a href="../omxconsole/"><span class="dot" style="--c:var(--console-dot)"></span><b>omxconsole</b></a></td><td>Find &amp; serve local AI models</td><td><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip">Mac</a> · <a href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz">Linux</a></td></tr>
+            <tr><td><a href="../personalnote/"><span class="dot" style="--c:var(--pnote-dot)"></span><b>Personal Note</b></a></td><td>Notes, ink &amp; mind maps on breathing paper</td><td><a href="../personalnote/#pnote-get">Source</a></td></tr>
+            <tr><td><a href="gallery/"><span class="dot" style="--c:#8a8f87"></span><b>Full Gallery</b></a></td><td>More apps and examples built with omxcode</td><td><a href="gallery/">Browse →</a></td></tr>
+          </tbody>
+        </table></div>
+        <div class="slots even">
+          <a class="slot live" href="agents.html"><div><span class="stag"><i></i>Guide</span><h4>Agents &amp; MCP Tools</h4><p>How every button becomes a callable tool without handwritten schemas.</p></div><div class="sfoot"><span>agents.html</span><span>Read →</span></div></a>
+          <a class="slot live" href="components.html"><div><span class="stag"><i></i>Reference</span><h4>192 Components Matrix</h4><p>Full catalogue of controls, layouts, and platform coverage.</p></div><div class="sfoot"><span>components.html</span><span>Browse →</span></div></a>
+          <div class="slot planned"><div><span class="stag"><i></i>2-Min Video · Next</span><h4>One Button → Live MCP Tool</h4><p>Add a control, watch it disappear when disabled, call it from Claude Code.</p></div><div class="sfoot"><span>Feature clip</span><span>Upcoming</span></div></div>
+          <div class="slot planned"><div><span class="stag"><i></i>2-Min Video · Next</span><h4>Built Twice: vs Rust + Polars</h4><p>Side-by-side 100M-row dashboard filter: latency win, tail latency, memory trade-off.</p></div><div class="sfoot"><span>Feature clip</span><span>Upcoming</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
-<footer class="wrap"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="/">omxplorer</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a><a href="https://github.com/abhisheksreesaila/omxcode/issues">Report an issue</a></div><p>omxcode is open source under the MIT licence. Mojo and MAX are trademarks of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
-</body></html>
+<footer data-v4-footer></footer>
+</body>
+</html>

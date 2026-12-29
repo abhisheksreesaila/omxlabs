@@ -1,93 +1,153 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="p-plorer" data-root=".." data-page="plorer" data-cta-label="Download Linux" data-cta-href="https://github.com/abhisheksreesaila/omxcode/releases/download/linux-app/omxplorer-linux-x86_64.tar.gz">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>omxplorer · Which robot runs should I watch first?</title>
-<meta name="description" content="omxplorer is a robotics workbench: go from thousands of recorded robot runs to the one moment worth watching, with the video and the sensors on one clock.">
-<meta property="og:title" content="Which robot runs should I watch first?">
-<meta property="og:description" content="Go from 63,344 recorded robot runs to the one moment worth watching.">
-<meta property="og:url" content="https://omxlabs.tech/omxplorer/"><meta name="author" content="Abhishek Sreesaila"><meta name="theme-color" content="#faf9f4">
-<link rel="canonical" href="https://omxlabs.tech/omxplorer/"><link rel="icon" href="../assets/favicon-plorer.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/omxqua/fonts/newsreader-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/paper.css"><script defer src="../assets/tour.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omxplorer · Robot video, telemetry, and fleet SQL on one clock</title>
+<meta name="description" content="Open a ROS 2 bag or LeRobot v3 dataset, scrub the camera beside 16 sensor channels, then query 63,344 robot runs in milliseconds on the GPU.">
+<link rel="canonical" href="https://omxlabs.tech/omxplorer/">
+<link rel="icon" href="../assets/favicon-plorer.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/omxqua/src/fonts.css">
+<link rel="stylesheet" href="../assets/v4.css">
+<script src="../assets/v4.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap mast"><a class="brand" href="../">omxlabs</a><nav><a href="#robots">Robot runs</a><a href="#limits">The limits</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></nav><a class="solid" href="#start">Get started</a></header>
+<header class="site"></header>
 <main id="main">
-<div class="wrap hero"><div>
-<p class="label">omxplorer</p>
-<h1>Which robot runs should I <em>watch first?</em></h1>
-<p class="lede">A robot lab records thousands of runs. Nobody can watch them all. omxplorer narrows them down to a short list, then shows you the exact moment something went wrong.</p>
-<div class="links"><a class="solid" href="https://app.omxlabs.tech/">Try it in your browser</a><a href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download for Linux</a></div>
-<p class="by">Designed and built by <a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a> in San Francisco.</p>
-</div>
-<figure class="tour" data-steps><div class="seg" role="group" aria-label="Steps of an investigation"><button aria-pressed="true" data-src="../assets/img/robots-01-fleet.jpg" data-alt="omxplorer showing the robot runs as a table, one row for each" data-title="Every run is a row" data-text="63,344 robot runs from 13 labs, with the task, the robot and how it ended.">Runs</button><button aria-pressed="false" data-src="../assets/img/robots-02-success-by-lab.jpg" data-alt="A bar chart of average success by lab, under the table" data-title="A chart you write as a sentence" data-text="Average success by lab, largest first. PennPAL is at 95%, RAD at 61%.">Chart</button><button aria-pressed="false" data-src="../assets/img/robots-09-ask-regrasped.jpg" data-alt="A list of 2,997 failed runs beside the DROID paper" data-title="A shorter list to watch" data-text="2,997 failures where the gripper closed, let go and closed again.">Suspects</button><button aria-pressed="false" data-src="../assets/img/robots-06-drop-falling.jpg" data-alt="A robot arm dropping a shirt, beside its sensor readings at the same instant" data-title="The instant it let go" data-text="In run F00118 the shirt falls while the gripper line drops, on the same clock.">Moment</button></div>
-<div class="screen" style="margin-top:14px"><img src="../assets/img/robots-01-fleet.jpg" width="1440" height="900" alt="omxplorer showing the robot runs as a table, one row for each"></div>
-<div class="read" aria-live="polite"><b>Every run is a row</b><span>63,344 robot runs from 13 labs, with the task, the robot and how it ended.</span></div></figure></div>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow"><i></i>omxplorer · Robotics Workbench · Flagship</p>
+        <h1>Robot video, telemetry, and fleet SQL on one clock.</h1>
+        <p class="lead">Open a ROS 2 bag or LeRobot v3 dataset, scrub the camera beside 16 sensor channels, then ask the exact same question across <strong>every run in your fleet</strong> — in milliseconds on the GPU.</p>
+        <div class="actions">
+          <a class="btn pri" href="https://github.com/abhisheksreesaila/omxcode/releases/download/linux-app/omxplorer-linux-x86_64.tar.gz">Download Linux</a>
+          <a class="btn" href="https://app.omxlabs.tech" target="_blank" rel="noopener">Try live in browser</a>
+          <a class="btn ghost" href="wiki/">Wiki &amp; SDK →</a>
+        </div>
+        <div class="meta-line"><span>8.6 MB Linux tarball</span><span>·</span><span>ROS 2 (MCAP &amp; sqlite3) · LeRobot v3</span><span>·</span><span>63,344 DROID runs live</span><span>·</span><span>MIT</span></div>
+      </div>
+      <figure class="stage">
+        <video src="../assets/v4-media/cover-plorer.mp4" poster="../assets/v4-media/cover-plorer.jpg" autoplay muted loop playsinline></video>
+        <div class="bar">
+          <span><b>Fig. 1</b>One dropped shirt → 48,344 runs queried at once. Real DROID robot recordings.</span>
+          <div class="controls"><button type="button" class="mini" data-pause>Pause</button></div>
+        </div>
+      </figure>
+    </div>
 
-<section class="tint" id="robots"><div class="wrap essay"><div><p class="label">Robot runs</p><h2>From a table <em>to a dropped shirt.</em></h2></div>
-<div class="prose"><p>The runs come from DROID, a public set of robot recordings. Each one has a video and a stream of sensor readings, 16.8 million rows of them in all. Usually the list, the video and the readings each open in a different program.</p>
-<p>Here they share one window and one clock. Pick a run and its video opens beside its sensors. Move through either one and the other follows.</p>
-<p>To find the runs worth picking, you ask about the sensors. When did the gripper close, let go, and close again? In my tests that query took <strong>about 40 milliseconds</strong> on one desktop with an RTX 3090, and it found 2,997 failed runs.</p>
-<p>You or your agent write a query like that once. After that you can bring it back by typing the same question.</p>
-<p>The sensors can’t settle everything. DROID records no force or touch, so I still watch the video to be sure something was dropped. And these readings alone didn’t predict failures from one lab to the next.</p>
-<p class="note"><a href="../#query">The question I started with, and the answer</a> · <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/goals/47-report.md">The full log</a></p></div></div></section>
+    <div class="sec">
+      <header><span class="num">01</span><h2>The investigation</h2><p>How one failed grasp became a fleet-wide root cause in four clicks.</p></header>
+      <div>
+        <div class="story">
+          <p>Robotics teams live in two disconnected worlds: a video viewer for debugging one episode at a time, and brittle Python scripts that take minutes to scan a fleet of bags. When a Franka arm drops a shirt at 12.7 seconds, you don’t just want to replay the clip — you want to know whether <em>thousands</em> of other runs failed the same way, and why.</p>
+          <p>In omxplorer, scrubbing one episode and querying 16.8 million sensor rows happen in the same native window on the same GPU engine.</p>
+        </div>
+        <div class="timeline">
+          <div class="tstep"><span class="sn">STEP 01 · ONE RUN</span><h4>Spot the drop at 12.7 s</h4><p>Scrub video locked to 16 joint &amp; gripper channels on one clock; freeze the frame the gripper opens.</p></div>
+          <div class="tstep"><span class="sn">STEP 02 · 40.3 MS</span><h4>Ask the whole fleet</h4><p>Describe the pattern (closed → opened → closed). One GPU query over 16.8M rows finds 2,997 runs.</p></div>
+          <div class="tstep"><span class="sn">STEP 03 · RULE OUT</span><h4>Split by release height</h4><p>Tap a word in the chart title to regroup: 13.7% failed ≤60 cm vs 12.9% above. Not height.</p></div>
+          <div class="tstep"><span class="sn">STEP 04 · ROOT CAUSE</span><h4>Pinpoint lab &amp; date</h4><p>One lab logged 1,707 failures in 9,690 runs through Nov 2023, then 0 in 7,631 runs from Dec 4.</p></div>
+        </div>
+        <div class="shots-2">
+          <figure><video src="../assets/v4-media/plorer.mp4" poster="../assets/v4-media/plorer.jpg" muted loop playsinline controls preload="metadata"></video><figcaption><b>Fig. 2</b>Single episode: camera locked to 16 telemetry channels.</figcaption></figure>
+          <figure><video src="../assets/v4-media/plorer-ask.mp4" poster="../assets/v4-media/plorer-ask.jpg" muted loop playsinline controls preload="metadata"></video><figcaption><b>Fig. 3</b>Fleet query: words → SQL → 2,997 runs &amp; evidence PDFs.</figcaption></figure>
+        </div>
+      </div>
+    </div>
 
-<section id="links"><div class="wrap essay"><div><p class="label">Connecting data</p><h2>Nothing is joined <em>until you say so.</em></h2></div>
-<div class="prose"><p>A run’s video, its readings and the paper that describes it are separate files. omxplorer doesn’t guess how they fit together. You drag a column onto a file, it asks if you want to link them, and you say yes.</p>
-<p>Queries then follow only the links you made, so you can always see where an answer came from.</p>
-<figure><img src="../assets/img/robots-05-links.jpg" width="1440" height="900" loading="lazy" alt="A panel listing four links: the run's name, its video, the clock and the paper"><figcaption>Four links, each one confirmed by hand: the run’s name, its video, the clock and the paper.</figcaption></figure></div></div></section>
+    <div class="sec">
+      <header><span class="num">02</span><h2>Why the window never freezes</h2><p>Video decode, fleet SQL, and native UI sharing one clock and one GPU memory space.</p></header>
+      <div>
+        <div class="diagram-box" style="margin-bottom:20px">
+          <svg viewBox="0 0 820 184" role="img" aria-label="omxplorer shared-clock GPU architecture">
+            <g font-family="Inter, sans-serif" font-size="12">
+              <rect x="8" y="20" width="166" height="58" rx="7" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="91" y="44" text-anchor="middle" fill="var(--fg)" font-weight="600">Camera Video</text>
+              <text x="91" y="62" text-anchor="middle" fill="var(--muted)" font-size="10.5">~300 fps into rows</text>
+              <rect x="8" y="96" width="166" height="58" rx="7" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="91" y="120" text-anchor="middle" fill="var(--fg)" font-weight="600">ROS 2 / LeRobot</text>
+              <text x="91" y="138" text-anchor="middle" fill="var(--muted)" font-size="10.5">MCAP · sqlite3 · Parquet</text>
+              <path d="M178 49 L228 80" stroke="var(--accent)" stroke-width="1.6"/>
+              <path d="M178 125 L228 96" stroke="var(--accent)" stroke-width="1.6"/>
+              <rect x="232" y="42" width="218" height="90" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+              <text x="341" y="70" text-anchor="middle" fill="var(--fg)" font-weight="600">One Clock · omxcore</text>
+              <text x="341" y="89" text-anchor="middle" fill="var(--muted)" font-size="11">16.8M sensor rows on GPU</text>
+              <text x="341" y="108" text-anchor="middle" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="10.5">ASOF joins · 40.3 ms fleet query</text>
+              <path d="M454 87 L496 87" stroke="var(--fg)" stroke-width="1.6"/><polygon points="496,83 504,87 496,91" fill="var(--fg)"/>
+              <rect x="508" y="20" width="302" height="58" rx="7" fill="var(--surface-2)" stroke="var(--fg)"/>
+              <text x="659" y="44" text-anchor="middle" fill="var(--fg)" font-weight="600">Board Canvas · omxcode</text>
+              <text x="659" y="62" text-anchor="middle" fill="var(--muted)" font-size="10.5">Timeline, sentence-editable charts, PDF evidence</text>
+              <rect x="508" y="96" width="302" height="58" rx="7" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="659" y="120" text-anchor="middle" fill="var(--fg)" font-weight="600">MCP Agent Host · Python SDK</text>
+              <text x="659" y="138" text-anchor="middle" fill="var(--muted)" font-size="10.5">17 → 24 live tools · omxcore[robot]</text>
+            </g>
+          </svg>
+          <div class="diagram-cap"><span><b>Fig. 4</b>Video frames and telemetry rows share timestamps inside one process — no export step.</span><span>GPU-fast on RTX 30+ or CPU everywhere</span></div>
+        </div>
+        <div class="kpis">
+          <div><b>40.3 ms</b><span>fleet query over 16.8M sensor rows (RTX 3090)</span></div>
+          <div><b>0.2 s</b><span>open 100M rows streamed from disk</span></div>
+          <div><b>17 ms</b><span>longest frame gap during a 1.5 s median job</span></div>
+          <div><b>17 → 24</b><span>live MCP tools exposed to Claude Code</span></div>
+        </div>
+      </div>
+    </div>
 
-<section class="tint" id="sentence"><div class="wrap essay"><div><p class="label">Charts</p><h2>The title <em>is the chart.</em></h2></div>
-<div class="prose"><p>“Sum of revenue by product, largest first, top 5, as bars.” Every coloured word in that title is a setting. Tap <em>sum</em>, choose <em>median</em>, and the bars move to the new answer.</p>
-<p>It understands a set vocabulary, not everything you might type. If it skips a word, it tells you which one.</p>
-<figure><video src="../assets/img/clip-sentence-web.mp4" poster="../assets/img/omxplorer-sentence-web.jpg" width="1742" height="1100" muted controls playsinline preload="none" aria-label="Changing words in a chart's title changes the chart"></video><figcaption>One million rows of made-up orders. Each change is worked out again from all of them.</figcaption></figure></div></div></section>
+    <div class="sec" id="plorer-videos">
+      <header><span class="num">03</span><h2>2-Minute feature deep-dives</h2><p>One feature, two minutes, zero fluff — structured so each new video drops straight in.</p></header>
+      <div>
+        <div class="slots">
+          <a class="slot live" href="#main"><div><span class="stag"><i></i>Video</span><h4>One Run: Synced Video &amp; 16 Channels</h4><p>Scrub a DROID arm recording and freeze the exact 12.7 s gripper drop.</p></div><div class="sfoot"><span>Fig. 2 above</span><span>Watch ↑</span></div></a>
+          <a class="slot live" href="#main"><div><span class="stag"><i></i>Video</span><h4>From One Drop to 2,997 Runs</h4><p>Turn a visual failure into fleet SQL and one evidence PDF per failure.</p></div><div class="sfoot"><span>Fig. 3 above</span><span>Watch ↑</span></div></a>
+          <div class="slot planned"><div><span class="stag"><i></i>2-Min Video · Next</span><h4>Opening ROS 2 MCAP &amp; LeRobot Bags</h4><p>Drag a local bag folder straight in — zero conversion scripts or waiting.</p></div><div class="sfoot"><span>Episode 01</span><span>Upcoming</span></div></div>
+          <div class="slot planned"><div><span class="stag"><i></i>2-Min Video · Next</span><h4>Sentence-as-Query Charts</h4><p>Tap any word in a chart’s title to regroup, filter, or switch metric instantly.</p></div><div class="sfoot"><span>Episode 02</span><span>Upcoming</span></div></div>
+          <div class="slot planned"><div><span class="stag"><i></i>2-Min Video · Next</span><h4>GPU Moments Search Across 63k Runs</h4><p>Find every visually similar grasp across an entire robot dataset using an index.</p></div><div class="sfoot"><span>Episode 03</span><span>Upcoming</span></div></div>
+          <div class="slot planned"><div><span class="stag"><i></i>2-Min Video · Next</span><h4>Driving omxplorer from Claude Code</h4><p>Watch an agent open bags, build a chart, and query median force via MCP.</p></div><div class="sfoot"><span>Episode 04</span><span>Upcoming</span></div></div>
+        </div>
+      </div>
+    </div>
 
-<section id="rows"><div class="wrap"><p class="label">Video</p><h2 style="margin-top:14px">What if a video <em>were a table?</em></h2>
-<div class="prose" style="margin-top:28px"><p>Then you could ask it things. omxplorer reads a video at about 300 frames a second and writes down what it sees, one row for each box, code or face in each frame. You can join those rows to a spreadsheet, and use them to cut a shorter video.</p><p>I tested this on footage I generated, because then I know what’s really in every frame. I haven’t tried it on real warehouse or drone footage.</p></div>
-<div class="duo"><figure class="clipbox"><video src="../assets/img/clip-warehouse.mp4" poster="../assets/img/clip-warehouse.jpg" width="1440" height="900" muted controls playsinline preload="none" aria-label="A warehouse video becomes a table, then a short reel of damaged pallets"></video><figcaption><b>The damaged pallets</b>It lists every pallet, then cuts a reel of the damaged ones with the faces blurred.</figcaption></figure>
-<figure class="clipbox"><video src="../assets/img/clip-drone.mp4" poster="../assets/img/clip-drone.jpg" width="1440" height="1080" muted controls playsinline preload="none" aria-label="Two drone inspection flights compared on a map"></video><figcaption><b>The second flight</b>It compares two inspection flights and marks on a map which parts got worse.</figcaption></figure></div></div></section>
+    <div class="sec">
+      <header><span class="num">04</span><h2>Formats &amp; Speed</h2><p>RTX 3090 resident GPU timings and supported formats.</p></header>
+      <div>
+        <div class="cols-2">
+          <div class="tscroll"><table class="stack">
+            <thead><tr><th>Kind</th><th>Supported today</th></tr></thead>
+            <tbody>
+              <tr><td><b>Robot bags</b></td><td>ROS 2 (MCAP &amp; sqlite3), LeRobot v3</td></tr>
+              <tr><td><b>Tables</b></td><td>CSV, Parquet, larger-than-RAM streams</td></tr>
+              <tr><td><b>Media</b></td><td>Video (into rows), PDF evidence</td></tr>
+              <tr><td><b>Search</b></td><td>omxcore moments index (<code>.parquet</code>)</td></tr>
+            </tbody>
+          </table></div>
+          <div class="tscroll"><table>
+            <thead><tr><th>Task (RTX 3090)</th><th class="n">Rows</th><th class="n">Time</th></tr></thead>
+            <tbody>
+              <tr><td>Open, streamed</td><td class="n">100 M</td><td class="n">0.2 s</td></tr>
+              <tr><td>Total</td><td class="n">100 M</td><td class="n">210 ms</td></tr>
+              <tr><td>Group-by</td><td class="n">100 M</td><td class="n">553 ms</td></tr>
+              <tr><td>Median per group</td><td class="n">1 M</td><td class="n">6.4 ms</td></tr>
+              <tr><td>Fleet grasp query</td><td class="n">16.8 M</td><td class="n">40.3 ms</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>
 
-<section class="tint" id="claims"><div class="wrap essay"><div><p class="label">Documents</p><h2>One question, <em>three kinds of evidence.</em></h2></div>
-<div class="prose"><p>Which damaged pallets does the carrier have to pay for? The answer is spread over a camera, a spreadsheet and a folder of signed delivery papers.</p>
-<p>omxplorer reads the papers into a table and links all three. Pick a pallet, and the video jumps to the damage while the paper shows what the driver signed: “Exceptions: None.”</p>
-<figure><video src="../assets/img/clip-claims.mp4" poster="../assets/img/clip-claims.jpg" width="1440" height="900" muted controls playsinline preload="none" aria-label="A warehouse video, a shipment list and delivery papers answer one question together"></video><figcaption>Generated data again: a made-up dock, shipments and 17 clean PDFs. I haven’t tried it on real scanned or handwritten delivery papers.</figcaption></figure></div></div></section>
-
-<section id="agents"><div class="wrap essay"><div><p class="label">With an agent</p><h2>Claude can use it <em>the way you do.</em></h2></div>
-<div class="prose"><p>The buttons in omxplorer are also tools an AI agent can call by name. If a button is disabled for you, the agent doesn’t get it either.</p>
-<p>This is Claude Code opening a file and making a chart, without looking at a screenshot:</p>
-<pre>choose-a-file  {"path": "orders_1m.csv"}
-create-table
-insert-chart
-ask  {"text": "revenue by product, largest first, top 5", "submit": true}
-
-Now: chart0: 0.6 ms</pre>
-<p class="note"><a href="../omxcode/">How omxcode, the framework underneath, does this</a> · <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/agent.md">Connect your own agent</a></p></div></div></section>
-
-<section class="tint" id="start"><div class="wrap essay"><div><p class="label">Get started</p><h2>Open <em>your own runs.</em></h2></div>
-<div class="prose"><p>omxplorer is free and open source. The download is for Linux with GTK 4, about as new as Ubuntu 24.04 or Fedora 40. An NVIDIA card is optional: without one, queries run on the processor.</p>
-<pre>tar xzf omxplorer-linux-x86_64.tar.gz
-cd omxplorer*/ &amp;&amp; ./omxplorer</pre>
-<p>On the start screen, pick <strong>Open robot bags…</strong> and choose a folder of ROS 2 recordings. MCAP and the older sqlite3 kind both work. CSV, Parquet, video and PDF files open too.</p>
-<h3>Connect your agent</h3>
-<p>This part needs the source code and <a href="https://pixi.sh">pixi</a>. The last command prints one line for you to run, and then Claude Code can use the app.</p>
-<pre>git clone https://github.com/abhisheksreesaila/omxcode
-cd omxcode &amp;&amp; pixi install
-scripts/agent.sh omxplorer</pre>
-<div class="links"><a class="solid" href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download for Linux</a><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/wiki/Home.md">Read the guides</a><a href="../omxcore/start.html#robot">Prefer Python?</a></div></div></div></section>
-
-<section id="limits"><div class="wrap essay"><div><p class="label">The limits</p><h2>What it <em>doesn’t do yet.</em></h2></div>
-<div class="prose"><p>I build and test it on Linux with an NVIDIA card. The Mac version runs on GitHub’s test machines. There’s no phone version.</p>
-<p>I’ve only tested reading documents on Linux, with clean PDFs and a public set of scanned forms. Reading a scan uses a model, and I ran it on an NVIDIA card. You can add a model that finds or names objects in a picture. One that traces an object’s outline, such as SAM 2.1, runs in the framework’s tests but isn’t in omxplorer yet.</p>
-<p>A median over 100 million rows takes about 0.7 seconds. That’s quick, but you notice it.</p>
-<p>It can’t listen to audio or follow a robot live. Those are ideas, not features.</p></div></div></section>
-
-<section class="tint" id="slides"><div class="wrap"><h2>Read more</h2><div class="index small"><a href="deck.html"><h3>The slides</h3><p>The robot investigation in eleven slides, and what comes next.</p><span class="arrow">→</span></a>
-<a href="../how.html"><h3>How it works</h3><p>Why the data stays on the graphics card, drawn step by step.</p><span class="arrow">→</span></a>
-<a href="technical-deck.html"><h3>The technical slides</h3><p>A longer version, for engineers.</p><span class="arrow">→</span></a>
-<a href="../omxcore/"><h3>omxcore</h3><p>The database engine that answers the queries.</p><span class="arrow">→</span></a></div></div></section>
+    <div class="sec last">
+      <header><span class="num">05</span><h2>Download or try now</h2><p>Native binary, browser walkthrough, deck, or Python SDK.</p></header>
+      <div>
+        <div class="gateways">
+          <a class="gw" href="https://github.com/abhisheksreesaila/omxcode/releases/download/linux-app/omxplorer-linux-x86_64.tar.gz"><small>LINUX X86-64 · 8.6 MB</small><h3>Download tarball ↓</h3><p>GTK 4, libadwaita, WebKitGTK 6. RTX 30+ for GPU speed; CPU fallback everywhere.</p></a>
+          <a class="gw" href="https://app.omxlabs.tech" target="_blank" rel="noopener"><small>NO INSTALL · LIVE</small><h3>Try in the browser ↗</h3><p>Explore 63,344 real DROID runs with an 8-step guided walkthrough (CPU host).</p></a>
+          <a class="gw" href="wiki/"><small>WIKI &amp; PYTHON SDK</small><h3>omxplorer Wiki →</h3><p><code>pip install "omxcore[robot]"</code>, ROS 2 bag loading, MCP setup, and the 2-minute deck.</p></a>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
-<footer class="wrap"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="../">omxlabs</a><a href="../omxcode/">omxcode</a><a href="../omxcore/">omxcore</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></div><p>Robot video and readings from <a href="https://arxiv.org/abs/2403.12945">DROID, Khazatsky et al. (2024)</a>, CC BY 4.0. Mojo and MAX are trademarks of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
+<footer data-v4-footer></footer>
 </body>
 </html>

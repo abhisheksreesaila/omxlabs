@@ -1,99 +1,209 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-root="." data-page="home" data-cta-label="Explore omxcore" data-cta-href="./omxcore/">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>omxlabs · How do we learn from a failed robot run?</title>
-<meta name="description" content="omxplorer is a robotics workbench: a run's video, its sensors and every other run in one window. Designed and built by Abhishek Sreesaila at omxlabs.">
-<meta property="og:title" content="How do we learn from a failed robot run?">
-<meta property="og:description" content="A robot drops a shirt. Find the moment it let go, then check it against 63,344 other runs.">
-<meta property="og:url" content="https://omxlabs.tech/"><meta name="author" content="Abhishek Sreesaila"><meta name="theme-color" content="#faf9f4">
-<link rel="canonical" href="https://omxlabs.tech/"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/omxqua/fonts/newsreader-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/paper.css"><script defer src="assets/clip.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omxlabs · GPU-native software, from the kernel to the pixels</title>
+<meta name="description" content="Independent systems research lab building one compiled GPU-native engine (omxcore), one native app framework (omxcode), and the apps built on them.">
+<link rel="canonical" href="https://omxlabs.tech/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="omxlabs · GPU-native software, from the kernel to the pixels">
+<meta property="og:description" content="One compiled GPU-native engine and one native app framework where data stays on the GPU, raced against named rivals with losses published.">
+<meta property="og:url" content="https://omxlabs.tech/">
+<meta name="author" content="Abhishek Sreesaila">
+<meta name="theme-color" content="#faf9f5">
+<link rel="stylesheet" href="assets/omxqua/src/fonts.css">
+<link rel="stylesheet" href="assets/v4.css">
+<script src="assets/v4.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap mast"><a class="brand" href="./">omxlabs</a><nav><a href="#work">The work</a><a href="#me">About me</a><a href="https://github.com/abhisheksreesaila">GitHub</a></nav><a class="solid" href="#yours">Get started</a></header>
+<header class="site"></header>
 <main id="main">
-<div class="wrap hero"><div>
-<p class="label">omxplorer, a robotics workbench</p>
-<h1>How do we learn from <em><span class="nb">a failed</span> robot run?</em></h1>
-<p class="lede">The shirt caught on the rim. Did it slip? Did the gripper open too soon? Was the hand too high? Drag the white line to see the moment it let go.</p>
-<div class="links"><a class="solid" href="https://app.omxlabs.tech/">Investigate it yourself</a><a href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download for Linux</a></div>
-<p class="by">Designed and built by <a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a> in San Francisco.</p>
-</div>
-<figure><div class="clip" id="clip"><video muted controls playsinline preload="metadata" poster="omxplorer/grip-v1/release.jpg" src="omxplorer/grip-v1/F00118.mp4" aria-label="A robot arm lifts a shirt over the edge of a box and lets go"></video>
-<div class="meter"><span id="state">The gripper starts to open</span><time>12.73 s</time></div>
-<div class="track"><svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><polyline/></svg><input type="range" min="0" max="243" value="191" aria-label="Move through the recording"></div>
-<div class="jumps"><button class="play">Play</button><button data-f="80">Grasp</button><button data-f="191">Release</button><button data-f="203">Open</button></div></div>
-<figcaption class="cap">Run F00118 from DROID, a public set of robot recordings. The line shows how far the gripper is closed.</figcaption></figure></div>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow"><i></i>omxlabs · Independent Systems Research</p>
+        <h1>GPU-native software, from the kernel to the pixels.</h1>
+        <p class="lead">Modern hardware puts a supercomputer on your desk, then forces every query, sensor stream, and interface through a CPU bottleneck. We build <strong>one compiled engine</strong> and <strong>one native app framework</strong> where data stays on the GPU — and every speed claim is raced against a named rival, losses included.</p>
+        <div class="actions">
+          <a class="btn pri" href="omxcore/">Explore omxcore</a>
+          <a class="btn" href="https://app.omxlabs.tech" target="_blank" rel="noopener">Try omxplorer live</a>
+          <a class="btn ghost" href="#thesis">Architecture ↓</a>
+        </div>
+        <div class="meta-line"><span>MIT Licensed</span><span>·</span><span>Linux · Apple Silicon · Web</span><span>·</span><span>San Francisco</span></div>
+      </div>
+      <figure class="stage">
+        <img class="wide" id="home-img" src="assets/v4-media/cover-home.jpg" alt="Franka robot arm over a cardboard box holding a shirt in a real DROID recording">
+        <video id="home-vid" src="assets/v4-media/cover-home.mp4" poster="assets/v4-media/cover-home.jpg" muted loop playsinline controls style="display:none"></video>
+        <div class="bar">
+          <span><b>Fig. 1</b>The lab in 19 s: robot failure forensics, GPU SQL, and native desktop tools.</span>
+          <div class="controls"><button type="button" class="mini" data-swap-img="home-img" data-swap-vid="home-vid" data-label="Play 19 s film" data-alt="Show frame">Play 19 s film</button></div>
+        </div>
+      </figure>
+    </div>
 
-<section class="tint" id="query"><div class="wrap essay"><div><p class="label">The investigation</p><h2>Higher releases <em>didn’t fail more often.</em></h2></div>
-<div class="prose"><p>In this recording the hand opened 62 cm up. That suggested an easy explanation: robots that let go from higher up fail more often. So I checked it against the other runs.</p>
-<p>Of the 63,344 runs in DROID, 48,344 record the gripper opening. I split those at 60 cm and counted the failures.</p>
-<ul class="rates"><li><b>13.7%</b><span>failed when the hand was at or below 60 cm<small>6,237 of 45,622 runs</small></span></li><li><b>12.9%</b><span>failed when it was higher<small>350 of 2,722 runs</small></span></li></ul>
-<p>The hunch was wrong, or at least the data doesn’t support it. The two groups aren’t matched by lab or task, so I can’t say what does cause a failure. Only that the easy explanation doesn’t show up here.</p>
-<h3>Then a stranger question turned up.</h3>
-<p>Through November 2023, one lab, TRI, recorded <strong>1,707 failures in 9,690 runs</strong>. From December 4 it recorded <strong>none in 7,631</strong>. Did the robots get better, or did different runs make it into the dataset?</p>
-<p>That is what omxplorer is for: getting from one dropped shirt to a question worth asking.</p>
-<details><summary>See the query</summary><pre>SELECT CASE WHEN h &gt; 0.6 THEN 'above 60 cm'
-            ELSE '60 cm or below' END AS let_go,
-       COUNT(*) AS runs,
-       SUM(CASE WHEN outcome = 'failure'
-                THEN 1 ELSE 0 END) AS failures
-FROM (SELECT fleet.episode, fleet.outcome AS outcome,
-             MAX(telemetry.pos_z) AS h
-      FROM fleet JOIN telemetry
-        ON fleet.episode = telemetry.episode
-      WHERE telemetry.gripper_event = 'open'
-      GROUP BY fleet.episode, fleet.outcome) AS r
-GROUP BY CASE WHEN h &gt; 0.6 THEN 'above 60 cm'
-              ELSE '60 cm or below' END</pre></details></div></div></section>
+    <div class="personas" aria-label="Choose where to start">
+      <article class="persona" style="--c:#1d4ed8">
+        <div>
+          <span class="who">For Data Engineers</span>
+          <h3>omxcore</h3>
+          <p>SQL and DataFrames that compile straight to PTX and Metal kernels. Faster than DuckDB on 22 of 22 TPC-H queries — callable from Python or C with zero rewrite.</p>
+        </div>
+        <div class="p-acts">
+          <a class="chip go" href="omxcore/#core-try">Try in Python</a>
+          <a class="chip" href="omxcore/wiki/"><code>pip install omxcore</code></a>
+          <a class="more" href="omxcore/">Read why →</a>
+        </div>
+      </article>
+      <article class="persona" style="--c:#15803d">
+        <div>
+          <span class="who">For Robotics Engineers</span>
+          <h3>omxplorer</h3>
+          <p>Scrub robot video beside 16 telemetry channels on one clock, then query 63,344 DROID runs in 40 ms on the GPU. Opens ROS 2 bags and LeRobot v3 directly.</p>
+        </div>
+        <div class="p-acts">
+          <a class="chip go" href="https://github.com/abhisheksreesaila/omxcode/releases/download/linux-app/omxplorer-linux-x86_64.tar.gz">Download Linux</a>
+          <a class="chip" href="https://app.omxlabs.tech" target="_blank" rel="noopener">Browser demo</a>
+          <a class="more" href="omxplorer/">Case study →</a>
+        </div>
+      </article>
+      <article class="persona" style="--c:#b45309">
+        <div>
+          <span class="who">For Data Scientists &amp; AI Builders</span>
+          <h3>omxconsole</h3>
+          <p>Search Hugging Face and see whether a model fits your GPU before downloading. Serves locally behind one OpenAI endpoint and auto-ports unsupported models.</p>
+        </div>
+        <div class="p-acts">
+          <a class="chip go" href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip">Download Mac</a>
+          <a class="chip" href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz">Linux</a>
+          <a class="more" href="omxconsole/">Details →</a>
+        </div>
+      </article>
+    </div>
 
-<section id="yours"><div class="wrap essay"><div><p class="label">Your turn</p><h2>Use it on <em>your own robot data.</em></h2></div>
-<div class="prose"><p>Your recordings stay where they are, and nothing you open is changed. There are three ways in.</p>
-<h3>In Python</h3>
-<pre>pip install "omxcore[robot]"</pre>
-<pre>import omxcore.robot as robot
+    <div class="sec" id="thesis">
+      <header>
+        <span class="num">01</span>
+        <h2>The architectural bet</h2>
+        <p>Why five separate runtimes make simple software slow — and what changes when they collapse into one.</p>
+      </header>
+      <div>
+        <div class="story">
+          <p>Most data and AI tools are built as relay races. A database reads Parquet into RAM, ships columns across PCIe to a GPU, pulls the result back to a Python server, serializes it to JSON, and hands it to a browser to paint — while a separate MCP server guesses what buttons are on screen.</p>
+          <p>Everything at omxlabs shares one architectural condition: <em>keep the data resident on the GPU, compile the query and the drawing into the same native process, and expose every visible control as an agent tool automatically.</em> No server in the middle, no JSON boundary, no browser tax.</p>
+        </div>
+        <div class="diagram-box" style="margin-top:22px">
+          <svg viewBox="0 0 820 218" role="img" aria-label="Conventional multi-hop stack compared to omxlabs zero-copy GPU-native stack">
+            <text x="8" y="22" font-family="Geist Mono, monospace" font-size="11" fill="var(--muted)" letter-spacing="0.06em">CONVENTIONAL STACK · 4 COPIES, 3 PROCESSES</text>
+            <g transform="translate(8,34)" font-family="Inter, sans-serif" font-size="12">
+              <rect x="0" y="0" width="110" height="44" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="55" y="20" text-anchor="middle" fill="var(--fg)" font-weight="500">Disk / Parquet</text>
+              <text x="55" y="35" text-anchor="middle" fill="var(--muted)" font-size="10.5">CPU decode</text>
+              <path d="M114 22 L144 22" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 3"/><polygon points="144,18 152,22 144,26" fill="var(--muted)"/>
+              <rect x="156" y="0" width="128" height="44" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="220" y="20" text-anchor="middle" fill="var(--fg)" font-weight="500">Python / SQL Engine</text>
+              <text x="220" y="35" text-anchor="middle" fill="var(--muted)" font-size="10.5">RAM ↔ PCIe copy</text>
+              <path d="M288 22 L318 22" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 3"/><polygon points="318,18 326,22 318,26" fill="var(--muted)"/>
+              <rect x="330" y="0" width="122" height="44" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="391" y="20" text-anchor="middle" fill="var(--fg)" font-weight="500">HTTP / JSON API</text>
+              <text x="391" y="35" text-anchor="middle" fill="var(--muted)" font-size="10.5">serialize + parse</text>
+              <path d="M456 22 L486 22" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 3"/><polygon points="486,18 494,22 486,26" fill="var(--muted)"/>
+              <rect x="498" y="0" width="136" height="44" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="566" y="20" text-anchor="middle" fill="var(--fg)" font-weight="500">Electron / Browser</text>
+              <text x="566" y="35" text-anchor="middle" fill="var(--muted)" font-size="10.5">DOM diff + JS GC</text>
+              <path d="M638 22 L668 22" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 3"/><polygon points="668,18 676,22 668,26" fill="var(--muted)"/>
+              <rect x="680" y="0" width="124" height="44" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="742" y="20" text-anchor="middle" fill="var(--fg)" font-weight="500">Separate MCP</text>
+              <text x="742" y="35" text-anchor="middle" fill="var(--muted)" font-size="10.5">or screenshots</text>
+            </g>
+            <line x1="8" y1="100" x2="812" y2="100" stroke="var(--rule)" stroke-width="1"/>
+            <text x="8" y="124" font-family="Geist Mono, monospace" font-size="11" fill="var(--accent)" letter-spacing="0.06em">OMXLABS ARCHITECTURE · ONE NATIVE PROCESS, ZERO-COPY GPU PIPELINE</text>
+            <g transform="translate(8,136)" font-family="Inter, sans-serif" font-size="12">
+              <rect x="0" y="0" width="138" height="62" rx="7" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="69" y="24" text-anchor="middle" fill="var(--fg)" font-weight="600">Files &amp; Video</text>
+              <text x="69" y="40" text-anchor="middle" fill="var(--muted)" font-size="11">Parquet · CSV · ROS 2</text>
+              <text x="69" y="54" text-anchor="middle" fill="var(--muted)" font-size="10.5">NVDEC / streamed</text>
+              <path d="M142 31 L176 31" stroke="var(--accent)" stroke-width="2"/><polygon points="176,26 186,31 176,36" fill="var(--accent)"/>
+              <rect x="190" y="0" width="234" height="62" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="307" y="23" text-anchor="middle" fill="var(--fg)" font-weight="600">omxcore · Resident GPU Engine</text>
+              <text x="307" y="40" text-anchor="middle" fill="var(--muted)" font-size="11">Fused PTX / Metal kernels · SIMD fallback</text>
+              <text x="307" y="54" text-anchor="middle" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="10.5">data stays in VRAM · 13 MB binary</text>
+              <path d="M428 31 L462 31" stroke="var(--accent)" stroke-width="2"/><polygon points="462,26 472,31 462,36" fill="var(--accent)"/>
+              <rect x="476" y="0" width="328" height="62" rx="7" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="1.3"/>
+              <text x="640" y="23" text-anchor="middle" fill="var(--fg)" font-weight="600">omxcode · Native GPU UI + Agent Surface</text>
+              <text x="640" y="40" text-anchor="middle" fill="var(--muted)" font-size="11">GTK 4 · AppKit · Web · Android · UIKit (instanced batches)</text>
+              <text x="640" y="54" text-anchor="middle" fill="var(--ok)" font-family="Geist Mono, monospace" font-size="10.5">every enabled button = live MCP tool (60–650 tokens)</text>
+            </g>
+          </svg>
+          <div class="diagram-cap"><span><b>Fig. 2</b>Data loads onto the GPU once; only pixels and live tool state leave the engine.</span><span>Single compiled codebase (implemented in Mojo &amp; MAX)</span></div>
+        </div>
+      </div>
+    </div>
 
-ds = robot.open("lerobot/svla_so100_pickplace")
-print(ds)
-longest = ds.sql("""SELECT episode_index, length
-                    FROM episodes
-                    ORDER BY length DESC LIMIT 3""")
-print(longest.to_pylist())
-ds.export("picked", episodes=longest)</pre>
-<pre class="soft">&lt;Dataset lerobot/svla_so100_pickplace: so100, 30 fps, 50 episodes, 19631 frames, cameras observation.images.top, observation.images.wrist&gt;
-[{'episode_index': 31, 'length': 575}, {'episode_index': 41, 'length': 475}, {'episode_index': 40, 'length': 473}]</pre>
-<p>Give it a LeRobot v3 folder or a ROS 2 <code>.mcap</code> bag instead of that name. The last line writes a new LeRobot dataset. From a bag you get the sensor readings, not the pictures yet. <a href="omxcore/start.html#robot">More, with video frames and search</a></p>
-<h3>In the app</h3>
-<p>omxplorer opens a folder of ROS 2 bags, MCAP or the older sqlite3 kind, with a row for each run and the video beside its sensors. <a href="https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app">Download it for Linux</a>, or <a href="https://app.omxlabs.tech/">look around in your browser</a> first.</p>
-<h3>With your agent</h3>
-<p>Give this to Claude Code, Codex or Cursor, and change the question to yours:</p>
-<pre class="soft">Read https://omxlabs.tech/llms.txt and install omxcore here.
-Open the robot dataset in ./data and tell me which five episodes are longest.
-Export them to ./longest.</pre>
-<h3>What it needs</h3>
-<p>Opening, querying and exporting work on Linux and on a Mac with an M-series chip, without a graphics card. Decoding video and searching by example need Linux and an NVIDIA card, RTX 30 series or newer. The app runs on Linux.</p>
-<div class="links"><a class="solid" href="omxcore/start.html">Get started</a><a href="https://github.com/abhisheksreesaila/omxcore">omxcore on GitHub</a><a href="https://github.com/abhisheksreesaila/omxcode">omxplorer on GitHub</a></div></div></div></section>
+    <div class="sec">
+      <header>
+        <span class="num">02</span>
+        <h2>Stack, Apps &amp; Research</h2>
+        <p>Every project is open, benchmarked against named rivals, and organized by layer.</p>
+      </header>
+      <div>
+        <table class="stack">
+          <thead><tr><th>Project</th><th>Role</th><th>Try or download</th></tr></thead>
+          <tbody>
+            <tr class="grp"><td colspan="3">Stack · what you build with</td></tr>
+            <tr><td><a href="omxcore/"><span class="dot" style="--c:var(--core-dot)"></span><b>omxcore</b></a></td><td>GPU-native SQL &amp; DataFrame engine (Python, C)</td><td><code>pip install omxcore</code> · <a href="omxcore/wiki/">Wiki</a></td></tr>
+            <tr><td><a href="omxcode/"><span class="dot" style="--c:var(--code-dot)"></span><b>omxcode</b></a></td><td>GPU-native app framework; every button an MCP tool</td><td><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a> · <a href="omxcode/wiki/">Wiki</a></td></tr>
+            <tr><td><a href="omxqua/"><span class="dot" style="--c:var(--qua-dot)"></span><b>omxqua</b></a></td><td>Design language: solid surfaces, measured spring motion</td><td><a href="https://github.com/abhisheksreesaila/omxqua">GitHub</a></td></tr>
 
-<section class="tint"><div class="wrap"><h2>One window, <em>from the video to the fleet.</em></h2>
-<ol class="three"><li><h3>Everything on one timeline</h3><p>Video, sensor readings and tables sit side by side. Stop on a frame and you can read every sensor at that instant.</p></li>
-<li><h3>The data stays on the GPU</h3><p>Rows are loaded onto the graphics card once. The calculations run there, and only the chart’s values come back to be drawn.</p></li>
-<li><h3>Your agent gets the same buttons</h3><p>An enabled button can also be a tool that an AI agent calls by name. If a button is disabled for you, the agent can’t use it either.</p></li></ol>
-<figure class="plate" style="margin-top:60px"><img src="assets/img/drop-timeline.jpg" width="1368" height="398" loading="lazy" alt="omxplorer showing the falling shirt beside the robot's sensor readings at the same instant"><figcaption>The same run in omxplorer, with the camera beside 16 sensor channels. Streamed from disk, a file of 100 million rows opens in 0.2 seconds on one RTX 3090. <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/wiki/Any-table.md">More about big tables</a></figcaption></figure></div></section>
+            <tr class="grp"><td colspan="3">Apps · built on the stack</td></tr>
+            <tr><td><a href="omxplorer/"><span class="dot" style="--c:var(--plorer-dot)"></span><b>omxplorer</b></a></td><td>Robotics workbench: video, telemetry &amp; fleet SQL on one clock</td><td><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/linux-app/omxplorer-linux-x86_64.tar.gz">Linux</a> · <a href="https://app.omxlabs.tech" target="_blank" rel="noopener">Browser</a></td></tr>
+            <tr><td><a href="omxconsole/"><span class="dot" style="--c:var(--console-dot)"></span><b>omxconsole</b></a></td><td>Local AI console: VRAM fit check, OpenAI endpoint, auto-porting</td><td><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip">Mac</a> · <a href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz">Linux</a></td></tr>
+            <tr><td><a href="personalnote/"><span class="dot" style="--c:var(--pnote-dot)"></span><b>Personal Note</b></a></td><td>Notes, ink &amp; mind maps on a page that grows past its edge</td><td><a href="personalnote/#pnote-get">Source</a></td></tr>
+            <tr><td><a href="omxplay/"><span class="dot" style="--c:var(--play-dot)"></span><b>omxplay</b></a></td><td>Local browser agent with an approval airlock</td><td><a href="omxplay/">Overview</a></td></tr>
+            <tr><td><a href="omxome/"><span class="dot" style="--c:var(--ome-dot)"></span><b>omxome</b></a></td><td>Shared-tablet home assistant with local 27B voice model</td><td><a href="omxome/#ome-build">Source</a></td></tr>
+            <tr><td><a href="omxfilm/"><span class="dot" style="--c:var(--film-dot)"></span><b>omxfilm</b></a></td><td>Videos authored as plain text; 2.5× faster than HyperFrames</td><td><a href="omxfilm/#film-text">See script</a></td></tr>
 
-<section><figure class="wrap quote"><blockquote>“This is really cool, I’d love for you to share more about the UI framework - your plans and roadmap. I bet there are a ton of people who might be interested in collaborating on that.”</blockquote>
-<figcaption><b>Chris Lattner</b>, creator of LLVM and Swift, co-founder and CEO of Modular<br><a href="https://forum.modular.com/t/omxconsole-a-desktop-app-for-running-models-on-your-own-gpu-with-max-written-in-mojo/3649/5">Replying to my omxconsole post</a>. The framework he means is omxcode.</figcaption></figure></section>
+            <tr class="grp"><td colspan="3">Research · the open questions behind them</td></tr>
+            <tr><td><a href="research/#r-data"><b>01 · Data</b></a></td><td>Where should data move? (22/22 TPC-H, 23,294 fps decode)</td><td><a href="research/#r-data">Write-up</a></td></tr>
+            <tr><td><a href="research/#r-intel"><b>02 · Intelligence</b></a></td><td>Can MoE models adapt to one user? (1.6–1.7× llama.cpp)</td><td><a href="research/#r-intel">Write-up</a></td></tr>
+            <tr><td><a href="research/#r-inter"><b>03 · Interaction</b></a></td><td>Can people and agents share controls? (17 → 24 live MCP tools)</td><td><a href="research/#r-inter">Write-up</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
-<section class="tint" id="work"><div class="wrap"><p class="label">The work</p><h2 style="margin-top:14px">Four more questions, <em>four more things built.</em></h2>
-<div class="index"><a href="omxcore/"><h3>omxcore</h3><p><b>What if the database chose the right chip for every question?</b> A SQL engine for the CPU and the GPU. On an M4 laptop and an RTX 3090 desktop it beat DuckDB on all 22 TPC-H questions, with 60 million rows already loaded.</p><span class="arrow">→</span></a>
-<a href="omxcode/"><h3>omxcode</h3><p><b>What if your AI agent could use the same app you do?</b> A framework for native apps, written once in Mojo.</p><span class="arrow">→</span></a>
-<a href="omxcode/omxconsole.html"><h3>omxconsole</h3><p><b>Which AI models can I run on my computer?</b> A desktop app that finds one that fits, and runs it.</p><span class="arrow">→</span></a>
-<a href="omxcode/omxome.html"><h3>omxome</h3><p><b>What should a shared screen remember about you?</b> A home assistant prototype that lives on our kitchen counter.</p><span class="arrow">→</span></a></div></div></section>
+    <blockquote class="quote-band">
+      <p>“This is really cool, I’d love for you to share more about the UI framework — your plans and roadmap.”</p>
+      <cite><b>Chris Lattner</b><br>Creator of LLVM and Swift; co-founder and CEO of Modular, replying to the omxconsole post.</cite>
+    </blockquote>
 
-<section id="me"><div class="wrap me"><div><p class="label">About me</p><h2 style="margin-top:14px">Abhishek Sreesaila</h2></div><div class="prose"><p>I’m a principal platform architect at EY, where I’ve spent more than 15 years. I lead over 20 engineers and data scientists on a tax platform used by more than 400 enterprise clients.</p><p>omxlabs is my independent research. I started it in April 2026 to find out what an application looks like when people and AI agents share it, and I test each idea by building something that has to work.</p><div class="links" style="margin-top:26px"><a class="solid" href="https://profile.omxlabs.tech/">Read my profile</a><a href="https://github.com/abhisheksreesaila">GitHub</a><a href="https://www.linkedin.com/in/abhisheksreesaila">LinkedIn</a></div></div></div></section>
+    <div class="sec">
+      <header>
+        <span class="num">03</span>
+        <h2>Research log</h2>
+        <p>Dated results, kept honest.</p>
+      </header>
+      <div>
+        <ul class="log">
+          <li><time>2026-12-27</time><div><b>omxcore 1.0.0 on PyPI.</b> <code>pip install omxcore</code> verified on Linux x86-64 and Apple M4.</div></li>
+          <li><time>2026-12-23</time><div><b>Video decode race on Colab L4.</b> 23,294 frames/s — 2.9× faster than PyNvVideoCodec, 72% of hardware ceiling.</div></li>
+          <li><time>2026-12-20</time><div><b>Videos from plain text.</b> omxfilm rendered a launch video 2.5× faster than HyperFrames on CPU.</div></li>
+          <li><time>2026-12-15</time><div><b>TPC-H at 600M rows.</b> 22 of 22 queries faster than DuckDB on RTX PRO 6000 (9.3× total speedup).</div></li>
+          <li><time>2026-12-08</time><div><b>Agents draw screens.</b> Local Qwen3.8-27B chose from 1,000 components: 20 of 20 screens valid.</div></li>
+          <li><time>2026-11-25</time><div><b>omxpert day 11.</b> Personalized GPU expert placement hits 1.6–1.7× stock llama.cpp on 2× RTX 3090.</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec last">
+      <header><span class="num">04</span><h2>About</h2></header>
+      <div>
+        <p class="story"><b>Abhishek Sreesaila.</b> Principal platform architect at EY since 2010, building tax infrastructure for 400+ enterprise clients. IEEE Senior Member. omxlabs is an independent systems research lab started in April 2026. <a href="https://github.com/abhisheksreesaila">GitHub</a> · <a href="research/">Research</a> · <a href="how.html">How it works</a></p>
+      </div>
+    </div>
+  </div>
 </main>
-<footer class="wrap"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="omxplorer/">More about omxplorer</a><a href="omxplorer/deck.html">Slides</a><a href="how.html">How it works</a><a href="omxqua/">Design language</a><a href="omxcode/gallery/">Gallery</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></div><p>Video and readings from <a href="https://arxiv.org/abs/2403.12945">DROID, Khazatsky et al. (2024)</a>, CC BY 4.0. Mojo and MAX are trademarks of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
+<footer data-v4-footer></footer>
 </body>
 </html>

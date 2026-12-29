@@ -1,276 +1,95 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="p-qua" data-root=".." data-page="qua" data-cta-label="Use it" data-cta-href="#qua-use">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(location.hostname==="abhisheksreesaila.github.io")location.replace("https://omxlabs.tech"+location.pathname.replace(/^\/omxqua\/docs\//,"/omxqua/")+location.search+location.hash);</script>
-<title>omxqua · Why does a button feel good to press?</title>
-<meta name="description" content="omxqua is an open-source design language for web and phone apps. Try the parts, and see which choices come from research and which are taste.">
-<meta property="og:title" content="Why does a button feel good to press?">
-<meta property="og:description" content="A design language that tells you which choices come from research and which are taste.">
-<meta property="og:url" content="https://omxlabs.tech/omxqua/"><meta name="author" content="Abhishek Sreesaila"><meta name="theme-color" content="#faf9f4">
-<link rel="canonical" href="https://omxlabs.tech/omxqua/"><link rel="icon" href="favicon-qua.svg" type="image/svg+xml">
-<link rel="stylesheet" href="src/fonts.css"><link rel="stylesheet" href="src/tokens.css"><link rel="stylesheet" href="src/components.css">
-<link rel="stylesheet" href="src/paper.css">
-<script src="src/omxqua.js" defer></script>
-<style>
-/* the live phone and the live desktop app: the real showcase, scaled to its frame */
-.phonebox{display:grid;justify-items:center;gap:18px}
-.dev{width:300px;height:636px;border-radius:52px;padding:9px;background:#1a1a1c;box-shadow:0 26px 60px -28px rgb(32 37 31/.6)}
-.dev .scr{width:282px;height:618px;border-radius:44px;overflow:hidden;background:#f6f1e7}
-.dev iframe{width:390px;height:855px;border:0;transform:scale(.7231);transform-origin:0 0;display:block}
-.desk{overflow:hidden;border:1px solid var(--rule);border-radius:12px;margin-top:14px;background:#f6f1e7}.desk iframe{width:1280px;height:800px;border:0;transform-origin:0 0;display:block}
-.switches{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px}.seg{flex-wrap:wrap;border-radius:26px}
-/* the parts */
-.part:not(.wide) .stage{height:290px}
-.stage{--qua:#c9a2f5}
-.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 5%;margin-top:52px}.part.wide{grid-column:1/-1}
-.part h3{font-size:30px;line-height:1.13;margin:22px 0 10px;letter-spacing:-.025em}.part>p{font-size:17.5px;max-width:36em}
-.because{margin-top:14px;max-width:42em;font-size:16px;line-height:1.5;color:var(--muted)}.because li{display:grid;grid-template-columns:82px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}.because b{font-weight:530;color:var(--accent)}
-/* a stage is a real omxqua root (Ledger · Night); inner radius 14px = outer 28px − 14px padding (concentric corners) */
-.stage { height: 230px; border-radius: 14px; overflow: hidden; position: relative; container-type: inline-size; contain: layout; display: grid; place-items: center; background: var(--oq-surface-0); box-shadow: inset 0 0 0 1px rgba(255,255,255,.045); font-family: var(--oq-font); color: var(--oq-ink); }
-.stage.tall { height: 300px; }
-.stage .hint { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font: 12px var(--oq-font-mono); color: var(--oq-ink-2); pointer-events: none; }
-.stage .row { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
-.stage .tbig { width: 132px; height: 92px; border-radius: 20px; border: 0; background: var(--oq-surface-2); box-shadow: var(--oq-shadow-1); color: var(--oq-ink); font: 600 15px var(--oq-font); display: grid; place-items: center; cursor: pointer; }
-.stage .switch.xl { transform: scale(1.6); margin: 0 18px; }
-.stage .phone { width: min(360px, 100%); height: 100%; position: relative; container-type: inline-size; contain: layout; overflow: hidden; }
-.stage .bigmark { width: 104px; height: 104px; border-radius: 50%; font-size: 40px; }
-.stage .targets { display: flex; gap: 16px; align-items: flex-end; }
-.stage .targets span { display: grid; gap: 8px; justify-items: center; font: 11.5px var(--oq-font-mono); color: var(--oq-ink-2); }
-.stage .targets button { border: 0; border-radius: 999px; background: var(--oq-accent); color: var(--oq-on-accent); font: 600 13px var(--oq-font); padding: 0 20px; min-width: 78px; cursor: pointer; box-shadow: var(--oq-shadow-1); }
-/* subtle muted wireframe below the Beacon so the pill reads as living up top of a real screen */
-.bc-ghost { position: absolute; inset: 66px 28px 36px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 12px; pointer-events: none; opacity: .55; transition: opacity var(--oq-gentle-in) var(--oq-ease-in); }
-.bc-ghost .gcard { border-radius: 14px; background: var(--oq-surface-1); border: 1px solid var(--oq-line-2); padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; }
-.bc-ghost i { display: block; height: 8px; border-radius: 4px; background: var(--oq-surface-3); }
-.bc-ghost i.h { height: 11px; width: 48%; background: var(--oq-line); margin-bottom: 4px; }
-.bc-ghost i.s { width: 62%; } .bc-ghost i.m { width: 84%; }
-.beacon.open ~ .bc-ghost { opacity: .16; }
-.tiers { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-.tiers .card { width: 210px; padding: 14px 16px; border: 0; text-align: left; color: var(--oq-ink); font: inherit; cursor: pointer; }
-.tiers .card b { display: block; font-size: 15px; } .tiers .card span { font-size: 13px; color: var(--oq-ink-2); }
-.toast.cover { position: absolute; left: 50%; bottom: 38px; transform: translateX(-50%); }
-
-/* the closing O: two equal arms draw the o of omxqua */
-.stage.orbit { height: 400px; display: block; cursor: pointer; }
-.orbit canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.orbit:focus-visible { outline: 2px solid #c9a2f5; outline-offset: 2px; }
-.orbit .ocap { position: absolute; left: 0; right: 0; top: 18px; text-align: center; font: 13px var(--oq-font-mono); color: var(--oq-ink-2); transition: opacity var(--oq-spring-dur) var(--oq-ease); }
-.orbit .ocap em { font-style: normal; color: #c9a2f5; }
-.orbit.done .ocap { opacity: .55; }
-.orbit .owm { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 560 clamp(56px, 9vw, 104px)/1 Geist,Arial,sans-serif; letter-spacing: -.045em; white-space: nowrap; pointer-events: none; color: var(--oq-ink); }
-.orbit .owm .slot { display: inline-block; width: .60em; height: .60em; margin-right: .035em; vertical-align: -.02em; }
-.orbit .owm .ch { display: inline-block; opacity: 0; transform: translateY(.18em) scale(.96); }
-.orbit.done .owm .ch { opacity: 1; transform: none; transition: opacity var(--oq-spring-fast-dur) var(--oq-ease) calc(var(--i) * 45ms), transform var(--oq-spring-dur) var(--oq-spring) calc(var(--i) * 45ms); }
-@media (prefers-reduced-motion: reduce) { .orbit .owm .ch { opacity: 1; transform: none; transition: none; } .orbit .ocap { opacity: .55; } }
-.orbit .oread { position: absolute; left: 16px; bottom: 12px; font: 12px var(--oq-font-mono); color: var(--oq-ink-2); }
-.orbit .oread b { color: var(--oq-ink); font-weight: 500; }
-@container (max-width: 640px) { .orbit .oread { left: 0; right: 0; bottom: 34px; text-align: center; } .bc-ghost { grid-template-columns: 1fr; inset: 66px 18px 36px; } .bc-ghost .gcard:last-child { display: none; } }
-@media (max-width: 560px) { .stage.orbit { height: 340px; } }
-
-
-/* four themes */
-.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4%;margin-top:52px}.four h3{font-size:26px;margin:20px 0 8px}.four p{font-size:16.5px;color:var(--muted)}
-.mini{position:relative;aspect-ratio:300/600;border-radius:32px;overflow:hidden;border:6px solid #1a1a1c;background:#1a1a1c}.mini iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
-.copy{display:flex;align-items:center;justify-content:space-between;gap:14px}.copy pre{flex:1;min-width:0}.copy button{min-height:48px;padding:0 6px;font-size:16px;font-weight:510;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:820px){.parts{grid-template-columns:minmax(0,1fr);gap:48px}.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 6%}.phonebox{margin-top:8px}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omxqua · A design language with a reason for each rule</title>
+<meta name="description" content="Solid tonal surfaces and measured spring motion in plain CSS and JavaScript, with no framework and no build step.">
+<link rel="canonical" href="https://omxlabs.tech/omxqua/">
+<link rel="icon" href="../assets/favicon-qua.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/omxqua/src/fonts.css">
+<link rel="stylesheet" href="../assets/v4.css">
+<script src="../assets/v4.js" defer></script>
 </head>
-<body class="px-qua">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap mast"><a class="brand" href="./">omxqua</a><nav><a href="#feel">The parts</a><a href="#themes">Themes</a><a href="https://github.com/abhisheksreesaila/omxqua">GitHub</a><a href="/">omxlabs</a></nav><a class="solid" href="#get">Get started</a></header>
+<header class="site"></header>
 <main id="main">
-<div class="wrap hero"><div>
-<p class="label">omxqua, a design language</p>
-<h1>Why does a button <em>feel good to press?</em></h1>
-<p class="lede">Some of the answer is research. Some of it is taste. omxqua is the set of parts and rules I use in my own apps, and for each one it tells you which it is.</p>
-<div class="links"><a class="solid" href="#feel">Press something</a><a href="https://github.com/abhisheksreesaila/omxqua">See it on GitHub</a></div>
-<p class="by">Designed and built by <a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a> in San Francisco.</p>
-</div>
-<figure class="phonebox"><div class="dev"><div class="scr"><iframe id="herophone" src="showcase.html?bare=1&amp;size=phone&amp;screen=home&amp;theme=azulejo&amp;mode=light" title="A made-up trip planner, live on a phone"></iframe></div></div>
-<div class="seg" role="group" aria-label="Theme of the phone" data-phone><button aria-pressed="true" data-v="azulejo light">Azulejo</button><button aria-pressed="false" data-v="ledger night">Ledger</button><button aria-pressed="false" data-v="graphite night">Graphite</button><button aria-pressed="false" data-v="playground night">Playground</button></div>
-<figcaption class="cap" style="margin:0">A working app, not a picture. Try its tabs.</figcaption></figure></div>
-
-<section class="tint" id="belief"><div class="wrap essay"><div><p class="label">Where it comes from</p><h2>What do Google and Apple <em>each get right?</em></h2></div>
-<div class="prose"><p>Google is good at surfaces. In Material, its design system, you can tell what sits on the page and what floats above it. I kept the solid colours and the single soft shadow, and left out the ripples.</p>
-<p>Apple is good at movement. Things give a little when you touch them, and settle the way real objects do. I kept the springs. I left out most of the glass, because words over a busy background are harder to read.</p>
-<p>Then I added a few things of my own, and one rule to keep them calm: <strong>the more often something happens, the less it moves.</strong></p></div></div></section>
-
-<section id="feel"><div class="wrap"><p class="label">The parts</p><h2 style="margin-top:14px">Go on, <em>press them.</em></h2>
-<p class="lede" style="margin-top:22px">These are the real parts. Under each one, I say what a study supports and what is only my taste.</p>
-<div class="parts">
-<article class="part wide"><div class="stage oq-root oq-night oq-family-money"><div class="row"><button class="btn tonal icon" aria-label="Like"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="btn fill">Save trip</button><button class="tbig">Lisbon<br>3 days</button></div><span class="hint">press and hold each one</span></div>
-<h3>Everything presses back</h3><p>Every button gives a little under your finger, then springs home. Small things squash more than big ones, so they feel alike.</p><ul class="because"><li><b>Research</b><span>An answer within a tenth of a second feels instant, so the squash starts on the touch, not the click. <a href="https://www.nngroup.com/articles/response-times-3-important-limits/">Nielsen; Miller 1968</a></span></li><li><b>Taste</b><span>The squash itself, and how much.</span></li></ul></article>
-<article class="part"><div class="stage oq-root oq-night oq-family-money"><button class="switch xl on" aria-label="Remind me" aria-pressed="true"></button><span class="hint">hold it, then let go</span></div>
-<h3>The switch leans</h3><p>Hold it, and the knob stretches toward where it’s going.</p><ul class="because"><li><b>Taste</b><span>I took the idea from Apple.</span></li></ul></article>
-<article class="part"><div class="stage tall oq-root oq-night oq-family-money"><div class="phone oq-root oq-night oq-family-money oq-top"><nav class="tabbar"><i class="tb-thumb"></i>
-          <button class="on" aria-label="Home"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
-          <button aria-label="Trips"><svg class="ico" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Trips</button>
-          <button aria-label="Assistant"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Ask</button>
-          <button aria-label="Me"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Me</button></nav>
-          <span class="hint" style="top:40%;bottom:auto">hold the bar and slide along it</span></div></div>
-<h3>The highlight is liquid</h3><p>Tap a tab and the highlight stretches on its way there. Or hold the bar and slide it with your thumb.</p><ul class="because"><li><b>Research</b><span>Tabs keep their words, because icons alone get misread. <a href="https://www.nngroup.com/articles/icon-usability/">NN/g</a></span></li><li><b>Taste</b><span>The stretch.</span></li></ul></article>
-<article class="part"><div class="stage tall oq-root oq-night oq-family-money"><div style="width:min(300px,86%);display:grid;gap:14px"><label class="mo" style="max-width:none"><input placeholder=" "><span class="fl">Where to?</span></label><label class="mo" style="max-width:none"><input placeholder=" " value="Lisbon, Portugal"><span class="fl">From</span></label></div><span class="hint">click into the empty one</span></div>
-<h3>The label never leaves</h3><p>It starts inside the field, then moves up to the border as you type, so you can always see what the box was for.</p><ul class="because"><li><b>Research</b><span>A label that disappears makes people rely on memory. <a href="https://www.nngroup.com/articles/form-design-placeholders/">NN/g</a></span></li><li><b>Taste</b><span>Moving it into the border, as Google does.</span></li></ul></article>
-<article class="part"><div class="stage tall oq-root oq-night oq-family-money"><span class="mark bigmark">co</span><span class="hint">tap it</span></div>
-<h3>A logo that writes itself</h3><p>When the page loads, and each time you press it.</p><ul class="because"><li><b>Taste</b><span>It makes me smile. No study needed.</span></li></ul></article>
-<article class="part wide"><div class="stage tall oq-root oq-night oq-family-money"><div class="phone oq-root oq-night oq-family-money oq-top" style="width:min(600px,100%)"><div class="beacon" id="bc"><div class="bc-compact"><span class="live"></span><svg class="ico" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>TAP 1352<span class="mono" data-left>boards 42 min</span></div>
-          <div class="bc-open"><button class="x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h4><svg class="ico" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>JFK → LIS · TAP 1352</h4><div class="sub2">Gate B12 · Seat 14C</div><div class="big" data-big>42 min</div><div class="bar2"><i style="width:30%"></i></div><div class="bacts"><button class="bbtn pri">Boarding pass</button><button class="bbtn">Directions to gate</button></div></div></div>
-          <div class="bc-ghost" aria-hidden="true"><div class="gcard"><i class="h"></i><i class="m"></i><i class="s"></i><i class="m" style="margin-top:auto"></i></div><div class="gcard"><i class="h" style="width:60%"></i><i class="s"></i><i class="m"></i></div></div>
-          <span class="hint">tap the pill</span></div></div>
-<h3>What’s live is at the top</h3><p>A flight, a build, an agent at work: one black pill shows the thing that’s happening now. Tap it for more.</p><ul class="because"><li><b>Research</b><span>People should always be able to see what’s going on. <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Nielsen</a></span></li><li><b>Taste</b><span>The pill, and the way it opens.</span></li></ul></article>
-<article class="part"><div class="stage oq-root oq-night oq-family-money"><div class="targets"><span><button style="height:34px">Tech</button>34 px</span><span><button style="height:40px">Travel</button>40 px</span><span><button style="height:48px">Kids</button>48 px</span></div><span class="hint">press each size</span></div>
-<h3>Big enough for a thumb</h3><p>At least 44 pixels on a phone, and 48 in apps for children. Dense desktop tools can go down to 34.</p><ul class="because"><li><b>Research</b><span>Small targets are slower to hit and easier to miss. <a href="https://doi.org/10.1037/h0055392">Fitts 1954</a>, <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html">WCAG 2.5.5</a></span></li></ul></article>
-<article class="part"><div class="stage oq-root oq-night oq-family-money"><div class="tiers"><button class="card" data-tier="settle"><b>A panel</b><span>Settle: rises 12 px, 280 ms</span></button><button class="card" data-tier="gentle"><b>A menu or toast</b><span>Gentle: 220 ms, no bounce</span></button></div><div class="toast cover" hidden><span></span></div><span class="hint">tap either card to feel the tier</span></div>
-<h3>Often means still</h3><p>A panel can rise into place. A menu only fades in. Something you do many times a minute shouldn’t move at all.</p><ul class="because"><li><b>Research</b><span>Large or constant motion makes some people dizzy. If you ask your device for less motion, you get a short fade. <a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">WCAG 2.3.3</a></span></li><li><b>Taste</b><span>The exact timings.</span></li></ul></article>
-<article class="part wide"><div class="stage orbit oq-root oq-night oq-family-money" id="orbit" data-nopress tabindex="0" role="button" aria-label="Draw the O again: two arms of equal length draw a rosette that closes into the o of omxqua">
-          <canvas></canvas>
-          <div class="ocap">If π were <em>22/7</em>, we'd meet again.</div>
-          <div class="owm" aria-hidden="true"><span class="slot"></span><span class="ch" style="--i:0">m</span><span class="ch" style="--i:1">x</span><span class="ch" style="--i:2">q</span><span class="ch" style="--i:3">u</span><span class="ch" style="--i:4">a</span></div>
-          <div class="oread">22 : 7 · 15 loops · turn <b data-turn>0 / 7</b></div>
-          <span class="hint">tap to draw it again</span>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow"><i></i>omxqua · Stack</p>
+        <h1>A design language with a reason for each rule.</h1>
+        <p class="lead">Solid tonal surfaces and measured spring motion in plain CSS and JavaScript — no framework, no build step. One token system dresses phone and web apps, and native desktop hosts follow the same grammar.</p>
+        <div class="install-bar"><span>&gt;</span><code>/plugin install omxqua --marketplace abhisheksreesaila/omxqua</code><button type="button" data-copy="/plugin install omxqua --marketplace abhisheksreesaila/omxqua">Copy</button></div>
+        <div class="actions">
+          <a class="btn pri" href="#qua-rules">Read the rules</a>
+          <a class="btn" href="showcase.html">Showcase</a>
+          <a class="btn ghost" href="https://github.com/abhisheksreesaila/omxqua">GitHub ↗</a>
         </div>
-<h3>Even the O comes home</h3><p>Two arms turn around one pin, one of them 22 times for every 7 of the other. The line closes after fifteen loops and becomes the O in omxqua.</p><ul class="because"><li><b>Taste</b><span>Real π would never close. 22/7 is close enough to cheat with. Inspired by an animation from Odd Theorems.</span></li></ul></article>
-</div></div></section>
+        <div class="meta-line"><span>25.8 KB gzipped</span><span>·</span><span>90 tokens</span><span>·</span><span>143/143 tests</span><span>·</span><span>MIT</span></div>
+      </div>
+      <figure class="stage">
+        <img class="wide" id="qua-img" src="../assets/v4-media/qua-apps.jpg" alt="Three phone apps styled in omxqua: developer dashboard, travel day plan, kids quest list">
+        <video id="qua-vid" src="../assets/v4-media/cover-qua.mp4" poster="../assets/v4-media/qua-apps.jpg" muted loop playsinline controls style="display:none"></video>
+        <div class="bar">
+          <span><b>Fig. 1</b>Three app personalities (Developer, Travel, Kids) sharing one 90-token design language.</span>
+          <div class="controls"><button type="button" class="mini" data-swap-img="qua-img" data-swap-vid="qua-vid" data-label="Play 17 s demo" data-alt="Show apps">Play 17 s demo</button></div>
+        </div>
+      </figure>
+    </div>
 
-<section class="tint" id="themes"><div class="wrap"><div class="essay"><div><p class="label">Themes</p><h2>One app, <em>four personalities.</em></h2></div>
-<div class="prose"><p>A tool for engineers and a game for children shouldn’t look the same. So a theme can change the colours, the typeface, the corners, the spacing and the size of the buttons.</p><p>It can’t change how a part is built, how it moves, or how readable the text must be.</p></div></div>
-<ul class="four">
-<li><div class="mini"><iframe data-fit src="showcase.html?bare=1&amp;size=phone&amp;screen=home&amp;theme=graphite&amp;mode=night" title="The trip planner in the Tech theme" loading="lazy" tabindex="-1"></iframe></div><h3>Tech</h3><p>Quiet and dense, for people who use it all day.</p></li>
-<li><div class="mini"><iframe data-fit src="showcase.html?bare=1&amp;size=phone&amp;screen=home&amp;theme=azulejo&amp;mode=light" title="The trip planner in the Travel theme" loading="lazy" tabindex="-1"></iframe></div><h3>Travel</h3><p>A serif, warm paper and one strong blue.</p></li>
-<li><div class="mini"><iframe data-fit src="showcase.html?bare=1&amp;size=phone&amp;screen=home&amp;theme=ledger&amp;mode=night" title="The trip planner in the Money theme" loading="lazy" tabindex="-1"></iframe></div><h3>Money</h3><p>Numbers that line up and don’t jump.</p></li>
-<li><div class="mini"><iframe data-fit src="showcase.html?bare=1&amp;size=phone&amp;screen=home&amp;theme=playground&amp;mode=light" title="The trip planner in the Children theme" loading="lazy" tabindex="-1"></iframe></div><h3>Children</h3><p>Round, roomy, and easy to hit.</p></li>
-</ul></div></section>
+    <div class="sec">
+      <header><span class="num">01</span><h2>Why we built it</h2><p>Research where evidence exists, explicit taste where it doesn’t — never vibes.</p></header>
+      <div>
+        <div class="story">
+          <p>Most design systems ship either heavy JS component libraries or vague aesthetics that drift the moment you switch from phone to desktop. <strong>omxqua</strong> takes the smallest possible surface: 222 lines of CSS tokens, 455 lines of components, and 302 lines of motion logic — 25.8 KB gzipped, verified by 143 automated contrast, CSP, and motion tests.</p>
+        </div>
+        <div class="kpis" style="margin-top:22px">
+          <div><b>25.8 KB</b><span>gzipped CSS + motion (fonts add 596 KB)</span></div>
+          <div><b>143 / 143</b><span>tests pass across 8 suites</span></div>
+          <div><b>90</b><span><code>--oq-</code> design tokens</span></div>
+          <div><b>44 px</b><span>touch targets (48 kids · 34 dense desktop)</span></div>
+        </div>
+      </div>
+    </div>
 
-<section id="see"><div class="wrap"><p class="label">On a bigger screen</p><h2 style="margin-top:14px">The same app, <em>on a desktop.</em></h2>
-<div class="switches"><div class="seg" role="group" aria-label="Screen" data-screen><button aria-pressed="true" data-v="home">Home</button><button aria-pressed="false" data-v="trip">A trip</button><button aria-pressed="false" data-v="assistant">Assistant</button><button aria-pressed="false" data-v="sky">Sky and glass</button></div>
-<div class="seg" role="group" aria-label="Theme of the desktop app" data-desk><button aria-pressed="true" data-v="azulejo light">Azulejo</button><button aria-pressed="false" data-v="ledger night">Ledger</button><button aria-pressed="false" data-v="graphite night">Graphite</button><button aria-pressed="false" data-v="playground night">Playground</button></div></div>
-<div class="desk" id="clip"><iframe id="webapp" src="showcase.html?bare=1&amp;size=desk&amp;screen=home&amp;theme=azulejo&amp;mode=light" title="The same trip planner on a desktop" loading="lazy"></iframe></div>
-<p class="cap">The trip planner is made up. <a href="showcase.html">Open it full size</a></p></div></section>
+    <div class="sec" id="qua-rules">
+      <header><span class="num">02</span><h2>Rules &amp; Motion budget</h2><p>Every rule links back to HCI research or a stated lab preference.</p></header>
+      <div>
+        <div class="tscroll"><table class="stack" style="margin-bottom:20px">
+          <thead><tr><th>Rule</th><th>Value</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td><b>Press answers at once</b></td><td>squash on touch, 110 ms</td><td>&lt;0.1 s feels instant (Nielsen)</td></tr>
+            <tr><td><b>Tabs keep their words</b></td><td>icon + label, always</td><td>Icons alone are misread (NN/g)</td></tr>
+            <tr><td><b>Targets you can hit</b></td><td>44 px · 48 kids · 34 desktop</td><td>Fitts’s law, WCAG 2.5.5</td></tr>
+            <tr><td><b>Frequent things move less</b></td><td>menus 220 ms, no bounce</td><td>Repeated motion becomes noise</td></tr>
+            <tr><td><b>Panels settle</b></td><td>12 px over 280 ms</td><td>Spatial continuity without showmanship</td></tr>
+            <tr><td><b>Only a tap overshoots</b></td><td>2%</td><td>Taste</td></tr>
+            <tr><td><b>Reduced motion</b></td><td>fade instead</td><td>WCAG 2.3.3</td></tr>
+            <tr><td><b>Solid tonal surfaces</b></td><td>opaque + one soft shadow</td><td>Text stays readable over anything</td></tr>
+          </tbody>
+        </table></div>
+        <div class="losses"><b>Named exception:</b> omxplorer’s Liquid skin intentionally uses frosted glass and gradients over dark canvases; keep it explicit rather than breaking the solid-surface rule quietly.</div>
+      </div>
+    </div>
 
-<section class="tint" id="get"><div class="wrap essay"><div><p class="label">Use it</p><h2>It’s taste. <em>Take what you like.</em></h2></div>
-<div class="prose"><p>omxqua is plain CSS and JavaScript with open fonts. There’s no framework and nothing to build. It’s free under the MIT licence, and omxplorer and the apps I make with omxcode use it.</p>
-<p>This gives Claude Code the rules, so it can design with them:</p>
-<pre>/plugin install omxqua --marketplace abhisheksreesaila/omxqua</pre>
-<div class="links" style="margin-top:14px"><button type="button" class="solid" data-copy="/plugin install omxqua --marketplace abhisheksreesaila/omxqua">Copy the command</button><a href="https://github.com/abhisheksreesaila/omxqua/releases/latest">The latest release</a></div>
-<div class="index small"><a href="craft.html"><h3>The details</h3><p>Seventeen parts, with the numbers and the reasons. You can slow them down.</p><span class="arrow">→</span></a>
-<a href="research.html"><h3>The research</h3><p>Every rule, and the study behind it if there is one.</p><span class="arrow">→</span></a>
-<a href="showcase.html?opt=t"><h3>Every component</h3><p>How each part looks on the web and on a phone.</p><span class="arrow">→</span></a></div></div></div></section>
+    <div class="sec last" id="qua-use">
+      <header><span class="num">03</span><h2>Use it &amp; Explore</h2><p>Drop two CSS files and one script into any page — zero build step.</p></header>
+      <div>
+<pre><code>&lt;html class="oq-root oq-family-dev"&gt;
+&lt;link rel="stylesheet" href="omxqua/src/tokens.css"&gt;
+&lt;link rel="stylesheet" href="omxqua/src/components.css"&gt;
+&lt;script src="omxqua/src/omxqua.js" defer&gt;&lt;/script&gt;</code></pre>
+        <div class="gateways" style="margin-top:20px">
+          <a class="gw" href="craft.html"><small>DEEP DIVE</small><h3>Craft &amp; Motion →</h3><p>Spring curves, press squashes, and the motion budget in detail.</p></a>
+          <a class="gw" href="research.html"><small>EVIDENCE</small><h3>Design Research →</h3><p>Which rules come from published HCI studies and which are taste.</p></a>
+          <a class="gw" href="showcase.html"><small>LIVE PARTS</small><h3>Interactive Showcase →</h3><p>Try the components across Developer, Travel, Kids, and Money themes.</p></a>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
-<footer class="wrap"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="/">omxlabs</a><a href="showcase.html">Showcase</a><a href="https://github.com/abhisheksreesaila/omxqua">GitHub</a></div><p>omxqua is open source under the MIT licence. The fonts use the SIL Open Font License. omxqua is independent and not affiliated with Apple or Google.</p></footer>
-<script>
-addEventListener("DOMContentLoaded", () => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const O = window.Omxqua, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const thumbs = () => $$(".tabbar").forEach(O.placeThumb);
-  thumbs(); document.fonts && document.fonts.ready.then(thumbs);
-
-  /* the live apps scale to their frames, and scroll without a bar of their own */
-  const fit = () => {
-    const clip = $("#clip"), s = clip.clientWidth / 1280; $("#webapp").style.transform = `scale(${s})`; clip.style.height = 800 * s + "px";
-    $$("iframe[data-fit]").forEach(f => { const w = f.parentElement.clientWidth, k = w / 390; f.style.width = "390px"; f.style.height = f.parentElement.clientHeight / k + "px"; f.style.transform = `scale(${k})`; });
-  };
-  fit(); addEventListener("resize", () => { thumbs(); fit(); });
-  const noBar = f => { try { const d = f.contentDocument; if (!d || !d.head || d.getElementById("nobar")) return; const st = d.createElement("style"); st.id = "nobar"; st.textContent = "html{scrollbar-width:none}::-webkit-scrollbar{display:none}"; d.head.append(st); } catch (e) {} };
-  $$("iframe").forEach(f => { f.addEventListener("load", () => noBar(f)); if (f.contentDocument && f.contentDocument.readyState === "complete") noBar(f); });
-
-  /* pick a theme or a screen */
-  const picked = g => $(`[${g}] [aria-pressed=true]`).dataset.v;
-  const show = (frame, size, screen, look) => { const [theme, mode] = look.split(" "); $(frame).src = `showcase.html?bare=1&size=${size}&screen=${screen}&theme=${theme}&mode=${mode}`; };
-  $$(".seg").forEach(g => g.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    $$("button", g).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    if (g.hasAttribute("data-phone")) show("#herophone", "phone", "home", b.dataset.v);
-    else show("#webapp", "desk", picked("data-screen"), picked("data-desk"));
-  }));
-
-  /* the live parts */
-  const bc = $("#bc"); requestAnimationFrame(() => O.sizeBeacon(bc, false)); document.fonts && document.fonts.ready.then(() => O.sizeBeacon(bc, false));
-  let left = 42 * 60;
-  setInterval(() => { left = left > 60 ? left - 1 : 42 * 60; const m = Math.ceil(left / 60); $("[data-left]").textContent = `boards ${m} min`; $("[data-big]").textContent = `${m} min`; }, 1000);
-  document.addEventListener("click", e => {
-    const t = e.target;
-    const tb = t.closest(".tabbar button"); if (tb) { $$("button", tb.parentElement).forEach(b => b.classList.toggle("on", b === tb)); O.placeThumb(tb.parentElement); }
-    const sw = t.closest(".stage .switch"); if (sw) { sw.classList.toggle("on"); sw.setAttribute("aria-pressed", sw.classList.contains("on")); }
-    if (t.closest("#bc .x")) { bc.classList.remove("open"); O.sizeBeacon(bc, true); }
-    else if (t.closest("#bc")) { if (!bc.classList.contains("open")) { bc.classList.add("open"); O.sizeBeacon(bc, true); } }
-    else if (bc.classList.contains("open")) { bc.classList.remove("open"); O.sizeBeacon(bc, true); }
-    const tier = t.closest("[data-tier]");
-    if (tier) { if (tier.dataset.tier === "settle") O.settle(tier); else O.toast($(".toast", tier.closest(".stage")), "Saved to Lisbon, 3 days"); }
-    const cp = t.closest("[data-copy]");
-    if (cp) { const was = "Copy the command", say = s => { cp.textContent = s; setTimeout(() => cp.textContent = was, 1600); };
-      (navigator.clipboard ? navigator.clipboard.writeText(cp.dataset.copy) : Promise.reject()).then(() => say("Copied"), () => say("Select the text above")); }
-  });
-
-  /* the closing O: z(t) = r·e^{i7t} − r·e^{i22t}; equal arms, so |z| = 2r·|sin(15t/2)| returns to the pin 15 times */
-  (() => {
-    const st = $("#orbit"); if (!st) return;
-    const cv = $("canvas", st), slot = $(".slot", st), turn = $("[data-turn]", st);
-    if (reduce) $(".hint", st).hidden = true;
-    const TAU = Math.PI * 2, A = 7, B = 22, ROT = -Math.PI / 2, N = 3600, DRAW = 5200, HOLD = 520, MORPH = 900;
-    const P = new Float32Array(N * 2 + 2);
-    for (let i = 0; i <= N; i++) { const t = i / N * TAU; P[i * 2] = (Math.cos(A * t + ROT) - Math.cos(B * t + ROT)) / 2; P[i * 2 + 1] = (Math.sin(A * t + ROT) - Math.sin(B * t + ROT)) / 2; }
-    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    const spring = x => x >= 1 ? 1 : 1 - Math.exp(-8 * x) * (1 + 8 * x);
-    let g, t0 = 0, raf = 0, played = false;
-    const layout = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 3), w = cv.clientWidth, h = cv.clientHeight;
-      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      /* rects are in screen space (a press or zoom may scale them); bring them back to canvas space */
-      const a = cv.getBoundingClientRect(), b = slot.getBoundingClientRect(), kx = a.width / w || 1, ky = a.height / h || 1;
-      const cs = getComputedStyle(st);
-      g = { ctx, w, h, ink: cs.color, acc: cs.getPropertyValue("--qua").trim() || cs.color,
-        big: { x: w / 2, y: h / 2 - 4, R: Math.min(w, h) * .36 },
-        sm: { x: (b.left - a.left + b.width / 2) / kx, y: (b.top - a.top + b.height * .575) / ky, R: b.width / 2 / kx } };
-    };
-    const draw = el => {
-      el = Math.max(0, el);
-      const { ctx, w, h, big, sm, ink, acc } = g;
-      ctx.clearRect(0, 0, w, h);
-      const u = ease(Math.min(el / DRAW, 1)), mEl = el - DRAW - HOLD, m = mEl > 0 ? spring(mEl / MORPH) : 0;
-      const x = big.x + (sm.x - big.x) * m, y = big.y + (sm.y - big.y) * m, R = big.R + (sm.R - big.R) * m;
-      const ring = mEl > 120 ? spring((mEl - 120) / 780) : 0, rw = R * .22, r = ring ? R - rw * 1.15 * Math.min(1, ring * 1.3) : R;
-      /* leave a faint architectural echo of the full rosette behind the settled wordmark */
-      if (m > .02) {
-        ctx.save(); ctx.globalAlpha = .065 * m; ctx.lineJoin = ctx.lineCap = "round"; ctx.strokeStyle = ink; ctx.lineWidth = .85;
-        ctx.beginPath(); ctx.moveTo(big.x + P[0] * big.R, big.y + P[1] * big.R);
-        for (let i = 1; i <= N; i++) ctx.lineTo(big.x + P[i * 2] * big.R, big.y + P[i * 2 + 1] * big.R);
-        ctx.stroke(); ctx.restore();
-      }
-      /* soften the rosette's inner mesh as it settles so the finished O matches Geist's optical weight */
-      ctx.lineJoin = ctx.lineCap = "round"; ctx.strokeStyle = ink; ctx.lineWidth = 1.1 - .48 * m;
-      ctx.globalAlpha = 1 - .52 * m;
-      ctx.beginPath(); ctx.moveTo(x + P[0] * r, y + P[1] * r);
-      const last = Math.floor(N * u); for (let i = 1; i <= last; i++) ctx.lineTo(x + P[i * 2] * r, y + P[i * 2 + 1] * r);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-      if (ring) { ctx.lineCap = "butt"; ctx.lineWidth = rw; ctx.beginPath(); ctx.arc(x, y, R - rw / 2, ROT, ROT + TAU * ring); ctx.stroke(); }
-      const armA = el < DRAW + HOLD ? 1 : Math.max(0, 1 - (el - DRAW - HOLD) / 260);
-      if (armA > 0) {
-        const t = u * TAU, a2 = R / 2, ex = x + Math.cos(A * t + ROT) * a2, ey = y + Math.sin(A * t + ROT) * a2, px = ex - Math.cos(B * t + ROT) * a2, py = ey - Math.sin(B * t + ROT) * a2;
-        ctx.globalAlpha = armA; ctx.strokeStyle = ctx.fillStyle = acc; ctx.lineWidth = 2; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey); ctx.lineTo(px, py); ctx.stroke();
-        ctx.beginPath(); ctx.arc(ex, ey, 3, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(px, py, 5, 0, TAU); ctx.fill();
-        if (el > DRAW) { const k = Math.min((el - DRAW) / (HOLD + 260), 1); ctx.beginPath(); ctx.arc(x, y, 3 + 9 * Math.sin(k * Math.PI), 0, TAU); ctx.fill(); }
-        ctx.globalAlpha = 1;
-      }
-      turn.textContent = `${Math.min(A, Math.floor(u * A + 1e-6))} / ${A}`;
-      if (mEl > 0 && !st.classList.contains("done")) st.classList.add("done");
-      return mEl < MORPH + 400;
-    };
-    const tick = now => { if (draw(now - t0)) raf = requestAnimationFrame(tick); };
-    const play = () => { played = true; seen.disconnect(); layout(); st.classList.remove("done"); cancelAnimationFrame(raf);
-      if (reduce) { draw(1e9); return; } t0 = performance.now(); raf = requestAnimationFrame(tick); };
-    st.addEventListener("click", play);
-    st.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
-    addEventListener("resize", () => { if (played) { layout(); draw(reduce ? 1e9 : performance.now() - t0); } });
-    const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-    const seen = new IntersectionObserver(es => { if (es[0].isIntersecting) { seen.disconnect(); fonts.then(play); } }, { threshold: .5 });
-    if (reduce) fonts.then(play); /* reduced motion: the finished O, at once */
-    else seen.observe(st);
-  })();
-
-});
-</script>
+<footer data-v4-footer></footer>
 </body>
 </html>

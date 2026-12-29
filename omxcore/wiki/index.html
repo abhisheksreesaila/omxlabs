@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" class="p-core" data-root="../.." data-page="core-wiki" data-cta-label="omxcore overview" data-cta-href="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omxcore wiki · Quick start</title>
+<meta name="description" content="Install omxcore, run a self-contained SQL query, check r.device, and compare a 10M-row join against pandas.">
+<link rel="canonical" href="https://omxlabs.tech/omxcore/wiki/">
+<link rel="icon" href="../../assets/favicon-core.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/omxqua/src/fonts.css">
+<link rel="stylesheet" href="../../assets/v4.css">
+<script src="../../assets/v4.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<main id="main">
+  <div class="wrap wiki-shell">
+    <details class="toc"><summary>omxcore wiki pages</summary><nav class="wiki-nav" aria-label="omxcore wiki">
+      <p>Get started</p>
+      <a class="on" href="./">Quick start</a>
+      <a href="../start.html">Full start guide</a>
+      <a href="../llms.txt">For agents (llms.txt)</a>
+      <p>Architecture</p>
+      <a href="../gpu-jit.html">Fused PTX &amp; Metal</a>
+      <a href="../auto-mode.html">How device="auto" decides</a>
+      <a href="../engine.html">Engine overview</a>
+      <a href="../internals.html">Behind the scenes</a>
+      <a href="../how-it-got-fast.html">How it got fast</a>
+      <p>Robotics &amp; Reference</p>
+      <a href="../robotics.html">Robot data</a>
+      <a href="../robotics-quickstart.html">Robotics quickstart</a>
+      <a href="../robotics-c-api.html">C API (omxcore.h)</a>
+      <a href="../robotics-plugins.html">Plugins</a>
+      <a href="../robotics-limits.html">Limits</a>
+      <p>Benchmarks</p>
+      <a href="../benchmarks.html">Benchmarks explorer</a>
+      <a href="../story.html">The story</a>
+    </nav></details>
+    <article class="wiki-article">
+      <p class="eyebrow" style="margin-bottom:8px"><a href="../" style="text-decoration:none">omxcore</a> / wiki / get started</p>
+      <h1>Quick start</h1>
+      <p>Install, run your first query, inspect which chip answered, and compare a 10M-row join against pandas. Takes about a minute on Linux or Apple Silicon — no GPU required to start.</p>
+      <div class="colab-card" style="margin:20px 0 26px">
+        <span class="badge">Start Here · Zero Rewrite</span>
+        <h3>Go straight to benchmarks or robot data.</h3>
+        <p style="margin-bottom:12px">Run the self-contained pandas comparison below locally, or explore our live interactive benchmark and robotics docs.</p>
+        <div class="actions">
+          <a class="btn pri" href="#cw-compare">10M-row join snippet ↓</a>
+          <a class="btn" href="../benchmarks.html">Interactive benchmarks</a>
+        </div>
+      </div>
+      <h2 id="cw-install">1. Install</h2>
+      <div class="install-bar"><span>$</span><code>pip install omxcore</code><button type="button" data-copy="pip install omxcore">Copy</button></div>
+      <p>Wheels ship for Linux x86-64 (CPU + NVIDIA sm_80+) and macOS Apple Silicon (CPU + Metal). The compiled engine is 13 MB with no Python inside.</p>
+      <h2 id="cw-first">2. Run a self-contained query</h2>
+<pre><code>import csv, random, omxcore
+
+with open("orders.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["region", "revenue"])
+    for _ in range(10_000):
+        w.writerow([random.choice("NESW"), round(random.random() * 100, 2)])
+
+r = omxcore.sql("""
+    SELECT region, COUNT(*) AS n, SUM(revenue) AS total
+    FROM 'orders.csv' GROUP BY region
+""")
+print(r.fetchall())
+print("ran on:", r.device)   # 'cpu' — small tables stay on CPU</code></pre>
+      <h2 id="cw-compare">3. Compare a 10M-row join against pandas</h2>
+<pre><code>import numpy as np, pandas as pd, omxcore, time
+
+n, k = 10_000_000, 100_000
+pd.DataFrame({"cid": np.random.randint(0, k, n),
+              "rev": np.random.rand(n)}).to_parquet("orders.parquet")
+pd.DataFrame({"cid": np.arange(k),
+              "region": np.random.choice(list("NESW"), k)}).to_parquet("customers.parquet")
+
+t = time.time()
+o, c = pd.read_parquet("orders.parquet"), pd.read_parquet("customers.parquet")
+o.merge(c, on="cid").groupby("region").rev.sum()
+print("pandas ", round(time.time() - t, 2), "s")
+
+t = time.time()
+omxcore.sql("""
+    SELECT c.region, SUM(o.rev)
+    FROM 'orders.parquet' o JOIN 'customers.parquet' c USING (cid)
+    GROUP BY c.region
+""")
+print("omxcore", round(time.time() - t, 2), "s")</code></pre>
+    </article>
+    <aside class="on-page"><b>On this page</b><a href="#cw-install">1. Install</a><a href="#cw-first">2. First query</a><a href="#cw-compare">3. 10M join vs pandas</a></aside>
+  </div>
+</main>
+<footer data-v4-footer></footer>
+</body>
+</html>

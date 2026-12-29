@@ -1,1 +1,100 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>omxome</title><meta http-equiv="refresh" content="0; url=/omxcode/omxome.html"><link rel="canonical" href="https://omxlabs.tech/omxcode/omxome.html"></head><body style="background:#000;color:#ededef;font:16px system-ui;padding:40px">Redirecting to <a style="color:#ededef" href="/omxcode/omxome.html">omxome</a>…</body></html>
+<!doctype html>
+<html lang="en" class="p-ome" data-root=".." data-page="ome" data-cta-label="Build from source" data-cta-href="#ome-build">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omxome · One tablet for the house, a profile per person</title>
+<meta name="description" content="A shared kitchen tablet that opens on the household's day, listens locally, and answers from your home desktop.">
+<link rel="canonical" href="https://omxlabs.tech/omxome/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/omxqua/src/fonts.css">
+<link rel="stylesheet" href="../assets/v4.css">
+<script src="../assets/v4.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow"><i></i>omxome · Home Assistant</p>
+        <h1>One tablet for the house, a profile per person.</h1>
+        <p class="lead">A shared kitchen tablet that opens on the household’s day; tap your profile and it becomes yours. The tablet listens locally and a home desktop answers — <strong>only web search leaves the house</strong>.</p>
+        <div class="actions">
+          <a class="btn pri" href="#ome-arch">How it’s built</a>
+          <a class="btn" href="#ome-build">Build from source</a>
+        </div>
+        <div class="meta-line"><span>Pixel Tablet + dock</span><span>·</span><span>3 profiles</span><span>·</span><span>Local 27B model</span></div>
+      </div>
+      <figure class="stage">
+        <img id="ome-img" src="../assets/v4-media/ome-near.jpg" alt="omxome near-view kitchen tablet showing morning brief, weather, leave-by time, and household digest">
+        <video id="ome-vid" src="../assets/v4-media/cover-ome.mp4" poster="../assets/v4-media/ome-near.jpg" muted loop playsinline controls style="display:none"></video>
+        <div class="bar">
+          <span><b>Fig. 1</b>Near view on the tablet dock: clock, leave-by time, checklist, and “Hey Luma” voice bar.</span>
+          <div class="controls"><button type="button" class="mini" data-swap-img="ome-img" data-swap-vid="ome-vid" data-label="Play 19 s demo" data-alt="Show tablet">Play 19 s demo</button></div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="sec" id="ome-arch">
+      <header><span class="num">01</span><h2>Near &amp; Far architecture</h2><p>Close up it’s cards you touch; across the kitchen it’s big type you read.</p></header>
+      <div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 156" role="img" aria-label="omxome tablet to local desktop 27B brain pipeline">
+            <g font-family="Inter, sans-serif" font-size="12">
+              <rect x="8" y="34" width="218" height="88" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="117" y="62" text-anchor="middle" fill="var(--fg)" font-weight="600">Pixel Tablet + Dock</text>
+              <text x="117" y="81" text-anchor="middle" fill="var(--muted)" font-size="10.5">Custom Linux kiosk image</text>
+              <text x="117" y="98" text-anchor="middle" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="10.5">“Hey Luma” wake word</text>
+              <path d="M230 78 L286 78" stroke="var(--fg)" stroke-width="1.6"/><polygon points="286,74 294,78 286,82" fill="var(--fg)"/>
+              <text x="260" y="68" text-anchor="middle" fill="var(--muted)" font-family="Geist Mono, monospace" font-size="10">LAN</text>
+              <rect x="298" y="24" width="320" height="108" rx="8" fill="var(--surface-2)" stroke="var(--fg)"/>
+              <text x="458" y="52" text-anchor="middle" fill="var(--fg)" font-weight="600">Home Desktop Brain (2× RTX 3090)</text>
+              <text x="458" y="74" text-anchor="middle" fill="var(--muted)" font-size="11">Speech-to-text → Qwen 27B (43 tok/s) → Voice</text>
+              <text x="458" y="95" text-anchor="middle" fill="var(--muted)" font-size="10.5">Household · Parent · Child (Kid-Guard)</text>
+              <text x="458" y="114" text-anchor="middle" fill="var(--ok)" font-family="Geist Mono, monospace" font-size="10.5">stays on home Wi-Fi</text>
+              <path d="M622 78 L668 78" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/><polygon points="668,74 676,78 668,82" fill="var(--muted)"/>
+              <rect x="680" y="44" width="130" height="68" rx="7" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="745" y="74" text-anchor="middle" fill="var(--fg)" font-weight="600">Web search</text>
+              <text x="745" y="93" text-anchor="middle" fill="var(--muted)" font-size="10.5">only outbound call</text>
+            </g>
+          </svg>
+          <div class="diagram-cap"><span><b>Fig. 2</b>All audio, profiles, and LLM inference stay inside the home network.</span><span>49 engineering tickets so far</span></div>
+        </div>
+        <div class="shots-2">
+          <figure><img src="../assets/v4-media/ome-near.jpg" alt="omxome near view with interactive cards"><figcaption><b>Fig. 3</b>Near: cards to pin, flip, and move (sample family).</figcaption></figure>
+          <figure><img src="../assets/v4-media/ome-far.jpg" alt="omxome far view readable across a kitchen"><figcaption><b>Fig. 4</b>Far: high-contrast type readable across the room.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec last" id="ome-build">
+      <header><span class="num">02</span><h2>Measured latency &amp; Build</h2><p>Quiet-desk latency numbers, honest limits, and planned real-room demo.</p></header>
+      <div>
+        <div class="kpis">
+          <div><b>814 ms</b><span>end of question to first spoken word (quiet desk)</span></div>
+          <div><b>208 ms</b><span>stop speaking when someone talks over it</span></div>
+          <div><b>43 tok/s</b><span>Qwen 27B decode on 2× RTX 3090</span></div>
+          <div><b>3</b><span>profiles: household, parent, child (Kid-Guard)</span></div>
+        </div>
+        <div class="tscroll"><table class="stack">
+          <thead><tr><th>Area</th><th>Works today</th><th>Still building</th></tr></thead>
+          <tbody>
+            <tr><td><b>Screens</b></td><td>Near/far views by touch or voice; pin/flip/move cards</td><td>Away-from-home access</td></tr>
+            <tr><td><b>Everyday</b></td><td>Timers, checklist, weather</td><td>Shared shopping list</td></tr>
+            <tr><td><b>Assistant</b></td><td>Local Luma voice, barge-in, web search, profiles</td><td>Faster shared-GPU answers</td></tr>
+            <tr><td><b>Connected</b></td><td>Sample calendar</td><td>Real calendar, mail, Home Assistant, presence sensor</td></tr>
+          </tbody>
+        </table></div>
+        <div class="losses"><b>Honest caveat:</b> In a real kitchen with the GPU shared, answers can take several seconds; 814 ms was measured at a quiet desk. Build from source in the <a href="https://github.com/abhisheksreesaila/omxcode">omxcode repo</a> (MIT, Linux + NVIDIA required).</div>
+        <div class="slots even">
+          <div class="slot planned"><div><span class="stag"><i></i>2-Min Video · Next</span><h4>Real Kitchen Barge-In Demo</h4><p>Unscripted phone capture: wake word, Kid-Guard switch, interrupting Luma mid-sentence.</p></div><div class="sfoot"><span>Real room demo</span><span>Upcoming</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer data-v4-footer></footer>
+</body>
+</html>

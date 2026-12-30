@@ -54,7 +54,7 @@
       ).join("") +
       `<div class="nav-right">` +
       `<a class="plain" href="https://github.com/abhisheksreesaila">GitHub</a>` +
-      `<button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">Night</button>` +
+      `<button type="button" class="theme-btn" id="theme-toggle"></button>` +
       `<a class="cta" href="${ctaHref}">${ctaLabel}</a>` +
       `</div></div>`;
   }
@@ -82,9 +82,11 @@
   const syncThemeBtn = () => {
     if (!tbtn) return;
     const isDark = night();
-    tbtn.textContent = isDark ? "Light" : "Night";
-    tbtn.setAttribute("aria-pressed", String(isDark));
-    tbtn.setAttribute("aria-label", isDark ? "Light colours" : "Night colours");
+    tbtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${isDark
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/>'
+      : '<path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/>'}</svg>`;      // the icon shows where a click goes: the sun at night, the moon by day
+    tbtn.title = isDark ? "Light colours" : "Night colours";
+    tbtn.setAttribute("aria-label", tbtn.title);
   };
   syncThemeBtn();
   if (tbtn) {

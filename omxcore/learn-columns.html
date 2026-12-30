@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core p-core" data-root=".." data-wiki="omxcore" data-cta-label="omxcore overview" data-cta-href="./">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon-core.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why columns? · Learn omxcore</title>
+<meta name="description" content="A question about one column shouldn’t read the other eighteen. How storing a table by column makes it quick to answer, with the sizes from a real file.">
+<link rel="stylesheet" href="omxqua/src/fonts.css">
+<link rel="stylesheet" href="omxqua/src/tokens.css">
+<link rel="stylesheet" href="omxqua/src/components.css">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="paper-skin.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="reading/reading.css">
+<script src="omxqua/src/omxqua.js" defer></script>
+<script src="site.js"></script>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
+</head>
+<body>
+<!-- wiki:open --><a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcore wiki pages</summary><nav class="wiki-nav" aria-label="omxcore wiki">
+      <a class="up" href="./">omxcore</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="learn.html">Learn by playing</a>
+      <a class="on" aria-current="page" href="learn-columns.html">How data is stored</a>
+      <div class="wiki-sections"><a href="#s-the-same-table-stored-two-ways">The same table, stored two ways</a><a href="#s-in-a-real-file">In a real file</a><a href="#s-chips-like-it-too">Chips like it too</a><a href="#s-when-rows-are-better">When rows are better</a></div>
+      <a href="learn-query-engine.html">What happens to a query</a>
+      <a href="learn-exact-numbers.html">Exact numbers</a>
+      <p>How it works</p>
+      <a href="engine.html">What the engine does</a>
+      <a href="auto-mode.html">CPU or GPU: who decides</a>
+      <a href="gpu-jit.html">Code made for your query</a>
+      <a href="internals.html">Behind the scenes</a>
+      <a href="how-it-got-fast.html">How it got fast</a>
+      <a href="story.html">The story</a>
+      <p>Speed</p>
+      <a href="benchmarks.html">Benchmarks</a>
+      <p>Robot data</p>
+      <a href="robotics.html">Overview</a>
+      <a href="robotics-quickstart.html">Quickstart</a>
+      <a href="robotics-plugins.html">Plugins</a>
+      <a href="robotics-limits.html">Limits</a>
+      <a href="robotics-c-api.html">C API</a>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
+<div class="screen">
+
+<main class="main" id="main">
+
+  <span class="kick">learn · the ideas</span>
+  <h1>Why columns? <span class="tone2">Read less, answer sooner</span></h1>
+  <p class="lede">The fastest work is the work you skip. Store a table column by column, and a question about one column never touches the rest.</p>
+
+  <h2 id="s-the-same-table-stored-two-ways">The same table, stored two ways</h2>
+  <p>“How much did all riders pay?” needs one column, the total. The blue squares are that column.</p>
+  <div class="follow two">
+    <figure><svg viewBox="0 0 256 128" aria-hidden="true"><rect x="0" y="0" width="22" height="18" rx="3" class="rd"/><rect x="26" y="0" width="22" height="18" rx="3" class="rd"/><rect x="52" y="0" width="22" height="18" rx="3" class="rd"/><rect x="78" y="0" width="22" height="18" rx="3" class="rd"/><rect x="104" y="0" width="22" height="18" rx="3" class="rd"/><rect x="130" y="0" width="22" height="18" rx="3" class="rd"/><rect x="156" y="0" width="22" height="18" rx="3" class="rd"/><rect x="182" y="0" width="22" height="18" rx="3" class="hot"/><rect x="208" y="0" width="22" height="18" rx="3" class="rd"/><rect x="234" y="0" width="22" height="18" rx="3" class="rd"/><rect x="0" y="22" width="22" height="18" rx="3" class="rd"/><rect x="26" y="22" width="22" height="18" rx="3" class="rd"/><rect x="52" y="22" width="22" height="18" rx="3" class="rd"/><rect x="78" y="22" width="22" height="18" rx="3" class="rd"/><rect x="104" y="22" width="22" height="18" rx="3" class="rd"/><rect x="130" y="22" width="22" height="18" rx="3" class="rd"/><rect x="156" y="22" width="22" height="18" rx="3" class="rd"/><rect x="182" y="22" width="22" height="18" rx="3" class="hot"/><rect x="208" y="22" width="22" height="18" rx="3" class="rd"/><rect x="234" y="22" width="22" height="18" rx="3" class="rd"/><rect x="0" y="44" width="22" height="18" rx="3" class="rd"/><rect x="26" y="44" width="22" height="18" rx="3" class="rd"/><rect x="52" y="44" width="22" height="18" rx="3" class="rd"/><rect x="78" y="44" width="22" height="18" rx="3" class="rd"/><rect x="104" y="44" width="22" height="18" rx="3" class="rd"/><rect x="130" y="44" width="22" height="18" rx="3" class="rd"/><rect x="156" y="44" width="22" height="18" rx="3" class="rd"/><rect x="182" y="44" width="22" height="18" rx="3" class="hot"/><rect x="208" y="44" width="22" height="18" rx="3" class="rd"/><rect x="234" y="44" width="22" height="18" rx="3" class="rd"/><rect x="0" y="66" width="22" height="18" rx="3" class="rd"/><rect x="26" y="66" width="22" height="18" rx="3" class="rd"/><rect x="52" y="66" width="22" height="18" rx="3" class="rd"/><rect x="78" y="66" width="22" height="18" rx="3" class="rd"/><rect x="104" y="66" width="22" height="18" rx="3" class="rd"/><rect x="130" y="66" width="22" height="18" rx="3" class="rd"/><rect x="156" y="66" width="22" height="18" rx="3" class="rd"/><rect x="182" y="66" width="22" height="18" rx="3" class="hot"/><rect x="208" y="66" width="22" height="18" rx="3" class="rd"/><rect x="234" y="66" width="22" height="18" rx="3" class="rd"/><rect x="0" y="88" width="22" height="18" rx="3" class="rd"/><rect x="26" y="88" width="22" height="18" rx="3" class="rd"/><rect x="52" y="88" width="22" height="18" rx="3" class="rd"/><rect x="78" y="88" width="22" height="18" rx="3" class="rd"/><rect x="104" y="88" width="22" height="18" rx="3" class="rd"/><rect x="130" y="88" width="22" height="18" rx="3" class="rd"/><rect x="156" y="88" width="22" height="18" rx="3" class="rd"/><rect x="182" y="88" width="22" height="18" rx="3" class="hot"/><rect x="208" y="88" width="22" height="18" rx="3" class="rd"/><rect x="234" y="88" width="22" height="18" rx="3" class="rd"/><rect x="0" y="110" width="22" height="18" rx="3" class="rd"/><rect x="26" y="110" width="22" height="18" rx="3" class="rd"/><rect x="52" y="110" width="22" height="18" rx="3" class="rd"/><rect x="78" y="110" width="22" height="18" rx="3" class="rd"/><rect x="104" y="110" width="22" height="18" rx="3" class="rd"/><rect x="130" y="110" width="22" height="18" rx="3" class="rd"/><rect x="156" y="110" width="22" height="18" rx="3" class="rd"/><rect x="182" y="110" width="22" height="18" rx="3" class="hot"/><rect x="208" y="110" width="22" height="18" rx="3" class="rd"/><rect x="234" y="110" width="22" height="18" rx="3" class="rd"/></svg><figcaption><b>Row by row.</b> Each ride is stored whole, so you read everything to reach the totals.</figcaption></figure>
+    <figure><svg viewBox="0 0 256 128" aria-hidden="true"><rect x="0" y="0" width="22" height="18" rx="3" class="skip"/><rect x="26" y="0" width="22" height="18" rx="3" class="skip"/><rect x="52" y="0" width="22" height="18" rx="3" class="skip"/><rect x="78" y="0" width="22" height="18" rx="3" class="skip"/><rect x="104" y="0" width="22" height="18" rx="3" class="skip"/><rect x="130" y="0" width="22" height="18" rx="3" class="skip"/><rect x="156" y="0" width="22" height="18" rx="3" class="skip"/><rect x="182" y="0" width="22" height="18" rx="3" class="hot"/><rect x="208" y="0" width="22" height="18" rx="3" class="skip"/><rect x="234" y="0" width="22" height="18" rx="3" class="skip"/><rect x="0" y="22" width="22" height="18" rx="3" class="skip"/><rect x="26" y="22" width="22" height="18" rx="3" class="skip"/><rect x="52" y="22" width="22" height="18" rx="3" class="skip"/><rect x="78" y="22" width="22" height="18" rx="3" class="skip"/><rect x="104" y="22" width="22" height="18" rx="3" class="skip"/><rect x="130" y="22" width="22" height="18" rx="3" class="skip"/><rect x="156" y="22" width="22" height="18" rx="3" class="skip"/><rect x="182" y="22" width="22" height="18" rx="3" class="hot"/><rect x="208" y="22" width="22" height="18" rx="3" class="skip"/><rect x="234" y="22" width="22" height="18" rx="3" class="skip"/><rect x="0" y="44" width="22" height="18" rx="3" class="skip"/><rect x="26" y="44" width="22" height="18" rx="3" class="skip"/><rect x="52" y="44" width="22" height="18" rx="3" class="skip"/><rect x="78" y="44" width="22" height="18" rx="3" class="skip"/><rect x="104" y="44" width="22" height="18" rx="3" class="skip"/><rect x="130" y="44" width="22" height="18" rx="3" class="skip"/><rect x="156" y="44" width="22" height="18" rx="3" class="skip"/><rect x="182" y="44" width="22" height="18" rx="3" class="hot"/><rect x="208" y="44" width="22" height="18" rx="3" class="skip"/><rect x="234" y="44" width="22" height="18" rx="3" class="skip"/><rect x="0" y="66" width="22" height="18" rx="3" class="skip"/><rect x="26" y="66" width="22" height="18" rx="3" class="skip"/><rect x="52" y="66" width="22" height="18" rx="3" class="skip"/><rect x="78" y="66" width="22" height="18" rx="3" class="skip"/><rect x="104" y="66" width="22" height="18" rx="3" class="skip"/><rect x="130" y="66" width="22" height="18" rx="3" class="skip"/><rect x="156" y="66" width="22" height="18" rx="3" class="skip"/><rect x="182" y="66" width="22" height="18" rx="3" class="hot"/><rect x="208" y="66" width="22" height="18" rx="3" class="skip"/><rect x="234" y="66" width="22" height="18" rx="3" class="skip"/><rect x="0" y="88" width="22" height="18" rx="3" class="skip"/><rect x="26" y="88" width="22" height="18" rx="3" class="skip"/><rect x="52" y="88" width="22" height="18" rx="3" class="skip"/><rect x="78" y="88" width="22" height="18" rx="3" class="skip"/><rect x="104" y="88" width="22" height="18" rx="3" class="skip"/><rect x="130" y="88" width="22" height="18" rx="3" class="skip"/><rect x="156" y="88" width="22" height="18" rx="3" class="skip"/><rect x="182" y="88" width="22" height="18" rx="3" class="hot"/><rect x="208" y="88" width="22" height="18" rx="3" class="skip"/><rect x="234" y="88" width="22" height="18" rx="3" class="skip"/><rect x="0" y="110" width="22" height="18" rx="3" class="skip"/><rect x="26" y="110" width="22" height="18" rx="3" class="skip"/><rect x="52" y="110" width="22" height="18" rx="3" class="skip"/><rect x="78" y="110" width="22" height="18" rx="3" class="skip"/><rect x="104" y="110" width="22" height="18" rx="3" class="skip"/><rect x="130" y="110" width="22" height="18" rx="3" class="skip"/><rect x="156" y="110" width="22" height="18" rx="3" class="skip"/><rect x="182" y="110" width="22" height="18" rx="3" class="hot"/><rect x="208" y="110" width="22" height="18" rx="3" class="skip"/><rect x="234" y="110" width="22" height="18" rx="3" class="skip"/></svg><figcaption><b>Column by column.</b> All the totals sit together. Read those and skip the rest.</figcaption></figure>
+  </div>
+  <p>A CSV file is stored row by row. A Parquet file is stored column by column, and that’s how omxcore keeps tables in memory too.</p>
+
+  <h2 id="s-in-a-real-file">In a real file</h2>
+  <p>New York’s yellow taxis made 2,964,624 rides in January 2024. The Parquet file has 19 columns and 50.0 MB of data.</p>
+  <table class="tbl sizes"><thead><tr><th>Column</th><th class="r">Size in the file</th><th>What it holds</th></tr></thead><tbody>
+    <tr><td><code>tpep_pickup_datetime</code></td><td class="r">12.8 MB</td><td>When the ride began, to the second</td></tr>
+    <tr><td><code>total_amount</code></td><td class="r">4.9 MB</td><td>What the rider paid</td></tr>
+    <tr><td><code>payment_type</code></td><td class="r">0.4 MB</td><td>Card, cash and so on, as a small number</td></tr>
+    <tr><td><code>store_and_fwd_flag</code></td><td class="r">0.02 MB</td><td>Nearly always the letter N</td></tr>
+  </tbody></table>
+  <p>Adding up what riders paid means reading 4.9 MB, a tenth of the file.</p>
+  <p>Look at the last row: three million values in 20 kilobytes. Values from one column look alike, so they pack down small. “N, three million times” is short to write.</p>
+
+  <h2 id="s-chips-like-it-too">Chips like it too</h2>
+  <p>When the same kind of number sits side by side, a CPU can add several with one instruction. A graphics card can hand a piece to each of its thousands of workers.</p>
+
+  <h2 id="s-when-rows-are-better">When rows are better</h2>
+  <p>If you want everything about <em>one</em> ride, row by row is better: it’s all in one place. That’s why the database behind a shop’s checkout usually stores rows, and the one behind its yearly report usually stores columns.</p>
+
+  <div class="read"><b>Try it</b><a href="https://colab.research.google.com/github/abhisheksreesaila/omxcore/blob/main/notebooks/02_why_is_it_fast.ipynb">Lesson 2</a> times one column against all nineteen. Next idea: <a href="learn-exact-numbers.html">exact numbers</a>.</div>
+</main>
+
+</div>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
+</body>
+</html>

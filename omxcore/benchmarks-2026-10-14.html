@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core" data-theme="light">
+<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core p-core" data-root=".." data-wiki="omxcore" data-cta-label="omxcore overview" data-cta-href="./">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="favicon-core.svg" type="image/svg+xml">
@@ -24,15 +24,46 @@
   @media (max-width: 820px) { .rand { grid-template-columns: 1fr; } }
 </style>
 <script src="site.js"></script>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
 </head>
 <body>
+<!-- wiki:open --><a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcore wiki pages</summary><nav class="wiki-nav" aria-label="omxcore wiki">
+      <a class="up" href="./">omxcore</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="learn.html">Learn by playing</a>
+      <a href="learn-columns.html">How data is stored</a>
+      <a href="learn-query-engine.html">What happens to a query</a>
+      <a href="learn-exact-numbers.html">Exact numbers</a>
+      <p>How it works</p>
+      <a href="engine.html">What the engine does</a>
+      <a href="auto-mode.html">CPU or GPU: who decides</a>
+      <a href="gpu-jit.html">Code made for your query</a>
+      <a href="internals.html">Behind the scenes</a>
+      <a href="how-it-got-fast.html">How it got fast</a>
+      <a href="story.html">The story</a>
+      <p>Speed</p>
+      <a class="on" aria-current="page" href="benchmarks.html">Benchmarks</a>
+      <div class="wiki-sections"><a href="#s-time-per-query">Time per query</a><a href="#s-omxcore-against-duckdb">omxcore against DuckDB</a><a href="#s-random-queries">Random queries</a><a href="#s-run-conditions">Run conditions</a></div>
+      <p>Robot data</p>
+      <a href="robotics.html">Overview</a>
+      <a href="robotics-quickstart.html">Quickstart</a>
+      <a href="robotics-plugins.html">Plugins</a>
+      <a href="robotics-limits.html">Limits</a>
+      <a href="robotics-c-api.html">C API</a>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
 <div class="screen">
-<!-- shell:head (scripts/site_shell.py) -->
-<a class="pskip" href="#main">Skip to content</a>
-<header class="pmast"><a class="pbrand" href="https://omxlabs.tech/">omxlabs</a><nav aria-label="omxcore"><a href="index.html">omxcore</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></nav><button type="button" id="theme-btn" aria-label="Night colours" aria-pressed="false" hidden>Night</button><a class="pcta" href="start.html">Get started</a></header>
-<nav class="ppages" aria-label="omxcore docs"><a href="start.html">Get started</a><a href="story.html">The story</a><a href="engine.html">Engine</a><a href="gpu-jit.html">GPU JIT</a><a href="robotics.html">Robotics</a><a href="benchmarks.html" aria-current="page">Benchmarks</a><a href="auto-mode.html">CPU or GPU</a><a href="internals.html">Internals</a><a href="how-it-got-fast.html">How it got fast</a></nav>
 <noscript><style>.status { display: none; }</style><p class="read">The charts and tables on this page are drawn by JavaScript. Their numbers are plain files in <a href="https://github.com/abhisheksreesaila/omxcore/tree/main/docs/bench">docs/bench</a>.</p></noscript>
-<!-- /shell:head -->
 <main class="main" id="main">
 
   <span class="kick">benchmarks · run m2s · v0.6.0</span>
@@ -53,7 +84,7 @@
     <div class="src note">bench/m2s-engine.csv · bench/m2s-engine-shuffled.csv · first_ms summed per engine</div>
   </div>
 
-  <h2>Time per query</h2>
+  <h2 id="s-time-per-query">Time per query</h2>
   <div class="card chart-card">
     <div class="card-h">first-run time per query · log scale</div>
     <div class="card-b">
@@ -65,7 +96,7 @@
   </div>
   <p class="note">Hover a row for the three times and each result's verdict. A red ring marks a result that does not match the reference (DuckDB's answer is the reference): Polars' Q1 at SF10 is off by about 5% (float32 accumulation), so its time there is for a wrong answer.</p>
 
-  <h2>omxcore against DuckDB</h2>
+  <h2 id="s-omxcore-against-duckdb">omxcore against DuckDB</h2>
   <div class="card chart-card">
     <div class="card-h">DuckDB time / omxcore time · log scale around 1x</div>
     <div class="card-b">
@@ -77,7 +108,7 @@
   </div>
   <p class="note">This view always compares omxcore with DuckDB, whichever engines are ticked. A bar to the right of the line is a query omxcore wins; the length is the ratio, not the difference.</p>
 
-  <h2>Random queries</h2>
+  <h2 id="s-random-queries">Random queries</h2>
   <p class="note">The TPC-H queries are famous, so they are easy to tune for. These are seeded random queries over the same tables (<code>scripts/bench_random/</code>), grouped by shape. Each bar is the geometric mean of DuckDB's time over omxcore's, per shape; "all" is every query in the run. Right of the line, omxcore is faster. Three runs, one panel each, one above the other.</p>
   <div class="card chart-card">
     <div class="card-h">DuckDB time / omxcore time by query shape · log scale around 1x</div>
@@ -90,7 +121,7 @@
   </div>
   <p class="note">The shapes are <code>agg</code> (group by), <code>global</code> (aggregate without grouping), <code>join</code>, <code>distinct</code> (count distinct), <code>select_distinct</code> and <code>topn</code>.</p>
 
-  <h2>Run conditions</h2>
+  <h2 id="s-run-conditions">Run conditions</h2>
   <div class="card">
     <div class="card-b">
       <ul style="margin:0;padding-left:20px">
@@ -107,9 +138,10 @@
   </div>
 </main>
 
-<!-- shell:foot (scripts/site_shell.py) -->
-<footer class="pfoot"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="index.html">omxcore</a><a href="story.html">The story</a><a href="visualize/omxcore_pipeline.html">Kernel visualizer</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/reference.md">Python API</a><a href="llms.txt">For agents</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/omxcore-mojo-api.md">Mojo API</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></div><p>omxcore is open source under the MIT licence. Mojo is a trademark of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
-<!-- /shell:foot --></div>
+</div>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
 <script src="js/bench.js"></script>
 </body>
 </html>

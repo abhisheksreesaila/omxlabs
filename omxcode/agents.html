@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="oq-root oq-light oq-paper px-code oq-family-dev">
+<html lang="en" class="oq-root oq-light oq-paper px-code oq-family-dev p-code" data-root=".." data-wiki="omxcode" data-cta-label="omxcode overview" data-cta-href="./">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,13 +73,35 @@ section .head { max-width: 860px; }
 .lst li { margin-bottom: 6px; } .lst b { color: var(--ink); font-weight: 600; }
 .fine3 { margin-top: 14px; font-size: 15px; color: var(--ink2); line-height: 1.5; max-width: 860px; }
 </style>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
 </head>
 <body>
-
-<a class="pskip" href="#top">Skip to content</a>
-<header class="pmast"><a class="pbrand" href="/">omxlabs</a><nav aria-label="omxcode"><a href="index.html">omxcode</a><a href="start.html">Tutorial</a><a href="components.html">Components</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></nav><a class="pcta" href="#use">Try it</a></header>
-<nav class="ppages" aria-label="On this page"><a href="#gallery">Gallery</a><a href="#supports">What it does</a><a href="#how">How it works</a><a href="#use">Use it</a><a href="#standard">Standard</a><a href="#where">Where</a></nav>
-
+<!-- wiki:open --><a class="skip" href="#top">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcode wiki pages</summary><nav class="wiki-nav" aria-label="omxcode wiki">
+      <a class="up" href="./">omxcode</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="wiki/slides.html">In slides</a>
+      <p>Concepts</p>
+      <a href="how.html">How it works</a>
+      <a href="why.html">Why omxcode</a>
+      <a class="on" aria-current="page" href="agents.html">Agents and MCP</a>
+      <div class="wiki-sections"><a href="#s-real-screens-an-agent-built-nothing-mocked-up">Real screens an agent built. Nothing mocked up.</a><a href="#s-43-built-ins-your-own-components-copilotkit-2-0-">43 built-ins + your own components. CopilotKit 2.0 parity, 1.7×–7.5× faster.</a><a href="#s-one-answer-step-by-step-the-agent-sends-data-the">One answer, step by step. The agent sends data; the app draws.</a><a href="#s-a-chat-with-an-agent-in-about-20-lines-the-rest-">A chat with an agent in about 20 lines. The rest is the framework.</a><a href="#s-an-omxcode-app-and-an-ag-ui-agent-no-keys-for-th">An omxcode app and an AG-UI agent. No keys for the demo.</a><a href="#s-plain-ag-ui-on-the-wire-or-no-wire-at-all">Plain AG-UI on the wire. Or no wire at all.</a><a href="#s-wherever-an-answer-is-better-as-a-screen">Wherever an answer is better as a screen.</a></div>
+      <a href="models.html">Models and AG-UI</a>
+      <p>Explore</p>
+      <a href="components.html">Components</a>
+      <a href="gallery/">Gallery</a>
+      <a href="tasks.html">Tasks and benchmarks</a>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
 <main id="top">
 
 <section class="hero">
@@ -96,7 +118,7 @@ section .head { max-width: 860px; }
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Gallery</div>
-      <h2>Real screens an agent built. <span class="two">Nothing mocked up.</span></h2>
+      <h2 id="s-real-screens-an-agent-built-nothing-mocked-up">Real screens an agent built. <span class="two">Nothing mocked up.</span></h2>
       <p class="lede">Each one is the same small app, <code>examples/agentchat</code>, answering a different question. The agent sends only data; every widget is omxcode's own.</p>
     </div>
     <div class="agal">
@@ -127,7 +149,7 @@ section .head { max-width: 860px; }
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">What it does</div>
-      <h2>43 built-ins + your own components. <span class="two">CopilotKit 2.0 parity, 1.7×–7.5× faster.</span></h2>
+      <h2 id="s-43-built-ins-your-own-components-copilotkit-2-0-">43 built-ins + your own components. <span class="two">CopilotKit 2.0 parity, 1.7×–7.5× faster.</span></h2>
       <p class="lede">An agent can only name components from this catalog. Anything else is refused, and the agent is told why. Nothing an agent sends runs code; a link opens only when the person clicks it.</p>
     </div>
     <div class="groups">
@@ -157,7 +179,7 @@ section .head { max-width: 860px; }
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">How it works</div>
-      <h2>One answer, step by step. <span class="two">The agent sends data; the app draws.</span></h2>
+      <h2 id="s-one-answer-step-by-step-the-agent-sends-data-the">One answer, step by step. <span class="two">The agent sends data; the app draws.</span></h2>
       <p class="lede"><a href="https://docs.ag-ui.com">AG-UI</a> is an open protocol between an agent and an app: the app sends the conversation, and the agent's answer streams back as events. A screen is one of those events: a call to a tool named <code>render_ui</code>.</p>
     </div>
     <div class="walk">
@@ -194,7 +216,7 @@ section .head { max-width: 860px; }
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Use it</div>
-      <h2>A chat with an agent in about 20 lines. <span class="two">The rest is the framework.</span></h2>
+      <h2 id="s-a-chat-with-an-agent-in-about-20-lines-the-rest-">A chat with an agent in about 20 lines. <span class="two">The rest is the framework.</span></h2>
       <p class="lede">Drop <code>AgentChat</code> into any omxcode app and pass it four calls. The whole example, with a million-row dataset and an approval tool, is 75 lines.</p>
     </div>
     <div class="use">
@@ -258,7 +280,7 @@ self.chat.run_local(helper)</pre></div>
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">What you need</div>
-      <h2>An omxcode app and an AG-UI agent. <span class="two">No keys for the demo.</span></h2>
+      <h2 id="s-an-omxcode-app-and-an-ag-ui-agent-no-keys-for-th">An omxcode app and an AG-UI agent. <span class="two">No keys for the demo.</span></h2>
     </div>
     <div class="need">
       <div><h3>omxcode <span class="badge ok"><i></i>Linux, Mac, Android, web</span></h3><p>Mojo 1.1 through <code>pixi install</code>. Proven on Linux (GTK 4 / libadwaita), Mac (AppKit), Android emulator, and web. iOS builds cleanly (physical iPhone run pending). Start in 13 lines with <code>examples/agentstart</code>.</p></div>
@@ -274,7 +296,7 @@ self.chat.run_local(helper)</pre></div>
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Standard, and in process</div>
-      <h2>Plain AG-UI on the wire. <span class="two">Or no wire at all.</span></h2>
+      <h2 id="s-plain-ag-ui-on-the-wire-or-no-wire-at-all">Plain AG-UI on the wire. <span class="two">Or no wire at all.</span></h2>
       <p class="lede">omxcode speaks AG-UI as the official SDK writes it, so it works with agents built for the protocol. And when the agent can live in the app, it runs in the same process, with no server in between.</p>
     </div>
     <div class="feats" style="grid-template-columns:repeat(2,1fr)">
@@ -293,7 +315,7 @@ self.chat.run_local(helper)</pre></div>
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Where it's useful</div>
-      <h2>Wherever an answer is better as a screen.</h2>
+      <h2 id="s-wherever-an-answer-is-better-as-a-screen">Wherever an answer is better as a screen.</h2>
     </div>
     <div class="feats">
       <div class="feat"><div class="t">Data apps</div><h3>A copilot over your own data</h3><p>Ask for a breakdown and get a chart and a grid over the full dataset. The rows never leave the app, and the agent's answer stays small.</p></div>
@@ -316,7 +338,9 @@ self.chat.run_local(helper)</pre></div>
 <section class="srcs"><div class="wrap"><p>Every picture on this page is the framework running against the scripted agent, shot by scripts in the repository (<code>scripts/agui_gallery.py</code>, the goal 48 checks), on one Linux machine with an NVIDIA RTX 3090.</p></div></section>
 </main>
 
-<footer class="pfoot"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="index.html">omxcode</a><a href="components.html">Components</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a><a href="https://github.com/abhisheksreesaila/omxcode/issues">Report an issue</a></div><p>omxcode is open source under the MIT licence. Mojo and MAX are trademarks of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
 
 <script src="site.js"></script>
 </body>

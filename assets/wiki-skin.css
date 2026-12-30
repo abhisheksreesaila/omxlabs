@@ -1,0 +1,24 @@
+
+/* ---- wiki pages that bring their own stylesheet (built on omxqua's tokens): the site's paper and night, and a column instead of a whole window ---- */
+.site,.site *,.wiki-shell,.wiki-toc,.wiki-toc *,footer[data-v4-footer],footer[data-v4-footer] *{box-sizing:border-box}
+.site,.wiki-toc,footer[data-v4-footer]{font-family:var(--sans);line-height:1.65}
+.oq-root.oq-paper:is(.oq-light,.oq-night){
+  --oq-surface-0:var(--bg);--oq-surface-1:var(--surface);--oq-surface-2:var(--surface-2);--oq-surface-3:var(--surface-2);
+  --oq-ink:var(--fg);--oq-ink-2:var(--muted);--oq-line:var(--rule);--oq-line-2:var(--rule);--oq-accent:var(--accent)}
+.wiki-detail .screen{min-height:0}
+.wiki-detail :is(.main,.wrap){width:100%!important;max-width:none!important;padding-top:0}
+.wiki-detail h1{font-size:clamp(34px,4.2vw,52px)}
+.wiki-detail h2{font-size:clamp(26px,2.6vw,34px)}
+.wiki-detail h2[id]{scroll-margin-top:84px}
+.wiki-detail .wrap{padding-inline:0}
+/* names the pages' own stylesheets use too: the header keeps the site's look */
+.site .menu{display:block;position:relative;min-width:0;width:auto;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;animation:none}
+.site .menu a{min-height:0}
+.site .brand{padding:0;gap:8px;font-weight:400;line-height:1.65;letter-spacing:-.02em}
+.site .cta{display:block;min-height:0;line-height:1.65}
+.site a:hover{color:var(--fg)}.site .cta:hover{background:var(--fg);color:var(--bg)}
+.wiki-detail main>section:first-child,.wiki-detail main>.wrap:first-child{padding-top:0!important;margin-top:0!important}
+.wiki-detail h1{font-size:clamp(34px,4.2vw,52px)!important}
+.wiki-detail .rnav{display:none}                                  /* the robotics pages' own row of links: the sidebar has them */
+[data-wiki=omxcode] body.px-code{--accent:light-dark(#b91c1c,#ff8f80)}
+@media(min-width:1001px){.wiki-toc{border:0;margin:0;padding:0}}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="p-plorer" data-root="../.." data-page="plorer-wiki" data-cta-label="Download Linux" data-cta-href="https://github.com/abhisheksreesaila/omxcode/releases/download/linux-app/omxplorer-linux-x86_64.tar.gz">
+<html lang="en" class="p-plorer" data-root="../.." data-wiki="omxplorer" data-cta-label="Download Linux" data-cta-href="https://github.com/abhisheksreesaila/omxcode/releases/download/linux-app/omxplorer-linux-x86_64.tar.gz">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,32 +9,29 @@
 <link rel="icon" href="../../assets/favicon-plorer.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/omxqua/src/fonts.css">
 <link rel="stylesheet" href="../../assets/v4.css">
+<script src="../../assets/wiki.js"></script>
 <script src="../../assets/v4.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"></header>
-<main id="main">
-  <div class="wrap wiki-shell">
-    <details class="toc"><summary>omxplorer wiki pages</summary><nav class="wiki-nav" aria-label="omxplorer wiki">
+<div class="wiki-shell">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxplorer wiki pages</summary><nav class="wiki-nav" aria-label="omxplorer wiki">
+      <a class="up" href="../">omxplorer</a>
       <p>Get started</p>
-      <a class="on" href="./">Quick start</a>
-      <a href="#pw-dl">Install on Linux</a>
-      <a href="https://app.omxlabs.tech" target="_blank" rel="noopener">Try in browser</a>
-      <p>Using it</p>
-      <a href="#pw-open">Open robot bags</a>
-      <a href="#pw-ask">Fleet questions</a>
-      <a href="../deck.html">2-minute deck</a>
-      <a href="../technical-deck.html">Technical deck</a>
-      <p>Agents &amp; Python</p>
-      <a href="#pw-py">omxcore[robot] &amp; MCP</a>
-      <a href="../../omxcore/robotics.html">Robotics docs</a>
+      <a class="on" aria-current="page" href="./">Quick start</a>
+      <a href="https://app.omxlabs.tech" target="_blank" rel="noopener">Try it in the browser <em aria-label="opens another site">↗</em></a>
+      <p>Slides</p>
+      <a href="slides.html">Two minutes</a>
+      <a href="technical.html">How it is built</a>
+      <p>In the omxcore wiki</p>
+      <a href="../../omxcore/robotics.html">Robot data</a>
       <a href="../../omxcore/robotics-c-api.html">C API</a>
-      <p>Reference</p>
-      <a href="#pw-req">Requirements</a>
     </nav></details>
-    <article class="wiki-article">
-      <p class="eyebrow" style="margin-bottom:8px"><a href="../" style="text-decoration:none">omxplorer</a> / wiki / get started</p>
+    <!-- /wiki:nav -->
+<main id="main" class="wiki-detail"><article class="wiki-article">
+      <p class="eyebrow">omxplorer wiki</p>
       <h1>Quick start</h1>
       <p>Download, open a robot recording, scrub one run, then ask the whole fleet. Linux with GTK 4; NVIDIA RTX 30+ makes queries millisecond-fast, and without one every query runs on CPU.</p>
       <div class="step-row" id="pw-dl"><b>1</b><div><h3>Download and run</h3>
@@ -57,10 +54,7 @@ cd omxcode &amp;&amp; pixi install &amp;&amp; scripts/agent.sh omxplorer</code><
         <tr><td>Download</td><td>8.6 MB tarball</td></tr>
         <tr><td>No install</td><td><a href="https://app.omxlabs.tech" target="_blank" rel="noopener">app.omxlabs.tech</a> (CPU host, 63,344 DROID runs)</td></tr>
       </tbody></table></div>
-    </article>
-    <aside class="on-page"><b>On this page</b><a href="#pw-dl">1. Download</a><a href="#pw-open">2. Open bags</a><a href="#pw-ask">3. Ask the fleet</a><a href="#pw-py">4. Python &amp; MCP</a><a href="#pw-req">Requirements</a></aside>
-  </div>
-</main>
+    </article></main></div>
 <footer data-v4-footer></footer>
 </body>
 </html>

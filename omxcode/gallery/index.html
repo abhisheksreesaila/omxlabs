@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- written by scripts/gallery_page.py; edit it there -->
-<html lang="en">
+<html lang="en" class="p-code" data-root="../.." data-wiki="omxcode" data-cta-label="omxcode overview" data-cta-href="../">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>omxcode · What can you build with it?</title>
@@ -10,36 +10,61 @@
 <link rel="canonical" href="https://omxlabs.tech/omxcode/gallery/"><link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <link rel="preload" href="../omxqua/fonts/newsreader-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../paper.css"><script defer src="../tour.js"></script>
+<!-- wiki:head --><link rel="stylesheet" href="../../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../../assets/wiki.css"><script src="../../assets/wiki.js"></script><script src="../../assets/v4.js" defer></script><!-- /wiki:head -->
 </head>
 <body class="px-code">
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap mast"><a class="brand" href="../">omxcode</a><nav><a href="#omxplorer">Main apps</a><a href="#smaller">Smaller ones</a><a href="/">omxlabs</a></nav><a class="solid" href="../start.html">Build one</a></header>
+<!-- wiki:open --><a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcode wiki pages</summary><nav class="wiki-nav" aria-label="omxcode wiki">
+      <a class="up" href="../">omxcode</a>
+      <p>Get started</p>
+      <a href="../wiki/">Quick start</a>
+      <a href="../start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="../wiki/slides.html">In slides</a>
+      <p>Concepts</p>
+      <a href="../how.html">How it works</a>
+      <a href="../why.html">Why omxcode</a>
+      <a href="../agents.html">Agents and MCP</a>
+      <a href="../models.html">Models and AG-UI</a>
+      <p>Explore</p>
+      <a href="../components.html">Components</a>
+      <a class="on" aria-current="page" href="./">Gallery</a>
+      <div class="wiki-sections"><a href="#s-which-robot-runs-should-i-watch-first">Which robot runs should I watch first?</a><a href="#s-which-ai-models-can-i-run-on-my-computer">Which AI models can I run on my computer?</a><a href="#s-what-should-a-shared-screen-remember-about-you">What should a shared screen remember about you?</a><a href="#s-one-idea-at-a-time">One idea at a time.</a></div>
+      <a href="../tasks.html">Tasks and benchmarks</a>
+      <p>For agents</p>
+      <a href="../wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
 <main id="main">
 <div class="wrap" style="padding-block:clamp(48px,6vw,88px)"><p class="label">The gallery</p>
 <h1 style="max-width:13em">What can you <em>build with it?</em></h1>
 <p class="lede">I test omxcode by building real apps with it. Three of them have grown into projects of their own. The others each try one thing.</p>
 <p class="by">All of them designed and built by <a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a>.</p></div>
 
-<section class="tint" id="omxplorer"><div class="wrap essay"><div><p class="label">omxplorer</p><h2>Which robot runs should I <em>watch first?</em></h2>
+<section class="tint" id="omxplorer"><div class="wrap essay"><div><p class="label">omxplorer</p><h2 id="s-which-robot-runs-should-i-watch-first">Which robot runs should I <em>watch first?</em></h2>
 <div class="prose" style="margin-top:24px"><p>omxplorer puts a table of robot runs, their videos and their sensor readings in one window, on one clock.</p>
 <p class="note">Linux needs GTK 4. The Mac version needs Apple Silicon and macOS 26.</p></div><div class="get"><a href="/omxplorer/">See omxplorer</a><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/linux-app/omxplorer-linux-x86_64.tar.gz">Download for Linux</a><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/mac-app/omxplorer-mac-gpu.zip">Download for Mac</a><a href="https://github.com/abhisheksreesaila/omxcode/tree/main/examples/omxplorer">Source</a></div></div>
 <figure class="tour" data-steps><div class="seg" role="group" aria-label="Screens of omxplorer"><button aria-pressed="true" data-src="img/robots-drop.jpg" data-alt="omxplorer: The instant it let go" data-title="The instant it let go" data-text="One run’s video beside its gripper and joint readings.">Moment</button><button aria-pressed="false" data-src="img/robots-fleet.jpg" data-alt="omxplorer: Every run is a row" data-title="Every run is a row" data-text="63,344 robot runs in one table.">Runs</button><button aria-pressed="false" data-src="img/robots-by-lab.jpg" data-alt="omxplorer: A chart written as a sentence" data-title="A chart written as a sentence" data-text="Average success by lab.">Chart</button><button aria-pressed="false" data-src="img/robots-ask.jpg" data-alt="omxplorer: A shorter list to watch" data-title="A shorter list to watch" data-text="2,997 failures where the gripper closed, let go and closed again.">Suspects</button></div>
 <div class="screen fixed" style="margin-top:14px"><img src="img/robots-drop.jpg" width="1440" height="900" loading="lazy" alt="omxplorer: The instant it let go"></div>
 <div class="read" aria-live="polite"><b>The instant it let go</b><span>One run’s video beside its gripper and joint readings.</span></div></figure></div></section>
-<section id="omxconsole"><div class="wrap essay"><div><p class="label">omxconsole</p><h2>Which AI models can I run <em>on my computer?</em></h2>
+<section id="omxconsole"><div class="wrap essay"><div><p class="label">omxconsole</p><h2 id="s-which-ai-models-can-i-run-on-my-computer">Which AI models can I run <em>on my computer?</em></h2>
 <div class="prose" style="margin-top:24px"><p>omxconsole finds a model that fits your graphics card, runs it, and gives your other apps an address to call.</p>
 <p class="note">You install MAX, Modular’s engine for running models, yourself. No model has been run on a Mac yet.</p></div><div class="get"><a href="../omxconsole.html">See omxconsole</a><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz">Download for Linux</a><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip">Download for Mac</a><a href="https://github.com/abhisheksreesaila/omxcode/tree/main/examples/console">Source</a></div></div>
 <figure class="tour" data-steps><div class="seg" role="group" aria-label="Screens of omxconsole"><button aria-pressed="true" data-src="img/omxconsole-find.png" data-alt="omxconsole: See what fits first" data-title="See what fits first" data-text="Each result shows how much graphics memory the model needs.">Find</button><button aria-pressed="false" data-src="img/omxconsole-ready.png" data-alt="omxconsole: Copy the address" data-title="Copy the address" data-text="The model has answered a first question, so it’s ready.">Run</button><button aria-pressed="false" data-src="img/omxconsole-models.png" data-alt="omxconsole: Everything in one list" data-title="Everything in one list" data-text="The models on your computer.">Keep</button><button aria-pressed="false" data-src="img/omxconsole-keys.png" data-alt="omxconsole: One key for each app" data-title="One key for each app" data-text="Cancel one without touching the others.">Keys</button></div>
 <div class="screen fixed" style="margin-top:14px"><img src="img/omxconsole-find.png" width="1440" height="900" loading="lazy" alt="omxconsole: See what fits first"></div>
 <div class="read" aria-live="polite"><b>See what fits first</b><span>Each result shows how much graphics memory the model needs.</span></div></figure></div></section>
-<section class="tint" id="omxome"><div class="wrap essay"><div><p class="label">omxome</p><h2>What should a shared screen <em>remember about you?</em></h2>
+<section class="tint" id="omxome"><div class="wrap essay"><div><p class="label">omxome</p><h2 id="s-what-should-a-shared-screen-remember-about-you">What should a shared screen <em>remember about you?</em></h2>
 <div class="prose" style="margin-top:24px"><p>omxome is a home assistant prototype that lives on our kitchen counter. Ask it something, and keep the answer on the screen if you want it there tomorrow.</p>
 <p class="note">There’s no download. You build it yourself, on Linux with NVIDIA cards.</p></div><div class="get"><a href="../omxome.html">See omxome</a><a href="https://github.com/abhisheksreesaila/omxcode/tree/main/examples/omx">Source</a></div></div>
 <figure class="tour" data-steps><div class="seg" role="group" aria-label="Screens of omxome"><button aria-pressed="true" data-src="../img/omx/stage-day.jpg" data-alt="omxome: The day at a glance" data-title="The day at a glance" data-text="What you pinned on the left, what matters now in the middle.">Day</button><button aria-pressed="false" data-src="../img/omx/clip-map.jpg" data-alt="omxome: Ask, and it shows you" data-title="Ask, and it shows you" data-text="A map that moves to each stop.">Map</button><button aria-pressed="false" data-src="../img/omx/clip-live.jpg" data-alt="omxome: Things that change" data-title="Things that change" data-text="A game’s score, a flight, the pasta timer.">Live</button><button aria-pressed="false" data-src="../img/omx/clip-cards.jpg" data-alt="omxome: A drawing made for the question" data-title="A drawing made for the question" data-text="How a heat pump works.">Explain</button></div>
 <div class="screen fixed" style="margin-top:14px"><img src="../img/omx/stage-day.jpg" width="1440" height="900" loading="lazy" alt="omxome: The day at a glance"></div>
 <div class="read" aria-live="polite"><b>The day at a glance</b><span>What you pinned on the left, what matters now in the middle.</span></div></figure></div></section>
 
-<section id="smaller"><div class="wrap"><p class="label">Smaller ones</p><h2 style="margin-top:14px">One idea <em>at a time.</em></h2>
+<section id="smaller"><div class="wrap"><p class="label">Smaller ones</p><h2 style="margin-top:14px" id="s-one-idea-at-a-time">One idea <em>at a time.</em></h2>
 <div class="apps">
 <article id="globe"><img src="img/globe-linux.jpg" loading="lazy" alt="The Earth at night with aircraft reports drawn over it"><h3>Globe</h3><p>A 3D Earth with 5.5 million aircraft reports. One short function works out the colour of every pixel, on the graphics card.</p><div class="get"><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/globe-linux-x86_64.tar.gz">Linux app</a><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/globe-mac-arm64.zip">Mac app</a><a href="https://github.com/abhisheksreesaila/omxcode/tree/main/examples/globe">Source</a></div></article>
 <article id="data-lens"><img src="img/lens-linux.jpg" loading="lazy" alt="Twenty million points drawn as a cloud"><h3>Data Lens</h3><p>Twenty million points you can pan and zoom. Maps and photo apps can be built the same way.</p><div class="get"><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/lens-linux-x86_64.tar.gz">Linux app</a><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/lens-mac-arm64.zip">Mac app</a><a href="https://github.com/abhisheksreesaila/omxcode/tree/main/examples/lens">Source</a></div></article>
@@ -58,6 +83,8 @@
 </ul>
 <p class="note" style="margin-top:44px;max-width:46em">These are early versions. Apple hasn’t notarised the Mac apps, so if macOS refuses to open one, run <code>xattr -dr com.apple.quarantine</code> on it. I test on one Linux machine with an RTX 3090, and on GitHub’s Macs.</p></div></section>
 </main>
-<footer class="wrap"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="/">omxlabs</a><a href="../">omxcode</a><a href="../components.html">Components</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></div><p>omxcode is open source under the MIT licence. Mojo and MAX are trademarks of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
 </body>
 </html>

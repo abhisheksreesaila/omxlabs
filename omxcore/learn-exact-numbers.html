@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core p-core" data-root=".." data-wiki="omxcore" data-cta-label="omxcore overview" data-cta-href="./">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon-core.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact numbers, or nearly exact? · Learn omxcore</title>
+<meta name="description" content="Computers keep most fractions slightly rounded, so the order you add them in changes the answer. Why omxcore gives money to the GPU as exact decimals.">
+<link rel="stylesheet" href="omxqua/src/fonts.css">
+<link rel="stylesheet" href="omxqua/src/tokens.css">
+<link rel="stylesheet" href="omxqua/src/components.css">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="paper-skin.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="reading/reading.css">
+<script src="omxqua/src/omxqua.js" defer></script>
+<script src="site.js"></script>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
+</head>
+<body>
+<!-- wiki:open --><a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcore wiki pages</summary><nav class="wiki-nav" aria-label="omxcore wiki">
+      <a class="up" href="./">omxcore</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="learn.html">Learn by playing</a>
+      <a href="learn-columns.html">How data is stored</a>
+      <a href="learn-query-engine.html">What happens to a query</a>
+      <a class="on" aria-current="page" href="learn-exact-numbers.html">Exact numbers</a>
+      <div class="wiki-sections"><a href="#s-ten-coins">Ten coins</a><a href="#s-the-order-changes-the-answer">The order changes the answer</a><a href="#s-why-this-matters-on-a-graphics-card">Why this matters on a graphics card</a><a href="#s-when-floats-are-the-right-choice">When floats are the right choice</a></div>
+      <p>How it works</p>
+      <a href="engine.html">What the engine does</a>
+      <a href="auto-mode.html">CPU or GPU: who decides</a>
+      <a href="gpu-jit.html">Code made for your query</a>
+      <a href="internals.html">Behind the scenes</a>
+      <a href="how-it-got-fast.html">How it got fast</a>
+      <a href="story.html">The story</a>
+      <p>Speed</p>
+      <a href="benchmarks.html">Benchmarks</a>
+      <p>Robot data</p>
+      <a href="robotics.html">Overview</a>
+      <a href="robotics-quickstart.html">Quickstart</a>
+      <a href="robotics-plugins.html">Plugins</a>
+      <a href="robotics-limits.html">Limits</a>
+      <a href="robotics-c-api.html">C API</a>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
+<div class="screen">
+
+<main class="main" id="main">
+
+  <span class="kick">learn · the ideas</span>
+  <h1>Exact numbers, <span class="tone2">or nearly exact?</span></h1>
+  <p class="lede">Computers have two ways to write 0.10. One is exact. The other is off by a hair, and when you add up millions of hairs, you can see it.</p>
+
+  <h2 id="s-ten-coins">Ten coins</h2>
+  <p>Add ten coins of 10 cents, first the way most programs do it, then with omxcore reading them from a file.</p>
+  <div class="card codecard"><div class="card-h"><b>coins.py</b></div>
+    <pre class="code" data-src="examples/learn/coins.py">import omxcore
+
+# ten coins of 10 cents, as floats
+total = 0.0
+for coin in [0.10] * 10:
+    total += coin
+print(total)
+
+# the same coins, as exact decimals
+with open("coins.csv", "w") as f:
+    f.write("coin\n" + "0.10\n" * 10)
+r = omxcore.sql("""
+    SELECT SUM(coin) AS total
+    FROM 'coins.csv'
+""")
+print(r.fetchall()[0][0])
+</pre>
+    <pre class="code out" data-src="examples/learn/output/coins.py.txt">0.9999999999999999
+1.00
+</pre></div>
+  <p>The first kind is called a <strong>float</strong>. A computer counts in halves, quarters and eighths, and 0.10 can’t be made from those exactly, just as a third can’t be written out in full as 0.333. The second kind is a <strong>decimal</strong>. It counts whole cents, so nothing is lost.</p>
+
+  <h2 id="s-the-order-changes-the-answer">The order changes the answer</h2>
+  <p>Here’s what riders paid New York’s yellow taxis in January 2024, 2,964,624 rides, added up as floats in three different orders:</p>
+  <table class="tbl"><thead><tr><th>Added</th><th class="r">Total in dollars</th></tr></thead><tbody>
+    <tr><td>First ride to last</td><td class="r">79,456,384.27989309</td></tr>
+    <tr><td>Last ride to first</td><td class="r">79,456,384.27990107</td></tr>
+    <tr><td>Smallest fare to largest</td><td class="r">79,456,384.27988084</td></tr>
+    <tr><td><b>As decimals, in any order</b></td><td class="r"><b>79,456,384.28</b></td></tr>
+  </tbody></table>
+  <p>The error is far less than a cent. But two runs that don’t match make it hard to trust either one.</p>
+
+  <h2 id="s-why-this-matters-on-a-graphics-card">Why this matters on a graphics card</h2>
+  <p>A GPU adds with thousands of workers at once, and nobody controls who finishes first. With floats, the last digits could change from one run to the next. With decimals the order doesn’t matter.</p>
+  <p>So omxcore uses the GPU for whole numbers and decimals, and keeps floats on the CPU, where it always adds them in the same order. Every result carries a short report, <code>r.notes</code>, that says which chip ran it and why.</p>
+  <p>If your money is stored as floats, turn it into decimals with <code>CAST(fare AS DECIMAL(10, 2))</code>: up to ten digits, two of them after the point.</p>
+
+  <h2 id="s-when-floats-are-the-right-choice">When floats are the right choice</h2>
+  <p>For anything measured, such as distance, temperature or a sensor reading. The measurement itself is less exact than the float.</p>
+
+  <div class="read"><b>Try it</b><a href="https://colab.research.google.com/github/abhisheksreesaila/omxcore/blob/main/notebooks/03_meet_the_gpu.ipynb">Lesson 3</a> turns three million fares into decimals and gives them to a GPU. Next: <a href="auto-mode.html">how omxcore picks the chip</a>.</div>
+</main>
+
+</div>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
+</body>
+</html>

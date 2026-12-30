@@ -78,16 +78,17 @@
 
   // Light / Night toggle
   const tbtn = document.getElementById("theme-toggle");
+  const night = () => html.dataset.theme ? html.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;   // no choice made: the computer's setting is what shows
   const syncThemeBtn = () => {
     if (!tbtn) return;
-    const isDark = html.dataset.theme === "dark";
+    const isDark = night();
     tbtn.textContent = isDark ? "Light" : "Night";
     tbtn.setAttribute("aria-pressed", String(isDark));
   };
   syncThemeBtn();
   if (tbtn) {
     tbtn.onclick = () => {
-      const next = html.dataset.theme === "dark" ? "light" : "dark";
+      const next = night() ? "light" : "dark";
       html.dataset.theme = next;
       try { localStorage.setItem("omxV4Theme", next); } catch {}
       syncThemeBtn();
@@ -137,7 +138,7 @@
         sSrc.textContent = isB ? sSrc.dataset.label : sSrc.dataset.alt;
       }
     }
-    const c = e.target.closest("[data-copy]");
+    const c = !html.classList.contains("oq-root") && e.target.closest("[data-copy]");
     if (c) navigator.clipboard?.writeText(c.dataset.copy).then(() => { c.textContent = "Copied"; setTimeout(() => c.textContent = "Copy", 1400); }, () => {});
   });
 
@@ -145,7 +146,8 @@
     for (const v of document.querySelectorAll("video")) { v.removeAttribute("autoplay"); v.pause(); }
   }
 
-  for (const pre of document.querySelectorAll("pre")) {
+  const ownParts = html.classList.contains("oq-root");      // a wiki page with its own stylesheet has its own copy buttons
+  for (const pre of ownParts ? [] : document.querySelectorAll("pre")) {
     if (pre.querySelector(".cp")) continue;
     const b = document.createElement("button"); b.type = "button"; b.className = "cp"; b.textContent = "Copy";
     b.onclick = () => {
@@ -165,15 +167,15 @@
   }
 
   // Responsive wiki TOC
-  const tocs = document.querySelectorAll(".toc");
+  const tocs = document.querySelectorAll(".wiki-toc");
   if (tocs.length) {
-    const wide = matchMedia("(min-width: 821px)");
+    const wide = matchMedia("(min-width: 1001px)");
     const syncToc = () => { for (const d of tocs) d.open = wide.matches; };
     wide.addEventListener("change", syncToc); syncToc();
   }
 
   // Interactive per-query TPC-H SVG dot plot (omxcore/index.html)
-  const svg = document.getElementById("race");
+  const svg = document.querySelector("svg#race");
   if (svg) {
     const RACE = {
       m4:[[872.7,20.1],[26.1,21.2],[228.3,109.8],[184.2,34.7],[246.6,55.5],[118.2,7.0],[215.4,45.9],[270.2,56.9],[1229.0,242.8],[289.2,64.9],[17.3,12.1],[378.6,76.5],[416.3,282.7],[242.6,28.9],[211.9,35.4],[87.6,56.8],[121.0,49.5],[474.7,109.8],[564.2,14.6],[284.3,38.5],[481.0,186.6],[50.9,22.0]],

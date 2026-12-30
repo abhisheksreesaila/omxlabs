@@ -73,6 +73,7 @@ def main():
         # one name per @keyframes across the shared styles: a second definition silently replaces the first everywhere
         seen = {}
         for css in sorted((ROOT / "assets").glob("*.css")):
+            if css.name == "wiki.css": continue      # cut from v4.css by tools/wiki.py; a page loads one or the other
             for k in re.findall(r"@keyframes\s+([\w-]+)", css.read_text()):
                 if k in seen: problems.append(f"@keyframes {k} defined twice ({seen[k]}, {css.name})")
                 seen.setdefault(k, css.name)

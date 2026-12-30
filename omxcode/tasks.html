@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="oq-root oq-light oq-paper px-code oq-family-dev">
+<html lang="en" class="oq-root oq-light oq-paper px-code oq-family-dev p-code" data-root=".." data-wiki="omxcode" data-cta-label="omxcode overview" data-cta-href="./">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -43,13 +43,35 @@ section .head { max-width: 860px; }
 @media (max-width: 960px) { .step { grid-template-columns: minmax(0, 1fr); } .facts3 { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .shots2 { grid-template-columns: 1fr; } }
 </style>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
 </head>
 <body>
-
-<a class="pskip" href="#top">Skip to content</a>
-<header class="pmast"><a class="pbrand" href="/">omxlabs</a><nav aria-label="omxcode"><a href="index.html">omxcode</a><a href="start.html">Tutorial</a><a href="components.html">Components</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></nav><a class="pcta" href="#tasks">Start</a></header>
-<nav class="ppages" aria-label="On this page"><a href="#tasks">Tasks</a><a href="#state">State</a><a href="#screen">Screen</a><a href="#update">Update</a><a href="#run">Run</a><a href="#test">Test</a><a href="#agent">Agents</a></nav>
-
+<!-- wiki:open --><a class="skip" href="#top">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcode wiki pages</summary><nav class="wiki-nav" aria-label="omxcode wiki">
+      <a class="up" href="./">omxcode</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="wiki/slides.html">In slides</a>
+      <p>Concepts</p>
+      <a href="how.html">How it works</a>
+      <a href="why.html">Why omxcode</a>
+      <a href="agents.html">Agents and MCP</a>
+      <a href="models.html">Models and AG-UI</a>
+      <p>Explore</p>
+      <a href="components.html">Components</a>
+      <a href="gallery/">Gallery</a>
+      <a class="on" aria-current="page" href="tasks.html">Tasks and benchmarks</a>
+      <div class="wiki-sections"><a href="#s-tasks-three-new-ideas">Tasks. Three new ideas.</a><a href="#s-the-tasks-a-struct-and-a-table">The tasks. A struct and a table.</a><a href="#s-the-state-what-the-screen-needs">The state. What the screen needs.</a><a href="#s-the-screen-a-loop-makes-the-list">The screen. A loop makes the list.</a><a href="#s-what-happens-change-the-table-read-it-back">What happens. Change the table, read it back.</a><a href="#s-build-it-run-it-close-it-open-it-again">Build it. Run it. Close it, open it again.</a><a href="#s-test-it-the-real-widgets-no-window">Test it. The real widgets, no window.</a><a href="#s-an-agent-keeps-your-list-still-no-extra-code">An agent keeps your list. Still no extra code.</a><a href="#s-where-to-go-from-here">Where to go from here.</a></div>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
 <main id="top">
 
 <section class="hero">
@@ -66,7 +88,7 @@ section .head { max-width: 860px; }
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">What you'll build</div>
-      <h2>Tasks. <span class="two">Three new ideas.</span></h2>
+      <h2 id="s-tasks-three-new-ideas">Tasks. <span class="two">Three new ideas.</span></h2>
       <p class="lede">The app is already in the repository, in <code>examples/tasks/</code>; this page goes through it part by part. Every code block here is that file's own text, and a check fails if they ever differ.</p>
     </div>
     <div class="facts3">
@@ -86,7 +108,7 @@ section .head { max-width: 860px; }
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Step 1</div>
-      <h2>The tasks. <span class="two">A struct and a table.</span></h2>
+      <h2 id="s-the-tasks-a-struct-and-a-table">The tasks. <span class="two">A struct and a table.</span></h2>
     </div>
     <div class="step">
       <div class="say">
@@ -146,7 +168,7 @@ section .head { max-width: 860px; }
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Step 2</div>
-      <h2>The state. <span class="two">What the screen needs.</span></h2>
+      <h2 id="s-the-state-what-the-screen-needs">The state. <span class="two">What the screen needs.</span></h2>
     </div>
     <div class="step">
       <div class="say">
@@ -177,7 +199,7 @@ section .head { max-width: 860px; }
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Step 3</div>
-      <h2>The screen. <span class="two">A loop makes the list.</span></h2>
+      <h2 id="s-the-screen-a-loop-makes-the-list">The screen. <span class="two">A loop makes the list.</span></h2>
     </div>
     <div class="step">
       <div class="say">
@@ -220,7 +242,7 @@ section .head { max-width: 860px; }
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Step 4</div>
-      <h2>What happens. <span class="two">Change the table, read it back.</span></h2>
+      <h2 id="s-what-happens-change-the-table-read-it-back">What happens. <span class="two">Change the table, read it back.</span></h2>
     </div>
     <div class="step">
       <div class="say">
@@ -266,7 +288,7 @@ section .head { max-width: 860px; }
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Step 5</div>
-      <h2>Build it. Run it. <span class="two">Close it, open it again.</span></h2>
+      <h2 id="s-build-it-run-it-close-it-open-it-again">Build it. Run it. <span class="two">Close it, open it again.</span></h2>
     </div>
     <div class="step">
       <div class="say">
@@ -290,7 +312,7 @@ pixi run python mojoui/hosts/web.py build/tasks/web
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Step 6</div>
-      <h2>Test it. <span class="two">The real widgets, no window.</span></h2>
+      <h2 id="s-test-it-the-real-widgets-no-window">Test it. <span class="two">The real widgets, no window.</span></h2>
       <p class="lede">Every omxcode app has a test mode. You give it steps; it presses the real GTK widgets (or the real page, in Chromium), then prints what each one shows and quits.</p>
     </div>
     <div class="step">
@@ -326,7 +348,7 @@ pixi run python scripts/drive.py build/tasks/web "…the same steps…"
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Step 7</div>
-      <h2>An agent keeps your list. <span class="two">Still no extra code.</span></h2>
+      <h2 id="s-an-agent-keeps-your-list-still-no-extra-code">An agent keeps your list. <span class="two">Still no extra code.</span></h2>
       <p class="lede">As in the first tutorial, <code>scripts/agent.sh tasks</code> gives the app to an MCP client. The field, the checkboxes and the buttons become its tools, and the tools change as the list does.</p>
     </div>
     <div class="step">
@@ -373,7 +395,7 @@ Button "Remove" (Remove Call Ada) → remove-2
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Next</div>
-      <h2>Where to go from here.</h2>
+      <h2 id="s-where-to-go-from-here">Where to go from here.</h2>
     </div>
     <div class="next">
       <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/examples/todo/app.mojo"><h3>More todo</h3><p><code>examples/todo</code>: filters with a dropdown, Clear done, a progress bar, a scrolling list.</p></a>
@@ -388,7 +410,9 @@ Button "Remove" (Remove Call Ada) → remove-2
 <section class="srcs"><div class="wrap"><p>Every code block on this page is <code>examples/tasks/app.mojo</code>'s own text, and every output line shown is one the app printed: <code>scripts/tutorials.py</code> checks both, on one Linux machine.</p></div></section>
 </main>
 
-<footer class="pfoot"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="index.html">omxcode</a><a href="components.html">Components</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a><a href="https://github.com/abhisheksreesaila/omxcode/issues">Report an issue</a></div><p>omxcode is open source under the MIT licence. Mojo and MAX are trademarks of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
 
 <script src="site.js"></script>
 </body>

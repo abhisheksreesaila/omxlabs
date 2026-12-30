@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="p-core" data-root="../.." data-page="core-wiki" data-cta-label="omxcore overview" data-cta-href="../">
+<html lang="en" class="p-core" data-root="../.." data-wiki="omxcore" data-cta-label="omxcore overview" data-cta-href="../">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,50 +9,61 @@
 <link rel="icon" href="../../assets/favicon-core.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/omxqua/src/fonts.css">
 <link rel="stylesheet" href="../../assets/v4.css">
+<script src="../../assets/wiki.js"></script>
 <script src="../../assets/v4.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"></header>
-<main id="main">
-  <div class="wrap wiki-shell">
-    <details class="toc"><summary>omxcore wiki pages</summary><nav class="wiki-nav" aria-label="omxcore wiki">
+<div class="wiki-shell">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcore wiki pages</summary><nav class="wiki-nav" aria-label="omxcore wiki">
+      <a class="up" href="../">omxcore</a>
       <p>Get started</p>
-      <a class="on" href="./">Quick start</a>
+      <a class="on" aria-current="page" href="./">Quick start</a>
+      <div class="wiki-sections"><a href="#cw-install">1. Install</a><a href="#cw-first">2. Run a self-contained query</a><a href="#cw-compare">3. Compare a 10M-row join against pandas</a></div>
       <a href="../start.html">Full start guide</a>
-      <a href="../llms.txt">For agents (llms.txt)</a>
-      <p>Architecture</p>
-      <a href="../gpu-jit.html">Fused PTX &amp; Metal</a>
-      <a href="../auto-mode.html">How device="auto" decides</a>
-      <a href="../engine.html">Engine overview</a>
+      <p>Learn</p>
+      <a href="../learn.html">Learn by playing</a>
+      <a href="../learn-columns.html">How data is stored</a>
+      <a href="../learn-query-engine.html">What happens to a query</a>
+      <a href="../learn-exact-numbers.html">Exact numbers</a>
+      <p>How it works</p>
+      <a href="../engine.html">What the engine does</a>
+      <a href="../auto-mode.html">CPU or GPU: who decides</a>
+      <a href="../gpu-jit.html">Code made for your query</a>
       <a href="../internals.html">Behind the scenes</a>
       <a href="../how-it-got-fast.html">How it got fast</a>
-      <p>Robotics &amp; Reference</p>
-      <a href="../robotics.html">Robot data</a>
-      <a href="../robotics-quickstart.html">Robotics quickstart</a>
-      <a href="../robotics-c-api.html">C API (omxcore.h)</a>
+      <a href="../story.html">The story</a>
+      <p>Speed</p>
+      <a href="../benchmarks.html">Benchmarks</a>
+      <p>Robot data</p>
+      <a href="../robotics.html">Overview</a>
+      <a href="../robotics-quickstart.html">Quickstart</a>
       <a href="../robotics-plugins.html">Plugins</a>
       <a href="../robotics-limits.html">Limits</a>
-      <p>Benchmarks</p>
-      <a href="../benchmarks.html">Benchmarks explorer</a>
-      <a href="../story.html">The story</a>
+      <a href="../robotics-c-api.html">C API</a>
+      <p>For agents</p>
+      <a href="agents.html">llms.txt</a>
     </nav></details>
-    <article class="wiki-article">
-      <p class="eyebrow" style="margin-bottom:8px"><a href="../" style="text-decoration:none">omxcore</a> / wiki / get started</p>
+    <!-- /wiki:nav -->
+<main id="main" class="wiki-detail"><article class="wiki-article">
+      <p class="eyebrow">omxcore wiki</p>
       <h1>Quick start</h1>
       <p>Install, run your first query, inspect which chip answered, and compare a 10M-row join against pandas. Takes about a minute on Linux or Apple Silicon — no GPU required to start.</p>
       <div class="colab-card" style="margin:20px 0 26px">
         <span class="badge">Start Here · Zero Rewrite</span>
-        <h3>Go straight to benchmarks or robot data.</h3>
-        <p style="margin-bottom:12px">Run the self-contained pandas comparison below locally, or explore our live interactive benchmark and robotics docs.</p>
+        <h3>New to this? Start with three lessons in your browser.</h3>
+        <p style="margin-bottom:12px">They run on Google Colab, so there is nothing to install. Or run the comparison with pandas below on your own machine.</p>
         <div class="actions">
-          <a class="btn pri" href="#cw-compare">10M-row join snippet ↓</a>
+          <a class="btn pri" href="../learn.html">Learn by playing</a>
+          <a class="btn" href="#cw-compare">10M-row join ↓</a>
           <a class="btn" href="../benchmarks.html">Interactive benchmarks</a>
         </div>
       </div>
       <h2 id="cw-install">1. Install</h2>
       <div class="install-bar"><span>$</span><code>pip install omxcore</code><button type="button" data-copy="pip install omxcore">Copy</button></div>
-      <p>Wheels ship for Linux x86-64 (CPU + NVIDIA sm_80+) and macOS Apple Silicon (CPU + Metal). The compiled engine is 13 MB with no Python inside.</p>
+      <p>Wheels ship for Linux x86-64 (CPU, and NVIDIA from the RTX 20 series and the T4 up) and macOS Apple Silicon (CPU + Metal). The compiled engine is 13 MB with no Python inside.</p>
       <h2 id="cw-first">2. Run a self-contained query</h2>
 <pre><code>import csv, random, omxcore
 
@@ -89,10 +100,7 @@ omxcore.sql("""
     GROUP BY c.region
 """)
 print("omxcore", round(time.time() - t, 2), "s")</code></pre>
-    </article>
-    <aside class="on-page"><b>On this page</b><a href="#cw-install">1. Install</a><a href="#cw-first">2. First query</a><a href="#cw-compare">3. 10M join vs pandas</a></aside>
-  </div>
-</main>
+    </article></main></div>
 <footer data-v4-footer></footer>
 </body>
 </html>

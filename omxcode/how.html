@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="oq-root oq-light oq-paper px-code oq-family-dev">
+<html lang="en" class="oq-root oq-light oq-paper px-code oq-family-dev p-code" data-root=".." data-wiki="omxcode" data-cta-label="omxcode overview" data-cta-href="./">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -147,13 +147,35 @@
   .big { white-space: normal; font-size: 22px; }
 }
 </style>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
 </head>
 <body>
-
-<a class="pskip" href="#top">Skip to content</a>
-<header class="pmast"><a class="pbrand" href="/">omxlabs</a><nav aria-label="omxcode"><a href="index.html">omxcode</a><a href="start.html">Tutorial</a><a href="components.html">Components</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></nav><a class="pcta" href="#download">Download</a></header>
-<nav class="ppages" aria-label="On this page"><a href="#zoom">One card</a><a href="#loop">The loop</a><a href="#clever">Under the hood</a><a href="#gpu">The GPU</a><a href="#proof">Proof</a></nav>
-
+<!-- wiki:open --><a class="skip" href="#top">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcode wiki pages</summary><nav class="wiki-nav" aria-label="omxcode wiki">
+      <a class="up" href="./">omxcode</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="wiki/slides.html">In slides</a>
+      <p>Concepts</p>
+      <a class="on" aria-current="page" href="how.html">How it works</a>
+      <div class="wiki-sections"><a href="#s-we-don-t-draw-a-single-pixel-we-hand-out-specs">We don't draw a single pixel. We hand out specs.</a><a href="#s-a-press-goes-in-a-patch-comes-out">A press goes in. A patch comes out.</a><a href="#s-seven-small-ideas-doing-the-heavy-lifting">Seven small ideas doing the heavy lifting.</a><a href="#s-one-core-a-thin-host-per-platform">One core. A thin host per platform.</a><a href="#s-the-gpu-code-is-in-the-same-language">The GPU code is in the same language.</a><a href="#s-don-t-take-our-word-drag-the-line">Don't take our word. Drag the line.</a><a href="#s-try-it-then-read-the-code">Try it. Then read the code.</a></div>
+      <a href="why.html">Why omxcode</a>
+      <a href="agents.html">Agents and MCP</a>
+      <a href="models.html">Models and AG-UI</a>
+      <p>Explore</p>
+      <a href="components.html">Components</a>
+      <a href="gallery/">Gallery</a>
+      <a href="tasks.html">Tasks and benchmarks</a>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
 <main id="top">
 
 <section class="hero">
@@ -252,7 +274,7 @@ msg(w, <span class="s">"setEdgeInsets:"</span>, <span class="v">16</span>, <span
 <!-- The point of the zoom, said plainly -->
 <section id="spec" class="center" style="padding-top:110px;padding-bottom:40px">
   <div class="wrap">
-    <h2>We don't draw a single pixel. <span class="two">We hand out specs.</span></h2>
+    <h2 id="s-we-don-t-draw-a-single-pixel-we-hand-out-specs">We don't draw a single pixel. <span class="two">We hand out specs.</span></h2>
     <p class="lede">Mojo says what's on the screen and what it looks like, as names and numbers. GTK, the browser and AppKit each draw it the way they draw best. <b>And the same spec that tells AppKit how to draw a tile tells an agent what it can press.</b> Agents love a good spec.</p>
     <p class="wink">Agents: you're welcome.</p>
   </div>
@@ -263,7 +285,7 @@ msg(w, <span class="s">"setEdgeInsets:"</span>, <span class="v">16</span>, <span
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">The loop</div>
-      <h2>A press goes in. <span class="two">A patch comes out.</span></h2>
+      <h2 id="s-a-press-goes-in-a-patch-comes-out">A press goes in. <span class="two">A patch comes out.</span></h2>
       <p class="lede">Every omxcode app is two functions: <b>update</b> changes the state, <b>view</b> describes the whole screen. The framework works out what changed and tells each toolkit only that.</p>
     </div>
     <div class="loop" id="loopv">
@@ -286,7 +308,7 @@ msg(w, <span class="s">"setEdgeInsets:"</span>, <span class="v">16</span>, <span
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Under the hood</div>
-      <h2>Seven small ideas <span class="two">doing the heavy lifting.</span></h2>
+      <h2 id="s-seven-small-ideas-doing-the-heavy-lifting">Seven small ideas <span class="two">doing the heavy lifting.</span></h2>
     </div>
     <div class="ideas">
       <div class="idea"><div class="t">01 · No bindings</div><h3>Mojo calls C, and C calls Mojo.</h3>
@@ -320,7 +342,7 @@ Search… → search {text}</pre>
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">The stack</div>
-      <h2>One core. <span class="two">A thin host per platform.</span></h2>
+      <h2 id="s-one-core-a-thin-host-per-platform">One core. <span class="two">A thin host per platform.</span></h2>
       <p class="lede">Only the bottom row knows a platform exists. Everything above it is plain Mojo, tested on its own.</p>
     </div>
     <div class="stack">
@@ -346,7 +368,7 @@ Search… → search {text}</pre>
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">From button to kernel</div>
-      <h2>The GPU code is <span class="two">in the same language.</span></h2>
+      <h2 id="s-the-gpu-code-is-in-the-same-language">The GPU code is <span class="two">in the same language.</span></h2>
       <p class="lede">A chart's query runs as a GPU kernel written in Mojo, compiled by Modular's MAX for whatever GPU the machine has. <b>No CUDA file, no Metal file, no second toolchain.</b></p>
     </div>
     <div class="kern">
@@ -379,7 +401,7 @@ ctx.enqueue_function[add_index](buf.unsafe_ptr(), Int32(N),
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Proof</div>
-      <h2>Don't take our word. <span class="two">Drag the line.</span></h2>
+      <h2 id="s-don-t-take-our-word-drag-the-line">Don't take our word. <span class="two">Drag the line.</span></h2>
       <p class="lede">The same Report on two platforms, from the same commit at the same window size. Drag across to compare.</p>
     </div>
     <div class="wipe" id="wipe" style="--x:50%" role="slider" aria-label="Compare the two pictures" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
@@ -416,7 +438,7 @@ ctx.enqueue_function[add_index](buf.unsafe_ptr(), Int32(N),
 <section id="download" class="center">
   <div class="wrap">
     <div class="eyebrow">Download</div>
-    <h2>Try it. <span class="two">Then read the code.</span></h2>
+    <h2 id="s-try-it-then-read-the-code">Try it. <span class="two">Then read the code.</span></h2>
     <p class="body">A public alpha, free and open source under MIT.</p>
     <div class="dls">
       <div class="dl"><h3>Mac <span class="badge info"><i></i>Apple Silicon</span></h3>
@@ -438,7 +460,9 @@ ctx.enqueue_function[add_index](buf.unsafe_ptr(), Int32(N),
 <section class="srcs"><div class="wrap"><p>The pictures on this page are real screens from the same commit, shot by scripts in the repository: Linux and the web on one Linux machine, the Mac on GitHub's macOS 26 runner. Timings are from one Linux machine with an NVIDIA RTX 3090.</p></div></section>
 </main>
 
-<footer class="pfoot"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="index.html">omxcode</a><a href="components.html">Components</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a><a href="https://github.com/abhisheksreesaila/omxcode/issues">Report an issue</a></div><p>omxcode is open source under the MIT licence. Mojo and MAX are trademarks of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
 
 <script src="site.js"></script>
 <script>

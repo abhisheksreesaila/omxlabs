@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core p-core" data-root=".." data-wiki="omxcore" data-cta-label="omxcore overview" data-cta-href="./">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon-core.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is a query engine? · Learn omxcore</title>
+<meta name="description" content="A query engine answers questions about tables. You say what you want to know, it works out how. Followed step by step on five taxi rides.">
+<link rel="stylesheet" href="omxqua/src/fonts.css">
+<link rel="stylesheet" href="omxqua/src/tokens.css">
+<link rel="stylesheet" href="omxqua/src/components.css">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="paper-skin.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="reading/reading.css">
+<script src="omxqua/src/omxqua.js" defer></script>
+<script src="site.js"></script>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
+</head>
+<body>
+<!-- wiki:open --><a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcore wiki pages</summary><nav class="wiki-nav" aria-label="omxcore wiki">
+      <a class="up" href="./">omxcore</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="learn.html">Learn by playing</a>
+      <a href="learn-columns.html">How data is stored</a>
+      <a class="on" aria-current="page" href="learn-query-engine.html">What happens to a query</a>
+      <div class="wiki-sections"><a href="#s-follow-one-question">Follow one question</a><a href="#s-what-about-a-spreadsheet">What about a spreadsheet?</a><a href="#s-what-about-a-database">What about a database?</a></div>
+      <a href="learn-exact-numbers.html">Exact numbers</a>
+      <p>How it works</p>
+      <a href="engine.html">What the engine does</a>
+      <a href="auto-mode.html">CPU or GPU: who decides</a>
+      <a href="gpu-jit.html">Code made for your query</a>
+      <a href="internals.html">Behind the scenes</a>
+      <a href="how-it-got-fast.html">How it got fast</a>
+      <a href="story.html">The story</a>
+      <p>Speed</p>
+      <a href="benchmarks.html">Benchmarks</a>
+      <p>Robot data</p>
+      <a href="robotics.html">Overview</a>
+      <a href="robotics-quickstart.html">Quickstart</a>
+      <a href="robotics-plugins.html">Plugins</a>
+      <a href="robotics-limits.html">Limits</a>
+      <a href="robotics-c-api.html">C API</a>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
+<div class="screen">
+
+<main class="main" id="main">
+
+  <span class="kick">learn · the ideas</span>
+  <h1>What is a query engine? <span class="tone2">You ask, it works out how</span></h1>
+  <p class="lede">It’s a program that answers questions about tables. You say what you want to know. It decides which rows to read, in what order, and how to split the work.</p>
+
+  <h2 id="s-follow-one-question">Follow one question</h2>
+  <p>Here are five taxi rides. How much money came in from rides of a mile or more, by how people paid?</p>
+  <div class="follow">
+    <figure><figcaption><b>1. Read</b> the three columns the question names</figcaption><table class="tbl"><thead><tr><th>paid_by</th><th class="r">miles</th><th class="r">total</th></tr></thead><tbody>
+      <tr><td>card</td><td class="r">1.2</td><td class="r">14.40</td></tr><tr class="off"><td>cash</td><td class="r">0.4</td><td class="r">8.00</td></tr><tr><td>card</td><td class="r">3.0</td><td class="r">24.50</td></tr><tr class="off"><td>card</td><td class="r">0.2</td><td class="r">6.10</td></tr><tr><td>cash</td><td class="r">2.5</td><td class="r">19.00</td></tr></tbody></table></figure>
+    <figure><figcaption><b>2. Keep</b> the rides of a mile or more</figcaption><table class="tbl"><thead><tr><th>paid_by</th><th class="r">total</th></tr></thead><tbody>
+      <tr><td>card</td><td class="r">14.40</td></tr><tr><td>card</td><td class="r">24.50</td></tr><tr><td>cash</td><td class="r">19.00</td></tr></tbody></table></figure>
+    <figure><figcaption><b>3. Add up</b> each kind of payment</figcaption><table class="tbl"><thead><tr><th>paid_by</th><th class="r">money</th></tr></thead><tbody>
+      <tr><td>card</td><td class="r">38.90</td></tr><tr><td>cash</td><td class="r">19.00</td></tr></tbody></table></figure>
+  </div>
+  <p>In SQL, the language for asking tables questions, it looks like this. <code>WHERE</code> is step 2 and <code>GROUP BY</code> is step 3.</p>
+  <div class="card codecard"><div class="card-h"><b>question.py</b></div>
+    <pre class="code" data-src="examples/learn/question.py">import omxcore
+
+with open("rides.csv", "w") as f:
+    f.write("""paid_by,miles,total
+card,1.2,14.40
+cash,0.4,8.00
+card,3.0,24.50
+card,0.2,6.10
+cash,2.5,19.00
+""")
+
+r = omxcore.sql("""
+    SELECT paid_by, SUM(total) AS money
+    FROM 'rides.csv'
+    WHERE miles &gt;= 1
+    GROUP BY paid_by
+    ORDER BY money DESC
+""")
+for paid_by, money in r.fetchall():
+    print(paid_by, money)
+</pre>
+    <pre class="code out" data-src="examples/learn/output/question.py.txt">card 38.90
+cash 19.00
+</pre></div>
+  <p>Nothing in the question says how to do it. That’s the point: the same question works on five rides or five hundred million, and the engine is free to find a quicker way.</p>
+
+  <h2 id="s-what-about-a-spreadsheet">What about a spreadsheet?</h2>
+  <p>A spreadsheet is lovely until the table gets big. An Excel sheet stops at 1,048,576 rows. One month of New York’s yellow taxis is nearly three million.</p>
+
+  <h2 id="s-what-about-a-database">What about a database?</h2>
+  <p>A database usually keeps your data for you, often on a server that many people share. omxcore doesn’t. It’s a library inside your own program, and it reads the files you already have. DuckDB works this way too.</p>
+
+  <div class="read"><b>Try it</b><a href="https://colab.research.google.com/github/abhisheksreesaila/omxcore/blob/main/notebooks/01_start_here.ipynb">Lesson 1</a> asks this kind of question of three million rides. Next idea: <a href="learn-columns.html">why columns?</a></div>
+</main>
+
+</div>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
+</body>
+</html>

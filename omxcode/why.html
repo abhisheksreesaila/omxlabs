@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="oq-root oq-light oq-paper px-code oq-family-dev">
+<html lang="en" class="oq-root oq-light oq-paper px-code oq-family-dev p-code" data-root=".." data-wiki="omxcode" data-cta-label="omxcode overview" data-cta-href="./">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -66,13 +66,35 @@
   #t-one .stack > div { grid-template-columns: 1fr auto; } #t-one .langs { grid-column: 1 / -1; } #t-test .thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 </style>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
 </head>
 <body>
-
-<a class="pskip" href="#top">Skip to content</a>
-<header class="pmast"><a class="pbrand" href="/">omxlabs</a><nav aria-label="omxcode"><a href="index.html">omxcode</a><a href="start.html">Tutorial</a><a href="components.html">Components</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></nav><a class="pcta" href="start.html">Build an app</a></header>
-<nav class="ppages" aria-label="On this page"><a href="#race">The race</a><a href="#score">Scoreboard</a><a href="#agents">Agents</a><a href="#code">The code</a></nav>
-
+<!-- wiki:open --><a class="skip" href="#top">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcode wiki pages</summary><nav class="wiki-nav" aria-label="omxcode wiki">
+      <a class="up" href="./">omxcode</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="wiki/slides.html">In slides</a>
+      <p>Concepts</p>
+      <a href="how.html">How it works</a>
+      <a class="on" aria-current="page" href="why.html">Why omxcode</a>
+      <div class="wiki-sections"><a href="#s-webgpu-speed-2-native-rust">WebGPU speed. 2× native Rust.</a><a href="#s-one-language-fewer-ways-to-break">One language. Fewer ways to break.</a><a href="#s-same-step-three-stacks">Same step. Three stacks.</a></div>
+      <a href="agents.html">Agents and MCP</a>
+      <a href="models.html">Models and AG-UI</a>
+      <p>Explore</p>
+      <a href="components.html">Components</a>
+      <a href="gallery/">Gallery</a>
+      <a href="tasks.html">Tasks and benchmarks</a>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
 <main id="top">
 
 <!-- 1 · The race at a glance -->
@@ -96,7 +118,7 @@
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Scoreboard <span class="badge ok big"><i></i>on screen</span></div>
-      <h2>WebGPU speed. <span class="two">2× native Rust.</span></h2>
+      <h2 id="s-webgpu-speed-2-native-rust">WebGPU speed. <span class="two">2× native Rust.</span></h2>
       <p class="lede">Ranked where you see it. <b>Native Rust ran offscreen, so it's shown, not ranked.</b></p>
     </div>
     <div class="wins" aria-label="Where omxcode wins"><i class="wl">omxcode wins</i>
@@ -132,7 +154,7 @@
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Agent-native <span class="badge ok big"><i></i>works today</span></div>
-      <h2>One language. <span class="two">Fewer ways to break.</span></h2>
+      <h2 id="s-one-language-fewer-ways-to-break">One language. <span class="two">Fewer ways to break.</span></h2>
     </div>
     <div class="bento">
       <div class="bt w7" id="t-one">
@@ -178,7 +200,7 @@ Now: <b>5M particles · 195 fps</b></pre>
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">The code</div>
-      <h2>Same step. <span class="two">Three stacks.</span></h2>
+      <h2 id="s-same-step-three-stacks">Same step. <span class="two">Three stacks.</span></h2>
     </div>
     <div class="cards">
       <div class="card"><h3>JS + WebGPU <small>WGSL beside JS</small></h3>
@@ -200,7 +222,9 @@ Now: <b>5M particles · 195 fps</b></pre>
 
 </main>
 
-<footer class="pfoot"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="index.html">omxcode</a><a href="components.html">Components</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a><a href="https://github.com/abhisheksreesaila/omxcode/issues">Report an issue</a></div><p>omxcode is open source under the MIT licence. Mojo and MAX are trademarks of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
 
 <script src="site.js"></script>
 <script src="omxqua/src/omxqua.js" defer></script>

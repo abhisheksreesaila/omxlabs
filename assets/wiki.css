@@ -1,0 +1,180 @@
+/* Written by tools/wiki.py from v4.css (the parts between frame marks) and wiki-skin.css: edit those. */
+
+:root{
+  color-scheme:light dark;
+  --serif:Newsreader,Georgia,serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,monospace;
+  /* Product indicator dots */
+  --plorer-dot:#3ccf6e;--core-dot:#4aa8ff;--code-dot:#ff5d6c;--qua-dot:#c084fc;--console-dot:#ff9f40;
+  --play-dot:#0ea5a4;--ome-dot:#d99438;--film-dot:#e04f90;
+  /* Editorial Paper default palette */
+  --bg:light-dark(#faf9f5,#121413);
+  --surface:light-dark(#f1f0ea,#1b1e1c);
+  --surface-2:light-dark(#ffffff,#161918);
+  --fg:light-dark(#161816,#ecebe4);
+  --muted:light-dark(#545952,#9ea39b);
+  --rule:light-dark(#dcdad0,#2d322f);
+  --rule-strong:light-dark(#161816,#ecebe4);
+  --accent:light-dark(#3730a3,#a5b4fc);
+  --accent-soft:light-dark(#eef2ff,#1e1f3a);
+  --ok:light-dark(#15803d,#4ade80);
+  --night:#111312;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* Grounded per-product accents */
+.p-core{--accent:light-dark(#1d4ed8,#7db4ff);--accent-soft:light-dark(#eff6ff,#132138)}
+.p-code{--accent:light-dark(#b91c1c,#ff8f80);--accent-soft:light-dark(#fef2f2,#2c1616)}
+.p-plorer{--accent:light-dark(#15803d,#5fd08a);--accent-soft:light-dark(#f0fdf4,#12291c)}
+.p-console{--accent:light-dark(#b45309,#f6ad55);--accent-soft:light-dark(#fffbeb,#2c1e0c)}
+.p-qua{--accent:light-dark(#6d28d9,#c4a5ff);--accent-soft:light-dark(#f5f3ff,#201738)}
+.p-ome{--accent:light-dark(#975a1c,#f0b46e);--accent-soft:light-dark(#fdf6ec,#291d10)}
+.p-film{--accent:light-dark(#b0246a,#ff86bd);--accent-soft:light-dark(#fdf2f7,#2b1422)}
+
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:0 0 6px 0;z-index:50;text-decoration:none}
+.skip:focus{left:0}
+
+/* Site Header */
+.site{position:sticky;top:0;min-height:59px;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)}
+.site .in{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:4px;min-height:58px}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:22px;letter-spacing:-.02em;color:var(--fg);text-decoration:none;margin-inline-end:20px;flex-shrink:0}
+.flask{width:26px;height:26px;overflow:visible}
+.flask .glass{fill:none;stroke:var(--fg);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.flask .liq{fill:var(--accent);animation:v4Brew 10s linear infinite paused}
+.flask circle{opacity:0;animation:v4Fizz 1.4s cubic-bezier(.3,.6,.4,1) infinite paused}
+.flask circle:nth-of-type(1){fill:var(--plorer-dot);animation-delay:0s;--x:-5px}
+.flask circle:nth-of-type(2){fill:var(--core-dot);animation-delay:.28s;--x:4px}
+.flask circle:nth-of-type(3){fill:var(--code-dot);animation-delay:.56s;--x:-2px}
+.flask circle:nth-of-type(4){fill:var(--qua-dot);animation-delay:.84s;--x:6px}
+.flask circle:nth-of-type(5){fill:var(--console-dot);animation-delay:1.12s;--x:-7px}
+.brand:hover .liq,.brand:focus-visible .liq{animation-play-state:running;animation-duration:3s}
+.brand:hover circle,.brand:focus-visible circle{animation-play-state:running}
+@keyframes v4Brew{0%,100%{fill:var(--plorer-dot)}20%{fill:var(--core-dot)}40%{fill:var(--code-dot)}60%{fill:var(--qua-dot)}80%{fill:var(--console-dot)}}
+@keyframes v4Fizz{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-13px) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.flask .liq,.flask circle{animation:none}}
+
+.menu{position:relative}.menu[open]{z-index:2}
+.menu summary{list-style:none;cursor:pointer;padding:7px 11px;border-radius:6px;font-size:14px;min-height:38px;display:flex;align-items:center;gap:6px;color:var(--fg);white-space:nowrap}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"";width:5px;height:5px;border:solid var(--muted);border-width:0 1.4px 1.4px 0;transform:rotate(45deg) translateY(-2px)}
+.menu summary:hover,.menu[open] summary{background:var(--surface)}
+.menu:not([open]) .drop{display:none}
+.menu .drop{position:absolute;top:calc(100% + 6px);left:0;width:min(420px,92vw);background:var(--surface-2);border:1px solid var(--rule);border-radius:10px;box-shadow:0 16px 40px rgb(0 0 0 / .14);padding:8px;display:grid;gap:2px}
+@media(min-width:761px){.menu:last-of-type .drop{left:auto;right:0}}
+.menu .drop a{display:grid;grid-template-columns:12px minmax(0,1fr);gap:2px 11px;padding:9px 10px;border-radius:7px;text-decoration:none;color:var(--fg)}
+.menu .drop a:hover{background:var(--surface)}
+.menu .drop i{width:9px;height:9px;border-radius:50%;margin-top:6px;background:var(--c,var(--muted))}
+.menu .drop b{font-weight:500;font-size:14px}
+.menu .drop small{grid-column:2;color:var(--muted);font-size:12.5px;line-height:1.4}
+.menu .drop .flag{font-size:10.5px;font-family:var(--mono);color:var(--accent);margin-inline-start:6px;text-transform:uppercase;letter-spacing:.04em}
+
+.site .nav-right{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
+.site .plain{padding:7px 10px;font-size:14px;color:var(--fg);text-decoration:none;border-radius:6px;white-space:nowrap}
+.site .plain:hover{background:var(--surface)}
+.site .theme-btn{font:inherit;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--fg);cursor:pointer;flex-shrink:0}
+.site .theme-btn:hover{background:var(--surface)}
+.site .theme-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.site .cta{font-size:13.5px;font-weight:500;padding:8px 14px;border-radius:7px;background:var(--fg);color:var(--bg);text-decoration:none;white-space:nowrap}
+@media(max-width:760px){
+  .site .in{padding:0 10px;gap:0}.site :is(.plain,.cta){display:none}.site .theme-btn{width:36px}
+  .brand{font-size:19px;margin-inline-end:6px}
+  .menu summary{padding:7px 4px;font-size:13.5px}.menu summary::after{display:none}
+  .menu .drop{position:fixed;left:12px;right:12px;width:auto;top:auto;max-height:70vh;overflow:auto}
+}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+@media(max-width:600px){.wrap{padding:0 16px}}
+
+
+/* Wiki: the list of pages on the left stays, the page on the right changes (tools/wiki.py writes the list) */
+@view-transition{navigation:auto}
+.site{view-transition-name:site-head}.wiki-toc{view-transition-name:wiki-list}
+::view-transition-group(*){animation-duration:.14s}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+[data-wiki] .site .in,[data-wiki] footer .wrap{max-width:1400px!important;width:auto}
+.wiki-shell{display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;max-width:1400px;margin:0 auto;padding:30px 24px 64px;min-height:calc(100vh - 60px)}
+.wiki-toc{position:sticky;top:77px;align-self:start}
+.wiki-toc>summary{display:none}
+.wiki-nav{font-size:14px;border-inline-end:1px solid var(--rule);padding-inline-end:14px;height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.wiki-nav p{font:11.5px/1.65 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 4px;padding:0 8px;max-width:none}
+.wiki-nav a{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--fg);text-decoration:none;padding:5px 8px;border-radius:5px;line-height:1.45}
+.wiki-nav a:hover{background:var(--surface);color:var(--fg)}
+.wiki-nav a.up{font-family:var(--serif);font-size:21px;letter-spacing:-.02em;padding-block:0 4px}
+.wiki-nav a.up:hover{background:none;color:var(--accent)}
+.wiki-nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:500}
+.wiki-nav a em{font-style:normal;font-size:12px;color:var(--muted)}
+.wiki-sections{margin:2px 0 6px 8px;border-inline-start:1px solid var(--rule);padding-inline-start:6px}
+.wiki-sections a{font-size:13px;color:var(--muted);padding:3px 8px}
+.wiki-article{max-width:72ch;font-size:16px;line-height:1.72}
+.wiki-article.wiki-full{max-width:none}
+.wiki-article h1{font-size:clamp(34px,4.2vw,52px);margin-bottom:12px}
+.wiki-article h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,34px);margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--rule)}
+.wiki-article p{margin-bottom:14px}
+.wiki-slides{aspect-ratio:16/9;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--night);margin:18px 0}
+.wiki-slides iframe{width:100%;height:100%;border:0;display:block}
+.wiki-text{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:1000px){
+  .wiki-shell{grid-template-columns:minmax(0,1fr);gap:22px;padding:16px 16px 48px}
+  .wiki-toc{position:static;border:1px solid var(--rule);border-radius:8px;background:var(--surface-2)}
+  .wiki-toc>summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:11px 14px;margin:0;min-height:48px;font-size:15px;font-weight:500;list-style:none}
+  .wiki-toc>summary::-webkit-details-marker{display:none}
+  .wiki-toc>summary::after{content:"+";color:var(--muted);font-family:var(--mono)}
+  .wiki-toc[open]>summary::after{content:"–"}
+  .wiki-nav{border:0;height:auto;padding:4px 8px 12px}
+  .wiki-nav a{min-height:44px}
+  .wiki-slides{aspect-ratio:4/5}
+}
+
+
+footer[data-v4-footer]{border-top:1px solid var(--rule);margin-top:20px}
+footer[data-v4-footer] .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;padding:30px 24px 36px;font-size:13.5px}
+footer[data-v4-footer] b{font-weight:600;display:block;margin-bottom:8px}
+footer[data-v4-footer] a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}
+footer[data-v4-footer] a:hover{color:var(--fg)}
+footer[data-v4-footer] .legal{grid-column:1/-1;color:var(--muted);font-size:12.5px;border-top:1px solid var(--rule);padding-top:14px}
+
+/* ---- wiki pages that bring their own stylesheet (built on omxqua's tokens): the site's paper and night, and a column instead of a whole window ---- */
+.site,.site *,.wiki-shell,.wiki-toc,.wiki-toc *,footer[data-v4-footer],footer[data-v4-footer] *{box-sizing:border-box}
+.site,.wiki-toc,footer[data-v4-footer]{font:15.5px/1.65 var(--sans)}     /* the frame takes no size from the page */
+/* registered as colours, so a script that reads one gets rgb(...), not the text "light-dark(...)" (site.js picks a chart label's colour by it) */
+@property --oq-ink{syntax:"<color>";inherits:true;initial-value:#808080}
+@property --oq-ink-2{syntax:"<color>";inherits:true;initial-value:#808080}
+@property --oq-surface-0{syntax:"<color>";inherits:true;initial-value:#808080}
+@property --oq-surface-1{syntax:"<color>";inherits:true;initial-value:#808080}
+@property --oq-surface-2{syntax:"<color>";inherits:true;initial-value:#808080}
+@property --oq-surface-3{syntax:"<color>";inherits:true;initial-value:#808080}
+@property --oq-line{syntax:"<color>";inherits:true;initial-value:#808080}
+@property --oq-line-2{syntax:"<color>";inherits:true;initial-value:#808080}
+@property --oq-accent{syntax:"<color>";inherits:true;initial-value:#808080}
+.oq-root.oq-paper:is(.oq-light,.oq-night){
+  --oq-surface-0:var(--bg);--oq-surface-1:var(--surface);--oq-surface-2:var(--surface-2);--oq-surface-3:var(--surface-2);
+  --oq-ink:var(--fg);--oq-ink-2:var(--muted);--oq-line:var(--rule);--oq-line-2:var(--rule);--oq-accent:var(--accent)}
+.wiki-detail .screen{min-height:0}
+.wiki-detail :is(.main,.wrap){width:100%!important;max-width:none!important;padding-top:0}
+.wiki-detail h1{font-size:clamp(34px,4.2vw,52px)}
+.wiki-detail h2{font-size:clamp(26px,2.6vw,34px)}
+.wiki-detail h2[id]{scroll-margin-top:84px}
+.wiki-detail .wrap{padding-inline:0}
+/* names the pages' own stylesheets use too: the header keeps the site's look */
+.site .menu{display:block;position:relative;min-width:0;width:auto;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;animation:none}
+.site .menu a{min-height:0}
+.site .brand{padding:0;gap:8px;font-weight:400;line-height:1.65;letter-spacing:-.02em}
+.site .cta{min-height:0;line-height:1.65}
+@media(min-width:761px){.site .cta{display:block}}
+@media(max-width:760px){.site .cta{display:none}}
+.site .menu>summary{font-weight:400;margin:0}
+.site .menu>summary::after{font:inherit;color:inherit}
+.site .menu[open]>summary::after{content:""}
+.site .menu>:not(summary),.wiki-toc>:not(summary){margin-bottom:0}
+footer[data-v4-footer]{padding:0;color:var(--fg)}
+footer[data-v4-footer] .legal{margin:0;max-width:none}
+.wiki-toc>summary::after{font-size:inherit;font-weight:inherit;line-height:inherit}
+.site a:hover{color:var(--fg)}.site .cta:hover{background:var(--fg);color:var(--bg)}
+.wiki-detail main>section:first-child,.wiki-detail main>.wrap:first-child{padding-top:0!important;margin-top:0!important}
+.wiki-detail h1{font-size:clamp(34px,4.2vw,52px)!important}
+[data-wiki=omxcode] body.px-code{--accent:light-dark(#b91c1c,#ff8f80)}
+@media(min-width:1001px){.wiki-toc{border:0;margin:0;padding:0}}
+.wiki-detail .tint .wrap{padding-inline:clamp(16px,2vw,28px)}

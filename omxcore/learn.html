@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core p-core" data-root=".." data-wiki="omxcore" data-cta-label="omxcore overview" data-cta-href="./">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon-core.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn omxcore: three lessons in your browser, from nothing</title>
+<meta name="description" content="Three short lessons that run in your browser on Google’s free computers. Ask three million taxi rides a question, find out why the answer came so fast, then meet the GPU.">
+<link rel="stylesheet" href="omxqua/src/fonts.css">
+<link rel="stylesheet" href="omxqua/src/tokens.css">
+<link rel="stylesheet" href="omxqua/src/components.css">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="paper-skin.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="reading/reading.css">
+<script src="omxqua/src/omxqua.js" defer></script>
+<script src="site.js"></script>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
+</head>
+<body>
+<!-- wiki:open --><a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcore wiki pages</summary><nav class="wiki-nav" aria-label="omxcore wiki">
+      <a class="up" href="./">omxcore</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a class="on" aria-current="page" href="learn.html">Learn by playing</a>
+      <div class="wiki-sections"><a href="#s-start-here">Start here</a><a href="#s-why-is-it-fast">Why is it fast?</a><a href="#s-meet-the-gpu">Meet the GPU</a><a href="#s-what-lesson-3-builds-up-to">What lesson 3 builds up to</a><a href="#s-the-ideas-in-plain-words">The ideas, in plain words</a><a href="#s-on-your-own-computer">On your own computer</a></div>
+      <a href="learn-columns.html">How data is stored</a>
+      <a href="learn-query-engine.html">What happens to a query</a>
+      <a href="learn-exact-numbers.html">Exact numbers</a>
+      <p>How it works</p>
+      <a href="engine.html">What the engine does</a>
+      <a href="auto-mode.html">CPU or GPU: who decides</a>
+      <a href="gpu-jit.html">Code made for your query</a>
+      <a href="internals.html">Behind the scenes</a>
+      <a href="how-it-got-fast.html">How it got fast</a>
+      <a href="story.html">The story</a>
+      <p>Speed</p>
+      <a href="benchmarks.html">Benchmarks</a>
+      <p>Robot data</p>
+      <a href="robotics.html">Overview</a>
+      <a href="robotics-quickstart.html">Quickstart</a>
+      <a href="robotics-plugins.html">Plugins</a>
+      <a href="robotics-limits.html">Limits</a>
+      <a href="robotics-c-api.html">C API</a>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
+<div class="screen">
+
+<main class="main" id="main">
+
+  <span class="kick">omxcore · learn</span>
+  <h1>Learn it by playing, <span class="tone2">starting from nothing</span></h1>
+  <p class="lede">Three short lessons about real New York taxi rides. Each one is a page of code you can run and change. They run on Google’s computers for free, so there’s nothing to install, and Windows is fine.</p>
+  <div class="read"><b>How a lesson works</b>It opens in Google Colab, a page of text and boxes of code. Sign in with a free Google account, then press the ▶ beside each box, from top to bottom. Google first warns that the page isn’t its own: choose “Run anyway”. Nothing you change can break it.</div>
+
+  <ol class="steps">
+  <li class="first"><span class="no" aria-hidden="true">1</span><div><h2 id="s-start-here">Start here</h2><p>Ask five rows a question, then ask three million rides the same kind of question. You’ll read your first SQL and see what omxcore did to answer it.</p><p class="meta">5 minutes · any computer with a browser · a free Google account</p></div>
+    <div class="go"><a data-press class="btn fill" href="https://colab.research.google.com/github/abhisheksreesaila/omxcore/blob/main/notebooks/01_start_here.ipynb">Start in Colab</a><a href="learn-query-engine.html">What is a query engine?</a></div></li>
+  <li><span class="no" aria-hidden="true">2</span><div><h2 id="s-why-is-it-fast">Why is it fast?</h2><p>Find the three tricks behind every fast tool like this one. Then race omxcore against pandas, Polars and DuckDB, three popular tools for the same job. It doesn’t win them all.</p><p class="meta">8 minutes · any computer with a browser</p></div>
+    <div class="go"><a data-press class="btn" href="https://colab.research.google.com/github/abhisheksreesaila/omxcore/blob/main/notebooks/02_why_is_it_fast.ipynb">Open in Colab</a><a href="learn-columns.html">Why columns?</a></div></li>
+  <li><span class="no" aria-hidden="true">3</span><div><h2 id="s-meet-the-gpu">Meet the GPU</h2><p>Give the same questions to a graphics card. See where it helps, where it doesn’t, and what happens as the data grows to 20 million rides.</p><p class="meta">8 minutes · a free GPU from Google; the lesson shows how to switch it on</p></div>
+    <div class="go"><a data-press class="btn" href="https://colab.research.google.com/github/abhisheksreesaila/omxcore/blob/main/notebooks/03_meet_the_gpu.ipynb">Open in Colab</a><a href="learn-exact-numbers.html">Why exact numbers?</a></div></li>
+  </ol>
+
+  <h2 id="s-what-lesson-3-builds-up-to">What lesson 3 builds up to</h2>
+  <p>One question, “how many rides and how much money for every route?”, asked of 20 million rides on a free Colab machine: twice on its ordinary chip, the CPU, then on the graphics card Google lends you. DuckDB is a popular, very quick free tool for questions like this.</p>
+  <figure class="bars" role="img" aria-label="DuckDB 561 milliseconds, omxcore on the CPU 291 milliseconds, omxcore on the GPU 69 milliseconds">
+    <div><span>DuckDB</span><i style="width:100%;background:var(--dk)"></i><b>561 ms</b></div>
+    <div><span>omxcore, CPU</span><i style="width:51.9%;background:var(--d-cpu)"></i><b>291 ms</b></div>
+    <div><span>omxcore, GPU</span><i style="width:12.3%;background:var(--d-gpu)"></i><b>69 ms</b></div>
+  </figure>
+  <p class="note">Milliseconds, so shorter is faster. Middle of five runs on a free Colab machine: a small processor (one core, two threads) and an NVIDIA T4, 29 December 2026. The data was already in memory. All three gave the same answer.</p>
+
+  <h2 id="s-the-ideas-in-plain-words">The ideas, in plain words</h2>
+  <p>Each takes about three minutes to read. None of them needs the lessons.</p>
+  <table class="tbl ideas"><tbody>
+    <tr><td><a href="learn-query-engine.html">What is a query engine?</a></td><td>You say what you want to know. It works out how to find it.</td></tr>
+    <tr><td><a href="learn-columns.html">Why columns?</a></td><td>To add up one column, don’t read the other eighteen.</td></tr>
+    <tr><td><a href="learn-exact-numbers.html">Exact numbers, or nearly exact?</a></td><td>Ten coins of 10 cents can add up to 0.9999999999999999.</td></tr>
+    <tr><td><a href="auto-mode.html">CPU or GPU?</a></td><td>How omxcore picks the chip for you. This one goes deeper.</td></tr>
+  </tbody></table>
+
+  <h2 id="s-on-your-own-computer">On your own computer</h2>
+  <p>omxcore runs on Linux and on Macs with an M-series chip. It doesn’t run on Windows yet, but the lessons above work there.</p>
+  <p><a href="start.html">Install it and ask your own file a question</a>. After that, the <a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/reference.md">Python reference</a> lists every call, and <a href="internals.html">How a query runs</a> opens the engine up.</p>
+</main>
+
+</div>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
+</body>
+</html>

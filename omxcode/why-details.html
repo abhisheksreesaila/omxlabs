@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="oq-root oq-light oq-paper px-code oq-family-dev no-js">
+<html lang="en" class="oq-root oq-light oq-paper px-code oq-family-dev no-js p-code" data-root=".." data-wiki="omxcode" data-cta-label="omxcode overview" data-cta-href="./">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -159,13 +159,35 @@ details.more::after, details.more summary::after { content: none !important; }
 }
 @media (max-width: 520px) { .wgrid { grid-template-columns: 1fr; } }
 </style>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
 </head>
 <body>
-
-<a class="pskip" href="#top">Skip to content</a>
-<header class="pmast"><a class="pbrand" href="/">omxlabs</a><nav aria-label="omxcode"><a href="index.html">omxcode</a><a href="start.html">Tutorial</a><a href="components.html">Components</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></nav><a class="pcta" href="start.html">Build an app</a></header>
-<nav class="ppages" aria-label="On this page"><a href="#performance">Performance</a><a href="#code">The code</a><a href="#agents">Agents</a><a href="#features">Features</a></nav>
-
+<!-- wiki:open --><a class="skip" href="#top">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcode wiki pages</summary><nav class="wiki-nav" aria-label="omxcode wiki">
+      <a class="up" href="./">omxcode</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="wiki/slides.html">In slides</a>
+      <p>Concepts</p>
+      <a href="how.html">How it works</a>
+      <a class="on" aria-current="page" href="why.html">Why omxcode</a>
+      <div class="wiki-sections"><a href="#s-javascript-runs-out-of-frames-the-usual-fixes-ad">JavaScript runs out of frames. The usual fixes add languages.</a><a href="#s-the-same-feature-from-each-build-s-real-files">The same feature, from each build's real files.</a><a href="#s-what-the-agent-has-to-write-and-how-it-uses-what">What the agent has to write, and how it uses what it built.</a><a href="#s-what-each-stack-gives-you-without-writing-it">What each stack gives you without writing it.</a></div>
+      <a href="agents.html">Agents and MCP</a>
+      <a href="models.html">Models and AG-UI</a>
+      <p>Explore</p>
+      <a href="components.html">Components</a>
+      <a href="gallery/">Gallery</a>
+      <a href="tasks.html">Tasks and benchmarks</a>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
 <main id="top">
 
 <section class="hero why">
@@ -188,7 +210,7 @@ details.more::after, details.more summary::after { content: none !important; }
   <div class="wrap">
     <div class="head">
       <div class="chap">1 · Performance</div>
-      <h2>JavaScript runs out of frames. <span class="two">The usual fixes add languages.</span></h2>
+      <h2 id="s-javascript-runs-out-of-frames-the-usual-fixes-ad">JavaScript runs out of frames. <span class="two">The usual fixes add languages.</span></h2>
       <p class="lede">Every build follows one spec (<a href="https://github.com/abhisheksreesaila/omxcode/blob/main/showcase/SPEC.md">showcase/SPEC.md</a>) and matches the same NumPy reference within 1e-3 after 120 steps.</p>
       <p class="body" style="font-size:16px">How they were written: each by its own agent from its stack's official docs, under a contract that said not to read the other builds. Git can't show what an agent read; it shows that JS + WebGPU, omxcode and JS + Rust were committed at 22:57, 22:58 and 23:24 on 27 October, each commit touching only its own folders (omxcode's also the framework and one test), all before any measurement. A reviewer then looked for performance mistakes in each, and every build got fixes: JS + WebGPU stopped waiting on the GPU every frame; omxcode's skip of saturated pixels was modelled on JS + WebGPU's, and JS + WebGPU later got omxcode's load-first form of it; JS + Rust got its own thread-count probe and a cold start counted from the browser's launch.</p>
     </div>
@@ -300,7 +322,7 @@ native Rust offscreen), re-measured at commit 06bc74a on 2026-10-29 11:49: docs/
   <div class="wrap">
     <div class="head">
       <div class="chap">2 · The code</div>
-      <h2>The same feature, <span class="two">from each build's real files.</span></h2>
+      <h2 id="s-the-same-feature-from-each-build-s-real-files">The same feature, <span class="two">from each build's real files.</span></h2>
       <p class="lede">The step, the count control and the readout, cut by line number from each build's sources. Each card counts what it shows; the table under them counts everything.</p>
     </div>
     <div class="codehead">
@@ -493,7 +515,7 @@ GPU-to-screen hand-over and GPU blending (goal 36b), which any app can now use. 
   <div class="wrap">
     <div class="head">
       <div class="chap">3 · The agent's view</div>
-      <h2>What the agent has to write, <span class="two">and how it uses what it built.</span></h2>
+      <h2 id="s-what-the-agent-has-to-write-and-how-it-uses-what">What the agent has to write, <span class="two">and how it uses what it built.</span></h2>
       <p class="lede">Agents write most new code now. Every language, binding and build step is something an agent has to get right, and something you have to review.</p>
     </div>
 
@@ -574,7 +596,7 @@ Count
   <div class="wrap">
     <div class="head">
       <div class="chap">4 · Features</div>
-      <h2>What each stack gives you <span class="two">without writing it.</span></h2>
+      <h2 id="s-what-each-stack-gives-you-without-writing-it">What each stack gives you <span class="two">without writing it.</span></h2>
       <p class="lede">Each ✓ links to its proof. Each ✗ says what is missing, including where omxcode is the one missing it.</p>
     </div>
     <div class="tscroll"><table class="mtable ftable">
@@ -636,7 +658,9 @@ Chapter 1's tables were measured on the real desktop by scripts/particles_bench.
 <!-- /why:provenance --></p></div></section>
 </main>
 
-<footer class="pfoot"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="index.html">omxcode</a><a href="components.html">Components</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a><a href="https://github.com/abhisheksreesaila/omxcode/issues">Report an issue</a></div><p>omxcode is open source under the MIT licence. Mojo and MAX are trademarks of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
 
 <script>document.documentElement.classList.remove("no-js"); document.documentElement.classList.add("js")</script>
 <script src="site.js"></script>

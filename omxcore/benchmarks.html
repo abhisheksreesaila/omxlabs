@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core" data-theme="light">
+<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core p-core" data-root=".." data-wiki="omxcore" data-cta-label="omxcore overview" data-cta-href="./">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="favicon-core.svg" type="image/svg+xml">
@@ -35,15 +35,46 @@
 #comparison .rowline { font-size: 16px; }
 @media(max-width: 700px) { .main .choose select { padding: 10px 6px; } }
 </style>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
 </head>
 <body>
+<!-- wiki:open --><a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcore wiki pages</summary><nav class="wiki-nav" aria-label="omxcore wiki">
+      <a class="up" href="./">omxcore</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="learn.html">Learn by playing</a>
+      <a href="learn-columns.html">How data is stored</a>
+      <a href="learn-query-engine.html">What happens to a query</a>
+      <a href="learn-exact-numbers.html">Exact numbers</a>
+      <p>How it works</p>
+      <a href="engine.html">What the engine does</a>
+      <a href="auto-mode.html">CPU or GPU: who decides</a>
+      <a href="gpu-jit.html">Code made for your query</a>
+      <a href="internals.html">Behind the scenes</a>
+      <a href="how-it-got-fast.html">How it got fast</a>
+      <a href="story.html">The story</a>
+      <p>Speed</p>
+      <a class="on" aria-current="page" href="benchmarks.html">Benchmarks</a>
+      <div class="wiki-sections"><a href="#s-check-individual-queries">Check individual queries</a><a href="#s-what-this-leaves-open">What this leaves open</a></div>
+      <p>Robot data</p>
+      <a href="robotics.html">Overview</a>
+      <a href="robotics-quickstart.html">Quickstart</a>
+      <a href="robotics-plugins.html">Plugins</a>
+      <a href="robotics-limits.html">Limits</a>
+      <a href="robotics-c-api.html">C API</a>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
 <div class="screen">
-<!-- shell:head (scripts/site_shell.py) -->
-<a class="pskip" href="#main">Skip to content</a>
-<header class="pmast"><a class="pbrand" href="https://omxlabs.tech/">omxlabs</a><nav aria-label="omxcore"><a href="index.html">omxcore</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></nav><button type="button" id="theme-btn" aria-label="Night colours" aria-pressed="false" hidden>Night</button><a class="pcta" href="start.html">Get started</a></header>
-<nav class="ppages" aria-label="omxcore docs"><a href="start.html">Get started</a><a href="story.html">The story</a><a href="engine.html">Engine</a><a href="gpu-jit.html">GPU JIT</a><a href="robotics.html">Robotics</a><a href="benchmarks.html" aria-current="page">Benchmarks</a><a href="auto-mode.html">CPU or GPU</a><a href="internals.html">Internals</a><a href="how-it-got-fast.html">How it got fast</a></nav>
 <noscript><style>.status { display: none; }</style><p class="read">The charts and tables on this page are drawn by JavaScript. Their numbers are plain files in <a href="https://github.com/abhisheksreesaila/omxcore/tree/main/docs/bench">docs/bench</a>.</p></noscript>
-<!-- /shell:head -->
 <main class="main" id="main">
 
 
@@ -66,15 +97,16 @@
     </details>
   </div>
 </div>
-  <h2>Check individual queries</h2>
+  <h2 id="s-check-individual-queries">Check individual queries</h2>
   <p>Timings are medians in milliseconds. Lower is faster. Open a query to see the SQL. The dash marks a configuration we did not measure.</p>
   <div id="perquery"></div>
-  <h2>What this leaves open</h2>
+  <h2 id="s-what-this-leaves-open">What this leaves open</h2>
   <p>How many times would you need to reuse the same columns for the first transfer to pay off? These measurements start fresh for each query. They cannot predict that crossover.</p>
   <p><a href="auto-mode.html">How automatic device selection works</a> · <a href="benchmarks-2026-10-14.html">October 14 archive · Python plans, DuckDB and Polars</a></p>
 </main>
-<!-- shell:foot (scripts/site_shell.py) -->
-<footer class="pfoot"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="index.html">omxcore</a><a href="story.html">The story</a><a href="visualize/omxcore_pipeline.html">Kernel visualizer</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/reference.md">Python API</a><a href="llms.txt">For agents</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/omxcore-mojo-api.md">Mojo API</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></div><p>omxcore is open source under the MIT licence. Mojo is a trademark of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
-<!-- /shell:foot --></div>
+</div>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
 <script src="js/residency.js"></script>
 </body></html>

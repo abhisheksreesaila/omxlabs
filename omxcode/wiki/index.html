@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="p-code" data-root="../.." data-page="code-wiki" data-cta-label="omxcode overview" data-cta-href="../">
+<html lang="en" class="p-code" data-root="../.." data-wiki="omxcode" data-cta-label="omxcode overview" data-cta-href="../">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,31 +9,37 @@
 <link rel="icon" href="../../assets/favicon-code.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/omxqua/src/fonts.css">
 <link rel="stylesheet" href="../../assets/v4.css">
+<script src="../../assets/wiki.js"></script>
 <script src="../../assets/v4.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"></header>
-<main id="main">
-  <div class="wrap wiki-shell">
-    <details class="toc"><summary>omxcode wiki pages</summary><nav class="wiki-nav" aria-label="omxcode wiki">
+<div class="wiki-shell">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcode wiki pages</summary><nav class="wiki-nav" aria-label="omxcode wiki">
+      <a class="up" href="../">omxcode</a>
       <p>Get started</p>
-      <a class="on" href="./">Quick start</a>
+      <a class="on" aria-current="page" href="./">Quick start</a>
+      <div class="wiki-sections"><a href="#dw-1">1. Get the code &amp; build hello</a><a href="#dw-2">2. Attach your coding agent</a><a href="#dw-3">3. Or let an agent write the app</a><a href="#dw-4">Other platforms</a></div>
       <a href="../start.html">Full start guide</a>
-      <a href="../llms.txt">Build via llms.txt</a>
+      <p>Learn</p>
+      <a href="slides.html">In slides</a>
       <p>Concepts</p>
       <a href="../how.html">How it works</a>
       <a href="../why.html">Why omxcode</a>
-      <a href="../agents.html">Agents &amp; MCP</a>
-      <a href="../models.html">Models &amp; AG-UI</a>
+      <a href="../agents.html">Agents and MCP</a>
+      <a href="../models.html">Models and AG-UI</a>
       <p>Explore</p>
-      <a href="../components.html">Components (192)</a>
+      <a href="../components.html">Components</a>
       <a href="../gallery/">Gallery</a>
-      <a href="../learn/">Learn in slides</a>
-      <a href="../tasks.html">Tasks &amp; benchmarks</a>
+      <a href="../tasks.html">Tasks and benchmarks</a>
+      <p>For agents</p>
+      <a href="agents.html">llms.txt</a>
     </nav></details>
-    <article class="wiki-article">
-      <p class="eyebrow" style="margin-bottom:8px"><a href="../" style="text-decoration:none">omxcode</a> / wiki / get started</p>
+    <!-- /wiki:nav -->
+<main id="main" class="wiki-detail"><article class="wiki-article">
+      <p class="eyebrow">omxcode wiki</p>
       <h1>Quick start</h1>
       <p>Build and run the smallest app, then let Claude Code operate its buttons over MCP. Linux is the fastest start (GTK 4, libadwaita 1.7+, pixi); an NVIDIA GPU is optional.</p>
       <h2 id="dw-1">1. Get the code &amp; build hello</h2>
@@ -54,10 +60,7 @@ Then build me an omxcode app that ...</code></pre>
         <tr><td>Android</td><td><code>scripts/build.sh hello android</code></td><td>Android SDK / emulator</td></tr>
         <tr><td>iPhone</td><td><code>scripts/build.sh hello ios</code></td><td>Xcode SDK</td></tr>
       </tbody></table></div>
-    </article>
-    <aside class="on-page"><b>On this page</b><a href="#dw-1">1. Build hello</a><a href="#dw-2">2. Attach agent</a><a href="#dw-3">3. llms.txt</a><a href="#dw-4">Other platforms</a></aside>
-  </div>
-</main>
+    </article></main></div>
 <footer data-v4-footer></footer>
 </body>
 </html>

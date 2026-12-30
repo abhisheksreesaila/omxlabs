@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="oq-root oq-light oq-paper px-code oq-family-dev">
+<html lang="en" class="oq-root oq-light oq-paper px-code oq-family-dev p-code" data-root=".." data-wiki="omxcode" data-cta-label="omxcode overview" data-cta-href="./">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -43,13 +43,35 @@ section .head { max-width: 860px; }
 @media (max-width: 960px) { .step { grid-template-columns: minmax(0, 1fr); } .facts3 { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .shots2 { grid-template-columns: 1fr; } }
 </style>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
 </head>
 <body>
-
-<a class="pskip" href="#top">Skip to content</a>
-<header class="pmast"><a class="pbrand" href="/">omxlabs</a><nav aria-label="omxcode"><a href="index.html">omxcode</a><a href="start.html">Tutorial</a><a href="components.html">Components</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a></nav><a class="pcta" href="#install">Start</a></header>
-<nav class="ppages" aria-label="On this page"><a href="#what">What it is</a><a href="#install">Install</a><a href="#write">Write</a><a href="#run">Run</a><a href="#look">The look</a><a href="#agent">Agents</a></nav>
-
+<!-- wiki:open --><a class="skip" href="#top">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcode wiki pages</summary><nav class="wiki-nav" aria-label="omxcode wiki">
+      <a class="up" href="./">omxcode</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a class="on" aria-current="page" href="start.html">Full start guide</a>
+      <div class="wiki-sections"><a href="#s-one-file-native-everywhere-mojo-all-the-way-down">One file. Native everywhere. Mojo all the way down.</a><a href="#s-install-one-tool-one-command">Install. One tool, one command.</a><a href="#s-write-the-app-state-update-view">Write the app. State, update, view.</a><a href="#s-build-it-run-it-native-window-then-the-browser">Build it. Run it. Native window, then the browser.</a><a href="#s-liquid-comes-free-one-method">Liquid comes free. One method.</a><a href="#s-hand-it-to-an-agent-no-extra-code">Hand it to an agent. No extra code.</a><a href="#s-where-to-go-from-here">Where to go from here.</a></div>
+      <p>Learn</p>
+      <a href="wiki/slides.html">In slides</a>
+      <p>Concepts</p>
+      <a href="how.html">How it works</a>
+      <a href="why.html">Why omxcode</a>
+      <a href="agents.html">Agents and MCP</a>
+      <a href="models.html">Models and AG-UI</a>
+      <p>Explore</p>
+      <a href="components.html">Components</a>
+      <a href="gallery/">Gallery</a>
+      <a href="tasks.html">Tasks and benchmarks</a>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
 <main id="top">
 
 <section class="hero">
@@ -66,7 +88,7 @@ section .head { max-width: 860px; }
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">What it is</div>
-      <h2>One file. Native everywhere. <span class="two">Mojo all the way down.</span></h2>
+      <h2 id="s-one-file-native-everywhere-mojo-all-the-way-down">One file. Native everywhere. <span class="two">Mojo all the way down.</span></h2>
       <p class="lede"><a href="https://www.modular.com/mojo">Mojo</a> is a new language that reads like Python and compiles like C, down to the GPU. omxcode uses it to write apps: you describe the screen, and each platform draws it with its own controls.</p>
     </div>
     <div class="facts3">
@@ -82,7 +104,7 @@ section .head { max-width: 860px; }
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Step 1</div>
-      <h2>Install. <span class="two">One tool, one command.</span></h2>
+      <h2 id="s-install-one-tool-one-command">Install. <span class="two">One tool, one command.</span></h2>
     </div>
     <div class="step">
       <div class="say">
@@ -109,7 +131,7 @@ pixi install                                   <span class="c"># Mojo 1.2 and th
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Step 2</div>
-      <h2>Write the app. <span class="two">State, update, view.</span></h2>
+      <h2 id="s-write-the-app-state-update-view">Write the app. <span class="two">State, update, view.</span></h2>
     </div>
     <div class="step">
       <div class="say">
@@ -159,7 +181,7 @@ pixi install                                   <span class="c"># Mojo 1.2 and th
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Step 3</div>
-      <h2>Build it. Run it. <span class="two">Native window, then the browser.</span></h2>
+      <h2 id="s-build-it-run-it-native-window-then-the-browser">Build it. Run it. <span class="two">Native window, then the browser.</span></h2>
     </div>
     <div class="step">
       <div class="say">
@@ -190,7 +212,7 @@ pixi run python mojoui/hosts/web.py build/start/web
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Step 4</div>
-      <h2>Liquid comes free. <span class="two">One method.</span></h2>
+      <h2 id="s-liquid-comes-free-one-method">Liquid comes free. <span class="two">One method.</span></h2>
     </div>
     <div class="step">
       <div class="say">
@@ -211,7 +233,7 @@ pixi run python mojoui/hosts/web.py build/start/web
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Step 5</div>
-      <h2>Hand it to an agent. <span class="two">No extra code.</span></h2>
+      <h2 id="s-hand-it-to-an-agent-no-extra-code">Hand it to an agent. <span class="two">No extra code.</span></h2>
       <p class="lede">Every omxcode app can also run as a set of tools for an AI agent, over MCP. The agent reads the screen as text and presses the same buttons a person would. It can't do anything a person couldn't: a disabled button is no tool.</p>
     </div>
     <div class="step">
@@ -244,7 +266,7 @@ Now: Tapped 1 times</span></pre>
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Next</div>
-      <h2>Where to go from here.</h2>
+      <h2 id="s-where-to-go-from-here">Where to go from here.</h2>
     </div>
     <div class="next">
       <a href="learn/"><h3>Learn it in slides</h3><p>From this app to what's new: agents as a host, native AI screens, the GPU in the same file.</p></a>
@@ -263,7 +285,9 @@ Now: Tapped 1 times</span></pre>
 <section class="srcs"><div class="wrap"><p>Every command on this page was run on one Linux machine, and the pictures are that app's real windows, shot by the framework's test mode.</p></div></section>
 </main>
 
-<footer class="pfoot"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="index.html">omxcode</a><a href="components.html">Components</a><a href="https://github.com/abhisheksreesaila/omxcode">GitHub</a><a href="https://github.com/abhisheksreesaila/omxcode/issues">Report an issue</a></div><p>omxcode is open source under the MIT licence. Mojo and MAX are trademarks of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
 
 <script src="site.js"></script>
 </body>

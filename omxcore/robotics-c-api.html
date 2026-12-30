@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core" data-theme="light">
+<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core p-core" data-root=".." data-wiki="omxcore" data-cta-label="omxcore overview" data-cta-href="./">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="favicon-core.svg" type="image/svg+xml">
@@ -15,32 +15,57 @@
 <link rel="stylesheet" href="reading/reading.css">
 <script src="omxqua/src/omxqua.js" defer></script>
 <script src="site.js"></script>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
 </head>
 <body>
+<!-- wiki:open --><a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcore wiki pages</summary><nav class="wiki-nav" aria-label="omxcore wiki">
+      <a class="up" href="./">omxcore</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="learn.html">Learn by playing</a>
+      <a href="learn-columns.html">How data is stored</a>
+      <a href="learn-query-engine.html">What happens to a query</a>
+      <a href="learn-exact-numbers.html">Exact numbers</a>
+      <p>How it works</p>
+      <a href="engine.html">What the engine does</a>
+      <a href="auto-mode.html">CPU or GPU: who decides</a>
+      <a href="gpu-jit.html">Code made for your query</a>
+      <a href="internals.html">Behind the scenes</a>
+      <a href="how-it-got-fast.html">How it got fast</a>
+      <a href="story.html">The story</a>
+      <p>Speed</p>
+      <a href="benchmarks.html">Benchmarks</a>
+      <p>Robot data</p>
+      <a href="robotics.html">Overview</a>
+      <a href="robotics-quickstart.html">Quickstart</a>
+      <a href="robotics-plugins.html">Plugins</a>
+      <a href="robotics-limits.html">Limits</a>
+      <a class="on" aria-current="page" href="robotics-c-api.html">C API</a>
+      <div class="wiki-sections"><a href="#s-conventions">Conventions</a><a href="#s-version-errors-device-discovery">version, errors &amp; device discovery</a><a href="#s-core-handles">core handles</a><a href="#s-arrow-c-data-stream-interface-structs">Arrow C Data &amp; Stream Interface structs</a><a href="#s-result-tables">result tables</a><a href="#s-standalone-sql-parquet">standalone SQL &amp; Parquet</a><a href="#s-gpu-devicetable-handles">GPU DeviceTable handles</a><a href="#s-persistent-catalog-connections-with-gpu-pinning-">persistent Catalog connections with GPU pinning &amp; thread-safe locking</a><a href="#s-vector-index">vector index</a><a href="#s-embedder-plugins">embedder plugins</a><a href="#s-video">video</a><a href="#s-lerobot-v3-datasets-and-sql-results">LeRobot v3 datasets and SQL results</a><a href="#s-delta-timestamps-horizon-windows">delta_timestamps horizon windows</a><a href="#s-export-a-lerobot-v3-dataset">export a LeRobot v3 dataset</a><a href="#s-dataset-tables-through-the-arrow-c-data-interfac">dataset tables through the Arrow C Data Interface</a><a href="#s-the-moments-index-and-search">the moments index and search</a><a href="#s-plugins">plugins</a><a href="#s-embedders-frames-or-text-in-float32-rows-out">embedders: frames or text in, float32 rows out</a><a href="#s-video-decoders-codec-level-packets-in-8-bit-yuv-">video decoders: codec-level, packets in, 8-bit YUV 4:2:0 pictures out</a><a href="#s-dataset-readers-a-source-info-json-the-tables-ep">dataset readers: a source -&gt; info JSON + the tables "episodes", "frames", "tasks" as Arrow C streams</a><a href="#s-dataset-readers">dataset readers</a><a href="#s-decoders">decoders</a><a href="#s-the-embed-pipeline">the embed pipeline</a><a href="#s-the-per-plugin-call-guard">the per-plugin call guard</a><a href="#s-streaming-training-dataloader">streaming training DataLoader</a><a href="#next">Next</a></div>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
 <div class="screen">
-<!-- shell:head (scripts/site_shell.py) -->
-<a class="pskip" href="#main">Skip to content</a>
-<header class="pmast"><a class="pbrand" href="https://omxlabs.tech/">omxlabs</a><nav aria-label="omxcore"><a href="index.html">omxcore</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></nav><button type="button" id="theme-btn" aria-label="Night colours" aria-pressed="false" hidden>Night</button><a class="pcta" href="start.html">Get started</a></header>
-<nav class="ppages" aria-label="omxcore docs"><a href="start.html">Get started</a><a href="story.html">The story</a><a href="engine.html">Engine</a><a href="gpu-jit.html">GPU JIT</a><a href="robotics.html" aria-current="page">Robotics</a><a href="benchmarks.html">Benchmarks</a><a href="auto-mode.html">CPU or GPU</a><a href="internals.html">Internals</a><a href="how-it-got-fast.html">How it got fast</a></nav>
-<!-- /shell:head -->
+
 <main class="main" id="main">
 
   <span class="kick">robotics · C reference</span>
   <h1>The C API, <span class="tone2">from the header</span></h1>
-  <nav class="rnav" aria-label="Robotics pages">
-    <a class="chip" data-press href="robotics.html">Concepts</a>
-    <a class="chip" data-press href="robotics-quickstart.html">Quick starts</a>
-    <a class="chip" data-press href="robotics-plugins.html">Plugins</a>
-    <a class="chip on" data-press aria-current="page" href="robotics-c-api.html">C API</a>
-    <a class="chip" data-press href="robotics-limits.html">Limits and errors</a>
-  </nav>
   <div class="read"><b>How to read this</b>This page is <code>include/omxcore_robot.h</code>, generated from it by <code>scripts/build_robotics_docs.py</code>: each section in the header's order, its declarations exactly as written and its comments set as prose. <code>tests/test_site_robotics.py</code> fails when the header changes and the page does not, and checks that every function and status code is here. Open a section in the index to jump to a function; the header's own text is the contract.</div>
   <p>Link with <code>cc app.c -I include -L build -lomxcore_robot -Wl,-rpath,&lt;the library's folder&gt;</code>; no Python is linked. The rules every function follows (status codes, the per-thread last error, who owns what, threads) are the first section. For a guided tour read the <a href="robotics-quickstart.html#c">C quick start</a>; for prose on each area, <code>docs/c-api.md</code> in the repository.</p>
 
 <!-- gen:c-api -->
 <p class="note">162 functions and 12 status codes in <code>include/omxcore_robot.h</code>, ABI 2, section by section; every line of the header is here.</p>
 <div class="toc-list"><details class="toc"><summary><a href="#h-version-errors-device-discovery">version, errors &amp; device discovery</a> <span class="label">7</span></summary><p class="mono"><a href="#omx_abi_version">omx_abi_version</a> <a href="#omx_status_name">omx_status_name</a> <a href="#omx_last_error">omx_last_error</a> <a href="#omx_last_error_hint">omx_last_error_hint</a> <a href="#omx_last_error_budget">omx_last_error_budget</a> <a href="#omx_gpu_available">omx_gpu_available</a> <a href="#omx_device_info">omx_device_info</a></p></details><details class="toc"><summary><a href="#h-result-tables">result tables</a> <span class="label">21</span></summary><p class="mono"><a href="#omx_result_free">omx_result_free</a> <a href="#omx_result_rows">omx_result_rows</a> <a href="#omx_result_columns">omx_result_columns</a> <a href="#omx_result_device">omx_result_device</a> <a href="#omx_result_notes">omx_result_notes</a> <a href="#omx_result_column_name">omx_result_column_name</a> <a href="#omx_result_column_kind">omx_result_column_kind</a> <a href="#omx_result_column_scale">omx_result_column_scale</a> <a href="#omx_result_column_dim">omx_result_column_dim</a> <a href="#omx_result_column_is_wide">omx_result_column_is_wide</a> <a href="#omx_result_valid">omx_result_valid</a> <a href="#omx_result_int64">omx_result_int64</a> <a href="#omx_result_wide_int128">omx_result_wide_int128</a> <a href="#omx_result_float64">omx_result_float64</a> <a href="#omx_result_vectors">omx_result_vectors</a> <a href="#omx_result_word_count">omx_result_word_count</a> <a href="#omx_result_word">omx_result_word</a> <a href="#omx_result_column_data">omx_result_column_data</a> <a href="#omx_result_arrow">omx_result_arrow</a> <a href="#omx_result_arrow_stream">omx_result_arrow_stream</a> <a href="#omx_result_from_arrow_stream">omx_result_from_arrow_stream</a></p></details><details class="toc"><summary><a href="#h-standalone-sql-parquet">standalone SQL &amp; Parquet</a> <span class="label">8</span></summary><p class="mono"><a href="#omx_sql">omx_sql</a> <a href="#omx_sql_device">omx_sql_device</a> <a href="#omx_read_parquet">omx_read_parquet</a> <a href="#omx_write_parquet">omx_write_parquet</a> <a href="#omx_scan_parquet">omx_scan_parquet</a> <a href="#omx_scan_free">omx_scan_free</a> <a href="#omx_scan_rows">omx_scan_rows</a> <a href="#omx_scan_columns">omx_scan_columns</a></p></details><details class="toc"><summary><a href="#h-gpu-devicetable-handles">GPU DeviceTable handles</a> <span class="label">6</span></summary><p class="mono"><a href="#omx_device_table_from_result">omx_device_table_from_result</a> <a href="#omx_device_table_from_scan">omx_device_table_from_scan</a> <a href="#omx_device_table_free">omx_device_table_free</a> <a href="#omx_device_table_rows">omx_device_table_rows</a> <a href="#omx_device_table_bytes">omx_device_table_bytes</a> <a href="#omx_device_table_is_resident">omx_device_table_is_resident</a></p></details><details class="toc"><summary><a href="#h-persistent-catalog-connections-with-gpu-pinning-thread-safe-locking">persistent Catalog connections with GPU pinning &amp; thread-safe locking</a> <span class="label">16</span></summary><p class="mono"><a href="#omx_connect">omx_connect</a> <a href="#omx_close">omx_close</a> <a href="#omx_conn_register_result">omx_conn_register_result</a> <a href="#omx_conn_register_scan">omx_conn_register_scan</a> <a href="#omx_conn_register_device_table">omx_conn_register_device_table</a> <a href="#omx_conn_register_parquet">omx_conn_register_parquet</a> <a href="#omx_conn_register_arrow_stream">omx_conn_register_arrow_stream</a> <a href="#omx_conn_unregister">omx_conn_unregister</a> <a href="#omx_conn_pin">omx_conn_pin</a> <a href="#omx_conn_unpin">omx_conn_unpin</a> <a href="#omx_conn_is_pinned">omx_conn_is_pinned</a> <a href="#omx_conn_sql">omx_conn_sql</a> <a href="#omx_conn_sql_params">omx_conn_sql_params</a> <a href="#omx_conn_cancel">omx_conn_cancel</a> <a href="#omx_robot_abi_version">omx_robot_abi_version</a> <a href="#omx_nvdec_available">omx_nvdec_available</a></p></details><details class="toc"><summary><a href="#h-vector-index">vector index</a> <span class="label">11</span></summary><p class="mono"><a href="#omx_vec_create">omx_vec_create</a> <a href="#omx_vec_free">omx_vec_free</a> <a href="#omx_vec_add_rows">omx_vec_add_rows</a> <a href="#omx_vec_add_rows_device">omx_vec_add_rows_device</a> <a href="#omx_vec_build">omx_vec_build</a> <a href="#omx_vec_dim">omx_vec_dim</a> <a href="#omx_vec_rows">omx_vec_rows</a> <a href="#omx_vec_groups">omx_vec_groups</a> <a href="#omx_vec_on_gpu">omx_vec_on_gpu</a> <a href="#omx_vec_group_vector">omx_vec_group_vector</a> <a href="#omx_vec_search">omx_vec_search</a></p></details><details class="toc"><summary><a href="#h-embedder-plugins">embedder plugins</a> <span class="label">3</span></summary><p class="mono"><a href="#omx_vec_set_embedder">omx_vec_set_embedder</a> <a href="#omx_vec_model_id">omx_vec_model_id</a> <a href="#omx_vec_normalized">omx_vec_normalized</a></p></details><details class="toc"><summary><a href="#h-video">video</a> <span class="label">13</span></summary><p class="mono"><a href="#omx_video_open">omx_video_open</a> <a href="#omx_video_free">omx_video_free</a> <a href="#omx_video_width">omx_video_width</a> <a href="#omx_video_height">omx_video_height</a> <a href="#omx_video_frame_count">omx_video_frame_count</a> <a href="#omx_video_duration">omx_video_duration</a> <a href="#omx_video_frames">omx_video_frames</a> <a href="#omx_video_frames_device">omx_video_frames_device</a> <a href="#omx_frames_device_ptr">omx_frames_device_ptr</a> <a href="#omx_frames_shape">omx_frames_shape</a> <a href="#omx_frames_device_id">omx_frames_device_id</a> <a href="#omx_frames_copy_to_host">omx_frames_copy_to_host</a> <a href="#omx_frames_free">omx_frames_free</a></p></details><details class="toc"><summary><a href="#h-lerobot-v3-datasets-and-sql-results">LeRobot v3 datasets and SQL results</a> <span class="label">13</span></summary><p class="mono"><a href="#omx_dataset_open">omx_dataset_open</a> <a href="#omx_dataset_free">omx_dataset_free</a> <a href="#omx_dataset_episodes">omx_dataset_episodes</a> <a href="#omx_dataset_frame_count">omx_dataset_frame_count</a> <a href="#omx_dataset_fps">omx_dataset_fps</a> <a href="#omx_dataset_robot">omx_dataset_robot</a> <a href="#omx_dataset_camera_count">omx_dataset_camera_count</a> <a href="#omx_dataset_camera">omx_dataset_camera</a> <a href="#omx_dataset_decoders_open">omx_dataset_decoders_open</a> <a href="#omx_dataset_decoders_made">omx_dataset_decoders_made</a> <a href="#omx_dataset_sql">omx_dataset_sql</a> <a href="#omx_dataset_table">omx_dataset_table</a> <a href="#omx_dataset_sql_device">omx_dataset_sql_device</a></p></details><details class="toc"><summary><a href="#h-delta-timestamps-horizon-windows">delta_timestamps horizon windows</a> <span class="label">5</span></summary><p class="mono"><a href="#omx_dataset_windows">omx_dataset_windows</a> <a href="#omx_asof_windows">omx_asof_windows</a> <a href="#omx_dataset_frames">omx_dataset_frames</a> <a href="#omx_dataset_frames_device">omx_dataset_frames_device</a> <a href="#omx_dataset_frame_size">omx_dataset_frame_size</a></p></details><details class="toc"><summary><a href="#h-export-a-lerobot-v3-dataset">export a LeRobot v3 dataset</a> <span class="label">2</span></summary><p class="mono"><a href="#omx_dataset_export">omx_dataset_export</a> <a href="#omx_dataset_export_moments">omx_dataset_export_moments</a></p></details><details class="toc"><summary><a href="#h-dataset-tables-through-the-arrow-c-data-interface">dataset tables through the Arrow C Data Interface</a> <span class="label">2</span></summary><p class="mono"><a href="#omx_dataset_table_arrow">omx_dataset_table_arrow</a> <a href="#omx_dataset_table_arrow_stream">omx_dataset_table_arrow_stream</a></p></details><details class="toc"><summary><a href="#h-the-moments-index-and-search">the moments index and search</a> <span class="label">15</span></summary><p class="mono"><a href="#omx_index_create">omx_index_create</a> <a href="#omx_index_open">omx_index_open</a> <a href="#omx_index_free">omx_index_free</a> <a href="#omx_index_save">omx_index_save</a> <a href="#omx_index_add">omx_index_add</a> <a href="#omx_index_add_device">omx_index_add_device</a> <a href="#omx_index_rows">omx_index_rows</a> <a href="#omx_index_episodes">omx_index_episodes</a> <a href="#omx_index_dim">omx_index_dim</a> <a href="#omx_index_embedder">omx_index_embedder</a> <a href="#omx_index_embedder_json">omx_index_embedder_json</a> <a href="#omx_index_check_embedder">omx_index_check_embedder</a> <a href="#omx_index_table">omx_index_table</a> <a href="#omx_index_search">omx_index_search</a> <a href="#omx_dataset_attach_index">omx_dataset_attach_index</a></p></details><details class="toc"><summary><a href="#h-dataset-readers">dataset readers</a> <span class="label">5</span></summary><p class="mono"><a href="#omx_dataset_open_with">omx_dataset_open_with</a> <a href="#omx_dataset_open_options">omx_dataset_open_options</a> <a href="#omx_mcap_topic_table">omx_mcap_topic_table</a> <a href="#omx_dataset_reader">omx_dataset_reader</a> <a href="#omx_dataset_info_json">omx_dataset_info_json</a></p></details><details class="toc"><summary><a href="#h-decoders">decoders</a> <span class="label">10</span></summary><p class="mono"><a href="#omx_dataset_set_decoder">omx_dataset_set_decoder</a> <a href="#omx_video_open_with">omx_video_open_with</a> <a href="#omx_video_decoder">omx_video_decoder</a> <a href="#omx_plugin_register">omx_plugin_register</a> <a href="#omx_plugin_load">omx_plugin_load</a> <a href="#omx_plugin_count">omx_plugin_count</a> <a href="#omx_plugin_at">omx_plugin_at</a> <a href="#omx_plugin_find">omx_plugin_find</a> <a href="#omx_plugin_info_json">omx_plugin_info_json</a> <a href="#omx_plugin_registry_json">omx_plugin_registry_json</a></p></details><details class="toc"><summary><a href="#h-the-embed-pipeline">the embed pipeline</a> <span class="label">1</span></summary><p class="mono"><a href="#omx_dataset_embed">omx_dataset_embed</a></p></details><details class="toc"><summary><a href="#h-the-per-plugin-call-guard">the per-plugin call guard</a> <span class="label">2</span></summary><p class="mono"><a href="#omx_plugin_call_begin">omx_plugin_call_begin</a> <a href="#omx_plugin_call_end">omx_plugin_call_end</a></p></details><details class="toc"><summary><a href="#h-streaming-training-dataloader">streaming training DataLoader</a> <span class="label">22</span></summary><p class="mono"><a href="#omx_loader_create">omx_loader_create</a> <a href="#omx_loader_free">omx_loader_free</a> <a href="#omx_loader_anchor_count">omx_loader_anchor_count</a> <a href="#omx_loader_batch_count">omx_loader_batch_count</a> <a href="#omx_loader_on_gpu">omx_loader_on_gpu</a> <a href="#omx_loader_epoch">omx_loader_epoch</a> <a href="#omx_loader_set_epoch">omx_loader_set_epoch</a> <a href="#omx_loader_reset">omx_loader_reset</a> <a href="#omx_loader_next">omx_loader_next</a> <a href="#omx_batch_free">omx_batch_free</a> <a href="#omx_batch_size">omx_batch_size</a> <a href="#omx_batch_on_gpu">omx_batch_on_gpu</a> <a href="#omx_batch_device_id">omx_batch_device_id</a> <a href="#omx_batch_tensor_count">omx_batch_tensor_count</a> <a href="#omx_batch_tensor_name">omx_batch_tensor_name</a> <a href="#omx_batch_find_tensor">omx_batch_find_tensor</a> <a href="#omx_batch_tensor_ptr">omx_batch_tensor_ptr</a> <a href="#omx_batch_tensor_dtype">omx_batch_tensor_dtype</a> <a href="#omx_batch_tensor_bytes">omx_batch_tensor_bytes</a> <a href="#omx_batch_tensor_ndim">omx_batch_tensor_ndim</a> <a href="#omx_batch_tensor_shape">omx_batch_tensor_shape</a> <a href="#omx_batch_tensor_copy_to_host">omx_batch_tensor_copy_to_host</a></p></details></div>
-<section class="hsec" id="h-conventions"><h2>Conventions</h2>
+<section class="hsec" id="h-conventions"><h2 id="s-conventions">Conventions</h2>
 
 <div class="hprose"><p>omxcore_robot.h: the C interface to omxcore's robot-data primitives.</p>
 <p>The library is libomxcore_robot.so (build: `bash scripts/build_robot_capi.sh`, output build/libomxcore_robot.so). It holds:</p>
@@ -101,7 +126,7 @@ typedef int32_t omx_status;
 
 </pre>
 </section>
-<section class="hsec" id="h-version-errors-device-discovery"><h2>version, errors &amp; device discovery</h2>
+<section class="hsec" id="h-version-errors-device-discovery"><h2 id="s-version-errors-device-discovery">version, errors &amp; device discovery</h2>
 
 <div class="hprose"></div>
 <span class="anchor" id="omx_abi_version"></span><span class="anchor" id="omx_status_name"></span><span class="anchor" id="omx_last_error"></span><span class="anchor" id="omx_last_error_hint"></span><span class="anchor" id="omx_last_error_budget"></span><span class="anchor" id="omx_gpu_available"></span><span class="anchor" id="omx_device_info"></span>
@@ -116,7 +141,7 @@ int32_t     omx_gpu_available(void);
 int64_t     omx_device_info(char *dst, int64_t dst_bytes);
 </pre>
 </section>
-<section class="hsec" id="h-core-handles"><h2>core handles</h2>
+<section class="hsec" id="h-core-handles"><h2 id="s-core-handles">core handles</h2>
 
 <div class="hprose"></div>
 
@@ -126,7 +151,7 @@ typedef struct omx_scan         omx_scan;
 typedef struct omx_device_table omx_device_table;
 </pre>
 </section>
-<section class="hsec" id="h-arrow-c-data-stream-interface-structs"><h2>Arrow C Data &amp; Stream Interface structs</h2>
+<section class="hsec" id="h-arrow-c-data-stream-interface-structs"><h2 id="s-arrow-c-data-stream-interface-structs">Arrow C Data &amp; Stream Interface structs</h2>
 
 <div class="hprose"></div>
 
@@ -185,7 +210,7 @@ typedef struct omx_device_table omx_device_table;
 <pre class="decl" data-header>#endif <span class="c">/* ARROW_C_STREAM_INTERFACE */</span>
 </pre>
 </section>
-<section class="hsec" id="h-result-tables"><h2>result tables</h2>
+<section class="hsec" id="h-result-tables"><h2 id="s-result-tables">result tables</h2>
 
 <div class="hprose"></div>
 <span class="anchor" id="omx_result_free"></span><span class="anchor" id="omx_result_rows"></span><span class="anchor" id="omx_result_columns"></span><span class="anchor" id="omx_result_device"></span><span class="anchor" id="omx_result_notes"></span><span class="anchor" id="omx_result_column_name"></span><span class="anchor" id="omx_result_column_kind"></span><span class="anchor" id="omx_result_column_scale"></span><span class="anchor" id="omx_result_column_dim"></span><span class="anchor" id="omx_result_column_is_wide"></span><span class="anchor" id="omx_result_valid"></span><span class="anchor" id="omx_result_int64"></span><span class="anchor" id="omx_result_wide_int128"></span><span class="anchor" id="omx_result_float64"></span><span class="anchor" id="omx_result_vectors"></span><span class="anchor" id="omx_result_word_count"></span><span class="anchor" id="omx_result_word"></span><span class="anchor" id="omx_result_column_data"></span>
@@ -223,7 +248,7 @@ omx_status  omx_result_arrow_stream(const omx_result *r, int64_t chunk_rows, str
 omx_status  omx_result_from_arrow_stream(struct ArrowArrayStream *stream, omx_result **out);
 </pre>
 </section>
-<section class="hsec" id="h-standalone-sql-parquet"><h2>standalone SQL &amp; Parquet</h2>
+<section class="hsec" id="h-standalone-sql-parquet"><h2 id="s-standalone-sql-parquet">standalone SQL &amp; Parquet</h2>
 
 <div class="hprose"></div>
 <span class="anchor" id="omx_sql"></span><span class="anchor" id="omx_sql_device"></span>
@@ -242,7 +267,7 @@ int64_t     omx_scan_rows(const omx_scan *s);
 int64_t     omx_scan_columns(const omx_scan *s);
 </pre>
 </section>
-<section class="hsec" id="h-gpu-devicetable-handles"><h2>GPU DeviceTable handles</h2>
+<section class="hsec" id="h-gpu-devicetable-handles"><h2 id="s-gpu-devicetable-handles">GPU DeviceTable handles</h2>
 
 <div class="hprose"></div>
 <span class="anchor" id="omx_device_table_from_result"></span><span class="anchor" id="omx_device_table_from_scan"></span><span class="anchor" id="omx_device_table_free"></span><span class="anchor" id="omx_device_table_rows"></span><span class="anchor" id="omx_device_table_bytes"></span><span class="anchor" id="omx_device_table_is_resident"></span>
@@ -254,7 +279,7 @@ int64_t     omx_device_table_bytes(const omx_device_table *dt);
 int32_t     omx_device_table_is_resident(const omx_device_table *dt);
 </pre>
 </section>
-<section class="hsec" id="h-persistent-catalog-connections-with-gpu-pinning-thread-safe-locking"><h2>persistent Catalog connections with GPU pinning &amp; thread-safe locking</h2>
+<section class="hsec" id="h-persistent-catalog-connections-with-gpu-pinning-thread-safe-locking"><h2 id="s-persistent-catalog-connections-with-gpu-pinning-">persistent Catalog connections with GPU pinning &amp; thread-safe locking</h2>
 
 <div class="hprose"></div>
 <span class="anchor" id="omx_connect"></span><span class="anchor" id="omx_close"></span>
@@ -262,7 +287,7 @@ int32_t     omx_device_table_is_resident(const omx_device_table *dt);
 void        omx_close(omx_conn *c);
 </pre>
 <span class="anchor" id="omx_conn_register_result"></span><span class="anchor" id="omx_conn_register_scan"></span><span class="anchor" id="omx_conn_register_device_table"></span><span class="anchor" id="omx_conn_register_parquet"></span><span class="anchor" id="omx_conn_register_arrow_stream"></span><span class="anchor" id="omx_conn_unregister"></span>
-<div class="hprose"><p>Register a table, scan, DeviceTable, Parquet file, or Arrow C stream under `name` (case-insensitive). Re-registering an existing name replaces the table and evicts any prior GPU pin for that name. When `pin != 0`, pins the table on the GPU atomically (returns <code>OMX_E_NO_GPU</code> without modifying the catalog if no GPU). `omx_conn_register_arrow_stream` always releases `stream` on both success and failure.</p></div>
+<div class="hprose"><p>Register a table, scan, DeviceTable, Parquet file (or CSV / TSV, by its extension), or Arrow C stream under `name` (case-insensitive). Re-registering an existing name replaces the table and evicts any prior GPU pin for that name. When `pin != 0`, pins the table on the GPU atomically (returns <code>OMX_E_NO_GPU</code> without modifying the catalog if no GPU). `omx_conn_register_arrow_stream` always releases `stream` on both success and failure.</p></div>
 <pre class="decl" data-header>omx_status  omx_conn_register_result(omx_conn *c, const char *name, const omx_result *r, int32_t pin);
 omx_status  omx_conn_register_scan(omx_conn *c, const char *name, const omx_scan *s, int32_t pin);
 omx_status  omx_conn_register_device_table(omx_conn *c, const char *name, const omx_device_table *dt);
@@ -309,7 +334,7 @@ extern "C" {
 int32_t omx_nvdec_available(void);       <span class="c">/* 1 when NVDEC video decode works here (NVIDIA driver + GPU), else 0 */</span>
 </pre>
 </section>
-<section class="hsec" id="h-vector-index"><h2>vector index</h2>
+<section class="hsec" id="h-vector-index"><h2 id="s-vector-index">vector index</h2>
 
 <div class="hprose"></div>
 
@@ -365,7 +390,7 @@ int32_t omx_vec_on_gpu(const omx_vec *h);   <span class="c">/* 1 when the last b
                           int64_t device, int64_t *out_ids, float *out_scores, int64_t *out_count);
 </pre>
 </section>
-<section class="hsec" id="h-embedder-plugins"><h2>embedder plugins</h2>
+<section class="hsec" id="h-embedder-plugins"><h2 id="s-embedder-plugins">embedder plugins</h2>
 
 <div class="hprose"></div>
 <pre class="decl" data-header><span class="c">/*
@@ -392,7 +417,7 @@ const char *omx_vec_model_id(const omx_vec *h);   <span class="c">/* owned by th
 int32_t     omx_vec_normalized(const omx_vec *h); <span class="c">/* 1 / 0 as recorded; 0 for NULL */</span>
 </pre>
 </section>
-<section class="hsec" id="h-video"><h2>video</h2>
+<section class="hsec" id="h-video"><h2 id="s-video">video</h2>
 
 <div class="hprose"></div>
 
@@ -424,7 +449,7 @@ omx_status omx_frames_copy_to_host(const omx_frames *f, uint8_t *dst, int64_t ds
 void       omx_frames_free(omx_frames *f);
 </pre>
 </section>
-<section class="hsec" id="h-lerobot-v3-datasets-and-sql-results"><h2>LeRobot v3 datasets and SQL results</h2>
+<section class="hsec" id="h-lerobot-v3-datasets-and-sql-results"><h2 id="s-lerobot-v3-datasets-and-sql-results">LeRobot v3 datasets and SQL results</h2>
 
 <div class="hprose"><p>omx_dataset: a LeRobot v3 dataset opened where it sits (meta/info.json, meta/tasks.parquet, meta/episodes/ and data/ Parquet; video stays in its MP4 files). Its tables, as the engine's Mojo API has them (docs/omxcore-mojo-api.md, LeRobot): episodes  every non-`stats/` column of the episodes files, sorted by episode_index, then task (TEXT), seconds (FLOAT: length / fps), robot (TEXT)</p>
 <pre class="hdoc">  frames    every column of the data files (state / action as VECTOR), then per camera `&lt;camera&gt;.file` (TEXT: the MP4 path)
@@ -459,7 +484,7 @@ omx_status omx_dataset_sql_device(omx_dataset *d, const char *query, const float
                                   int64_t n_params, int64_t device, omx_result **out);
 </pre>
 </section>
-<section class="hsec" id="h-delta-timestamps-horizon-windows"><h2>delta_timestamps horizon windows</h2>
+<section class="hsec" id="h-delta-timestamps-horizon-windows"><h2 id="s-delta-timestamps-horizon-windows">delta_timestamps horizon windows</h2>
 
 <div class="hprose"><p>Expands N anchor rows across n_deltas (1 .. 4096) finite time offsets in seconds (`deltas_sec`, e.g. {-0.2, -0.1, 0.0}), clamping each target `t + delta` into its partition's [ep_min, ep_max] timestamp span in the source table (LeRobot's rule) and matching via parallel binary search (`direction`: <code>OMX_ASOF_BACKWARD</code> = 0, <code>OMX_ASOF_FORWARD</code> = 1, <code>OMX_ASOF_NEAREST</code> = 2) on `device` (<code>OMX_DEVICE_AUTO</code> / _CPU / _GPU). Returns an omx_result of N * n_deltas rows in (anchor_row, step) order with columns: anchor_row (INT), `by_col` (when non-empty), anchor_&lt;time_col&gt;, step (INT), query_&lt;time_col&gt;, matched_&lt;time_col&gt;, is_pad (BOOL: 1 when unclamped target fell outside [ep_min, ep_max] or past tolerance_sec &gt;= 0), and the gathered source columns (`columns` / `n_columns`: NULL / 0 gathers all non-BY/non-time source columns, VECTOR(D) laid out contiguously as [N, n_deltas, D]). `tolerance_sec &lt; 0` disables tolerance padding; `anchors == NULL` uses the source table itself (`ds.frames` for omx_dataset_windows; `by_col` NULL defaults to "episode_index" on a dataset and "" on omx_asof_windows; `time_col` NULL defaults to "timestamp").</p></div>
 <pre class="decl" data-header>#define OMX_ASOF_BACKWARD 0
@@ -488,7 +513,7 @@ omx_status omx_dataset_frame_size(omx_dataset *d, const char *camera, int64_t ep
 
 <div class="hprose"><p>Result table readers (`omx_result_*`) are declared in `include/omxcore.h`.</p></div>
 </section>
-<section class="hsec" id="h-export-a-lerobot-v3-dataset"><h2>export a LeRobot v3 dataset</h2>
+<section class="hsec" id="h-export-a-lerobot-v3-dataset"><h2 id="s-export-a-lerobot-v3-dataset">export a LeRobot v3 dataset</h2>
 <span class="anchor" id="omx_dataset_export"></span><span class="anchor" id="omx_dataset_export_moments"></span>
 <div class="hprose"><p>The chosen episodes, or time ranges of them, written as a LeRobot v3 dataset that `lerobot` loads unchanged, in folder out_dir (made when absent; it must be empty, and not inside the source's folder). Video is never cut or re-encoded: the source MP4 files are hard-linked (else copied) at their original chunk / file paths and each new episode points at its original span of them. Data rows are renumbered (episode_index 0..n-1 in the order given, a contiguous index) into one Parquet file; per-episode stats, meta/stats.json and meta/info.json are recomputed; meta/tasks.parquet is copied. Errors: <code>OMX_E_ARG</code> (n outside 1 .. 2^24, a NULL array, no such episode, an episode listed twice, a range with a NaN, t1 &lt;= t0 or no rows, out_dir not an empty folder or inside the source), <code>OMX_E_IO</code> (a file could not be read or written), <code>OMX_E_FORMAT</code> (a video file outside the dataset's folder). Nothing is written when the arguments are refused; an I/O error leaves what was written. The rules in full: docs/omxcore-mojo-api.md section 8f.</p></div>
 <pre class="decl" data-header>omx_status omx_dataset_export(omx_dataset *d, const int64_t *episodes, int64_t n, const char *out_dir);
@@ -499,14 +524,14 @@ omx_status omx_dataset_export_moments(omx_dataset *d, const int64_t *episodes, c
                                       const char *out_dir);
 </pre>
 </section>
-<section class="hsec" id="h-dataset-tables-through-the-arrow-c-data-interface"><h2>dataset tables through the Arrow C Data Interface</h2>
+<section class="hsec" id="h-dataset-tables-through-the-arrow-c-data-interface"><h2 id="s-dataset-tables-through-the-arrow-c-data-interfac">dataset tables through the Arrow C Data Interface</h2>
 <span class="anchor" id="omx_dataset_table_arrow"></span><span class="anchor" id="omx_dataset_table_arrow_stream"></span>
 <div class="hprose"><p>Arrow C Data / Stream Interface structs and `omx_result_arrow*` / `omx_result_from_arrow_stream` / `omx_result_column_data` are declared in `include/omxcore.h`. The helpers below export one of a dataset's tables ("episodes", "frames", "tasks") directly without allocating an intermediate `omx_result`.</p></div>
 <pre class="decl" data-header>omx_status omx_dataset_table_arrow(omx_dataset *d, const char *name, struct ArrowSchema *schema, struct ArrowArray *array);
 omx_status omx_dataset_table_arrow_stream(omx_dataset *d, const char *name, int64_t chunk_rows, struct ArrowArrayStream *out);
 </pre>
 </section>
-<section class="hsec" id="h-the-moments-index-and-search"><h2>the moments index and search</h2>
+<section class="hsec" id="h-the-moments-index-and-search"><h2 id="s-the-moments-index-and-search">the moments index and search</h2>
 
 <div class="hprose"><p>omx_index: one moments table, the reference's format (omxcore.robot's Index): dataset TEXT (the repo id), robot TEXT, episode INT, t FLOAT (seconds from the episode's start), task TEXT, seconds FLOAT (the episode's length), vector VECTOR (dim float32) plus the embedder that made the vectors and a ranking over them (built on the first search, on the GPU when the search runs there). Moments are grouped by episode, an episode a (dataset, episode) pair in the order the moments first name it. Saved as Parquet with the embedder's JSON under the key-value key "omxcore.embedder" ({"model_id", "dim", "normalized", "plugin", "plugin_version"}); a pool that records none (saved by an older build) loads and is searched without the check. One handle is not for two threads at once; separate handles are independent.</p>
 <p>Search (omx_index_search): by a vector (<code>OMX_QUERY_VECTOR</code>: unit episode ranks each episode by its best moment, unit moment every moment), or by example (<code>OMX_QUERY_LIKE</code>: one or several (dataset, episode); the query is the mean of their episodes' normalised mean vectors, normalised; unit episode ranks each episode's own mean vector, unit moment every moment; the examples' episodes are left out unless exclude_examples is 0). A phrase is a vector: embed it with the index's embedder (omx_index_check_embedder first). `where` is one SQL boolean over the moments table's columns (t included), run by the engine's filter: it selects moments; an episode answers with its best kept moment (by vector) or when one of its moments is kept (by example). `keep` is your own bitmap over the moments (bit i of byte i / 8; ANDed with where). Ties go to the lower row; fewer than k come back when fewer pass. The result's columns: dataset, episode, task, robot, score (FLOAT), row (INT: the moment's row, or the episode's number for unit episode), and t for unit moment, best first. Errors: <code>OMX_E_ARG</code> (a bad field, k outside 1 .. <code>OMX_VEC_MAX_K</code>, an example the index does not hold, a where the SQL front end refuses: the message starts "SQL error"), <code>OMX_E_MISMATCH</code> (a vector of another width, another model than the index records), <code>OMX_E_IO</code> (a file that cannot be read or written), <code>OMX_E_FORMAT</code> (a file that is not a moments index, an embedder record that is malformed or of another width than the vectors), <code>OMX_E_NO_GPU</code> (<code>OMX_DEVICE_GPU</code> without one).</p></div>
@@ -576,7 +601,7 @@ omx_status  omx_index_search(omx_index *idx, const omx_search_query *query, omx_
 omx_status  omx_dataset_attach_index(omx_dataset *d, omx_index *idx, const char *dataset);
 </pre>
 </section>
-<section class="hsec" id="h-plugins"><h2>plugins</h2>
+<section class="hsec" id="h-plugins"><h2 id="s-plugins">plugins</h2>
 
 <div class="hprose"><p>One registry in the engine for three kinds of plugin: embedders (frames or text -&gt; vectors), dataset readers (a source -&gt; the episodes / frames / tasks tables) and video decoders (packets -&gt; YUV pictures). Every front end sees the same registry (C, `mx`, and Python through these calls). docs/c-api.md, "Plugins", has the rules in full and a plugin skeleton.</p>
 <p>A plugin is a descriptor: a struct that starts with the common header omx_plugin, then its kind's function table (omx_embedder, omx_reader, omx_decoder below). A plugin library exports one function, const omx_plugin *const *<code>omx_plugin_entry</code>(int32_t host_abi, int64_t *count); that writes how many descriptors it returns (1 .. 64) into *count and returns an array of that many (host_abi is <code>OMX_PLUGIN_ABI_VERSION</code> of the engine that loads it, so one library may serve several). The descriptors, their strings and their functions must stay valid for the process: the engine never unloads a plugin library.</p>
@@ -616,7 +641,7 @@ omx_status  omx_dataset_attach_index(omx_dataset *d, omx_index *idx, const char 
 } omx_plugin;
 </pre>
 </section>
-<section class="hsec" id="h-embedders-frames-or-text-in-float32-rows-out"><h2>embedders: frames or text in, float32 rows out</h2>
+<section class="hsec" id="h-embedders-frames-or-text-in-float32-rows-out"><h2 id="s-embedders-frames-or-text-in-float32-rows-out">embedders: frames or text in, float32 rows out</h2>
 
 <div class="hprose"><p>(112 bytes). The engine never loads a model (ADR 0001).</p></div>
 <pre class="decl" data-header>typedef struct omx_frames_view {
@@ -635,7 +660,7 @@ omx_status  omx_dataset_attach_index(omx_dataset *d, omx_index *idx, const char 
 } omx_embedder;
 </pre>
 </section>
-<section class="hsec" id="h-video-decoders-codec-level-packets-in-8-bit-yuv-4-2-0-pictures-out"><h2>video decoders: codec-level, packets in, 8-bit YUV 4:2:0 pictures out</h2>
+<section class="hsec" id="h-video-decoders-codec-level-packets-in-8-bit-yuv-4-2-0-pictures-out"><h2 id="s-video-decoders-codec-level-packets-in-8-bit-yuv-">video decoders: codec-level, packets in, 8-bit YUV 4:2:0 pictures out</h2>
 
 <div class="hprose"><p>(104 bytes). The engine keeps the MP4 container, the seek plan, batching, order, budgets and the YUV -&gt; RGB conversion, so every decoder's frames are equal.</p></div>
 <pre class="decl" data-header>#define OMX_YUV_I420 0                <span class="c">/* three planes: Y, U, V */</span>
@@ -686,7 +711,7 @@ omx_status  omx_dataset_attach_index(omx_dataset *d, omx_index *idx, const char 
  * plugin yet (OMX_E_PLUGIN); a decoder that offers only OMX_CAP_DEVICE_OUTPUT is not chosen. */</span>
 </pre>
 </section>
-<section class="hsec" id="h-dataset-readers-a-source-info-json-the-tables-episodes-frames-tasks-as-arrow-c-streams"><h2>dataset readers: a source -&gt; info JSON + the tables "episodes", "frames", "tasks" as Arrow C streams</h2>
+<section class="hsec" id="h-dataset-readers-a-source-info-json-the-tables-episodes-frames-tasks-as-arrow-c-streams"><h2 id="s-dataset-readers-a-source-info-json-the-tables-ep">dataset readers: a source -&gt; info JSON + the tables "episodes", "frames", "tasks" as Arrow C streams</h2>
 
 <div class="hprose"><p>(112 bytes). What the tables must hold: docs/design/robot-api.md 4.5 (the engine checks it when it opens the source).</p></div>
 <pre class="decl" data-header>typedef struct omx_reader {
@@ -702,7 +727,7 @@ omx_status  omx_dataset_attach_index(omx_dataset *d, omx_index *idx, const char 
 } omx_reader;
 </pre>
 </section>
-<section class="hsec" id="h-dataset-readers"><h2>dataset readers</h2>
+<section class="hsec" id="h-dataset-readers"><h2 id="s-dataset-readers">dataset readers</h2>
 
 <div class="hprose"><p>How the engine runs a reader (docs/design/robot-api.md 4.5; docs/c-api.md, "Reader plugins"):</p><ul><li>"auto" asks every registered reader: the built-in "lerobot" scores 100 for a folder holding meta/info.json, a plugin its probe(path) (0 .. 100; any other answer and the plugin is skipped); the highest opens the path, ties to the earlier registered; when none scores above 0 the LeRobot reader opens it and says why it is not a LeRobot dataset;</li><li>open(path, options_json NULL, &amp;source), then info(source, &amp;json): a JSON object with "fps" (&gt; 0, required), "repo", "robot", "cameras" (names, in order), "license", "source_format", and anything else (kept: omx_dataset_info_json);</li><li>table(source, name, stream) for "tasks", "frames", "episodes": each stream is read to its end and released by the engine (see omx_result_from_arrow_stream for what it takes), with the plugin's call lock held while its callbacks run;</li><li>the tables are checked (<code>OMX_E_FORMAT</code> naming the reader, table and column): episodes episode_index INT (unique), length INT, task TEXT optional; frames episode_index, frame_index, index, task_index INT, timestamp FLOAT, and with <code>OMX_CAP_VIDEO_REFS</code> per camera &lt;camera&gt;.file TEXT and &lt;camera&gt;.ts FLOAT; tasks task_index INT, task TEXT. The engine adds episodes' task (the frames' lowest task_index), seconds (length / fps) and robot when the reader leaves them out;</li><li>then the tables against each other, for every reader and the built-in "lerobot" (<code>OMX_E_FORMAT</code> naming the reader): each frame's episode_index is listed in episodes; each episode's length is present, 0 or more, and its frames' count; every timestamp is present and finite; a frame with a &lt;camera&gt;.file has a present, finite &lt;camera&gt;.ts;</li><li><code>OMX_CAP_VIDEO_REFS</code>: each &lt;camera&gt;.file is a video the engine's decoders open (one file an episode and camera); a path with a `..` part, a backslash or a NUL, or one that (links resolved) is outside the dataset folder, is refused at open (<code>OMX_E_FORMAT</code>). The source is closed once the tables are read;</li><li><code>OMX_CAP_OWN_FRAMES</code>: the source stays open until omx_dataset_free; the frames calls ask frame_size(camera, episode) (each side 1 .. 65,536; one size a call) and decode(camera, episodes, times, n, dst, n * 3 * H * W) for planar RGB in host memory (omx_dataset_frames_device then copies it to the GPU); the reader picks the frame for each time, the times as the caller gave them (not clamped into the episode: a reader clamps or refuses them itself). A status outside <code>OMX_OK</code> .. <code>OMX_E_PLUGIN</code> from any function is refused (<code>OMX_E_PLUGIN</code>); a failing one is passed on with the plugin's last_error. Export (omx_dataset_export*) refuses a dataset another reader filled (<code>OMX_E_UNSUPPORTED</code>).</li></ul></div>
 <span class="anchor" id="omx_dataset_open_with"></span><span class="anchor" id="omx_dataset_open_options"></span><span class="anchor" id="omx_mcap_topic_table"></span><span class="anchor" id="omx_dataset_reader"></span><span class="anchor" id="omx_dataset_info_json"></span>
@@ -726,7 +751,7 @@ const char *omx_dataset_info_json(omx_dataset *d);
 <span class="c">/* `omx_result_from_arrow_stream` is declared in `include/omxcore.h`. */</span>
 </pre>
 </section>
-<section class="hsec" id="h-decoders"><h2>decoders</h2>
+<section class="hsec" id="h-decoders"><h2 id="s-decoders">decoders</h2>
 
 <div class="hprose"><p>Which decoder turns a file's packets into pictures. "auto": the built-in "nvdec" when this process has an NVIDIA GPU with NVDEC and the codec is one it decodes (AV1), else the first registered decoder plugin (registration order) whose codecs hold the file's and that gives host pictures (plugins/dav1d: AV1 on the CPU), else <code>OMX_E_NO_GPU</code> (AV1; the hint names plugins/dav1d) or <code>OMX_E_UNSUPPORTED</code> (another codec). A name picks that decoder. Every decoder's frames go through the engine's one conversion, so they are the same bytes for the same stream (AV1 decoding is bit-exact). Without a GPU the frames are decoded and converted on the CPU and returned in host memory (the _device calls are then <code>OMX_E_NO_GPU</code>). omx_video_open is unchanged: NVDEC on the GPU (<code>OMX_E_NO_GPU</code> without it).</p></div>
 <span class="anchor" id="omx_dataset_set_decoder"></span><span class="anchor" id="omx_video_open_with"></span><span class="anchor" id="omx_video_decoder"></span>
@@ -763,7 +788,7 @@ const char *omx_plugin_info_json(const omx_plugin *p);
 const char *omx_plugin_registry_json(void);
 </pre>
 </section>
-<section class="hsec" id="h-the-embed-pipeline"><h2>the embed pipeline</h2>
+<section class="hsec" id="h-the-embed-pipeline"><h2 id="s-the-embed-pipeline">the embed pipeline</h2>
 
 <div class="hprose"><p>omx_dataset_embed runs a registered embedder over a dataset and keeps the vectors in a moments index (omx_index, above): the engine samples moments (per episode, i / fps for i &lt; max(int(seconds * fps), 1): the reference's rule), decodes them (the dataset's decoder: NVDEC on the GPU, else a CPU decoder plugin such as plugins/dav1d, section "decoders") in batches that fit the memory budget, hands each batch to the plugin's embed_frames (device frames, with no host copy, when the plugin declares <code>OMX_CAP_DEVICE_INPUT</code> and the process has a GPU; host frames otherwise), checks what it wrote and adds the rows. Without a GPU the frames decode on the CPU and every plugin gets host frames (a device-only plugin: <code>OMX_E_NO_GPU</code>). The model stays in the plugin (ADR 0001); docs/c-api.md, "The embed pipeline", has a worked example with plugins/meancolor.</p>
 <p>The plugin's rows are checked before any is kept, each failure <code>OMX_E_PLUGIN</code> naming the plugin and the row: its status (with its last_error), a write past n * dim floats (rows wider than info.dim), a NaN or an infinity (the buffer starts as NaN, so a row it did not write is one), and with info.normalized a row whose squared length is off 1 by more than 2e-3. On any error nothing is added. The width check reads a guard region of n * dim floats past the rows, so a row wider than dim is caught only while the plugin's writes stay inside 2 x n x dim floats (wider writes corrupt memory before the engine can look). embed_frames must have finished reading the frames when it returns (the engine frees them then). A plugin without <code>OMX_CAP_THREAD_SAFE</code> is called by one thread at a time (its call guard, section "the per-plugin call guard"); the dataset and the index are one thread at a time, as everywhere.</p></div>
@@ -803,14 +828,14 @@ const char *omx_plugin_registry_json(void);
                              omx_embed_stats *stats);
 </pre>
 </section>
-<section class="hsec" id="h-the-per-plugin-call-guard"><h2>the per-plugin call guard</h2>
+<section class="hsec" id="h-the-per-plugin-call-guard"><h2 id="s-the-per-plugin-call-guard">the per-plugin call guard</h2>
 <span class="anchor" id="omx_plugin_call_begin"></span><span class="anchor" id="omx_plugin_call_end"></span>
 <div class="hprose"><p>The engine calls a plugin without <code>OMX_CAP_THREAD_SAFE</code> from one thread at a time: it holds that plugin's guard (a mutex) around each of its own calls (embed, decode). A caller that calls the plugin's table itself, at the same time as the engine may, takes the same guard around each call, so the two never overlap inside the plugin (Python's NativePlugin.lock does): void *token; if (<a href="#omx_plugin_call_begin"><code>omx_plugin_call_begin</code></a>(&amp;mc-&gt;base, &amp;token) == <code>OMX_OK</code>) { mc-&gt;embed_frames(mc-&gt;base.self, &amp;view, out); <a href="#omx_plugin_call_end"><code>omx_plugin_call_end</code></a>(token); } begin waits for another thread's call to end; *token is NULL for a thread-safe plugin (nothing held). The guard is not re-entrant: begin twice on one thread without end, or an engine call into the same plugin (omx_dataset_embed) while holding it, deadlocks; end it on the thread that began it. <code>OMX_E_ARG</code> for a plugin the registry does not hold (or a NULL token pointer), <code>OMX_E_HANDLE</code> for NULL; end: <code>OMX_E_ARG</code> for a token begin never wrote (nothing is released).</p></div>
 <pre class="decl" data-header>omx_status omx_plugin_call_begin(const omx_plugin *p, void **token);
 omx_status omx_plugin_call_end(void *token);
 </pre>
 </section>
-<section class="hsec" id="h-streaming-training-dataloader"><h2>streaming training DataLoader</h2>
+<section class="hsec" id="h-streaming-training-dataloader"><h2 id="s-streaming-training-dataloader">streaming training DataLoader</h2>
 
 <div class="hprose"><p>omx_loader streams shuffled or sequential policy training batches directly from an omx_dataset on GPU or CPU:</p><ul><li>filters anchor frames by `episodes` and SQL `where` (over `frames`, with `episodes`, `tasks`, and attached `moments` in scope for `IN (SELECT ...)` subqueries);</li><li>permutes anchor indices deterministically per `(seed, epoch)` via SplitMix64 Fisher-Yates without copying tables;</li><li>expands per-camera, `state`, and `action` `delta_timestamps` horizons (`<code>OMX_ASOF_NEAREST</code>` / `_BACKWARD` / `_FORWARD`, optional `tolerance_sec`) with LeRobot episode-boundary clamping and `&lt;key&gt;_is_pad` / `pad_mask` tensors;</li><li>deduplicates repeated `(episode, frame)` steps within each batch, decodes unique frames per MP4 file in monotonic GOP order on the loader's isolated `FrameDecoder` cache, and runs fused `crop + align_corners=False bilinear resize + (px / 255 - mean) / std` into contiguous `[B, T, 3, H, W]` `float32` or IEEE-754 RNE `bfloat16` tensors;</li><li>prefetches up to `prefetch` batches ahead on a dedicated background pthread (`prefetch = 0` -&gt; default 2; `prefetch &lt; 0` -&gt; synchronous 0), bounded up front by `gpu_budget` (`<code>OMX_E_BUDGET</code>` with `omx_last_error_budget`).</li></ul>
 <p>Ownership: each `omx_batch *` returned by `omx_loader_next` owns its `DeviceBuffer`s independently of `omx_loader` and `omx_dataset`, so freeing or advancing the loader leaves previously returned batches valid until `omx_batch_free`. On GPU, every tensor pointer (`omx_batch_tensor_ptr`) is a CUDA device address in the primary context of `<a href="#omx_batch_device_id"><code>omx_batch_device_id</code></a>(b)`, ready for zero-copy DLPack / `__cuda_array_interface__` wrap; synchronize consumer CUDA streams before `omx_batch_free`. At end of epoch `omx_loader_next` writes `*out = NULL` and returns `<code>OMX_OK</code>`; call `<a href="#omx_loader_set_epoch"><code>omx_loader_set_epoch</code></a>(l, next_epoch)` or `<a href="#omx_loader_reset"><code>omx_loader_reset</code></a>(l)` to start the next pass.</p></div>
@@ -915,8 +940,9 @@ omx_status  omx_batch_tensor_copy_to_host(const omx_batch *b, int64_t i, void *d
   <div class="btns cta"><a data-press class="btn fill" href="robotics-limits.html">Limits and errors</a><a data-press class="btn tonal" href="robotics-plugins.html">Write a plugin</a></div>
 </main>
 
-<!-- shell:foot (scripts/site_shell.py) -->
-<footer class="pfoot"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="index.html">omxcore</a><a href="story.html">The story</a><a href="visualize/omxcore_pipeline.html">Kernel visualizer</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/reference.md">Python API</a><a href="llms.txt">For agents</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/omxcore-mojo-api.md">Mojo API</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></div><p>omxcore is open source under the MIT licence. Mojo is a trademark of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
-<!-- /shell:foot --></div>
+</div>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
 </body>
 </html>

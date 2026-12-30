@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core" data-theme="light">
+<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core p-core" data-root=".." data-wiki="omxcore" data-cta-label="omxcore overview" data-cta-href="./">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="favicon-core.svg" type="image/svg+xml">
@@ -39,15 +39,46 @@
     .feat tr { border-bottom: 1px solid var(--oq-line-2); padding: 6px 0; }
   }
 </style>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
 </head>
 <body>
+<!-- wiki:open --><a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcore wiki pages</summary><nav class="wiki-nav" aria-label="omxcore wiki">
+      <a class="up" href="./">omxcore</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="learn.html">Learn by playing</a>
+      <a href="learn-columns.html">How data is stored</a>
+      <a href="learn-query-engine.html">What happens to a query</a>
+      <a href="learn-exact-numbers.html">Exact numbers</a>
+      <p>How it works</p>
+      <a href="engine.html">What the engine does</a>
+      <a href="auto-mode.html">CPU or GPU: who decides</a>
+      <a href="gpu-jit.html">Code made for your query</a>
+      <a href="internals.html">Behind the scenes</a>
+      <a class="on" aria-current="page" href="how-it-got-fast.html">How it got fast</a>
+      <div class="wiki-sections"><a href="#s-progress-milestone-by-milestone">Progress, milestone by milestone</a><a href="#s-which-mojo-features-the-engine-uses">Which Mojo features the engine uses</a><a href="#s-one-card-per-optimization">One card per optimization</a><a href="#s-per-query-where-omxcore-beats-duckdb">Per query: where omxcore beats DuckDB</a><a href="#s-read-these-numbers-honestly">Read these numbers honestly</a></div>
+      <a href="story.html">The story</a>
+      <p>Speed</p>
+      <a href="benchmarks.html">Benchmarks</a>
+      <p>Robot data</p>
+      <a href="robotics.html">Overview</a>
+      <a href="robotics-quickstart.html">Quickstart</a>
+      <a href="robotics-plugins.html">Plugins</a>
+      <a href="robotics-limits.html">Limits</a>
+      <a href="robotics-c-api.html">C API</a>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
 <div class="screen">
-<!-- shell:head (scripts/site_shell.py) -->
-<a class="pskip" href="#main">Skip to content</a>
-<header class="pmast"><a class="pbrand" href="https://omxlabs.tech/">omxlabs</a><nav aria-label="omxcore"><a href="index.html">omxcore</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></nav><button type="button" id="theme-btn" aria-label="Night colours" aria-pressed="false" hidden>Night</button><a class="pcta" href="start.html">Get started</a></header>
-<nav class="ppages" aria-label="omxcore docs"><a href="start.html">Get started</a><a href="story.html">The story</a><a href="engine.html">Engine</a><a href="gpu-jit.html">GPU JIT</a><a href="robotics.html">Robotics</a><a href="benchmarks.html">Benchmarks</a><a href="auto-mode.html">CPU or GPU</a><a href="internals.html">Internals</a><a href="how-it-got-fast.html" aria-current="page">How it got fast</a></nav>
 <noscript><style>.status { display: none; }</style><p class="read">The charts and tables on this page are drawn by JavaScript. Their numbers are plain files in <a href="https://github.com/abhisheksreesaila/omxcore/tree/main/docs/bench">docs/bench</a>.</p></noscript>
-<!-- /shell:head -->
 <main class="main" id="main">
 
   <span class="kick">the optimization story</span>
@@ -56,7 +87,7 @@
   <p>The same 22 TPC-H queries, run again after every optimization: each in a fresh Python process, data already in memory, no warm-up, the clock covering only the query and its materialized result, every result checked against DuckDB. The page is also an argument that Mojo is a good language for a data engine, so each card says which Mojo feature it relies on, and says so plainly when the win is ordinary engineering that any language would get.</p>
   <div class="read"><b>What you're looking at</b>The story of the CPU engine, one optimization at a time. The chart shows the total time of all 22 TPC-H queries after each milestone, with Polars and DuckDB as flat reference lines (lower is faster). Hover a dot for the milestone, its total and the benchmark file it came from; click it to jump to that optimization's card. Each card says what was slow, what the engine does now, the before and after numbers with where they come from, and whether the win relies on a Mojo feature or is ordinary engineering. Totals are computed in your browser from the CSV files in <a href="https://github.com/abhisheksreesaila/omxcore/tree/main/docs/bench">docs/bench</a>; numbers on the cards are quoted from <a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/optimizations.md">docs/optimizations.md</a>.</div>
 
-  <h2>Progress, milestone by milestone</h2>
+  <h2 id="s-progress-milestone-by-milestone">Progress, milestone by milestone</h2>
   <div class="card">
     <div class="card-h">TPC-H · total of 22 queries · engine only · lower is faster</div>
     <div class="card-b">
@@ -76,7 +107,7 @@
   </div>
   <p style="font-size:14.5px">Polars and DuckDB are drawn from the latest run (<a href="bench/m2s-engine.csv">m2s-engine.csv</a>), the same as the progress chart in the README; omxcore is measured at each milestone. Earlier runs of DuckDB included DuckDB's own pyarrow import (see the F-044 card), which is why the reference lines are not taken from the early files.</p>
 
-  <h2>Which Mojo features the engine uses</h2>
+  <h2 id="s-which-mojo-features-the-engine-uses">Which Mojo features the engine uses</h2>
   <div class="card"><div class="card-b" style="padding:6px 16px">
     <table class="tbl feat">
       <tr><td><b>AOT shared libraries over the Arrow C Data Interface</b></td><td><code>mojo build --emit shared-lib</code>, called from Python with <code>ctypes</code>; Mojo reads Arrow buffers in place and Arrow wraps the result without a copy. No JIT warm-up inside a query.</td></tr>
@@ -86,7 +117,7 @@
     </table>
   </div><div class="src note">docs/mojo-engine.md</div></div>
 
-  <h2>One card per optimization</h2>
+  <h2 id="s-one-card-per-optimization">One card per optimization</h2>
   <div class="btns" id="filter-btns" role="group" aria-label="Filter cards">
     <button class="chip on" type="button" data-f="all">All</button>
     <button class="chip" type="button" data-f="mojo">Mojo feature</button>
@@ -95,7 +126,7 @@
   </div>
   <div class="grid" id="cards"></div>
 
-  <h2>Per query: where omxcore beats DuckDB</h2>
+  <h2 id="s-per-query-where-omxcore-beats-duckdb">Per query: where omxcore beats DuckDB</h2>
   <div class="card">
     <div class="card-h">omxcore speed against DuckDB, per TPC-H query · log scale · before and after the latest milestone</div>
     <div class="card-b">
@@ -115,7 +146,7 @@
   </div>
   <p style="font-size:14.5px">A dot to the right of the 1x line means omxcore was faster than DuckDB on that query. "Before" is the F-043 run, "after" is the F-046 run; each run measured omxcore and DuckDB together in one session. Speed is DuckDB's time divided by omxcore's time.</p>
 
-  <h2>Read these numbers honestly</h2>
+  <h2 id="s-read-these-numbers-honestly">Read these numbers honestly</h2>
   <ul>
     <li><b>The lead over DuckDB rests on Q21.</b> Leaving it out, DuckDB's SF10 total is lower than omxcore's (the per-query chart above shows how many queries DuckDB still wins). Q21 benefits from TPC-H's stored order.</li>
     <li><b>Engine-only is the headline.</b> Loading data is outside the clock. omxcore still reads Parquet through PyArrow, which the user-felt scoreboard in the benchmarks document includes.</li>
@@ -124,9 +155,10 @@
   </ul>
 </main>
 
-<!-- shell:foot (scripts/site_shell.py) -->
-<footer class="pfoot"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="index.html">omxcore</a><a href="story.html">The story</a><a href="visualize/omxcore_pipeline.html">Kernel visualizer</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/reference.md">Python API</a><a href="llms.txt">For agents</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/omxcore-mojo-api.md">Mojo API</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></div><p>omxcore is open source under the MIT licence. Mojo is a trademark of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
-<!-- /shell:foot --></div>
+</div>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
 
 <script id="got-fast-data" type="application/json">
 {

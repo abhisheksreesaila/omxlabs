@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core" data-theme="light">
+<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core p-core" data-root=".." data-wiki="omxcore" data-cta-label="omxcore overview" data-cta-href="./">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="favicon-core.svg" type="image/svg+xml">
@@ -99,15 +99,47 @@
     .lede, .hero .lede { font-size: 19px; }
   }
 </style>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
 </head>
 <body>
 
+<!-- wiki:open --><a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcore wiki pages</summary><nav class="wiki-nav" aria-label="omxcore wiki">
+      <a class="up" href="./">omxcore</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="learn.html">Learn by playing</a>
+      <a href="learn-columns.html">How data is stored</a>
+      <a href="learn-query-engine.html">What happens to a query</a>
+      <a href="learn-exact-numbers.html">Exact numbers</a>
+      <p>How it works</p>
+      <a href="engine.html">What the engine does</a>
+      <a href="auto-mode.html">CPU or GPU: who decides</a>
+      <a href="gpu-jit.html">Code made for your query</a>
+      <a href="internals.html">Behind the scenes</a>
+      <a href="how-it-got-fast.html">How it got fast</a>
+      <a class="on" aria-current="page" href="story.html">The story</a>
+      <div class="wiki-sections"><a href="#s-from-a-gpu-experiment-to-an-engine-apps-stand-on">From a GPU experiment to an engine apps stand on</a><a href="#s-written-in-mojo-top-to-bottom">Written in Mojo, top to bottom</a><a href="#s-built-for-agents-first-not-adapted-for-them-late">Built for agents first, not adapted for them later</a><a href="#s-omxplorer-a-million-rows-in-a-native-app">omxplorer: a million rows, in a native app</a><a href="#s-fast-and-honest-about-where-it-isn-t-yet">Fast, and honest about where it isn't yet</a><a href="#s-next">Next</a></div>
+      <p>Speed</p>
+      <a href="benchmarks.html">Benchmarks</a>
+      <p>Robot data</p>
+      <a href="robotics.html">Overview</a>
+      <a href="robotics-quickstart.html">Quickstart</a>
+      <a href="robotics-plugins.html">Plugins</a>
+      <a href="robotics-limits.html">Limits</a>
+      <a href="robotics-c-api.html">C API</a>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
 <div class="screen">
-<!-- shell:head (scripts/site_shell.py) -->
-<a class="pskip" href="#main">Skip to content</a>
-<header class="pmast"><a class="pbrand" href="https://omxlabs.tech/">omxlabs</a><nav aria-label="omxcore"><a href="index.html">omxcore</a><a href="engine.html">Docs</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></nav><button type="button" id="theme-btn" aria-label="Night colours" aria-pressed="false" hidden>Night</button><a class="pcta" href="start.html">Get started</a></header>
-<nav class="ppages" aria-label="On this page"><a href="#journey">Journey</a><a href="#mojo">Why Mojo</a><a href="#agents">Agents</a><a href="#unique">Numbers</a><a href="#read">Docs</a></nav>
-<!-- /shell:head -->
+
 <main id="main">
 
 <!-- 1 · calm -->
@@ -136,7 +168,7 @@
 <section id="journey">
   <div class="wrap">
     <div class="kick">The journey</div>
-    <h2>From a GPU experiment <span class="tone2">to an engine apps stand on</span></h2>
+    <h2 id="s-from-a-gpu-experiment-to-an-engine-apps-stand-on">From a GPU experiment <span class="tone2">to an engine apps stand on</span></h2>
     <p class="lede" style="margin-top:16px">Six months, one founder, a team of AI agents and one rule: every claim is a test, and every gap is written down.</p>
     <div class="timeline">
       <div class="step"><div class="when">April 2026</div><h3>A GPU-first dataframe in Mojo</h3><p>The first commit: Mojo kernels for filters and group-bys, driven from Python. The question was simple: could a new compiled language make the GPU an everyday tool for data?</p></div>
@@ -153,7 +185,7 @@
 <section id="mojo" class="band">
   <div class="wrap">
     <div class="kick">The differentiator</div>
-    <h2>Written in Mojo, <span class="tone2">top to bottom</span></h2>
+    <h2 id="s-written-in-mojo-top-to-bottom">Written in Mojo, <span class="tone2">top to bottom</span></h2>
     <p class="lede" style="margin:16px 0 40px">DuckDB is C++ and runs on the CPU. Polars is Rust and runs on the CPU. GPU engines like cuDF are CUDA, tied to NVIDIA and driven from Python. omxcore is an analytics engine written in Mojo from the SQL parser to the GPU kernels, in a language built for exactly this: CPU and GPU code in one language, compiled ahead of time.</p>
     <div class="grid3">
       <div class="card"><div class="in"><h3>One language, CPU and GPU</h3><p>The SQL parser, the planner, the SIMD CPU kernels and the GPU kernels are all Mojo. No CUDA C++ beside a Rust core, no Python glue in between. One codebase to make faster.</p></div><div class="src note">mojo/omxcore · kernels/</div></div>
@@ -170,7 +202,7 @@
 <section id="agents">
   <div class="wrap">
     <div class="kick">Agent-native</div>
-    <h2>Built for agents first, <span class="tone2">not adapted for them later</span></h2>
+    <h2 id="s-built-for-agents-first-not-adapted-for-them-late">Built for agents first, <span class="tone2">not adapted for them later</span></h2>
     <p class="lede" style="margin:16px 0 40px">An agent needs four things from a data engine: to start instantly with nothing to install, to read any file it's handed, to get answers it can trust, and to learn from its mistakes in one round. omxcore was designed around those, and the agent toolkit comes next.</p>
     <div class="split">
       <div>
@@ -214,7 +246,7 @@
 <section class="band">
   <div class="wrap">
     <div class="kick">Built on omxcore</div>
-    <h2>omxplorer: <span class="tone2">a million rows, in a native app</span></h2>
+    <h2 id="s-omxplorer-a-million-rows-in-a-native-app">omxplorer: <span class="tone2">a million rows, in a native app</span></h2>
     <p class="lede" style="margin:16px 0 0">The first app on omxcore is a Numbers-style data explorer. It links the engine directly, with no Python and no server: open a file, format, sort, add formulas, pivot and chart, with every total computed by omxcore on the GPU.</p>
     <figure class="card shot" style="margin-top:40px">
       <img src="img/story/omxplorer-sheet.jpg" loading="lazy" width="1400" height="870" alt="omxplorer, an app built on omxcore: a million orders in a Numbers-style sheet, revenue formatted as currency in the inspector, and the sum of a million rows in the status bar, computed in 0.4 ms on the GPU">
@@ -227,7 +259,7 @@
 <section id="unique">
   <div class="wrap">
     <div class="kick">The numbers</div>
-    <h2>Fast, <span class="tone2">and honest about where it isn't yet</span></h2>
+    <h2 id="s-fast-and-honest-about-where-it-isn-t-yet">Fast, <span class="tone2">and honest about where it isn't yet</span></h2>
     <div class="card nums-card"><div class="nums">
       <div class="num"><div class="n">85 / 100</div><div class="v">1.77x DuckDB · M4 Mac: 90 / 100, 2.01x</div><div class="l">Random SQL queries won, SF1, Linux CPU</div></div>
       <div class="num"><div class="n">9 ms</div><div class="v">DuckDB 35 ms</div><div class="l">NOT EXISTS, 6M × 1.5M rows</div></div>
@@ -251,7 +283,7 @@
 <section class="tight band">
   <div class="wrap">
     <div class="kick">Where it's going</div>
-    <h2>Next</h2>
+    <h2 id="s-next">Next</h2>
     <div class="grid3" style="margin-top:28px">
       <div class="card"><div class="in"><h3>Pass the gate</h3><p>All 22 TPC-H queries through <code>mx</code> with no Python, then a published quiet-machine scoreboard against DuckDB and Polars, CPU and GPU, gaps included.</p></div><div class="src note">M8 · F-162 · F-166</div></div>
       <div class="card"><div class="in"><h3>The agent toolkit</h3><p>An MCP server for the engine, then GPU vector search, agent search, classification and memory as plugins.</p></div><div class="src note">F-169 · M10</div></div>
@@ -278,9 +310,10 @@
   </div>
 </section>
 
-<!-- shell:foot (scripts/site_shell.py) -->
-<footer class="pfoot"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="index.html">omxcore</a><a href="story.html">The story</a><a href="visualize/omxcore_pipeline.html">Kernel visualizer</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/reference.md">Python API</a><a href="llms.txt">For agents</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/omxcore-mojo-api.md">Mojo API</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></div><p>omxcore is open source under the MIT licence. Mojo is a trademark of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
-<!-- /shell:foot --></div>
+</div>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
 
 </body>
 </html>

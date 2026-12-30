@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core" data-theme="light">
+<html lang="en" class="oq-root oq-light oq-paper px-core oq-family-dev oq-app-core p-core" data-root=".." data-wiki="omxcore" data-cta-label="omxcore overview" data-cta-href="./">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="favicon-core.svg" type="image/svg+xml">
@@ -152,14 +152,46 @@
   .cmp-tbl td:first-child { font-weight: 650; color: var(--oq-ink); white-space: nowrap; }
   @media (max-width: 640px) { .sim-seg button, .sim-btn { min-height: 44px; } }
 </style>
+<!-- wiki:head --><link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/wiki.css"><script src="../assets/wiki.js"></script><script src="../assets/v4.js" defer></script><!-- /wiki:head -->
 </head>
 <body>
+<!-- wiki:open --><a class="skip" href="#main">Skip to content</a>
+<header class="site"></header>
+<div class="wiki-shell wiki-wide">
+    <!-- wiki:nav (tools/wiki.py) -->
+    <details class="wiki-toc"><summary>omxcore wiki pages</summary><nav class="wiki-nav" aria-label="omxcore wiki">
+      <a class="up" href="./">omxcore</a>
+      <p>Get started</p>
+      <a href="wiki/">Quick start</a>
+      <a href="start.html">Full start guide</a>
+      <p>Learn</p>
+      <a href="learn.html">Learn by playing</a>
+      <a href="learn-columns.html">How data is stored</a>
+      <a href="learn-query-engine.html">What happens to a query</a>
+      <a href="learn-exact-numbers.html">Exact numbers</a>
+      <p>How it works</p>
+      <a href="engine.html">What the engine does</a>
+      <a href="auto-mode.html">CPU or GPU: who decides</a>
+      <a class="on" aria-current="page" href="gpu-jit.html">Code made for your query</a>
+      <div class="wiki-sections"><a href="#s-1-before-vs-now-watch-one-row-run">1. Before vs. Now — Watch one row run</a><a href="#s-2-live-60m-row-numbers-tpc-h-sf10">2. Live 60M-row numbers (TPC-H SF10)</a><a href="#s-3-one-mojo-brain-native-code-on-every-chip">3. One Mojo brain, native code on every chip</a><a href="#s-4-why-don-t-duckdb-polars-velox-or-cudf-do-this">4. Why don't DuckDB, Polars, Velox, or cuDF do this?</a><a href="#s-5-honest-scope-what-comes-next">5. Honest scope &amp; what comes next</a></div>
+      <a href="internals.html">Behind the scenes</a>
+      <a href="how-it-got-fast.html">How it got fast</a>
+      <a href="story.html">The story</a>
+      <p>Speed</p>
+      <a href="benchmarks.html">Benchmarks</a>
+      <p>Robot data</p>
+      <a href="robotics.html">Overview</a>
+      <a href="robotics-quickstart.html">Quickstart</a>
+      <a href="robotics-plugins.html">Plugins</a>
+      <a href="robotics-limits.html">Limits</a>
+      <a href="robotics-c-api.html">C API</a>
+      <p>For agents</p>
+      <a href="wiki/agents.html">llms.txt</a>
+    </nav></details>
+    <!-- /wiki:nav -->
+<div class="wiki-detail"><!-- /wiki:open -->
 <div class="screen">
-<!-- shell:head (scripts/site_shell.py) -->
-<a class="pskip" href="#main">Skip to content</a>
-<header class="pmast"><a class="pbrand" href="https://omxlabs.tech/">omxlabs</a><nav aria-label="omxcore"><a href="index.html">omxcore</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></nav><button type="button" id="theme-btn" aria-label="Night colours" aria-pressed="false" hidden>Night</button><a class="pcta" href="start.html">Get started</a></header>
-<nav class="ppages" aria-label="omxcore docs"><a href="start.html">Get started</a><a href="story.html">The story</a><a href="engine.html">Engine</a><a href="gpu-jit.html" aria-current="page">GPU JIT</a><a href="robotics.html">Robotics</a><a href="benchmarks.html">Benchmarks</a><a href="auto-mode.html">CPU or GPU</a><a href="internals.html">Internals</a><a href="how-it-got-fast.html">How it got fast</a></nav>
-<!-- /shell:head -->
+
 <main class="main" id="main">
 
   <span class="kick">Wave 7 · Architecture · GPU JIT</span>
@@ -194,7 +226,7 @@
     </div>
   </div>
 
-  <h2>1. Before vs. Now — Watch one row run</h2>
+  <h2 id="s-1-before-vs-now-watch-one-row-run">1. Before vs. Now — Watch one row run</h2>
   <p>In AI workloads, you know the exact layers ahead of time, so one static kernel does the whole job. In SQL, the <code>WHERE</code> clause, arithmetic, and aggregations change on every query. An ahead-of-time GPU kernel has to run a giant <code>for pc in range(n_ins): if/elif</code> bytecode interpreter on every single row — bouncing values through shared-memory scratchpads and spilling accumulators to DRAM. Toggle between a <strong>filtered-out row</strong> (98% of TPC-H Q6) and a <strong>passing row</strong> to watch what changes when Mojo emits native instructions instead.</p>
 
   <div class="sim-wrap" aria-label="Interactive before and now GPU execution simulator">
@@ -318,7 +350,7 @@
     </div>
   </div>
 
-  <h2>2. Live 60M-row numbers (TPC-H SF10)</h2>
+  <h2 id="s-2-live-60m-row-numbers-tpc-h-sf10">2. Live 60M-row numbers (TPC-H SF10)</h2>
   <p>Measured live on an <strong>Apple M4 MacBook Pro</strong> (zero-copy unified memory) and a <strong>Linux RTX 3090</strong> (24-core CPU + 24 GB VRAM), exact numeric parity with DuckDB 1.5.1 (0 mismatches, log-scaled bars below so both 1 ms and 3,240 ms stay visible).</p>
 
   <div class="bench-grid">
@@ -387,7 +419,7 @@
     </div>
   </div>
 
-  <h2>3. One Mojo brain, native code on every chip</h2>
+  <h2 id="s-3-one-mojo-brain-native-code-on-every-chip">3. One Mojo brain, native code on every chip</h2>
   <p>We did <strong>not</strong> write separate SQL engines for Apple and NVIDIA. Mojo stays the single source of truth for SQL semantics, decimal scaling, null propagation, and planning. Only the last ~500 lines at the bottom translate our tiny <code>Program</code> bytecode into each GPU's native assembly.</p>
 
   <div class="arch-flow">
@@ -419,7 +451,7 @@
       </div>
       <div class="arch-b cuda">
         <h3>NVIDIA CUDA (PTX JIT)</h3>
-        <p>Pure Mojo in <code>cuda_jit.mojo</code> emits PTX 7.0 (<code>sm_80</code>) text directly into <code>cuModuleLoadData</code> — hardware registers, short-circuiting, warp shuffles.</p>
+        <p>Pure Mojo in <code>cuda_jit.mojo</code> emits PTX 7.0 (<code>sm_75</code>) text directly into <code>cuModuleLoadData</code> — hardware registers, short-circuiting, warp shuffles.</p>
         <div class="meta">mojo/omxcore/cuda_jit.mojo · zero C/C++</div>
       </div>
       <div class="arch-b cpu">
@@ -430,7 +462,7 @@
     </div>
   </div>
 
-  <h2>4. Why don't DuckDB, Polars, Velox, or cuDF do this?</h2>
+  <h2 id="s-4-why-don-t-duckdb-polars-velox-or-cudf-do-this">4. Why don't DuckDB, Polars, Velox, or cuDF do this?</h2>
   <p>It's a fair question: can't those engines just write C interfaces and emit CUDA, Metal, and Vulkan too? Technically, yes — nothing in physics stops them. The reason they end up <strong>retrofitting</strong> GPUs instead of building one native CPU+GPU engine comes down to four structural walls they inherited before GPUs mattered for laptops and local analytics.</p>
 
   <div class="why-grid">
@@ -511,9 +543,9 @@
     <div class="src note">Why omxcore feels native rather than retrofitted: compact columnar storage + one tiny IR designed from day one to compile to both CPU SIMD and GPU registers.</div>
   </div>
 
-  <h2>5. Honest scope &amp; what comes next</h2>
+  <h2 id="s-5-honest-scope-what-comes-next">5. Honest scope &amp; what comes next</h2>
   <ul>
-    <li><strong>What uses the JIT today (Wave 7A + 7B + 7C):</strong> Single-table scans, complex <code>WHERE</code> filters (including dictionary <code>LIKE</code> / <code>IN</code>), 1..4-stage fused joins (<code>INNER</code>, <code>LEFT</code>, <code>SEMI</code>, <code>ANTI</code>, <code>ANTI_NA</code>, 2-key packing, CSR multi-match expansion), dense grouped aggregations (up to 2,048–4,096 groups), and lock-free coherent hashed group-by on both Apple Silicon (Metal 3.2 unified memory) and NVIDIA GPUs (PTX 7.0 <code>sm_80</code>).</li>
+    <li><strong>What uses the JIT today (Wave 7A + 7B + 7C):</strong> Single-table scans, complex <code>WHERE</code> filters (including dictionary <code>LIKE</code> / <code>IN</code>), 1..4-stage fused joins (<code>INNER</code>, <code>LEFT</code>, <code>SEMI</code>, <code>ANTI</code>, <code>ANTI_NA</code>, 2-key packing, CSR multi-match expansion), dense grouped aggregations (up to 2,048–4,096 groups), and lock-free coherent hashed group-by on both Apple Silicon (Metal 3.2 unified memory) and NVIDIA GPUs (PTX 7.0 <code>sm_75</code>).</li>
     <li><strong>What's next:</strong> Datacenter Wave 7C sweeps (Colab A100, H100, Blackwell G4) are queued, followed by shipping <strong><code>omxcore 1.0</code></strong> directly behind a zero-copy Python Arrow wheel (retiring the legacy <code>mxframe</code> wrapper).</li>
     <li><strong>Upstream Modular watch list:</strong> We track three Mojo/MAX gaps in <code>docs/lessons.md</code> — native Apple unified-memory zero-copy in <code>DeviceContext</code>, macOS 26 <code>MTLCompilerService</code> stability on large AOT Metal shaders, and a native runtime GPU JIT API — so we can retire <code>c/omx_metal_jit.m</code> as soon as Modular ships them.</li>
   </ul>
@@ -527,9 +559,10 @@
   </div>
 </main>
 
-<!-- shell:foot (scripts/site_shell.py) -->
-<footer class="pfoot"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="index.html">omxcore</a><a href="story.html">The story</a><a href="visualize/omxcore_pipeline.html">Kernel visualizer</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/reference.md">Python API</a><a href="llms.txt">For agents</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/docs/omxcore-mojo-api.md">Mojo API</a><a href="https://github.com/abhisheksreesaila/omxcore/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/abhisheksreesaila/omxcore">GitHub</a></div><p>omxcore is open source under the MIT licence. Mojo is a trademark of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular.</p></footer>
-<!-- /shell:foot --></div>
+</div>
+<!-- wiki:close --></div></div>
+<footer data-v4-footer></footer><!-- /wiki:close -->
+
 
 <script>
 (function() {

@@ -37,11 +37,29 @@ SITE_OWNED = {
 }
 
 ONLY = sys.argv[1:]
+NEEDS = {"omxcore": [MXFRAME_SITE / "index.html", MXFRAME_BENCH, MXFRAME.parent / "visualize"],
+         "omxqua": [OMXQUA / "src", OMXQUA / "fonts", OMXQUA / "docs"], "omxcode": [OMXCODE / "index.html", OMXCODE / "site.css"]}
+
+def check_first():
+    # Before anything is wiped: the names are known, the sources are there, and they have every page the wikis list.
+    if wrong := set(ONLY) - set(NEEDS):
+        raise SystemExit(f"no such product: {', '.join(sorted(wrong))} (one of {', '.join(NEEDS)})")
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(OMXLABS / "tools"))
+    from wiki import WIKIS
+    src = {"omxcore": MXFRAME_SITE, "omxcode": OMXCODE}
+    for name in ONLY or NEEDS:
+        want = list(NEEDS[name])
+        if name in src:
+            pages = [p for _, items in WIKIS[name][1] for _, t, x in items if "kind" not in x and not t.startswith(("http", "/")) for p in [t, *x.get("under", [])]]
+            want += [src[name] / p for p in pages if p not in SITE_OWNED.get(name, [])]
+        if missing := [str(p) for p in want if not p.exists()]:
+            raise SystemExit(f"{name}: not in the source, nothing was changed:\n  " + "\n  ".join(missing))
 KEPT = {}
 
 def put_back(d: Path):
     # The product repos have an index.html too: this site's own pages win.
-    for fn, data in KEPT[d.name].items():
+    for fn, data in KEPT.pop(d.name, {}).items():
         (d / fn).parent.mkdir(parents=True, exist_ok=True)
         (d / fn).write_bytes(data)
 
@@ -76,6 +94,10 @@ def raw_runs(folder: str, names: list[str]) -> set[str]:
 
 def dir_mb(d: Path) -> float:
     return sum(p.stat().st_size for p in d.rglob("*") if p.is_file()) / (1024 * 1024)
+
+check_first()
+import atexit
+atexit.register(lambda: [put_back(OMXLABS / name) for name in list(KEPT)])   # also when a copy fails half way
 
 # 1. Sync omxcore (mxframe/docs/site + mxframe/docs/bench)
 if not ONLY or "omxcore" in ONLY:

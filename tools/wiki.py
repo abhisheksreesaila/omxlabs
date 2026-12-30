@@ -57,11 +57,11 @@ def text_of(s: str) -> str:
 def with_ids(doc: str) -> tuple[str, list[tuple[str, str]]]:
     """Every h2 that is plain HTML gets an id, and the list of them: the open page's sections in the sidebar."""
     out, seen = [], set(re.findall(r'\bid="([^"]+)"', doc))
-    body_at = doc.index("<main")
+    body_at, body_end = doc.index("<main"), doc.index("</main>")
     # a script or a comment may hold an h2 as text: not a section
     dead = [m.span() for m in re.finditer(r"<script.*?</script>|<!--.*?-->", doc, re.S)]
     def one(m):
-        if m.start() < body_at or any(a <= m.start() < b for a, b in dead):
+        if not body_at < m.start() < body_end or any(a <= m.start() < b for a, b in dead):
             return m.group(0)
         attrs, label = m.group(1), text_of(m.group(2))
         got = re.search(r'\bid="([^"]+)"', attrs)
@@ -119,17 +119,29 @@ def root_tag(doc: str, page: str, product: str) -> str:
     return doc[:m.start()] + f"<html{attrs}>" + doc[m.end():]
 
 def frame(doc: str, page: str, product: str) -> str:
+    for need in (r"<html[^>]*>", r'<main[^>]*\bid="[^"]+"', "</main>", "</head>"):
+        if not re.search(need, doc):
+            raise SystemExit(f"{page}: no {need} in it, so it can't be framed")
+    doc = re.sub(r'<nav class="rnav".*?</nav>\s*', "", doc, flags=re.S)       # the robotics pages' own row of links: the sidebar has them
     doc, sections = with_ids(doc)
     bar = nav(product, page, sections)
-    if "<!-- wiki:nav" in doc:                                     # framed before: the list may have changed
-        return re.sub(r"<!-- wiki:nav.*?<!-- /wiki:nav -->", lambda _: bar, doc, count=1, flags=re.S)
     main = re.search(r'<main[^>]*\bid="([^"]+)"', doc).group(1)
     top = OPEN.replace("{main}", main).replace("{nav}", bar)
+    if "<!-- wiki:nav" in doc:                                     # framed before: the list may have changed
+        if "<!-- wiki:head -->" not in doc:                        # a quick start: written here by hand around its list
+            return re.sub(r"<!-- wiki:nav.*?<!-- /wiki:nav -->", lambda _: bar, doc, count=1, flags=re.S)
+        for mark, new in (("head", head_links(page)), ("open", top), ("close", CLOSE)):
+            doc, n = re.subn(rf"<!-- wiki:{mark} -->.*?<!-- /wiki:{mark} -->\n", lambda _: new, doc, count=1, flags=re.S)
+            if n != 1:
+                raise SystemExit(f"{page}: its wiki:{mark} marks are damaged, sync it again")
+        return root_tag(doc, page, product)
     if "<!-- shell:head" in doc:                                   # omxcore's pages: scripts/site_shell.py wrote their header and footer
         shell = re.search(r'<div class="screen">\s*<!-- shell:head.*?<!-- /shell:head -->', doc, re.S)
         keep = "".join(re.findall(r"<noscript>.*?</noscript>", shell.group(0), re.S))
         doc = doc[:shell.start()] + top + '<div class="screen">\n' + keep + doc[shell.end():]
         foot = re.search(r"<!-- shell:foot.*?<!-- /shell:foot -->\s*</div>", doc, re.S)
+        if not foot:
+            raise SystemExit(f"{page}: no shell:foot after its shell:head")
         doc = doc[:foot.start()] + "</div>\n" + CLOSE + doc[foot.end():]
     else:                                                          # omxcode's: a header, perhaps a row of links, the page, a footer
         start = re.search(r"<body[^>]*>", doc).end()
@@ -138,6 +150,8 @@ def frame(doc: str, page: str, product: str) -> str:
         if lost:
             raise SystemExit(f"{page}: something other than the page's header stands before <main>, look at it: {lost[:200]}")
         foot = re.search(r"<footer.*?</footer>", doc, re.S)
+        if not foot:
+            raise SystemExit(f"{page}: no <footer> to replace")
         doc = doc[:foot.start()] + CLOSE + doc[foot.end():]
         doc = doc[:start] + "\n" + top + doc[first:]
     doc = doc.replace("</head>", head_links(page) + "</head>", 1)
@@ -149,7 +163,7 @@ def holder(product: str, page: str, label: str, x: dict) -> str:
     link, root = rel(page, of), os.path.relpath(".", os.path.dirname(page))
     if x["kind"] == SLIDES:
         title = {"omxcode": "Learn it in slides"}.get(product, f"omxplorer: {label.lower()}")
-        body = (f'<p>{x["lead"]}</p>\n<div class="wiki-slides"><iframe src="{link}" title="{title}" loading="lazy" allow="fullscreen"></iframe></div>\n'
+        body = (f'<p>{x["lead"]}</p>\n<div class="wiki-slides"><iframe src="{link}" title="{html.escape(title)}" loading="lazy" allow="fullscreen"></iframe></div>\n'
                 f'<p><a class="btn" href="{link}">Open full screen</a></p>')
     else:
         title = "For agents"
@@ -163,7 +177,7 @@ def holder(product: str, page: str, label: str, x: dict) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · {product} wiki</title>
-<meta name="description" content="{x['lead']}">
+<meta name="description" content="{html.escape(x['lead'])}">
 <link rel="canonical" href="https://omxlabs.tech/{page}">
 <link rel="icon" href="{root}/assets/favicon-{icon}.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}/assets/omxqua/src/fonts.css">

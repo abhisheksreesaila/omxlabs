@@ -59,13 +59,6 @@
 
   <span class="kick">robotics · C reference</span>
   <h1>The C API, <span class="tone2">from the header</span></h1>
-  <nav class="rnav" aria-label="Robotics pages">
-    <a class="chip" data-press href="robotics.html">Concepts</a>
-    <a class="chip" data-press href="robotics-quickstart.html">Quick starts</a>
-    <a class="chip" data-press href="robotics-plugins.html">Plugins</a>
-    <a class="chip on" data-press aria-current="page" href="robotics-c-api.html">C API</a>
-    <a class="chip" data-press href="robotics-limits.html">Limits and errors</a>
-  </nav>
   <div class="read"><b>How to read this</b>This page is <code>include/omxcore_robot.h</code>, generated from it by <code>scripts/build_robotics_docs.py</code>: each section in the header's order, its declarations exactly as written and its comments set as prose. <code>tests/test_site_robotics.py</code> fails when the header changes and the page does not, and checks that every function and status code is here. Open a section in the index to jump to a function; the header's own text is the contract.</div>
   <p>Link with <code>cc app.c -I include -L build -lomxcore_robot -Wl,-rpath,&lt;the library's folder&gt;</code>; no Python is linked. The rules every function follows (status codes, the per-thread last error, who owns what, threads) are the first section. For a guided tour read the <a href="robotics-quickstart.html#c">C quick start</a>; for prose on each area, <code>docs/c-api.md</code> in the repository.</p>
 

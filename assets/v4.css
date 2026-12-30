@@ -88,8 +88,10 @@ pre,pre code{font-size:13.5px}
 .site .theme-btn:hover{color:var(--fg);border-color:var(--fg)}
 .site .cta{font-size:13.5px;font-weight:500;padding:8px 14px;border-radius:7px;background:var(--fg);color:var(--bg);text-decoration:none;white-space:nowrap}
 @media(max-width:760px){
-  .site .in{padding:0 10px;gap:0}.site .nav-right{display:none}.brand{font-size:19px;margin-inline-end:6px}
-  .menu summary{padding:7px 6px;font-size:13.5px}.menu summary::after{display:none}
+  .site .in{padding:0 10px;gap:0}.site :is(.plain,.cta){display:none}
+  .site .theme-btn{font-size:0;width:36px;height:40px;padding:0;border-color:transparent;flex-shrink:0}.site .theme-btn::before{content:"";display:block;width:17px;height:17px;margin:auto;border-radius:50%;border:1.5px solid var(--fg);background:linear-gradient(90deg,var(--fg) 50%,transparent 50%)}
+  .brand{font-size:19px;margin-inline-end:6px}
+  .menu summary{padding:7px 4px;font-size:13.5px}.menu summary::after{display:none}
   .menu .drop{position:fixed;left:12px;right:12px;width:auto;top:auto;max-height:70vh;overflow:auto}
 }
 

@@ -84,6 +84,7 @@
     const isDark = night();
     tbtn.textContent = isDark ? "Light" : "Night";
     tbtn.setAttribute("aria-pressed", String(isDark));
+    tbtn.setAttribute("aria-label", isDark ? "Light colours" : "Night colours");
   };
   syncThemeBtn();
   if (tbtn) {

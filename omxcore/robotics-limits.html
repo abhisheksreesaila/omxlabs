@@ -59,13 +59,6 @@
 
   <span class="kick">robotics · limits and errors</span>
   <h1>What fails, <span class="tone2">and what to do</span></h1>
-  <nav class="rnav" aria-label="Robotics pages">
-    <a class="chip" data-press href="robotics.html">Concepts</a>
-    <a class="chip" data-press href="robotics-quickstart.html">Quick starts</a>
-    <a class="chip" data-press href="robotics-plugins.html">Plugins</a>
-    <a class="chip" data-press href="robotics-c-api.html">C API</a>
-    <a class="chip on" data-press aria-current="page" href="robotics-limits.html">Limits and errors</a>
-  </nav>
   <div class="read"><b>How to read this</b>Three parts: the status codes (the table is generated from the header and <code>robot/errors.py</code>, so it lists exactly the codes the engine has), the memory budgets the engine checks before it allocates, and what is not supported yet. Look up a code you got; read the last part before you plan around a feature.</div>
 
   <p class="lede">Nothing in the robot verbs prints or aborts. Every failure is a status code with a message and, when the fix is obvious, a hint.</p>

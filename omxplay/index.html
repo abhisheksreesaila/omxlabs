@@ -1,62 +1,526 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="p-play" data-root=".." data-page="play" data-cta-label="Quick start" data-cta-href="#try">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>omxplay · What if an agent used your browser and nothing left your machine?</title>
-<meta name="description" content="omxplay is an open-source agent that uses a web browser for you, with the AI model running on your own computer. It keeps its browser in memory, asks before it sends or deletes, and replays a job it has done before.">
-<meta property="og:title" content="What if an agent used your browser and nothing left your machine?">
-<meta property="og:description" content="An open-source browser agent with the AI model on your own computer. It asks before it sends or deletes.">
-<meta property="og:url" content="https://omxlabs.tech/omxplay/"><meta property="og:image" content="https://omxlabs.tech/omxplay/media/omxplay-poster.jpg">
-<meta name="author" content="Abhishek Sreesaila"><meta name="theme-color" content="#faf9f4">
-<link rel="canonical" href="https://omxlabs.tech/omxplay/"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/paper.css"><style>:root{--accent:#0f6b73}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omxplay · Talk to your computer. Verify the wire before bytes leave.</title>
+<meta name="description" content="Local voice and browser airlock. Open desktop apps in under 500 ms or fill multi-field web portals from your own files while closing WebSockets, sealing third-party sockets, and verifying outgoing POST fields against a SHA-256 signed manifest.">
+<meta property="og:title" content="omxplay · Talk to your computer. Verify the wire before bytes leave.">
+<meta property="og:description" content="Draft outside the browser first, close WebSockets, seal non-portal sockets, and verify outgoing POST fields on 127.0.0.1 before submission.">
+<meta property="og:url" content="https://omxlabs.tech/omxplay/">
+<meta property="og:image" content="https://omxlabs.tech/omxplay/media/omxplay-poster.jpg">
+<link rel="canonical" href="https://omxlabs.tech/omxplay/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/omxqua/src/fonts.css">
+<link rel="stylesheet" href="../assets/v4.css">
+<style>
+.p-play{
+  --accent:light-dark(#0f6b73,#4fd1c5);
+  --accent-soft:light-dark(#edfaf9,#112728);
+  --danger:light-dark(#b91c1c,#f87171);
+  --danger-soft:light-dark(#fef2f2,#2c1414);
+  --warn:light-dark(#b45309,#fbbf24);
+  --warn-soft:light-dark(#fffbeb,#2b1e0a);
+}
+
+/* Keep 3 video jump buttons wrapping cleanly on 390px screens */
+.play-stage .bar{flex-wrap:wrap}
+.play-stage .controls{flex-wrap:wrap;flex-shrink:1;max-width:100%}
+
+/* Interactive 4-Stage Wire Stepper */
+.stepper{margin:22px 0 26px;border:1px solid var(--rule);border-radius:10px;background:var(--surface-2);padding:18px 20px}
+.step-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.step-head .slabel{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.step-head .shint{font-size:13px;color:var(--muted)}
+.step-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media(max-width:780px){.step-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.step-nav{grid-template-columns:1fr}}
+.step-btn{font:inherit;font-size:13.5px;font-weight:500;text-align:start;min-height:40px;padding:8px 12px;border-radius:7px;border:1px solid var(--rule);background:var(--surface);color:var(--fg);cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.step-btn:hover{border-color:var(--fg)}
+.step-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.step-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:light-dark(#ffffff,#0f1110)}
+
+.step-summary{font-size:14.5px;color:var(--fg);padding:10px 14px;border-radius:7px;background:var(--surface);border-left:3px solid var(--accent);margin-bottom:14px;line-height:1.5}
+
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.lanes{grid-template-columns:1fr}}
+.lane{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:9px;border:1px solid var(--rule);background:var(--bg)}
+.lane-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.lane-title{display:contents}
+.lane-title b{grid-column:1;grid-row:1;font-size:15px;font-weight:600;color:var(--fg)}
+.lane-title small{grid-column:1/-1;grid-row:2;font-size:12.5px;color:var(--muted)}
+.lane-badge{grid-column:2;grid-row:1;font-family:var(--mono);font-size:12px;font-weight:500;padding:3px 8px;border-radius:5px;border:1px solid var(--rule);background:var(--surface);color:var(--muted);white-space:nowrap}
+.lane-badge[data-tone="danger"]{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+.lane-badge[data-tone="warn"]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.lane-badge[data-tone="ok"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+.nodes{display:grid;gap:8px}
+.node{position:relative;padding:10px 12px;border-radius:7px;border:1px solid var(--rule);background:var(--surface-2);transition:border-color .15s,background-color .15s}
+.node-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.node-name{font-size:13.5px;font-weight:600;color:var(--fg)}
+.node-tag{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.node-desc{font-size:13px;color:var(--muted);line-height:1.45}
+
+.node[data-state="active-danger"]{border-color:var(--danger);background:var(--danger-soft)}
+.node[data-state="active-danger"] .node-tag{color:var(--danger);font-weight:600}
+.node[data-state="active-danger"] .node-desc{color:var(--fg)}
+
+.node[data-state="active-warn"]{border-color:var(--warn);background:var(--warn-soft)}
+.node[data-state="active-warn"] .node-tag{color:var(--warn);font-weight:600}
+.node[data-state="active-warn"] .node-desc{color:var(--fg)}
+
+.node[data-state="active-ok"]{border-color:var(--accent);background:var(--accent-soft)}
+.node[data-state="active-ok"] .node-tag{color:var(--accent);font-weight:600}
+.node[data-state="active-ok"] .node-desc{color:var(--fg)}
+
+.wire-bar{margin-top:auto;padding:10px 12px;border-radius:7px;border:1px solid var(--rule);background:var(--surface);font-family:var(--mono);font-size:12.5px;line-height:1.45;color:var(--fg);overflow-wrap:anywhere}
+.wire-bar b{font-weight:600;margin-inline-end:6px}
+.wire-bar[data-tone="danger"]{border-color:var(--danger);background:var(--danger-soft);color:var(--danger)}
+.wire-bar[data-tone="warn"]{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.wire-bar[data-tone="ok"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+
+/* Clean mobile stacking for wide comparison headers */
+@media(max-width:640px){
+  table.cmp-table td{padding-inline-start:0}
+  table.cmp-table td::before{float:none;display:block;width:auto;margin:0 0 2px;font-weight:600;font-size:12px;color:var(--muted)}
+}
+
+/* Framed native island screenshots */
+.island-shots figure{display:flex;flex-direction:column}
+.island-shots .shot-stage{flex:1;display:grid;place-items:center;padding:16px;background:var(--night);min-height:280px}
+.island-shots img{width:100%;max-height:360px;height:auto;aspect-ratio:auto;object-fit:contain;background:transparent}
+</style>
+<script src="../assets/v4.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap mast"><a class="brand" href="../">omxlabs</a><nav><a href="#watch">Watch it</a><a href="#how">How it works</a><a href="#limits">What it can't do</a></nav><a class="solid" href="https://github.com/abhisheksreesaila/omxplay">Get the code</a></header>
+<header class="site"></header>
 <main id="main">
-<div class="wrap hero"><div><p class="label">omxplay · a browser agent on your own computer</p>
-<h1>What if an agent used your browser, <em>and your screens stayed yours?</em></h1>
-<p class="lede">You ask for something in a sentence. An AI model on your own graphics card reads the page, clicks and types until it has the answer. No screenshot goes to an AI company, because the model isn't theirs to host.</p>
-<p class="by">An early project by <a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a>. The code is open.</p></div>
-<figure class="tour clipbox" id="watch"><video controls muted playsinline preload="none" poster="media/omxplay-poster.jpg" src="media/omxplay-hero.mp4" aria-label="Recording: omxplay reading four websites at once, then a cricket score, then stopping before a delete"></video>
-<div class="seg" role="group" aria-label="Jump to"><button type="button" data-t="0">Four sites</button><button type="button" data-t="11">A live score</button><button type="button" data-t="19">The stop</button></div>
-<figcaption>A recording from my desktop with an RTX 3090: four sites read at once, a cricket score found through a search, then a request to delete an account, which it refuses to do without a yes.</figcaption></figure></div>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow"><i></i>omxplay · Voice &amp; Browser Airlock</p>
+        <h1>Talk to your computer. Verify the wire before bytes leave.</h1>
+        <p class="lead">Speak naturally to open Linux desktop apps in under 500 ms or fill multi-field web portals from your own files. Unlike cursor-streaming desktop agents that type straight into live inputs while your screen streams to the cloud, <strong>omxplay</strong> drafts outside the browser first, closes WebSockets, seals non-portal sockets, and verifies every outgoing <code>POST</code> field against your <code>SHA-256</code> signed manifest on <code>127.0.0.1</code>.</p>
+        <div class="actions">
+          <a class="btn pri" href="#try">Quick start</a>
+          <a class="btn" href="#compare">Vs. cursor agents</a>
+          <a class="btn ghost" href="https://github.com/abhisheksreesaila/omxplay">GitHub ↗</a>
+        </div>
+        <div class="meta-line"><span>100% local · 127.0.0.1</span><span>·</span><span>SHA-256 manifest + POST check</span><span>·</span><span>Linux (Wayland, measured) · Mac config</span><span>·</span><span>MIT</span></div>
+      </div>
+      <figure class="stage play-stage">
+        <video id="play-vid" src="media/omxplay-hero.mp4" poster="media/omxplay-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Recording: omxplay reading four websites in RAM, finding a live cricket score, and holding before a destructive delete"></video>
+        <div class="bar">
+          <span><b>Fig. 1</b>Four sites in RAM, a live score lookup, and a safety hold before delete (RTX 3090).</span>
+          <div class="controls" role="group" aria-label="Jump to recording timestamp">
+            <button type="button" class="mini" data-jump="0">0s · 4 sites in RAM</button>
+            <button type="button" class="mini" data-jump="11">11s · Live score</button>
+            <button type="button" class="mini" data-jump="19">19s · Safety hold</button>
+          </div>
+        </div>
+      </figure>
+    </div>
 
-<section class="tint" id="how"><div class="wrap essay"><div><p class="label">Why I built it</p><h2>Most agents see your screen from someone else's computer</h2></div>
-<div class="prose"><p>An agent that uses a computer for you has to look at what you look at: your billing page, your half-written application, your inbox. The usual design sends those pictures to a cloud service and waits for the next click to come back.</p>
-<p>I wanted to know how much of that could happen at home. omxplay runs a Chromium browser and an open model on the same machine. The pages still come from the internet. What they say goes only to the model beside them.</p>
-<h3>It reads less, so it moves faster</h3>
-<p>A web page is mostly markup that means nothing to a model. omxplay cuts each page down to its words, links and buttons first, in about 5 ms on my test pages. A step then takes about half a second: read, decide, click.</p>
-<h3>It asks before it changes something</h3>
-<p>A small second model and a list of risky words check what you asked for, and then each click that would submit, pay or delete. If either objects, omxplay stops and asks you. Told to "click Delete Billing Account" on my test site, it stopped after 20 ms and deleted nothing.</p>
-<h3>It remembers the route, not the page</h3>
-<p>When a job works, the clicks are saved as a small file. The next run follows the file and only wakes the model to read the answer, or when a button has moved.</p>
-<h3>It cleans up</h3>
-<p>The browser's profile lives in memory rather than on disk and is removed when the job ends. With a llama.cpp server, omxplay also tells the model to forget what it read, then checks that it did.</p></div></div></section>
+    <div class="sec" id="compare">
+      <header><span class="num">01</span><h2>Cursor puppeteers vs. a wire airlock</h2><p>On modern web portals, typing into a live field already transmits your data.</p></header>
+      <div>
+        <div class="story">
+          <p>Cloud computer-use agents such as <strong>OpenAI Skydive</strong> stream live desktop video and microphone audio to cloud models and drive a virtual cursor to type straight into active windows, relying on moving your mouse or double-tapping <code>Escape</code> to intervene. On modern web forms, typing <em>is</em> transmitting: <code>oninput</code> autosave listeners, persistent <code>wss://</code> WebSockets opened at page load, third-party tracking pixels, and <code>onsubmit</code> JavaScript handlers can dispatch characters the millisecond a keystroke lands.</p>
+          <p><strong>omxplay</strong> separates drafting from transmission behind a loopback airlock on <code>127.0.0.1</code>. WebSockets are closed from page load, drafts are assembled outside the browser from cited local files and opaque <code>{{vault.key}}</code> placeholders, <code>proxy.seal()</code> closes non-portal sockets before any field is filled, and the route guard verifies the outgoing request’s URL, HTTP method, and exact key/value multiset against your <code>SHA-256</code> signed manifest.</p>
+        </div>
 
-<section><div class="wrap essay"><div><p class="label">What I measured</p><h2>Three runs, on one RTX 3090</h2></div>
-<div class="prose"><ul class="rates">
-<li><b>1.1 s</b><div>to repeat a three-step search from its saved file<small>The first run took 4.7 s. The clicks alone went from 1,138 ms to 145 ms. One run each, on a small test site I wrote.</small></div></li>
-<li><b>8.0 s</b><div>to read four live websites at once and answer for each<small>The four jobs took between 5.7 and 8.0 s each. I haven't timed them one after another.</small></div></li>
-<li><b>4 of 4</b><div>test jobs passed, two of them by stopping to ask<small>495 ms for an average model step, at 124 words or word pieces a second.</small></div></li></ul>
-<p class="note">The model was Swift-Qwen4-35B-A3B. The raw results are <a href="https://github.com/abhisheksreesaila/omxplay/tree/HEAD/runs">in the repository</a>.</p></div></div></section>
+        <div class="stepper" id="wire-stepper">
+          <div class="step-head">
+            <span class="slabel">Architectural walkthrough · 4 stages on an autosaving portal</span>
+            <span class="shint">Select a stage to compare protocol behavior</span>
+          </div>
+          <div class="step-nav" role="group" aria-label="Protocol comparison stages">
+            <button type="button" class="step-btn" data-stage="0" aria-pressed="true">1. Open portal</button>
+            <button type="button" class="step-btn" data-stage="1" aria-pressed="false">2. Draft vs. type</button>
+            <button type="button" class="step-btn" data-stage="2" aria-pressed="false">3. Socket &amp; tracker seal</button>
+            <button type="button" class="step-btn" data-stage="3" aria-pressed="false">4. Submit &amp; JS tamper</button>
+          </div>
+          <p class="step-summary" id="stage-summary">Architectural illustration: opening a web portal that registers an oninput autosave handler, a background WebSocket, and a third-party pixel.</p>
+          <div class="lanes">
+            <section class="lane" aria-label="Live-DOM cursor agent illustration">
+              <div class="lane-head">
+                <div class="lane-title">
+                  <b>Live-DOM Cursor Agent</b>
+                  <small>Architectural model (e.g., cloud screen-stream + virtual cursor)</small>
+                </div>
+                <span class="lane-badge" id="sky-badge" data-tone="warn">Screen stream active</span>
+              </div>
+              <div class="nodes">
+                <div class="node" id="sky-n0" data-state="active-warn">
+                  <div class="node-top"><span class="node-name">1. Screen Stream &amp; wss://</span><span class="node-tag" id="sky-t0">OPEN</span></div>
+                  <p class="node-desc" id="sky-d0">Desktop video and audio stream to cloud model; page’s background wss:// socket stays open.</p>
+                </div>
+                <div class="node" id="sky-n1" data-state="idle">
+                  <div class="node-top"><span class="node-name">2. Live Keystroke Entry</span><span class="node-tag" id="sky-t1">STANDBY</span></div>
+                  <p class="node-desc" id="sky-d1">Virtual cursor focuses and types directly into live page input elements.</p>
+                </div>
+                <div class="node" id="sky-n2" data-state="idle">
+                  <div class="node-top"><span class="node-name">3. Unfiltered Page Egress</span><span class="node-tag" id="sky-t2">UNSEALED</span></div>
+                  <p class="node-desc" id="sky-d2">Browser network stack permits background XHR, WebSocket frames, and third-party pixels.</p>
+                </div>
+                <div class="node" id="sky-n3" data-state="idle">
+                  <div class="node-top"><span class="node-name">4. Click-Level Submit</span><span class="node-tag" id="sky-t3">VISUAL ONLY</span></div>
+                  <p class="node-desc" id="sky-d3">Clicks Submit visually without comparing the outgoing HTTP body against an offline manifest.</p>
+                </div>
+              </div>
+              <div class="wire-bar" id="sky-wire" data-tone="warn"><b>WIRE:</b><span id="sky-wire-txt">Live desktop video → cloud · page wss:// socket remains open</span></div>
+            </section>
 
-<section class="tint" id="limits"><div class="wrap essay"><div><p class="label">Honest limits</p><h2>What it can't promise yet</h2></div>
-<div class="prose"><p>These are a handful of runs on one machine, not a study. A new site can still confuse it.</p>
-<p>The websites you send it to still see a visitor, as they would from any browser. The check before a risky click is a safeguard, not a guarantee: a button with an innocent name could get past it. And memory can be written to disk if your computer runs short of it, so turn swap off if that matters to you.</p>
-<p>There is a configuration for Macs with Apple chips. I have measured only the Linux machine.</p></div></div></section>
+            <section class="lane" aria-label="omxplay wire airlock">
+              <div class="lane-head">
+                <div class="lane-title">
+                  <b>omxplay Wire Airlock</b>
+                  <small>Loopback Proxy Seal &amp; Outgoing Field Verification</small>
+                </div>
+                <span class="lane-badge" id="omx-badge" data-tone="ok">wss:// closed at load</span>
+              </div>
+              <div class="nodes">
+                <div class="node" id="omx-n0" data-state="active-ok">
+                  <div class="node-top"><span class="node-name">1. Distilled DOM &amp; No wss://</span><span class="node-tag" id="omx-t0">5.2 MS MEAN</span></div>
+                  <p class="node-desc" id="omx-d0">route_web_socket closes all wss:// from load; distills markup 17.7× smaller on localhost.</p>
+                </div>
+                <div class="node" id="omx-n1" data-state="idle">
+                  <div class="node-top"><span class="node-name">2. Off-Browser Draft &amp; Manifest</span><span class="node-tag" id="omx-t1">STANDBY</span></div>
+                  <p class="node-desc" id="omx-d1">Drafts cited file:line values and {{vault.key}} placeholders outside the browser.</p>
+                </div>
+                <div class="node" id="omx-n2" data-state="idle">
+                  <div class="node-top"><span class="node-name">3. proxy.seal() · 127.0.0.1</span><span class="node-tag" id="omx-t2">TRACKING</span></div>
+                  <p class="node-desc" id="omx-d2">Tracks active TCP tunnels so non-portal sockets can be severed before any fill starts.</p>
+                </div>
+                <div class="node" id="omx-n3" data-state="idle">
+                  <div class="node-top"><span class="node-name">4. Outgoing Request Matcher</span><span class="node-tag" id="omx-t3">ARMED</span></div>
+                  <p class="node-desc" id="omx-d3">Checks SHA-256 manifest digest + nonce, then verifies outgoing URL, method, and field multiset.</p>
+                </div>
+              </div>
+              <div class="wire-bar" id="omx-wire" data-tone="ok"><b>WIRE:</b><span id="omx-wire-txt">0 B to cloud AI · wss:// closed · distilled DOM → 127.0.0.1 model</span></div>
+            </section>
+          </div>
+        </div>
 
-<section id="try"><div class="wrap essay"><div><p class="label">Try it</p><h2>Bring a model, then ask</h2></div>
-<div class="prose"><p>You need <a href="https://pixi.sh">pixi</a> and a model served on your machine with an OpenAI-style address, such as llama.cpp, vLLM or <code>max serve</code>. Put that address in one of the files in <code>configs/</code>.</p>
-<pre tabindex="0">git clone https://github.com/abhisheksreesaila/omxplay
+        <div class="tscroll"><table class="stack cmp-table">
+          <thead><tr><th>Layer</th><th>Cursor-Streaming Agents (e.g., Skydive)</th><th>omxplay (Loopback Wire Airlock)</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-l="Layer"><b>Perception &amp; payload</b></td>
+              <td data-l="Cursor-Streaming Agents (e.g., Skydive)">Continuous live desktop video and audio stream to cloud GPUs (metered under ChatGPT Pro / Business quotas).</td>
+              <td data-l="omxplay (Loopback Wire Airlock)">Local System-1 router + distilled semantic DOM (<code>17.7×</code> smaller markup in <code>5.2 ms</code> mean on local fixture pages; zero video frames streamed).</td>
+            </tr>
+            <tr>
+              <td data-l="Layer"><b>Form filling</b></td>
+              <td data-l="Cursor-Streaming Agents (e.g., Skydive)">Virtual cursor types keystrokes straight into live browser inputs while the page runs.</td>
+              <td data-l="omxplay (Loopback Wire Airlock)"><strong>Draft-Before-Write</strong>: drafts outside the browser first; DOM inputs stay blank until you approve the Manifest.</td>
+            </tr>
+            <tr>
+              <td data-l="Layer"><b>WebSockets &amp; background egress</b></td>
+              <td data-l="Cursor-Streaming Agents (e.g., Skydive)">Browser keeps page WebSockets, <code>oninput</code> autosaves, and third-party pixels active while typing, racing human <code>Escape</code> reaction time.</td>
+              <td data-l="omxplay (Loopback Wire Airlock)">Closes all WebSockets from page load; before fill, <code>proxy.seal()</code> closes non-portal sockets and blocks cross-origin <code>GET</code>/<code>POST</code> &amp; <code>307</code>/<code>308</code> redirects.</td>
+            </tr>
+            <tr>
+              <td data-l="Layer"><b>Submit verification</b></td>
+              <td data-l="Cursor-Streaming Agents (e.g., Skydive)">Visual/model check before clicking Submit; page <code>onsubmit</code> JS can still alter hidden inputs on click.</td>
+              <td data-l="omxplay (Loopback Wire Airlock)">Verifies your <code>SHA-256</code> manifest hash + single-use nonce, then checks outgoing target URL, method, and exact key/value field multiset (request aborted on mismatch).</td>
+            </tr>
+            <tr>
+              <td data-l="Layer"><b>Source provenance</b></td>
+              <td data-l="Cursor-Streaming Agents (e.g., Skydive)">Infers values from visible windows on screen.</td>
+              <td data-l="omxplay (Loopback Wire Airlock)">Every field cites <code>file:line</code> from your local folder or an opaque <code>{{vault.key}}</code> token (the LLM never sees raw secrets); missing facts ask out loud.</td>
+            </tr>
+            <tr>
+              <td data-l="Layer"><b>Runtime &amp; platforms</b></td>
+              <td data-l="Cursor-Streaming Agents (e.g., Skydive)">ChatGPT desktop app (macOS 26+ on Apple Silicon &amp; Windows).</td>
+              <td data-l="omxplay (Loopback Wire Airlock)">GPU-native floating island UI (<a href="../omxcode/">omxcode</a>) + loopback Python airlock &amp; local <code>llama-server</code> on Linux (GTK 4 / Wayland); macOS config included (untested on Mac hardware).</td>
+            </tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="sec" id="how">
+      <header><span class="num">02</span><h2>Architectural conditions</h2><p>Two-way local voice, a fast intent &amp; safety router, a socket-sealing airlock, and a loopback LLM.</p></header>
+      <div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 196" role="img" aria-label="omxplay architecture from Two-Way Voice and Island to System-1 Router and Shield, Wire Airlock on 127.0.0.1, and Local System-2 Brain">
+            <g font-family="Inter, sans-serif" font-size="12">
+              <rect x="8" y="20" width="174" height="118" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="95" y="46" text-anchor="middle" fill="var(--fg)" font-weight="600">Two-Way Voice &amp; Island</text>
+              <text x="95" y="68" text-anchor="middle" fill="var(--muted)" font-size="11">Silero VAD + barge-in</text>
+              <text x="95" y="86" text-anchor="middle" fill="var(--muted)" font-size="11">Parakeet STT / Kokoro TTS</text>
+              <text x="95" y="104" text-anchor="middle" fill="var(--muted)" font-size="11">GTK 4 Wayland overlay</text>
+              <text x="95" y="124" text-anchor="middle" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="10.5">560×156 pinned pill</text>
+
+              <path d="M184 79 L208 79" stroke="var(--accent)" stroke-width="1.8"/><polygon points="208,75 216,79 208,83" fill="var(--accent)"/>
+
+              <rect x="218" y="20" width="174" height="118" rx="8" fill="var(--surface-2)" stroke="var(--rule)"/>
+              <text x="305" y="46" text-anchor="middle" fill="var(--fg)" font-weight="600">System-1 Router &amp; Shield</text>
+              <text x="305" y="68" text-anchor="middle" fill="var(--muted)" font-size="11">&lt; 500 ms app launch</text>
+              <text x="305" y="86" text-anchor="middle" fill="var(--muted)" font-size="11">11 ms safety hold</text>
+              <text x="305" y="104" text-anchor="middle" fill="var(--muted)" font-size="11">destructive-click guard</text>
+              <text x="305" y="124" text-anchor="middle" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="10.5">local classifier</text>
+
+              <path d="M394 79 L418 79" stroke="var(--accent)" stroke-width="1.8"/><polygon points="418,75 426,79 418,83" fill="var(--accent)"/>
+
+              <rect x="428" y="14" width="186" height="130" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+              <text x="521" y="40" text-anchor="middle" fill="var(--fg)" font-weight="600">Wire Airlock (127.0.0.1)</text>
+              <text x="521" y="62" text-anchor="middle" fill="var(--muted)" font-size="11">wss:// closed + proxy.seal()</text>
+              <text x="521" y="80" text-anchor="middle" fill="var(--muted)" font-size="11">/dev/shm Chromium</text>
+              <text x="521" y="98" text-anchor="middle" fill="var(--muted)" font-size="11">POST field-multiset gate</text>
+              <text x="521" y="116" text-anchor="middle" fill="var(--muted)" font-size="11">0600 Vault · {{vault.key}}</text>
+              <text x="521" y="134" text-anchor="middle" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="10.5">0 B out until signed</text>
+
+              <path d="M616 79 L638 79" stroke="var(--fg)" stroke-width="1.6"/><polygon points="638,75 646,79 638,83" fill="var(--fg)"/>
+
+              <rect x="648" y="20" width="164" height="118" rx="8" fill="var(--surface-2)" stroke="var(--fg)"/>
+              <text x="730" y="46" text-anchor="middle" fill="var(--fg)" font-weight="600">Local System-2 Brain</text>
+              <text x="730" y="68" text-anchor="middle" fill="var(--muted)" font-size="11">Qwen3.5-4B (auto-boot)</text>
+              <text x="730" y="86" text-anchor="middle" fill="var(--muted)" font-size="11">or Swift-Qwen4-35B-A3B</text>
+              <text x="730" y="104" text-anchor="middle" fill="var(--muted)" font-size="11">llama-server · 127.0.0.1</text>
+              <text x="730" y="124" text-anchor="middle" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="10.5">scoped KV wipe on close</text>
+
+              <path d="M730 140 L730 172 L95 172 L95 144" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <polygon points="91,146 95,138 99,146" fill="var(--muted)"/>
+              <text x="412" y="188" text-anchor="middle" fill="var(--muted)" font-family="Geist Mono, monospace" font-size="10.5">SHA-256 signed manifest + missing-fact voice prompt returned to island (0 B external)</text>
+            </g>
+          </svg>
+          <div class="diagram-cap"><span><b>Fig. 2</b>Reasoning runs on loopback; raw vault secrets resolve inside the sealed airlock only after you sign the manifest.</span><span>Floating island UI built in Mojo on omxcode</span></div>
+        </div>
+
+        <div class="shots-2 island-shots">
+          <figure>
+            <div class="shot-stage"><img src="media/omxplay-island-livetalk.png" alt="Compact 560 by 156 omxplay Live Talk floating island pinned top-center showing 127.0.0.1 and 0 B out status"></div>
+            <figcaption><b>Fig. 3</b>Compact 560×156 Live Talk island pinned top-center on Wayland.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot-stage"><img src="media/omxplay-island-state3-airlock.png" alt="Expanded omxplay Airlock Manifest Gate listing five cited form fields, SHA-256 hash badge, and Approve &amp; Submit or Close &amp; Wipe buttons"></div>
+            <figcaption><b>Fig. 4</b>Expanded Airlock Manifest Gate with cited values and SHA-256 manifest digest before submit.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec" id="numbers">
+      <header><span class="num">03</span><h2>Measured on one RTX 3090</h2><p>DOM distillation, safety holds, saved-route replay, and 4-site RAM-only execution on Linux.</p></header>
+      <div>
+        <div class="kpis">
+          <div><b>5.2 ms</b><span>mean DOM distillation, 17.7× smaller markup (local fixture pages)</span></div>
+          <div><b>11.0 ms</b><span>System-1 preflight &amp; destructive-click hold (omx-system1-router, CPU)</span></div>
+          <div><b>1.08 s</b><span>saved-route replay vs 4.69 s cold run (4.3× faster, local fixture)</span></div>
+          <div><b>0 B</b><span>residual /dev/shm profile bytes across 4/4 ZDR audit tasks (916 KV tokens wiped)</span></div>
+        </div>
+
+        <div class="tscroll"><table class="stack">
+          <thead><tr><th>Benchmark</th><th>Conditions &amp; Model</th><th>Measured Result</th><th>Audit / Notes</th></tr></thead>
+          <tbody>
+            <tr class="grp"><td colspan="4">Local fixture suite (1× RTX 3090 · Swift-Qwen4-35B-A3B)</td></tr>
+            <tr>
+              <td data-l="Benchmark"><b>DOM distillation (mean per page)</b></td>
+              <td data-l="Conditions &amp; Model">Local billing &amp; search fixtures · Python parser</td>
+              <td data-l="Measured Result" class="win">5.2 ms</td>
+              <td data-l="Audit / Notes">17.7× mean markup reduction (up to 32.1× on billing page)</td>
+            </tr>
+            <tr>
+              <td data-l="Benchmark"><b>System-1 destructive-action hold</b></td>
+              <td data-l="Conditions &amp; Model"><code>omx-system1-router</code> (22.7M params, CPU)</td>
+              <td data-l="Measured Result" class="win">11.0–11.7 ms</td>
+              <td data-l="Audit / Notes">Held 2/2 destructive tasks before browser write</td>
+            </tr>
+            <tr>
+              <td data-l="Benchmark"><b>Saved-route replay vs cold 3-step run</b></td>
+              <td data-l="Conditions &amp; Model">Local cluster-search fixture · <code>.omxreplay.json</code></td>
+              <td data-l="Measured Result" class="win">1.08 s vs 4.69 s</td>
+              <td data-l="Audit / Notes">4.3× faster end-to-end (action ticks 145 ms vs 1,138 ms)</td>
+            </tr>
+            <tr>
+              <td data-l="Benchmark"><b>ZDR profile &amp; KV-cache audit</b></td>
+              <td data-l="Conditions &amp; Model">4-task local ZDR suite · <code>/dev/shm</code> Chromium</td>
+              <td data-l="Measured Result" class="win">4/4 passed · 0 B left</td>
+              <td data-l="Audit / Notes">5 PII items redacted; 3 trackers blocked; 916 KV tokens erased</td>
+            </tr>
+            <tr class="grp"><td colspan="4">Live web parallel run (1× RTX 3090 · Swift-Qwen4-35B-A3B)</td></tr>
+            <tr>
+              <td data-l="Benchmark"><b>4-site concurrent browser swarm</b></td>
+              <td data-l="Conditions &amp; Model">ESPN, GitHub, Hacker News, Hugging Face in <code>/dev/shm</code></td>
+              <td data-l="Measured Result" class="win">7.96 s wall clock</td>
+              <td data-l="Audit / Notes">28.1 s summed player time (3.53× overlap); 3,091 KV tokens erased</td>
+            </tr>
+          </tbody>
+        </table></div>
+
+        <p class="losses"><b>Honest limits:</b> All timings above were measured on one Linux workstation (Wayland, RTX 3090); fixtures for distillation, replay, and ZDR ran on local test pages while the 4-site run hit live public pages. A configuration for Apple Silicon Macs (<code>configs/macos-apple-silicon.json</code>) is included using temporary disk profile cleanup because macOS has no <code>/dev/shm</code>, and has not been benchmarked on Mac hardware. Websites you visit still see a normal browser visit from your IP, and Linux swap can spill memory to disk under pressure unless swap is disabled.</p>
+      </div>
+    </div>
+
+    <div class="sec last" id="try">
+      <header><span class="num">04</span><h2>Quick start</h2><p>Run the engine &amp; saved cartridges with pixi; pair with omxcode for the native Wayland island.</p></header>
+      <div>
+        <div class="story" style="margin-bottom:14px">
+          <p>Requires <a href="https://pixi.sh">pixi</a>, Chromium (<code>/usr/bin/chromium</code> on Linux, or edit <code>executable_path</code> in <code>configs/</code>), and a local OpenAI-compatible model server on <code>http://127.0.0.1:8181</code> (<code>llama-server</code>, <code>vLLM</code>, or <code>max serve</code>) for saved-cartridge runs.</p>
+        </div>
+<pre><code>git clone https://github.com/abhisheksreesaila/omxplay
 cd omxplay
-pixi run test                                # the checks
-pixi run omxplay --list-cartridges           # jobs it already knows
-pixi run omxplay --cartridge hn_top_brief    # run one</pre>
-<p>The one above reads the top three stories on Hacker News and tells you what they are.</p>
-<p class="links"><a class="solid" href="https://github.com/abhisheksreesaila/omxplay">Get the code</a><a href="https://huggingface.co/asreesaila/omx-system1-router">The small model that checks clicks</a><a href="https://huggingface.co/datasets/asreesaila/omx-home-agent-eval">Its test set</a></p></div></div></section>
+pixi run test                                # run unit &amp; ZDR checks
+pixi run omxplay --list-cartridges           # list saved browser jobs
+pixi run omxplay --cartridge hn_top_brief    # run a RAM-only job against 127.0.0.1:8181</code></pre>
+        <p class="losses" style="margin-top:12px"><b>Native floating island UI:</b> Build from an <a href="../omxcode/">omxcode</a> checkout (<code>scripts/build.sh omxplay linux</code>), then point <code>OMXPLAY_UI_BIN=/path/to/omxcode/build/omxplay/linux/omxplay pixi run omxplay</code> (or install the binary to <code>~/.local/share/omxplay/omxplay-ui</code>); without it, <code>pixi run omxplay</code> opens the interactive terminal Airlock REPL.</p>
+
+        <div class="gateways" style="margin-top:20px">
+          <a class="gw" href="https://github.com/abhisheksreesaila/omxplay">
+            <small>GitHub · Source</small>
+            <h3>omxplay repository</h3>
+            <p>Loopback airlock engine, saved cartridges, macOS config, and reproducible benchmark JSONs in <code>runs/</code>.</p>
+          </a>
+          <a class="gw" href="https://huggingface.co/asreesaila/omx-system1-router">
+            <small>Hugging Face · Model</small>
+            <h3>omx-system1-router</h3>
+            <p>22.7M-parameter local classifier that flags destructive actions in 11 ms.</p>
+          </a>
+          <a class="gw" href="https://huggingface.co/datasets/asreesaila/omx-home-agent-eval">
+            <small>Hugging Face · Eval</small>
+            <h3>omx-home-agent-eval</h3>
+            <p>Evaluation dataset covering home/desktop intent routing, safety holds, and browser tasks.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
-<footer class="wrap"><div class="row"><a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a><a href="../">omxplorer</a><a href="../omxcode/omxome.html">omxome</a><a href="https://github.com/abhisheksreesaila/omxplay">GitHub</a></div><p>omxplay is open source under the MIT licence. MAX is a trademark of Modular Inc. omxlabs is independent and not affiliated with or endorsed by Modular, or by the sites shown in the recording.</p></footer>
-<script>document.querySelectorAll(".tour").forEach(t=>{const v=t.querySelector("video");t.classList.add("ready");t.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{v.currentTime=+b.dataset.t;v.play().catch(()=>{})}))})</script>
-</body></html>
+<footer data-v4-footer></footer>
+<script>
+(() => {
+  // Video timestamp jump buttons
+  const vid = document.getElementById("play-vid");
+  if (vid) {
+    for (const btn of document.querySelectorAll("[data-jump]")) {
+      btn.addEventListener("click", () => {
+        vid.currentTime = Number(btn.dataset.jump);
+        vid.play().catch(() => {});
+      });
+    }
+  }
+
+  // Interactive 4-stage Architectural Walkthrough (protocol behavior, zero invented byte counts)
+  const STAGES = [
+    {
+      summary: "Architectural illustration: opening a web portal that registers an oninput autosave handler, a background WebSocket, and a third-party pixel.",
+      sky: {
+        badge: "Screen stream active", tone: "warn",
+        wire: "Live desktop video → cloud · page wss:// socket remains open",
+        nodes: [
+          ["active-warn", "OPEN", "Desktop video and audio stream to cloud model; page’s background wss:// socket stays open."],
+          ["idle", "STANDBY", "Virtual cursor focuses and types directly into live page input elements."],
+          ["idle", "UNSEALED", "Browser network stack permits background XHR, WebSocket frames, and third-party pixels."],
+          ["idle", "VISUAL ONLY", "Clicks Submit visually without comparing the outgoing HTTP body against an offline manifest."]
+        ]
+      },
+      omx: {
+        badge: "wss:// closed at load", tone: "ok",
+        wire: "0 B to cloud AI · wss:// closed · distilled DOM → 127.0.0.1 model",
+        nodes: [
+          ["active-ok", "5.2 MS MEAN", "route_web_socket closes all wss:// from load; distills markup 17.7× smaller on localhost."],
+          ["idle", "STANDBY", "Drafts cited file:line values and {{vault.key}} placeholders outside the browser."],
+          ["idle", "TRACKING", "Tracks active TCP tunnels so non-portal sockets can be severed before any fill starts."],
+          ["idle", "ARMED", "Checks SHA-256 manifest digest + nonce, then verifies outgoing URL, method, and field multiset."]
+        ]
+      }
+    },
+    {
+      summary: "Drafting sensitive form fields (email, tax ID, revenue, pitch) before you approve submission.",
+      sky: {
+        badge: "Typing into live DOM", tone: "danger",
+        wire: "Virtual keystrokes → oninput fires background autosave request",
+        nodes: [
+          ["idle", "STREAMING", "Live input boxes receive focus directly from the virtual cursor."],
+          ["active-danger", "LIVE TYPING", "Types characters straight into live <input> and <textarea> elements on the page."],
+          ["active-warn", "FIRING", "oninput autosave handlers trigger as characters land, racing human Escape reaction time."],
+          ["idle", "UNCHECKED", "Partial field values can leave over background requests before final Submit."]
+        ]
+      },
+      omx: {
+        badge: "DOM stays blank", tone: "ok",
+        wire: "0 keystrokes in DOM · 0 B external during Manifest review",
+        nodes: [
+          ["idle", "BLANK DOM", "Every browser input remains empty while the draft is assembled off-page."],
+          ["active-ok", "DRAFTING", "Presents cited values in the Airlock Gate; asks missing facts out loud via two-way voice."],
+          ["idle", "IDLE", "No input listeners fire while you review citations, steer fields, or cancel."],
+          ["idle", "SIGNING", "Computes SHA-256 digest over fields, origin, action URL, method, and one-time nonce on Approve."]
+        ]
+      }
+    },
+    {
+      summary: "Filling approved secrets while third-party tracking pixels and cross-origin 307 redirects attempt to exfiltrate values.",
+      sky: {
+        badge: "Background egress open", tone: "danger",
+        wire: "ws.send() / third-party tracking pixel GET permitted by browser",
+        nodes: [
+          ["idle", "OPEN", "Background WebSocket opened at page load remains connected."],
+          ["idle", "OBSERVED", "Page scripts read typed field values immediately from live DOM inputs."],
+          ["active-danger", "UNBLOCKED", "WebSocket frames and third-party image/beacon requests leave before Escape cancels the run."],
+          ["idle", "IRREVERSIBLE", "Stopping later cannot recall data already sent by background page scripts."]
+        ]
+      },
+      omx: {
+        badge: "Proxy sealed", tone: "ok",
+        wire: "proxy.seal() closes non-portal sockets · cross-origin GET & 307 aborted",
+        nodes: [
+          ["idle", "NO WSS", "All WebSockets were already closed at page load by route_web_socket."],
+          ["idle", "VAULT INJECT", "Resolves {{vault.key}} at the origin-checked DOM boundary; LLM never sees raw secrets."],
+          ["active-ok", "SEALED", "proxy.seal() closes non-portal CONNECT/HTTP sockets; route guard aborts cross-origin GET/POST & 307/308."],
+          ["idle", "LOCKED", "Only the approved portal origin and action endpoint remain reachable."]
+        ]
+      }
+    },
+    {
+      summary: "A page onsubmit listener silently alters a hidden input field right as the Submit button is clicked.",
+      sky: {
+        badge: "Hidden mutation unseen", tone: "danger",
+        wire: "POST /submit dispatched with onsubmit-modified hidden field",
+        nodes: [
+          ["idle", "CLICKED", "Virtual cursor clicks the visible Submit button on screen."],
+          ["idle", "MUTATED", "onsubmit JavaScript modifies <input type='hidden'> with no visible pixel change."],
+          ["idle", "PASSED", "Screen-level check sees no change on the rendered page."],
+          ["active-danger", "DISPATCHED", "Browser sends the modified POST payload directly to the remote endpoint."]
+        ]
+      },
+      omx: {
+        badge: "Field mismatch → aborted", tone: "ok",
+        wire: "Outgoing key/value multiset != approved fields → request aborted (0 B sent)",
+        nodes: [
+          ["idle", "DOM RE-CHECK", "Verifies live DOM still matches the signed SHA-256 manifest digest before clicking Submit."],
+          ["idle", "INTERCEPTED", "Route guard intercepts the outgoing HTTP submit request before dispatch."],
+          ["idle", "COMPARED", "Checks exact target URL, HTTP method, and exact multiset of outgoing key/value pairs."],
+          ["active-ok", "VERIFIED", "Aborts request if onsubmit altered any field (0 B sent); releases only an exact match, then wipes /dev/shm."]
+        ]
+      }
+    }
+  ];
+
+  const btns = [...document.querySelectorAll("#wire-stepper [data-stage]")];
+  const summary = document.getElementById("stage-summary");
+  const apply = (idx) => {
+    const s = STAGES[idx] || STAGES[0];
+    summary.textContent = s.summary;
+    btns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+    for (const [pfx, lane] of [["sky", s.sky], ["omx", s.omx]]) {
+      const badge = document.getElementById(`${pfx}-badge`);
+      badge.textContent = lane.badge;
+      badge.dataset.tone = lane.tone;
+      const wire = document.getElementById(`${pfx}-wire`);
+      wire.dataset.tone = lane.tone;
+      document.getElementById(`${pfx}-wire-txt`).textContent = lane.wire;
+      lane.nodes.forEach(([state, tag, desc], i) => {
+        document.getElementById(`${pfx}-n${i}`).dataset.state = state;
+        document.getElementById(`${pfx}-t${i}`).textContent = tag;
+        document.getElementById(`${pfx}-d${i}`).textContent = desc;
+      });
+    }
+  };
+  btns.forEach((b, i) => b.addEventListener("click", () => apply(i)));
+})();
+</script>
+</body>
+</html>

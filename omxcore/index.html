@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://omxlabs.tech/omxcore/">
 <link rel="icon" href="../assets/favicon-core.svg" type="image/svg+xml">
 <meta property="og:title" content="omxcore · SQL and DataFrames compiled straight to your GPU">
-<meta property="og:description" content="22 of 22 TPC-H queries faster than DuckDB on Apple M4, RTX 3090, and RTX PRO 6000 with data resident on the GPU.">
+<meta property="og:description" content="A small SQL engine for your CPU and GPU. With the data in memory, its GPU side answers most TPC-H queries faster than DuckDB.">
 <link rel="stylesheet" href="../assets/omxqua/src/fonts.css">
 <link rel="stylesheet" href="../assets/v4.css">
 <script src="../assets/v4.js" defer></script>
@@ -41,7 +41,7 @@
     </div>
 
     <div class="sec">
-      <header><span class="num">01</span><h2>Why we built this</h2><p>The story behind beating DuckDB on all 22 TPC-H queries.</p></header>
+      <header><span class="num">01</span><h2>Why we built this</h2><p>The story behind racing DuckDB on TPC-H.</p></header>
       <div>
         <div class="story">
           <p><strong>TPC-H is the real test of an analytical engine.</strong> It isn’t a toy <code>SUM()</code> benchmark — it strings together multi-table hash joins, correlated subqueries, date filters, and wide aggregations. On a single machine, DuckDB set the standard by squeezing every last cycle out of modern CPUs.</p>
@@ -50,7 +50,7 @@
         </div>
         <div class="callout-quote">
           <b>The result on real hardware</b>
-          <p>22 of 22 TPC-H queries faster than DuckDB on an Apple M4 laptop (4.5× total), an RTX 3090 desktop (2.4×), and an RTX PRO 6000 server at 600M rows (9.3×) — with every row verified against DuckDB’s output.</p>
+          <p>In our December test program, the 22 TPC-H queries together ran faster than DuckDB on an Apple M4 laptop (4.5×), an RTX 3090 desktop (2.4×), and an RTX PRO 6000 server at 600M rows (9.3×) — with every row verified against DuckDB’s output.</p>
         </div>
       </div>
     </div>
@@ -158,10 +158,10 @@ omx_result_free(r);  omx_close(c);</code></pre>
     </div>
 
     <div class="sec" id="core-bench">
-      <header><span class="num">04</span><h2>Benchmarks &amp; losses</h2><p>All 22 TPC-H queries, resident data, verified against DuckDB.</p></header>
+      <header><span class="num">04</span><h2>Benchmarks &amp; losses</h2><p>All 22 TPC-H queries, resident data, verified against DuckDB. Measured in December 2026 with our own Mojo test program; the Python package can be slower on some queries. We’re re-running every machine on the current release.</p></header>
       <div>
         <div class="kpis">
-          <div><b>22 of 22</b><span>queries faster than DuckDB on M4, RTX 3090, and RTX PRO 6000</span></div>
+          <div><b>2.4×</b><span>faster on an RTX 3090 desktop at 60M rows (1.31 s vs 3.18 s)</span></div>
           <div><b>9.3×</b><span>faster at 600M rows (5.81 s vs 53.94 s on 48 CPU cores)</span></div>
           <div><b>4.5×</b><span>faster on an Apple M4 laptop at 60M rows (1.57 s vs 7.01 s)</span></div>
           <div><b>23,294</b><span>video frames/s decoded on a Colab L4 (PyNvVideoCodec: 8,002)</span></div>

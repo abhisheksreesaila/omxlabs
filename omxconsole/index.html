@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>omxconsole · Know if a model fits your GPU before you download</title>
-<meta name="description" content="Search Hugging Face with live VRAM estimates, serve models behind one local OpenAI-compatible address, and auto-port unsupported architectures.">
+<title>omxconsole · Download, run and share MAX models</title>
+<meta name="description" content="omxconsole is a desktop app for MAX models. Download them from MAX’s list or Hugging Face, run them on your own GPU, and share them with your team over HTTPS.">
 <link rel="canonical" href="https://omxlabs.tech/omxconsole/">
 <link rel="icon" href="../assets/favicon-console.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/omxqua/src/fonts.css">
@@ -18,14 +18,14 @@
   <div class="wrap">
     <div class="hero">
       <div>
-        <p class="eyebrow"><i></i>omxconsole · Local AI Console</p>
-        <h1>Know if a model fits your GPU before you download.</h1>
-        <p class="lead">Search Hugging Face with live VRAM estimates, serve models behind one local OpenAI-compatible address, and let a sandboxed agent <strong>port unsupported architectures</strong> automatically.</p>
+        <p class="eyebrow"><i></i>omxconsole</p>
+        <h1>Download, run and share MAX models.</h1>
+        <p class="lead">One app, on your own GPU. Get models from MAX’s list or Hugging Face, use them from your own tools, and share them with your team over HTTPS, with <strong>a key for each person</strong>.</p>
         <div class="actions">
-          <a class="btn pri" href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip">Download Mac (8.5 MB)</a>
-          <a class="btn" href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz">Download Linux (18 MB)</a>
+          <a class="btn pri" href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip">Download Mac (12 MB)</a>
+          <a class="btn" href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz">Download Linux (23 MB)</a>
         </div>
-        <div class="meta-line"><span>OpenAI API · 127.0.0.1:11435/v1</span><span>·</span><span>5-min idle unload</span><span>·</span><span>7 of 10 auto-ports pass</span><span>·</span><span>MIT</span></div>
+        <div class="meta-line"><span>OpenAI API · 127.0.0.1:11435/v1</span><span>·</span><span>5-min idle unload</span><span>·</span><span><a href="/omxcode/omxconsole-llms.txt">For agents</a></span><span>·</span><span>MIT</span></div>
       </div>
       <figure class="stage">
         <img id="console-img" src="../assets/v4-media/console-find.jpg" alt="omxconsole searching Hugging Face for qwen2.5 with fits, tight fit, and too big VRAM badges">
@@ -48,7 +48,7 @@
           <div><b>333 tok/s</b><span>through console vs 335 tok/s direct (Qwen2.5-0.5B, RTX 3090)</span></div>
           <div><b>7 of 10</b><span>unsupported models ported &amp; verified against Hugging Face</span></div>
           <div><b>5 min</b><span>idle timeout before freeing GPU memory</span></div>
-          <div><b>8.5 MB</b><span>native Mac download (18 MB on Linux)</span></div>
+          <div><b>12 MB</b><span>native Mac download (23 MB on Linux)</span></div>
         </div>
       </div>
     </div>
@@ -127,7 +127,7 @@ print(r.choices[0].message.content)</code></pre>
     <div class="sec last" id="console-start">
       <header><span class="num">04</span><h2>Get started &amp; Feature videos</h2><p>Three steps to serve locally, plus planned 2-minute walkthroughs.</p></header>
       <div>
-        <div class="step-row"><b>1</b><div><h3>Install MAX</h3><p>omxconsole uses <code>max serve</code> under the hood to run compiled models.</p></div></div>
+        <div class="step-row"><b>1</b><div><h3>Install MAX</h3><p>MAX is Modular’s engine, and you <a href="https://docs.modular.com/max/packages">install it yourself</a>. omxconsole runs models with <code>max serve</code>. It is independent and not affiliated with or endorsed by Modular.</p></div></div>
         <div class="step-row"><b>2</b><div><h3>Download and launch</h3>
 <pre><code>curl -LO https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz
 tar xzf omxconsole-linux-x86_64.tar.gz &amp;&amp; cd omxconsole-linux-x86_64 &amp;&amp; ./omxconsole</code></pre></div></div>

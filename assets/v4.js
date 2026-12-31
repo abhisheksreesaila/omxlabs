@@ -19,7 +19,7 @@
     ]],
     ["Apps", [
       ["omxplorer", "Robotics workbench · video, sensors, fleet SQL", "var(--plorer-dot)", `${root}/omxplorer/`, "flagship"],
-      ["omxconsole", "Local AI console · VRAM fit & serving", "var(--console-dot)", `${root}/omxconsole/`],
+      ["omxconsole", "Download, run and share MAX models", "var(--console-dot)", `${root}/omxconsole/`],
       ["omxplay", "Local browser agent with an airlock", "var(--play-dot)", `${root}/omxplay/`],
       ["omxome", "Shared-tablet home assistant", "var(--ome-dot)", `${root}/omxome/`],
       ["omxfilm", "Videos written as plain text", "var(--film-dot)", `${root}/omxfilm/`]

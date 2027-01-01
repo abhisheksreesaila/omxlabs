@@ -1,6 +1,6 @@
 // The front page's chart: the 22 TPC-H questions on the GPU, the CPU and DuckDB, read from the published benchmark files.
 (() => {
-  const FILES = { m4: "bench/2026-12-16-wave7c/m4-sf10-inmem.json", rtx: "bench/2026-12-16-wave7c/rtx3090-sf10-inmem.json" };
+  const FILES = { m4: "bench/2026-12-31-reproduce/m4-sf10.json", l4: "bench/2026-12-31-reproduce/l4-sf10.json" };
   const NAMES = ["Pricing summary", "Cheapest supplier", "Shipping priority", "Order priority", "Local supplier volume", "Forecasting revenue change", "Volume shipping", "National market share", "Profit by product type", "Returned items", "Important stock", "Shipping modes", "Customer distribution", "Promotion effect", "Top supplier", "Parts and suppliers", "Small-quantity orders", "Large-volume customers", "Discounted revenue", "Potential promotions", "Suppliers who kept orders waiting", "Global sales opportunity"];
   const svg = document.querySelector(".plot"), box = document.querySelector(".scrub"), read = document.querySelector(".read");
   const title = read.querySelector("b"), detail = read.querySelector("span"), tabs = [...document.querySelectorAll("[data-m]")];
@@ -32,13 +32,14 @@
     data[machine].forEach(({ duck, cpu, gpu }, i) => {
       const r = rows[i];
       r.d.setAttribute("cx", x(duck)); r.c.setAttribute("cx", x(cpu)); r.g.setAttribute("cx", x(gpu));
-      r.c.setAttribute("r", cpu <= gpu ? 6.5 : 4); r.g.setAttribute("r", gpu < cpu ? 6.5 : 4);
+      const best = Math.min(duck, cpu, gpu);
+      r.d.setAttribute("r", duck === best ? 6.5 : 4.5); r.c.setAttribute("r", cpu === best && duck > best ? 6.5 : 4); r.g.setAttribute("r", gpu === best && Math.min(duck, cpu) > best ? 6.5 : 4);
       r.line.setAttribute("x1", x(Math.min(cpu, gpu))); r.line.setAttribute("x2", x(duck));
       r.hit.setAttribute("class", i === picked ? "hot" : "hit");
     });
     const { duck, cpu, gpu } = data[machine][picked];
-    title.textContent = `${picked + 1}. ${NAMES[picked]}: the ${gpu < cpu ? "GPU" : "CPU"} is faster`;
-    detail.textContent = `GPU ${ms(gpu)} ms, CPU ${ms(cpu)} ms, DuckDB ${ms(duck)} ms`;
+    title.textContent = `${picked + 1}. ${NAMES[picked]}: ${duck <= Math.min(cpu, gpu) ? "DuckDB" : gpu < cpu ? "omxcore with the GPU" : "omxcore on the CPU"} is fastest`;
+    detail.textContent = `With the GPU ${ms(gpu)} ms, CPU ${ms(cpu)} ms, DuckDB ${ms(duck)} ms`;
     box.setAttribute("aria-valuenow", picked + 1);
     box.setAttribute("aria-valuetext", title.textContent + ". " + detail.textContent);
   }

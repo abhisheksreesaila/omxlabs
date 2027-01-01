@@ -34,7 +34,7 @@
       <figure class="stage">
         <video id="core-vid" src="../assets/v4-media/core.mp4" poster="../assets/v4-media/core.jpg" muted loop playsinline controls preload="metadata"></video>
         <div class="bar">
-          <span><b>Fig. 1</b>All 22 TPC-H queries at 600M rows: DuckDB (48 CPU cores) 53.9 s vs omxcore (1 GPU) 5.8 s.</span>
+          <span><b>Fig. 1</b>All 22 TPC-H queries at 600M rows: DuckDB (48 CPU cores) 53.9 s vs omxcore (RTX PRO 6000) 5.8 s. DuckDB 1.5.1, our own Mojo test program, December 2026.</span>
           <div class="controls"><button type="button" class="mini" data-swap-src="core-vid" data-src-a="../assets/v4-media/core.mp4" data-poster-a="../assets/v4-media/core.jpg" data-src-b="../assets/v4-media/cover-core.mp4" data-poster-b="../assets/v4-media/cover-core.jpg" data-label="19 s summary" data-alt="Full race">19 s summary</button></div>
         </div>
       </figure>
@@ -50,7 +50,7 @@
         </div>
         <div class="callout-quote">
           <b>The result on real hardware</b>
-          <p>In our December test program, the 22 TPC-H queries together ran faster than DuckDB on an Apple M4 laptop (4.5×), an RTX 3090 desktop (2.4×), and an RTX PRO 6000 server at 600M rows (9.3×) — with every row verified against DuckDB’s output.</p>
+          <p>From Python, omxcore 1.0.4 answers the 22 TPC-H queries at 60M rows in 1.33 s on an Apple M4 laptop, against 3.11 s for DuckDB 2.0.1 (2.3×), and in 1.96 s against 4.46 s on a Colab L4 (2.3×). The tables are loaded and on the GPU before the clock starts, and every answer is checked against DuckDB’s.</p>
         </div>
       </div>
     </div>
@@ -158,37 +158,39 @@ omx_result_free(r);  omx_close(c);</code></pre>
     </div>
 
     <div class="sec" id="core-bench">
-      <header><span class="num">04</span><h2>Benchmarks &amp; losses</h2><p>All 22 TPC-H queries, resident data, verified against DuckDB. Measured in December 2026 with our own Mojo test program; the Python package can be slower on some queries. We’re re-running every machine on the current release.</p></header>
+      <header><span class="num">04</span><h2>Benchmarks &amp; losses</h2><p>All 22 TPC-H queries at 60M rows, from Python: omxcore 1.0.4 against DuckDB 2.0.1, measured December 31, 2026. Data loaded before the clock starts; every answer checked against DuckDB’s.</p></header>
       <div>
         <div class="kpis">
-          <div><b>2.4×</b><span>faster on an RTX 3090 desktop at 60M rows (1.31 s vs 3.18 s)</span></div>
-          <div><b>9.3×</b><span>faster at 600M rows (5.81 s vs 53.94 s on 48 CPU cores)</span></div>
-          <div><b>4.5×</b><span>faster on an Apple M4 laptop at 60M rows (1.57 s vs 7.01 s)</span></div>
+          <div><b>2.3×</b><span>faster on an Apple M4 laptop, tables on the GPU (1.33 s vs 3.11 s)</span></div>
+          <div><b>2.3×</b><span>faster on a Colab L4, tables on the GPU (1.96 s vs 4.46 s)</span></div>
+          <div><b>1.8×</b><span>faster on the M4 with the CPU only (1.77 s vs 3.11 s)</span></div>
           <div><b>23,294</b><span>video frames/s decoded on a Colab L4 (PyNvVideoCodec: 8,002)</span></div>
         </div>
         <div class="plot-wrap">
           <div class="legend">
             <span><i style="border:1.5px solid var(--muted)"></i>DuckDB</span>
-            <span><i style="background:var(--accent)"></i>omxcore (<code>device="auto"</code>)</span>
+            <span><i style="background:var(--accent)"></i>omxcore, tables on the GPU (<code>conn.pin</code>)</span>
             <span>60M rows · ms/query (log scale)</span>
             <span class="seg" role="group" aria-label="Machine">
               <button type="button" data-m="m4" aria-pressed="true">Apple M4</button>
-              <button type="button" data-m="rtx" aria-pressed="false">RTX 3090</button>
+              <button type="button" data-m="l4" aria-pressed="false">Colab L4</button>
             </span>
           </div>
           <svg class="plot" id="race" role="img" aria-label="Per-query TPC-H times, DuckDB vs omxcore"></svg>
         </div>
         <div class="tscroll"><table>
-          <thead><tr><th>Hardware</th><th class="n">Rows</th><th class="n">DuckDB</th><th class="n">omxcore</th><th class="n">Speedup</th><th class="n">Won</th></tr></thead>
+          <thead><tr><th>Hardware</th><th class="n">DuckDB</th><th class="n">omxcore</th><th class="n">Speedup</th><th class="n">Won</th></tr></thead>
           <tbody>
-            <tr><td>Apple M4 laptop (unified memory)</td><td class="n">60 M</td><td class="n">7.01 s</td><td class="n">1.57 s</td><td class="n win">4.5×</td><td class="n">22 / 22</td></tr>
-            <tr><td>Desktop, RTX 3090</td><td class="n">60 M</td><td class="n">3.18 s</td><td class="n">1.31 s</td><td class="n win">2.4×</td><td class="n">22 / 22</td></tr>
-            <tr><td>Server, RTX PRO 6000</td><td class="n">600 M</td><td class="n">53.94 s</td><td class="n">5.81 s</td><td class="n win">9.3×</td><td class="n">22 / 22</td></tr>
-            <tr><td>Server, H100</td><td class="n">600 M</td><td class="n">25.20 s</td><td class="n">11.70 s</td><td class="n">2.2×</td><td class="n">20 / 22</td></tr>
+            <tr><td>Apple M4, GPU</td><td class="n">3.11 s</td><td class="n">1.33 s</td><td class="n win">2.3×</td><td class="n">19 / 22</td></tr>
+            <tr><td>Apple M4, CPU</td><td class="n">3.11 s</td><td class="n">1.77 s</td><td class="n win">1.8×</td><td class="n">17 / 22</td></tr>
+            <tr><td>Colab L4, GPU</td><td class="n">4.46 s</td><td class="n">1.96 s</td><td class="n win">2.3×</td><td class="n">22 / 22</td></tr>
+            <tr><td>Colab L4, CPU</td><td class="n">4.46 s</td><td class="n">3.70 s</td><td class="n win">1.2×</td><td class="n">15 / 22</td></tr>
           </tbody>
         </table></div>
+        <p class="bench-note">With the tables on the GPU, omxcore still chooses the chip, and about ten of the 22 queries run partly on the CPU. The laptop ran one engine at a time, on files without six columns no query reads. Loading is where omxcore is slow: about 77 s for these tables on the L4 machine, against 5 s for DuckDB. <a href="https://github.com/abhisheksreesaila/omxcore/tree/main/docs/bench/2026-12-31-reproduce">Every run and how to repeat it</a>. Derived from TPC-H; not official TPC results.</p>
+        <p class="bench-note"><b>Larger data, from our own Mojo test program, not the Python package (December 2026):</b> at 600M rows, 5.81 s against 53.94 s for DuckDB 1.5.1 on an RTX PRO 6000 server with 48 CPU cores, and 11.7 s against 25.2 s on an H100 server with 26, where DuckDB won 2 of the 22.</p>
         <div class="losses">
-          <b>Where the GPU loses:</b> When data starts cold on disk or CPU RAM for a one-off query, copying across PCIe often costs more than letting the CPU answer — so <code>device="auto"</code> stays on CPU. On H100 at 600M rows, DuckDB wins 2 of 22 queries. Next: race cuDF, Polars GPU, and Sirius on the same harness. Reproduce SF1 locally: <code>python reproduce.py --repo omxlabs/omxcore-benchmarks --scale sf1 --verify-sha256</code>.
+          <b>Where the GPU loses:</b> When data starts cold on disk or CPU RAM for a one-off query, copying across PCIe often costs more than letting the CPU answer — so <code>device="auto"</code> stays on CPU. On the M4 laptop DuckDB wins Q2, Q11 and Q21. Next: race cuDF, Polars GPU, and Sirius on the same harness. Reproduce SF1 locally: <code>python reproduce.py --repo omxlabs/omxcore-benchmarks --scale sf1 --verify-sha256</code>.
         </div>
       </div>
     </div>
@@ -197,7 +199,7 @@ omx_result_free(r);  omx_close(c);</code></pre>
       <header><span class="num">05</span><h2>Chapters &amp; Wiki</h2><p>Runnable guides, explainers, and deep technical references.</p></header>
       <div>
         <div class="slots">
-          <a class="slot live" href="#core-bench"><div><span class="stag"><i></i>Video</span><h4>22 TPC-H Queries in 5.8 s</h4><p>Full terminal recording: DuckDB on 48 cores vs omxcore on one GPU at 600M rows.</p></div><div class="sfoot"><span>Full recording</span><span>Watch ↑</span></div></a>
+          <a class="slot live" href="#core-bench"><div><span class="stag"><i></i>Video</span><h4>22 TPC-H Queries in 5.8 s</h4><p>Full terminal recording: DuckDB 1.5.1 on 48 cores vs omxcore on an RTX PRO 6000, 600M rows, in our own Mojo test program.</p></div><div class="sfoot"><span>Full recording</span><span>Watch ↑</span></div></a>
           <a class="slot live" href="gpu-jit.html"><div><span class="stag"><i></i>Deep Dive</span><h4>GPU JIT &amp; Fused Kernels</h4><p>How SQL compiles straight into a single PTX or Metal pass using registers.</p></div><div class="sfoot"><span>gpu-jit.html</span><span>Read →</span></div></a>
           <a class="slot live" href="robotics.html"><div><span class="stag"><i></i>Guide</span><h4>Robot Data &amp; Video SQL</h4><p>Open LeRobot datasets in place, decode frames on GPU, and export.</p></div><div class="sfoot"><span>robotics.html</span><span>Read →</span></div></a>
           <div class="slot planned"><div><span class="stag"><i></i>Colab · Next</span><h4>pandas → omxcore in 10 Lines</h4><p>Generate 10M orders, run the exact same join, compare timings and verify equality.</p></div><div class="sfoot"><span>CPU path</span><span>Upcoming</span></div></div>

@@ -112,7 +112,7 @@
         <table class="stack questions">
           <thead><tr><th>Question</th><th>Found so far</th><th>Where it loses</th></tr></thead>
           <tbody>
-            <tr><td><a href="research/#r-data"><b>Where should data move?</b></a></td><td>Keep it on the GPU, and use the GPU only when it wins. All 22 TPC-H queries at 600M rows took 5.81 s on an RTX PRO 6000, against 53.94 s for DuckDB on 48 CPU cores (December test program).</td><td>On an H100 at 600M rows, DuckDB still wins 2 of the 22. Tables that start cold often lose to the CPU.</td></tr>
+            <tr><td><a href="research/#r-data"><b>Where should data move?</b></a></td><td>Keep it on the GPU, and use the GPU only when it wins. All 22 TPC-H queries at 600M rows took 5.81 s on an RTX PRO 6000, against 53.94 s for DuckDB on 48 CPU cores (DuckDB 1.5.1; our own Mojo test program, December 2026).</td><td>On an H100 at 600M rows, DuckDB still wins 2 of the 22. Tables that start cold often lose to the CPU.</td></tr>
             <tr><td><a href="research/#r-intel"><b>Can a model adapt to one person?</b></a></td><td>Keep the experts your own chats use on the GPU. 30% of experts cover 79% of picks in new chats; decoding runs at 1.6–1.7× stock llama.cpp on 2× RTX 3090.</td><td>Tested on one machine and one user. Text unlike your own can fall below stock speed.</td></tr>
             <tr><td><a href="research/#r-inter"><b>Can people and agents share controls?</b></a></td><td>Write a button once and it is also an agent tool. A call costs about 60 to 650 tokens, against about 1,600 for a screenshot.</td><td>The full tool list (about 4,400 tokens) costs more than one screenshot.</td></tr>
           </tbody>
@@ -199,10 +199,11 @@
       </header>
       <div>
         <ul class="log">
+          <li><time>2026-12-31</time><div><b>omxcore 1.0.4, measured from Python.</b> TPC-H at 60M rows with the tables on the GPU: 2.3× DuckDB 2.0.1 on an M4 laptop, 2.3× on a Colab L4. The <a href="https://github.com/abhisheksreesaila/omxcore/tree/main/docs/bench/2026-12-31-reproduce">script and every run</a> are public.</div></li>
           <li><time>2026-12-27</time><div><b>omxcore 1.0.0 on PyPI.</b> <code>pip install omxcore</code> verified on Linux x86-64 and Apple M4.</div></li>
           <li><time>2026-12-23</time><div><b>Video decode race on Colab L4.</b> 23,294 frames/s — 2.9× faster than PyNvVideoCodec, 72% of hardware ceiling.</div></li>
           <li><time>2026-12-20</time><div><b>Videos from plain text.</b> omxfilm rendered a launch video 2.5× faster than HyperFrames on CPU.</div></li>
-          <li><time>2026-12-15</time><div><b>TPC-H at 600M rows.</b> The 22 queries together ran 9.3× faster than DuckDB on an RTX PRO 6000.</div></li>
+          <li><time>2026-12-15</time><div><b>TPC-H at 600M rows.</b> The 22 queries together ran 9.3× faster than DuckDB on an RTX PRO 6000, in our own Mojo test program.</div></li>
           <li><time>2026-12-08</time><div><b>Agents draw screens.</b> Local Qwen3.8-27B chose from 1,000 components: 20 of 20 screens valid.</div></li>
           <li><time>2026-11-25</time><div><b>omxpert day 11.</b> Personalized GPU expert placement hits 1.6–1.7× stock llama.cpp on 2× RTX 3090.</div></li>
         </ul>

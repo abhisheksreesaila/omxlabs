@@ -4,6 +4,7 @@
   box.classList.add("ready");
   const title = box.querySelector(".read b"), text = box.querySelector(".read span");
   const SAY = [["See what fits first", "Each result shows how much graphics memory the model needs."],
+               ["Talk to it", "Chat with the model in the app. It runs on your computer."],
                ["Everything in one list", "The models on your computer, and the space each one takes."],
                ["Copy the address", "Your model is running. Paste the address into another app."]];
   tabs.forEach((b, i) => b.onclick = () => {

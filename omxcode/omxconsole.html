@@ -21,10 +21,10 @@
 <div class="links"><a class="solid" href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz">Download for Linux</a><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip">Download for Mac</a></div>
 <p class="by">Designed and built by <a href="https://profile.omxlabs.tech/">Abhishek Sreesaila</a> in San Francisco.</p>
 </div>
-<figure class="tour" id="tour"><div class="seg" role="group" aria-label="Screens"><button aria-pressed="true">Find</button><button aria-pressed="false">Keep</button><button aria-pressed="false">Run</button></div>
-<div class="screen fixed" style="margin-top:14px"><img src="gallery/img/omxconsole-find.png" width="1440" height="900" alt="Search results for Qwen models. Each one is marked fits, tight fit or too big, with the GPU memory it needs"><img src="gallery/img/omxconsole-models.png" width="1440" height="660" alt="The model library, with a downloaded Qwen model and its size" hidden><img src="gallery/img/omxconsole-ready.png" width="720" height="235" alt="A model is serving, with its local address and a sample request to copy" hidden></div>
+<figure class="tour" id="tour"><div class="seg" role="group" aria-label="Screens"><button aria-pressed="true">Find</button><button aria-pressed="false">Chat</button><button aria-pressed="false">Keep</button><button aria-pressed="false">Run</button></div>
+<div class="screen fixed" style="margin-top:14px"><img src="gallery/img/omxconsole-find.png" width="1440" height="900" alt="Search results for Qwen models. Each one is marked fits, tight fit or too big, with the GPU memory it needs"><img src="gallery/img/omxconsole-chat.png" width="1440" height="900" alt="The Chat tab on a Mac: a Qwen model explains a graphics card and writes a poem about it" hidden><img src="gallery/img/omxconsole-models.png" width="1440" height="660" alt="The model library, with a downloaded Qwen model and its size" hidden><img src="gallery/img/omxconsole-ready.png" width="720" height="235" alt="A model is serving, with its local address and a sample request to copy" hidden></div>
 <div class="read" aria-live="polite"><b>See what fits first</b><span>Each result shows how much graphics memory the model needs.</span></div>
-<figcaption class="cap">The real app on Linux. It needs <a href="https://docs.modular.com/max/packages">MAX</a>, Modular’s engine for running models, which you install yourself.</figcaption></figure></div>
+<figcaption class="cap">The real app, on Linux and on a Mac. Models run on <a href="https://docs.modular.com/max/">MAX</a>, Modular’s engine. The app installs it for you with one button.</figcaption></figure></div>
 
 <section class="tint" id="ready"><div class="wrap essay"><div><p class="label">The first rule</p><h2>It says Ready <em>once the model has answered.</em></h2></div>
 <div class="prose"><p>A finished download doesn’t mean a model works. So omxconsole starts it and asks it a question. Only when a reply comes back does the screen say Ready.</p>
@@ -41,6 +41,8 @@ r = client.chat.completions.create(
     messages=[{"role": "user",
                "content": "Say hello in five words."}])
 print(r.choices[0].message.content)</pre>
+<p>Want to try it first? Open the model’s Chat tab and talk to it there.</p>
+<p>To share with your team, install the free web server Caddy, then press Make it secure. Each person gets a key, and each computer trusts your certificate once.</p>
 <p>A model starts on its first request and stops after five idle minutes, so it isn’t holding your graphics memory when nobody is using it. Each app gets its own key, and you can cancel one without touching the others.</p></div></div></section>
 
 <section class="tint" id="port"><div class="wrap essay"><div><p class="label">Labs: experiments, not finished features</p><h2>What if a model <em>isn’t supported yet?</em></h2></div>
@@ -65,19 +67,13 @@ print(r.choices[0].message.content)</pre>
 <li id="agents"><h3>Let your agent run it</h3><p>A small command, <code>omxc</code>, does what the buttons do. Give your coding agent one link, <a href="omxconsole-llms.txt">omxconsole-llms.txt</a>, and it can find, download, run and measure a model while you watch.</p></li>
 <li id="bench"><h3>Measure it the same way</h3><p>One warm-up, then five timed runs through the address your apps use. You see how soon the first word arrives, and how fast the rest follow.</p></li></ol></div></section>
 
-<section class="tint" id="limits"><div class="wrap essay"><div><p class="label">The limits</p><h2>What it <em>doesn’t do yet.</em></h2></div>
-<div class="prose"><p>Running models is tested on Linux with RTX 3090 graphics cards. On a Mac, I’ve only confirmed that the app opens and its service starts.</p>
-<p>There’s no chat window. You talk to a model through its address, from another app.</p>
-<p>You can share your models with other computers on your network over HTTPS. You install the web server, Caddy, yourself, and each of the other computers has to trust its certificate once. Sharing over the internet isn’t built in.</p>
-<p>MAX is the only engine. GGUF files, a common format for smaller downloads, don’t run on a graphics card with it, and the app says so before you download one.</p></div></div></section>
-
-<section id="run"><div class="wrap essay"><div><p class="label">Get it</p><h2>Try it <em>on your GPU.</em></h2></div>
-<div class="prose"><p>Install MAX first. On Linux, unpack the download and start it:</p>
+<section class="tint" id="run"><div class="wrap essay"><div><p class="label">Get it</p><h2>Try it <em>on your GPU.</em></h2></div>
+<div class="prose"><p><strong>On a Mac</strong> with Apple Silicon, open the download and drag omxconsole into Applications. It’s signed, and checked by Apple. MAX needs Xcode to use the Mac’s graphics chip, so install that first; it’s free in the App Store.</p>
+<p><strong>On Linux</strong>, unpack the download and start it:</p>
 <pre>tar xzf omxconsole-linux-x86_64.tar.gz
 cd omxconsole-linux-x86_64
 ./omxconsole</pre>
-<p>The Mac app is for Apple Silicon and isn’t notarised by Apple, so it needs one extra command:</p>
-<pre>xattr -dr com.apple.quarantine omxconsole.app</pre>
+<p>The first time, press <strong>Install MAX</strong>. It’s about a 1 GB download. Then add a model.</p>
 <div class="links"><a class="solid" href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz">Download for Linux</a><a href="https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip">Download for Mac</a></div>
 <div class="index small"><a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/goals/55-report.md"><h3>How it was built</h3><p>The report, check by check.</p><span class="arrow">→</span></a>
 <a href="https://github.com/abhisheksreesaila/omxcode/tree/main/examples/console"><h3>The source</h3><p>One Mojo codebase, built on omxcode.</p><span class="arrow">→</span></a>

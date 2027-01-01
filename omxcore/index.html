@@ -50,7 +50,7 @@
         </div>
         <div class="callout-quote">
           <b>The result on real hardware</b>
-          <p>From Python, omxcore 1.0.4 answers the 22 TPC-H queries at 60M rows in 1.33 s on an Apple M4 laptop, against 3.11 s for DuckDB 2.0.1 (2.3×), and in 1.96 s against 4.46 s on a Colab L4 (2.3×). The tables are loaded and on the GPU before the clock starts, and every answer is checked against DuckDB’s.</p>
+          <p>From Python, omxcore 1.0.4 answers the 22 TPC-H queries at 60M rows in 1.35 s on an Apple M4 laptop, against 2.71 s for DuckDB 2.0.1 (2.0×), and in 1.96 s against 4.46 s on a Colab L4 (2.3×). The tables are loaded and on the GPU before the clock starts, and every answer is checked against DuckDB’s.</p>
         </div>
       </div>
     </div>
@@ -161,9 +161,9 @@ omx_result_free(r);  omx_close(c);</code></pre>
       <header><span class="num">04</span><h2>Benchmarks &amp; losses</h2><p>All 22 TPC-H queries at 60M rows, from Python: omxcore 1.0.4 against DuckDB 2.0.1, measured December 31, 2026. Data loaded before the clock starts; every answer checked against DuckDB’s.</p></header>
       <div>
         <div class="kpis">
-          <div><b>2.3×</b><span>faster on an Apple M4 laptop, tables on the GPU (1.33 s vs 3.11 s)</span></div>
+          <div><b>2.0×</b><span>faster on an Apple M4 laptop, tables on the GPU (1.35 s vs 2.71 s)</span></div>
           <div><b>2.3×</b><span>faster on a Colab L4, tables on the GPU (1.96 s vs 4.46 s)</span></div>
-          <div><b>1.8×</b><span>faster on the M4 with the CPU only (1.77 s vs 3.11 s)</span></div>
+          <div><b>1.5×</b><span>faster on the M4 with the CPU only (1.80 s vs 2.71 s)</span></div>
           <div><b>23,294</b><span>video frames/s decoded on a Colab L4 (PyNvVideoCodec: 8,002)</span></div>
         </div>
         <div class="plot-wrap">
@@ -181,8 +181,8 @@ omx_result_free(r);  omx_close(c);</code></pre>
         <div class="tscroll"><table>
           <thead><tr><th>Hardware</th><th class="n">DuckDB</th><th class="n">omxcore</th><th class="n">Speedup</th><th class="n">Won</th></tr></thead>
           <tbody>
-            <tr><td>Apple M4, GPU</td><td class="n">3.11 s</td><td class="n">1.33 s</td><td class="n win">2.3×</td><td class="n">19 / 22</td></tr>
-            <tr><td>Apple M4, CPU</td><td class="n">3.11 s</td><td class="n">1.77 s</td><td class="n win">1.8×</td><td class="n">17 / 22</td></tr>
+            <tr><td>Apple M4, GPU</td><td class="n">2.71 s</td><td class="n">1.35 s</td><td class="n win">2.0×</td><td class="n">19 / 22</td></tr>
+            <tr><td>Apple M4, CPU</td><td class="n">2.71 s</td><td class="n">1.80 s</td><td class="n win">1.5×</td><td class="n">16 / 22</td></tr>
             <tr><td>Colab L4, GPU</td><td class="n">4.46 s</td><td class="n">1.96 s</td><td class="n win">2.3×</td><td class="n">22 / 22</td></tr>
             <tr><td>Colab L4, CPU</td><td class="n">4.46 s</td><td class="n">3.70 s</td><td class="n win">1.2×</td><td class="n">15 / 22</td></tr>
           </tbody>

@@ -4,7 +4,7 @@
 
 **Download, run and share MAX models.**
 
-### [👉 See the cover](https://abhisheksreesaila.github.io/omxcode/omxconsole.html) · [⬇ Linux](https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz) · [⬇ Mac](https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip)
+### [👉 See the cover](https://abhisheksreesaila.github.io/omxconsole/) · [⬇ Linux](https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-linux-x86_64.tar.gz) · [⬇ Mac](https://github.com/abhisheksreesaila/omxcode/releases/download/gallery-apps/omxconsole-mac-arm64.zip)
 
 ![platform](https://img.shields.io/badge/platform-Linux%20%C2%B7%20Mac-555) ![MAX](https://img.shields.io/badge/runs%20on-Modular%20MAX-0d7d70)
 

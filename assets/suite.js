@@ -46,7 +46,7 @@ const GH = "https://github.com/abhisheksreesaila";
       <div class="cols">
         <div><h4>omxplorer</h4><ul>${li(href("labs"), "Overview")}${li(`${root}/omxplorer/`, "Deep dive & slides")}${li(`${root}/how.html`, "How it works")}${li(GH + "/omxcode/releases/tag/linux-app", "Download")}</ul></div>
         <div><h4>The stack</h4><ul>${li(href("core"), "omxcore · Engine", "core")}${li(href("code"), "omxcode · Framework", "code")}${li(href("qua"), "omxqua · Design", "qua")}</ul></div>
-        <div><h4>Gallery</h4><ul>${li(GALLERY, "All apps")}${li(`${root}/omxcode/omxconsole.html`, "omxconsole", "console")}${li(`${root}/omxcode/omxome.html`, "omxome")}</ul></div>
+        <div><h4>Gallery</h4><ul>${li(GALLERY, "All apps")}${li(`${root}/omxconsole/`, "omxconsole", "console")}${li(`${root}/omxcode/omxome.html`, "omxome")}</ul></div>
         <div><h4>Follow along</h4><ul>${li("https://x.com/ablearn23", "X: @ablearn23")}${li("https://www.youtube.com/@mojomondayai", "Mojo Monday")}${li(GH, "GitHub")}</ul></div>
       </div>
       <p class="note tm">Mojo and MAX are products and trademarks of Modular Inc. omxlabs is an independent project, not affiliated with or endorsed by Modular.</p>

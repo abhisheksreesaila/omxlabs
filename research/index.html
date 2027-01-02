@@ -29,7 +29,7 @@
         <div class="meta-line"><span>3 questions</span><span>·</span><span>13 dated results</span><span>·</span><span>rivals named</span><span>·</span><span>losses kept</span></div>
       </div>
       <div class="pillars" aria-label="The three research questions">
-        <a href="#r-data" style="--c:var(--core-dot)"><small>01 · DATA</small><b>Where should data move?</b><span>omxcore · TPC-H 2.0× DuckDB on a laptop · 23,294 fps decode</span></a>
+        <a href="#r-data" style="--c:var(--core-dot)"><small>01 · DATA</small><b>Where should data move?</b><span>omxcore · TPC-H 1.2× DuckDB on a laptop · 23,294 fps decode</span></a>
         <a href="#r-intel" style="--c:var(--qua-dot)"><small>02 · INTELLIGENCE</small><b>Can a model adapt to one person?</b><span>omxpert · 1.6–1.7× stock llama.cpp on 2× RTX 3090</span></a>
         <a href="#r-inter" style="--c:var(--code-dot)"><small>03 · INTERACTION</small><b>Can people and agents share controls?</b><span>omxcode · 17 → 24 → 17 live MCP tools, zero screenshots</span></a>
       </div>
@@ -43,12 +43,12 @@
           <thead><tr><th>Result</th><th>Figure</th><th>Rival</th></tr></thead>
           <tbody>
             <tr><td>TPC-H, 600M rows, RTX PRO 6000 (our Mojo test program, Dec 2026)</td><td>5.81 s vs 53.94 s (9.3×)</td><td>DuckDB 1.5.1, 48 cores</td></tr>
-            <tr><td>TPC-H, 60M rows, M4 laptop, omxcore 1.0.4 from Python</td><td>1.35 s vs 2.71 s (2.0×)</td><td>DuckDB 2.0.1</td></tr>
+            <tr><td>TPC-H, 60M rows, M4 laptop, omxcore 1.0.4 from Python</td><td>1.32 s vs 1.62 s (1.2×)</td><td>DuckDB 2.0.1</td></tr>
             <tr><td>TPC-H, 60M rows, Colab L4, omxcore 1.0.4 from Python</td><td>1.96 s vs 4.46 s (2.3×)</td><td>DuckDB 2.0.1</td></tr>
             <tr><td>Video decode, Colab L4</td><td>23,294 fps (72% of ceiling)</td><td>PyNvVideoCodec 8,002 · torchcodec 3,078 · DALI 1,914</td></tr>
           </tbody>
         </table></div>
-        <div class="losses"><b>Losses &amp; stop rules:</b> H100 at 600M rows: 20/22. Cold tables often lose to CPU. On the M4 laptop DuckDB wins Q2, Q11 and Q21. Loading 60M rows takes omxcore about 77 s on the L4 machine, DuckDB 5 s. <b>How the Python runs were made:</b> tables loaded and on the GPU before the clock starts; about ten of the 22 queries still run partly on the CPU; the laptop ran one engine at a time, on files without six columns no query reads. <a href="https://github.com/abhisheksreesaila/omxcore/tree/main/docs/bench/2026-12-31-reproduce">Every run</a>. Derived from TPC-H; not official TPC results. Next: race Sirius, cuDF, Polars GPU (stop if &gt;25% behind Sirius); test VideoToolbox decode on Mac.</div>
+        <div class="losses"><b>Losses &amp; stop rules:</b> H100 at 600M rows: 20/22. Cold tables often lose to CPU. On the M4 laptop DuckDB wins ten of the 22. Loading 60M rows takes omxcore about 77 s on the L4 machine, DuckDB 5 s. <b>How the Python runs were made:</b> tables loaded and on the GPU before the clock starts; about ten of the 22 queries still run partly on the CPU; the laptop ran one engine at a time, on files without six columns no query reads. <a href="https://github.com/abhisheksreesaila/omxcore/tree/main/docs/bench/2026-12-31-reproduce">Every run</a>. Derived from TPC-H; not official TPC results. Next: race Sirius, cuDF, Polars GPU (stop if &gt;25% behind Sirius); test VideoToolbox decode on Mac.</div>
       </div>
     </div>
 
@@ -116,7 +116,7 @@
       <header><span class="num">04</span><h2>How we work &amp; Log</h2><p>Named rivals, repeated runs, published losses, reproducible data.</p></header>
       <div>
         <ul class="log">
-          <li><time>2026-12-31</time><div><b>omxcore 1.0.4 from Python:</b> TPC-H at 60M rows with the tables on the GPU, 2.0× DuckDB 2.0.1 on an M4 laptop (21 rounds; first published as 2.3×, from seven) and 2.3× on a Colab L4.</div></li>
+          <li><time>2026-12-31</time><div><b>omxcore 1.0.4 from Python:</b> TPC-H at 60M rows with the tables on the GPU, 1.2× DuckDB 2.0.1 on an M4 laptop (seven rounds, DuckDB on its own database file; we first published 2.3× and 2.0×, which were unfair: DuckDB’s in-memory tables didn’t fit the laptop comfortably) and 2.3× on a Colab L4.</div></li>
           <li><time>2026-12-27</time><div><b>omxcore 1.0.0 on PyPI.</b></div></li>
           <li><time>2026-12-23</time><div><b>Decode race on Colab L4:</b> 23,294 fps, ahead of PyNvVideoCodec, torchcodec, and DALI.</div></li>
           <li><time>2026-12-22</time><div><b>Framework overhead:</b> web rebuild 10.04 ms → 0.074 ms.</div></li>

@@ -95,8 +95,12 @@ def nav(product: str, page: str, sections) -> str:
             if here and len(sections) > 1:
                 rows.append('      <div class="wiki-sections">' + "".join(f'<a href="#{i}">{html.escape(t, quote=False)}</a>' for i, t in sections) + "</div>")
     return ("<!-- wiki:nav (tools/wiki.py) -->\n"
-            f'    <details class="wiki-toc"><summary>{product} wiki pages</summary><nav class="wiki-nav" aria-label="{product} wiki">\n'
-            f'      <a class="up" href="{rel(page, product + "/index.html")}">{product}</a>\n' + "\n".join(rows) + "\n    </nav></details>\n    <!-- /wiki:nav -->")
+            f'    <details class="wiki-toc"><summary>{name(product)} wiki pages</summary><nav class="wiki-nav" aria-label="{name(product)} wiki">\n'
+            f'      <a class="up" href="{rel(page, product + "/index.html")}">{name(product)}</a>\n' + "\n".join(rows) + "\n    </nav></details>\n    <!-- /wiki:nav -->")
+
+def name(product: str) -> str:
+    """What a reader sees. The app is called omxplore; its folder, addresses and key stay omxplorer."""
+    return {"omxplorer": "omxplore"}.get(product, product)
 
 def head_links(page: str) -> str:
     r = os.path.relpath("assets", os.path.dirname(page))
@@ -115,7 +119,7 @@ def root_tag(doc: str, page: str, product: str) -> str:
     names = [c for c in (cls.group(1).split() if cls else []) if c not in ("p-core", "p-code", "p-plorer")] + [WIKIS[product][0]]
     attrs = re.sub(r'\s*class="[^"]*"', "", attrs) + f' class="{" ".join(names)}"'
     root = os.path.relpath(".", os.path.dirname(page))
-    attrs += f' data-root="{root}" data-wiki="{product}" data-cta-label="{product} overview" data-cta-href="{rel(page, product + "/index.html")}"'
+    attrs += f' data-root="{root}" data-wiki="{product}" data-cta-label="{name(product)} overview" data-cta-href="{rel(page, product + "/index.html")}"'
     return doc[:m.start()] + f"<html{attrs}>" + doc[m.end():]
 
 def frame(doc: str, page: str, product: str) -> str:
@@ -172,11 +176,11 @@ def holder(product: str, page: str, label: str, x: dict) -> str:
                 f'<pre class="wiki-text"><code>{html.escape((ROOT / of).read_text(), quote=False)}</code></pre>')
     icon = {"omxcore": "core", "omxcode": "code", "omxplorer": "plorer"}[product]
     return f"""<!doctype html>
-<html lang="en" class="{WIKIS[product][0]}" data-root="{root}" data-wiki="{product}" data-cta-label="{product} overview" data-cta-href="{rel(page, product + '/index.html')}">
+<html lang="en" class="{WIKIS[product][0]}" data-root="{root}" data-wiki="{product}" data-cta-label="{name(product)} overview" data-cta-href="{rel(page, product + '/index.html')}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · {product} wiki</title>
+<title>{title} · {name(product)} wiki</title>
 <meta name="description" content="{html.escape(x['lead'])}">
 <link rel="canonical" href="https://omxlabs.tech/{page}">
 <link rel="icon" href="{root}/assets/favicon-{icon}.svg" type="image/svg+xml">
@@ -191,7 +195,7 @@ def holder(product: str, page: str, label: str, x: dict) -> str:
 <div class="wiki-shell wiki-wide">
     {nav(product, page, [])}
 <main id="main" class="wiki-detail wiki-article wiki-full">
-<p class="eyebrow">{product} wiki</p>
+<p class="eyebrow">{name(product)} wiki</p>
 <h1>{title}</h1>
 {body}
 </main></div>

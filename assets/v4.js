@@ -180,12 +180,14 @@
   // Interactive per-query TPC-H SVG dot plot (omxcore/index.html)
   const svg = document.querySelector("svg#race");
   if (svg) {
-    const RACE = {
-      m4:[[338.2,17.8],[12.7,13.3],[252.8,81.4],[46.0,33.0],[214.3,52.0],[164.1,7.0],[215.5,45.5],[229.2,51.0],[407.1,230.4],[209.7,59.6],[10.1,12.4],[124.0,64.5],[203.5,190.2],[45.4,24.6],[33.2,33.2],[55.3,52.1],[47.4,36.2],[211.8,110.7],[89.5,12.5],[45.8,36.2],[123.6,145.4],[27.2,17.7]],
-      l4:[[430.7,7.1],[33.6,30.7],[146.1,94.0],[163.6,37.2],[154.1,60.0],[49.9,2.5],[145.5,74.8],[139.7,92.9],[519.1,392.6],[396.4,69.3],[29.6,10.6],[156.9,34.3],[386.4,322.1],[117.7,24.7],[90.0,28.9],[151.7,115.5],[129.8,61.6],[482.5,152.8],[203.1,12.9],[123.9,53.9],[320.1,214.1],[84.9,66.8]]
-    };
+    const RACE = {};                                       // the published benchmark files, so the chart can't drift from them
+    const load = m => fetch(`bench/2026-12-31-reproduce/${m}-sf10.json`).then(r => r.json()).then(f => {
+      RACE[m] = Array.from({ length: 22 }, (_, i) => [f.queries[`Q${i + 1}`].duck, f.queries[`Q${i + 1}`].gpu]);
+      draw();
+    });
     let machine = "m4";
     const draw = () => {
+      if (!RACE[machine]) return;
       const W = svg.clientWidth || 720, ROW = 19, H = 22 * ROW + 24, L = 34, R = 64;
       const x = v => L + (W - L - R) * Math.log10(v) / Math.log10(2000);
       let out = "";
@@ -205,6 +207,6 @@
       };
     }
     new ResizeObserver(draw).observe(svg);
-    draw();
+    load("m4"); load("l4");
   }
 })();

@@ -15,6 +15,6 @@ omxcode: a framework for native apps in Mojo. One file gives a Linux app and a w
 - Give a running app to an agent over MCP: https://github.com/abhisheksreesaila/omxcode/blob/main/docs/agent.md
 
 ## I want to look at robot runs in an app
-omxplorer: video, sensors and tables on one clock, for Linux. It opens folders of ROS 2 bags.
+omxplore: video, sensors and tables on one clock, for Linux. It opens folders of ROS 2 bags.
 - Download: https://github.com/abhisheksreesaila/omxcode/releases/tag/linux-app
 - Guides: https://github.com/abhisheksreesaila/omxcode/blob/main/docs/wiki/Home.md

@@ -18,7 +18,7 @@
       ["omxqua", "Design language: surfaces, motion, type", "var(--qua-dot)", `${root}/omxqua/`]
     ]],
     ["Apps", [
-      ["omxplorer", "Robotics workbench · video, sensors, fleet SQL", "var(--plorer-dot)", `${root}/omxplorer/`, "flagship"],
+      ["omxplore", "Robotics workbench · video, sensors, fleet SQL", "var(--plorer-dot)", `${root}/omxplorer/`, "flagship"],
       ["omxconsole", "Download, run and share MAX models", "var(--console-dot)", `${root}/omxconsole/`],
       ["omxplay", "Local browser agent with an airlock", "var(--play-dot)", `${root}/omxplay/`],
       ["omxome", "Shared-tablet home assistant", "var(--ome-dot)", `${root}/omxome/`],
@@ -33,7 +33,7 @@
     ["Docs", [
       ["omxcore wiki", "Quick start, Colab, Python / SQL / C API", "var(--core-dot)", `${root}/omxcore/wiki/`],
       ["omxcode wiki", "Build an app, MCP tools, platforms", "var(--code-dot)", `${root}/omxcode/wiki/`],
-      ["omxplorer wiki", "Download, ROS 2 bags, fleet SQL", "var(--plorer-dot)", `${root}/omxplorer/wiki/`],
+      ["omxplore wiki", "Download, ROS 2 bags, fleet SQL", "var(--plorer-dot)", `${root}/omxplorer/wiki/`],
       ["llms.txt", "Machine-readable docs for coding agents", "#8a8f87", `${root}/llms.txt`]
     ]]
   ];
@@ -63,9 +63,9 @@
   if (foot) {
     foot.innerHTML = `<div class="wrap">
       <div><b>Stack</b><a href="${root}/omxcore/">omxcore</a><a href="${root}/omxcode/">omxcode</a><a href="${root}/omxqua/">omxqua</a></div>
-      <div><b>Apps</b><a href="${root}/omxplorer/">omxplorer</a><a href="${root}/omxconsole/">omxconsole</a><a href="${root}/omxplay/">omxplay</a><a href="${root}/omxome/">omxome</a><a href="${root}/omxfilm/">omxfilm</a></div>
+      <div><b>Apps</b><a href="${root}/omxplorer/">omxplore</a><a href="${root}/omxconsole/">omxconsole</a><a href="${root}/omxplay/">omxplay</a><a href="${root}/omxome/">omxome</a><a href="${root}/omxfilm/">omxfilm</a></div>
       <div><b>Research</b><a href="${root}/research/#r-data">Data</a><a href="${root}/research/#r-intel">Intelligence</a><a href="${root}/research/#r-inter">Interaction</a><a href="${root}/research/#research-log">Research log</a></div>
-      <div><b>Docs</b><a href="${root}/omxcore/wiki/">omxcore wiki</a><a href="${root}/omxcode/wiki/">omxcode wiki</a><a href="${root}/omxplorer/wiki/">omxplorer wiki</a><a href="https://github.com/abhisheksreesaila">GitHub</a></div>
+      <div><b>Docs</b><a href="${root}/omxcore/wiki/">omxcore wiki</a><a href="${root}/omxcode/wiki/">omxcode wiki</a><a href="${root}/omxplorer/wiki/">omxplore wiki</a><a href="https://github.com/abhisheksreesaila">GitHub</a></div>
       <p class="legal">omxlabs is an independent research lab in San Francisco. Mojo and MAX are trademarks of Modular Inc. Robot footage: DROID (Khazatsky et al., 2024), CC BY 4.0.</p>
     </div>`;
   }

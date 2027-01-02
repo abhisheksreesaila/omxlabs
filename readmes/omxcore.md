@@ -19,7 +19,7 @@ Apps link it like SQLite; agents get JSON back, with exact decimals and errors t
 - 📂 **Your files stay yours.** No import, no new format. Files bigger than memory stream through (a 1.6 GB file in 72 MB).
 - ⚡ **Your hardware, all of it.** CPU or GPU, chosen per query, and the answer says why.
 - 🤖 **Answers an agent can trust.** JSON out, exact decimals, errors with a line, a column and a "did you mean".
-- 🔥 **Mojo, top to bottom.** Parser, planner, CPU and GPU kernels in one language. It runs inside omxplorer.
+- 🔥 **Mojo, top to bottom.** Parser, planner, CPU and GPU kernels in one language. It runs inside omxplore.
 - 🧩 **Real SQL.** Joins, CTEs, subqueries, windows, QUALIFY. 21 of 22 TPC-H queries through `mx` equal DuckDB's answers.
 
 🏁 All 22 TPC-H queries at scale factor 10: **3.15 s** (DuckDB 5.08 s, Polars 14.40 s; v0.6.0, `docs/bench/m2s-engine.csv`).

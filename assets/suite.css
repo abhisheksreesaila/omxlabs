@@ -2,7 +2,7 @@
    omxlabs suite · one cover layout for every product (omxqua · Developer · Graphite · night)
    Every page has the same sections in the same order; only the accent changes.
    Every product has one colour and one mark, wherever it appears (like Excel green, PowerPoint orange):
-     omxplorer green P · omxcore blue C · omxcode red </> · omxqua purple Q · omxconsole orange AI · omxlabs ink.
+     omxplore green P · omxcore blue C · omxcode red </> · omxqua purple Q · omxconsole orange AI · omxlabs ink.
    Five hues far apart on the wheel, all bright enough for dark text on the mark and for text on black.
    ===================================================================== */
 :root {
@@ -473,7 +473,7 @@ footer[data-suite] .fine { margin-top: 48px; padding-top: 22px; border-top: 1px 
 @keyframes snapL { from { transform: translate(-9px, -6px) rotate(-35deg); opacity: 0; } }
 @keyframes snapS { from { transform: translate(0, -12px) rotate(25deg); opacity: 0; } }
 @keyframes snapR { from { transform: translate(9px, 7px) rotate(35deg); opacity: 0; } }
-/* omxplorer: telemetry inside a lens; the line traces, the spike (the drop) pings, the lens leans in */
+/* omxplore: telemetry inside a lens; the line traces, the spike (the drop) pings, the lens leans in */
 .lm-plorer .ln { stroke-width: 1.8; stroke-dasharray: 1; } .lm-plorer .hit { opacity: 0; }
 .on .lm-plorer .ln { animation: lmDraw 1s ease-in-out; } .on .lm-plorer .hit { animation: lmPing .8s .55s ease-out; } .on .lm-plorer .lens { animation: lmPop .5s .55s var(--lm-spring); }
 /* omxcore: nine cores light in a wave, the pins flicker: SQL on every GPU thread at once */

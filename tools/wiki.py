@@ -38,7 +38,7 @@ WIKIS = {
     ]),
     "omxplorer": ("p-plorer", [
         ("Get started", [("Quick start", "wiki/index.html", {}), ("Try it in the browser", "https://app.omxlabs.tech", {})]),
-        ("Slides", [("Two minutes", "wiki/slides.html", {"kind": SLIDES, "of": "deck.html", "lead": "What omxplorer does, in two minutes. Use the arrow keys."}),
+        ("Slides", [("Two minutes", "wiki/slides.html", {"kind": SLIDES, "of": "deck.html", "lead": "What omxplore does, in two minutes. Use the arrow keys."}),
                     ("How it is built", "wiki/technical.html", {"kind": SLIDES, "of": "technical-deck.html", "lead": "The parts under the window. Use the arrow keys."})]),
         ("In the omxcore wiki", [("Robot data", "/omxcore/robotics.html", {}), ("C API", "/omxcore/robotics-c-api.html", {})]),
     ]),
@@ -162,7 +162,7 @@ def holder(product: str, page: str, label: str, x: dict) -> str:
     of = f"{product}/{x['of']}"
     link, root = rel(page, of), os.path.relpath(".", os.path.dirname(page))
     if x["kind"] == SLIDES:
-        title = {"omxcode": "Learn it in slides"}.get(product, f"omxplorer: {label.lower()}")
+        title = {"omxcode": "Learn it in slides"}.get(product, f"omxplore: {label.lower()}")
         body = (f'<p>{x["lead"]}</p>\n<div class="wiki-slides"><iframe src="{link}" title="{html.escape(title)}" loading="lazy" allow="fullscreen"></iframe></div>\n'
                 f'<p><a class="btn" href="{link}">Open full screen</a></p>')
     else:

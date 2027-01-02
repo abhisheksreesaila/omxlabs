@@ -99,7 +99,7 @@ def gpu_ours():
     d.label(10.7, -2.6, 6.4, "the window", cls="lb", dy=-42)
     d.arrow((10.4, 2.6, 2.3), (10.6, -2.4, 3.7), cls="ar ok", text="only the answer", side=-1)
     d.chip(0.5, -1.5, 3.6, "Only results return to the screen", "bub good", w=270)
-    return d.svg("omxplorer: the data and the kernels live on your GPU inside one Mojo process with the screen; only the answer travels to the window")
+    return d.svg("omxplore: the data and the kernels live on your GPU inside one Mojo process with the screen; only the answer travels to the window")
 
 
 def agent_today():
@@ -129,7 +129,7 @@ def agent_ours():
         d.chip(bx + 6.4, 1 - 3.2, bz + 2.6 + k * 0.4, tools[k], "tool", dx=74)
     d.label(9.6, 7.6, 0.4, "🤖", cls="emo")
     d.chip(9.6, 7.6, 0.4, "😄 I'll call make_reel()", "bub good", w=196, dx=-140, dy=-14)
-    return d.svg("omxplorer: every button also publishes a tool with a name and its arguments; the agent reads the list and calls one")
+    return d.svg("omxplore: every button also publishes a tool with a name and its arguments; the agent reads the list and calls one")
 
 
 def multi_today():
@@ -148,7 +148,7 @@ def multi_today():
 def multi_ours():
     d = Iso()
     d.box(0, 0, 0, 14, 9, 0.8, "pxs")
-    d.label(1.4, 9, 0.0, "omxplorer · one GPU", cls="lb lp", dy=20, end=True)
+    d.label(1.4, 9, 0.0, "omxplore · one GPU", cls="lb lp", dy=20, end=True)
     for k in range(4):
         d.box(1, 1, 0.8 + k * 0.32, 3.6, 3, 0.22, "px")
     d.label(2.8, 2.5, 2.1, "telemetry", "100M rows")
@@ -159,7 +159,7 @@ def multi_ours():
     for a, b in [((4.6, 2.5, 1.4), (6.0, 2.5, 1.4)), ((9.6, 2.5, 1.4), (10.4, 2.5, 1.4)), ((2.8, 4.0, 1.0), (3.2, 5.4, 1.0)), ((7.8, 4.0, 1.0), (8.6, 5.4, 1.0))]:
         d.arrow(a, b, cls="ar ok")
     d.chip(2, -1.5, 3.4, "🤩 joined on time, one afternoon", "bub good", w=250)
-    return d.svg("omxplorer: telemetry, video, a detection model, a chart and a map on one sheet, on one GPU, joined on time")
+    return d.svg("omxplore: telemetry, video, a detection model, a chart and a map on one sheet, on one GPU, joined on time")
 
 
 DIAGRAMS = {"gpu-today": gpu_today, "gpu-ours": gpu_ours, "agent-today": agent_today, "agent-ours": agent_ours,

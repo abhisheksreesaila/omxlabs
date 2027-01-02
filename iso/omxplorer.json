@@ -1,5 +1,5 @@
 {
- "title": "omxplorer: one row, its video, its telemetry, its paper",
+ "title": "omxplore: one row, its video, its telemetry, its paper",
  "subtitle": "Nothing joins until you link it: a key, a file, a clock and a source, confirmed by you",
  "style": "ink",
  "live": true,
@@ -111,7 +111,7 @@
    "hue": 211,
    "sat": 85,
    "tech": "JOIN LINKED · CPU or GPU",
-   "desc": "The engine under omxplorer, in the same process. It runs the question's SQL over the linked tables and picks the CPU or the GPU."
+   "desc": "The engine under omxplore, in the same process. It runs the question's SQL over the linked tables and picks the CPU or the GPU."
   }
  ],
  "edges": [

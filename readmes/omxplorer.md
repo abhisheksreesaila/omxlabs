@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💬 omxplorer
+# 💬 omxplore
 
 **Ask your data in a sentence. A million rows answer in under a millisecond.**
 
@@ -11,7 +11,7 @@
 ## 💡 Why
 
 Spreadsheets choke past a million rows, warehouses send a bill, and AI agents drive apps by screenshot.
-omxplorer is a data workspace that runs on the GPU you already own, and every button in it is a tool an agent can call.
+omxplore is a data workspace that runs on the GPU you already own, and every button in it is a tool an agent can call.
 Written in Mojo with omxcode, powered by omxcore.
 
 ## ✨ Five things

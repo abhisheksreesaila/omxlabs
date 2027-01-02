@@ -1,9 +1,9 @@
-// omxlabs suite: omxlabs.tech is omxplorer's site; the other products live on their own sites (site:), and the cards and footer link out to them.
+// omxlabs suite: omxlabs.tech is omxplore's site; the other products live on their own sites (site:), and the cards and footer link out to them.
 // A page says who it is with <html data-here="plorer" data-root="..">; it marks <nav class="top"> and <div class="fam"> to fill.
 // Every product has one colour and one mark (suite.css .px-* and .pm), like an Office icon: <i class="pm px-core"></i> anywhere.
 // <div class="fam" data-only="tech"> lists only the three technologies (data-only="apps": the two apps); data-to="anchor" links cards to #omx<k> on the same page.
 const SUITE = [
-  { k: "plorer",  name: "omxplorer",  role: "app · data and robotics",     site: "", home: "https://github.com/abhisheksreesaila/omxcode", line: "Ask your data in a sentence: sheets, charts, video and documents on one GPU, joined by links you confirm. Every button is a tool an agent can call." },
+  { k: "plorer",  name: "omxplore",  role: "app · data and robotics",     site: "", home: "https://github.com/abhisheksreesaila/omxcode", line: "Ask your data in a sentence: sheets, charts, video and documents on one GPU, joined by links you confirm. Every button is a tool an agent can call." },
   { k: "console", name: "omxconsole", role: "app · local AI",              site: "", home: "https://github.com/abhisheksreesaila/omxcode/tree/main/examples/console", line: "A desktop app: find a model on Hugging Face, download it and serve it on your GPU through MAX, behind one OpenAI-compatible endpoint with a key per app." },
   { k: "core",    name: "omxcore",    role: "technology · the engine",    site: "", home: "https://github.com/abhisheksreesaila/omxcore", line: "SQL on your CPU and your GPU, over the files you already have. Faster than DuckDB on 74/100 random SQL queries at SF10 (87/100 on M4 Mac)." },
   { k: "code",    name: "omxcode",    role: "technology · the framework", site: "", home: "https://github.com/abhisheksreesaila/omxcode", line: "Write an app once in Mojo: native on Linux and the Mac, the web host today, phones next, and an agent can drive it." },
@@ -24,7 +24,7 @@ const GH = "https://github.com/abhisheksreesaila";
     const item = (u, name, role, cls, on) =>
       `<a class="sn ${cls}${on ? " on" : ""}" href="${u}"${on ? ' aria-current="page"' : ""}><i></i>${name}${role ? `<em>${role}</em>` : ""}</a>`;
     const bar = `<div class="suite-nav" aria-label="omxlabs suite">` +
-      item(href("labs"), "omxplorer", "", "px-plorer", isPlorer) +
+      item(href("labs"), "omxplore", "", "px-plorer", isPlorer) +
       `<span class="sn-sep" aria-hidden="true"></span>` +
       item(href("core"), "omxcore", "Engine", "px-core", here === "core") +
       item(href("code"), "omxcode", "Framework", "px-code", here === "code") +
@@ -44,7 +44,7 @@ const GH = "https://github.com/abhisheksreesaila";
     foot.innerHTML = `<div class="wrap">
       <p class="note">Every number here comes from a script, on one Linux machine with an NVIDIA RTX 3090; Mac results come from GitHub's macOS runners ("runs on CI Macs"). "Runs" means a script drives the app on that platform today.</p>
       <div class="cols">
-        <div><h4>omxplorer</h4><ul>${li(href("labs"), "Overview")}${li(`${root}/omxplorer/`, "Deep dive & slides")}${li(`${root}/how.html`, "How it works")}${li(GH + "/omxcode/releases/tag/linux-app", "Download")}</ul></div>
+        <div><h4>omxplore</h4><ul>${li(href("labs"), "Overview")}${li(`${root}/omxplorer/`, "Deep dive & slides")}${li(`${root}/how.html`, "How it works")}${li(GH + "/omxcode/releases/tag/linux-app", "Download")}</ul></div>
         <div><h4>The stack</h4><ul>${li(href("core"), "omxcore · Engine", "core")}${li(href("code"), "omxcode · Framework", "code")}${li(href("qua"), "omxqua · Design", "qua")}</ul></div>
         <div><h4>Gallery</h4><ul>${li(GALLERY, "All apps")}${li(`${root}/omxconsole/`, "omxconsole", "console")}${li(`${root}/omxcode/omxome.html`, "omxome")}</ul></div>
         <div><h4>Follow along</h4><ul>${li("https://x.com/ablearn23", "X: @ablearn23")}${li("https://www.youtube.com/@mojomondayai", "Mojo Monday")}${li(GH, "GitHub")}</ul></div>

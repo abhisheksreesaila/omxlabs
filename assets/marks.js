@@ -1,6 +1,6 @@
 // The product marks come alive when you point at them (or at the link, pill or card around them). Each .pm whose own or nearest
 // px-* class names a product with a live mark gets an inline svg in place of the masked icon; suite.css animates it while the
-// mark has .on. One idea per mark: omxcode snaps together, omxplorer's lens finds the spike, omxcore's nine cores light in a
+// mark has .on. One idea per mark: omxcode snaps together, omxplore's lens finds the spike, omxcore's nine cores light in a
 // wave, omxqua's tile wobbles onto its shadow, omxconsole's prompt types and sparks. At rest every mark holds still.
 (() => {
   const svg = (k, body) => `<svg class="lm lm-${k}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;

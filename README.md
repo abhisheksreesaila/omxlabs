@@ -15,7 +15,7 @@ and that an AI agent can use as easily as you can.
 
 ## ✨ The suite
 
-**omxplorer and omxconsole are the apps**, powered by three technologies. Every product has one colour and one mark,
+**omxplore and omxconsole are the apps**, powered by three technologies. Every product has one colour and one mark,
 wherever it appears, the way Excel is always green.
 
 | | | |
@@ -34,4 +34,4 @@ The site itself: plain HTML, `assets/suite.css` (one cover layout; each product'
 (one reveal.js deck template), `assets/paper.css` (the editorial paper style: the home page and `omxcore/` use it, and the other pages will follow; `omxcore/paper.css` is a copy), `assets/suite.js` (the suite list that draws every page's top nav, footer and suite row), `iso/` (the interactive isometric diagrams: JSON specs + `iso/build.sh`), `tools/check_site.py` (screenshots every page at 1440 and 390; fails on console errors, overflow, broken links).
 `readmes/` holds the short README drafts for each product's repo. Preview: `python3 -m http.server` and open `/`.
 
-Once omxplorer is hosted, every "Meet omxplorer" button becomes "Try omxplorer" and opens the live app; `omxplorer/` stays the deep dive.
+Once omxplore is hosted, every "Meet omxplore" button becomes "Try omxplore" and opens the live app; `omxplorer/` stays the deep dive.

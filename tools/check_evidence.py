@@ -1,4 +1,4 @@
-"""Check the downloadable records used by the omxplorer and omxcode demos."""
+"""Check the downloadable records used by the omxplore and omxcode demos."""
 import csv
 import hashlib
 import json

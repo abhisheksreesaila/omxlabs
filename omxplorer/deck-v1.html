@@ -2,14 +2,14 @@
 <html lang="en" class="oq-root oq-night oq-family-dev px-plorer">
 <head>
 <meta charset="utf-8"><link rel="icon" href="../assets/favicon-plorer.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>omxplorer · the slides</title>
-<meta name="description" content="omxplorer in nineteen slides: why, the sentence, how it's built, the code, the speed, agents, video as rows, linked evidence, and where it's going.">
+<title>omxplore · the slides</title>
+<meta name="description" content="omxplore in nineteen slides: why, the sentence, how it's built, the code, the speed, agents, video as rows, linked evidence, and where it's going.">
 <link rel="stylesheet" href="../assets/omxqua/src/fonts.css"><link rel="stylesheet" href="../assets/omxqua/src/tokens.css">
 <link rel="stylesheet" href="../assets/omxqua/src/components.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
 <link rel="stylesheet" href="../assets/suite.css"><link rel="stylesheet" href="../assets/deck.css">
 <style>
-/* omxplorer's own: the sentence chart, whose bars move when a word changes */
+/* omxplore's own: the sentence chart, whose bars move when a word changes */
 .chart { display: flex; align-items: flex-end; gap: 22px; height: 300px; margin-top: 30px; padding: 0 10px; border-bottom: 2px solid var(--oq-line); }
 .chart div { flex: 1; background: var(--oq-accent); border-radius: 10px 10px 0 0; position: relative; }
 .chart div span { position: absolute; bottom: -42px; left: 0; right: 0; text-align: center; font: 18px var(--mono); color: var(--oq-ink-2); }
@@ -30,12 +30,12 @@
 </style>
 </head>
 <body>
-<a class="dk-brand" href="./"><span class="mark"></span><span>omxlabs ›</span> omxplorer</a>
+<a class="dk-brand" href="./"><span class="mark"></span><span>omxlabs ›</span> omxplore</a>
 <div class="reveal"><div class="slides">
 
 <!-- 1 · title -->
 <section>
-  <div class="eyebrow">omxplorer · by omxlabs · built in Mojo</div>
+  <div class="eyebrow">omxplore · by omxlabs · built in Mojo</div>
   <h1>Ask your data <span class="ac">in a sentence.</span></h1>
   <p class="lede fragment rise">A data workspace where a million rows answer in under a millisecond, on your own GPU, and every button is a tool an AI agent can call.</p>
   <p class="note fragment rise">arrow keys, space or swipe · 18 slides, about two minutes</p>
@@ -56,7 +56,7 @@
 <section>
   <div class="eyebrow">What it is</div>
   <div class="cols" style="grid-template-columns:1.5fr 1fr;align-items:center">
-    <div class="shot"><img src="../assets/img/readme-report.jpg" alt="omxplorer's Report over a million orders"></div>
+    <div class="shot"><img src="../assets/img/readme-report.jpg" alt="omxplore's Report over a million orders"></div>
     <div>
       <h2 style="font-size:54px">Numbers and Power BI, <span class="ac">on the GPU.</span></h2>
       <p class="fragment rise">Sheets, pivots, charts and reports over your CSV and Parquet files.</p>
@@ -95,7 +95,7 @@
   <div class="eyebrow">How it's built</div>
   <h2 data-id="h">One language, <span class="two">from the button to the GPU kernel.</span></h2>
   <div class="layers" style="margin-top:30px">
-    <div class="box" data-id="l1">omxplorer <small>the app · app.mojo · view() and update()</small></div>
+    <div class="box" data-id="l1">omxplore <small>the app · app.mojo · view() and update()</small></div>
     <div class="box" data-id="l2">omxcode <small>components, the sentence, five hosts</small></div>
     <div class="box" data-id="l3">omxcore <small>GPU dataframes and SQL</small></div>
     <div class="box" data-id="l4">Your GPU <small>NVIDIA today · CPU fallback</small></div>
@@ -108,7 +108,7 @@
   <div class="eyebrow">A tap, as it runs</div>
   <h2 data-id="h">You tap “Median”. <span class="two">6.4 ms later, new bars.</span></h2>
   <div class="flow" style="margin-top:40px">
-    <div class="box hot" data-id="l1">omxplorer<small>update(): the word changes</small></div><span class="arrow"></span>
+    <div class="box hot" data-id="l1">omxplore<small>update(): the word changes</small></div><span class="arrow"></span>
     <div class="box hot" data-id="l3">omxcore<small>median by product</small></div><span class="arrow"></span>
     <div class="box hot" data-id="l4">GPU<small>one kernel, 1M rows</small></div><span class="arrow"></span>
     <div class="box hot" data-id="l2">omxcode<small>view(): only what changed is redrawn</small></div>
@@ -178,7 +178,7 @@ for w in words:
   <h2>A dashboard over 100M rows: <span class="ac">30 ms a click.</span></h2>
   <p class="note">median, measured at 856a7e9, before the release build · docs/data-benchmark.md</p>
   <div class="bars">
-    <div class="bar"><span class="name">omxplorer</span><div class="track"><div class="fill me" style="--w:29%"></div></div><span class="val">30.3 ms</span></div>
+    <div class="bar"><span class="name">omxplore</span><div class="track"><div class="fill me" style="--w:29%"></div></div><span class="val">30.3 ms</span></div>
     <div class="bar"><span class="name">Rust + Polars</span><div class="track"><div class="fill" style="--w:35%"></div></div><span class="val">37.0 ms</span></div>
     <div class="bar"><span class="name">JS + Polars</span><div class="track"><div class="fill" style="--w:42%"></div></div><span class="val">44.2 ms</span></div>
     <div class="bar"><span class="name">JS + DuckDB</span><div class="track"><div class="fill" style="--w:100%"></div></div><span class="val">104.9 ms</span></div>
@@ -233,7 +233,7 @@ for w in words:
     <div><div class="shot"><video data-src="../assets/img/clip-drone.mp4" data-autoplay muted loop playsinline poster="../assets/img/clip-drone.jpg"></video></div>
       <p class="note" style="margin-top:14px">the drone: what got worse → the next flight plan</p></div>
   </div>
-  <aside class="notes">Real recordings of omxplorer on the headless display, driven by its agent tools. The footage is generated, so every frame's truth is known; real-world footage hasn't been tried, and the drone's severity scale is calibrated to how the footage was drawn.</aside>
+  <aside class="notes">Real recordings of omxplore on the headless display, driven by its agent tools. The footage is generated, so every frame's truth is known; real-world footage hasn't been tried, and the drone's severity scale is calibrated to how the footage was drawn.</aside>
 </section>
 
 <!-- 15 · video becomes rows: the flow -->
@@ -270,7 +270,7 @@ for w in words:
       <p class="fragment rise"><b>Every answer shows its proof:</b> the frame with the damage, and the page with "Exceptions: None".</p>
     </div>
   </div>
-  <aside class="notes">A real recording of omxplorer driven by its agent tools (the two drags and the hold are real pointer input). Real functionality on generated data that can be rebuilt byte for byte. Not yet: real warehouse footage, scanned or handwritten documents, uploading a folder on the web.</aside>
+  <aside class="notes">A real recording of omxplore driven by its agent tools (the two drags and the hold are real pointer input). Real functionality on generated data that can be rebuilt byte for byte. Not yet: real warehouse footage, scanned or handwritten documents, uploading a folder on the web.</aside>
 </section>
 
 <!-- 16 · find more like this -->
@@ -313,7 +313,7 @@ for w in words:
     <div class="card px-core"><h3 style="color:var(--px)">omxcore</h3><p>powers it: the GPU engine</p></div>
     <div class="card px-code"><h3 style="color:var(--px)">omxcode</h3><p>builds it: write once, native everywhere</p></div>
     <div class="card px-console"><h3 style="color:var(--px)">omxconsole</h3><p>local AI, on the same GPU</p></div>
-    <div class="card px-qua"><h3 style="color:var(--px)">omxqua</h3><p>the look: springs and solid surfaces (this site; omxplorer next)</p></div>
+    <div class="card px-qua"><h3 style="color:var(--px)">omxqua</h3><p>the look: springs and solid surfaces (this site; omxplore next)</p></div>
   </div>
   <p class="lede" style="margin-top:40px;font-size:30px">Read on: <a href="https://github.com/abhisheksreesaila/omxcode" target="_top">GitHub</a> · <a href="https://github.com/abhisheksreesaila/omxcode/blob/main/docs/agent.md" target="_top">the agent docs</a> · <a href="../" target="_top">omxlabs</a></p>
 </section>

@@ -41,7 +41,7 @@
    "hue": 141,
    "sat": 55,
    "tech": "Mojo · like SQLite",
-   "desc": "Apps link the engine like SQLite. omxplorer runs every query through it, in the same process."
+   "desc": "Apps link the engine like SQLite. omxplore runs every query through it, in the same process."
   },
   {
    "id": "parse",
@@ -200,7 +200,7 @@
     {
      "from": "app",
      "to": "plan",
-     "note": "omxplorer asks for a group-by from Mojo, no SQL text needed."
+     "note": "omxplore asks for a group-by from Mojo, no SQL text needed."
     },
     {
      "from": "plan",

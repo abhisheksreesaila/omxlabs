@@ -43,7 +43,7 @@ You need x86-64 Linux with GTK 4 and [pixi](https://pixi.sh). The GPU path needs
 - 🌐 [The cover](https://omxlabs.tech/omxcode/) and 🎞️ [the slides](https://omxlabs.tech/omxcode/deck.html)
 - 📖 [Reference](docs/reference.md) · 🏗️ [How it works](docs/architecture.md) · 🤖 [The agent host](docs/agent.md) · 🪄 [AG-UI](docs/agui.md)
 - 🧱 [Components × platforms](docs/components.md) · 📊 [Benchmarks, every loss stated](docs/benchmarks.md) · 🧭 [Decisions](docs/decisions.md)
-- 📊 Built with it: [omxplorer](https://omxlabs.tech/omxplorer/), the flagship data app, and omxconsole's console
+- 📊 Built with it: [omxplore](https://omxlabs.tech/omxplorer/), the flagship data app, and omxconsole's console
 
 ## 📄 Licence
 
